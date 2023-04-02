@@ -3,7 +3,8 @@
     "12": {
       "index": 12,
       "fileName": "./source.js",
-      "mutationSurvived": true
+      "mutationSurvived": true,
+      "issueCreated": true
     },
     "49": {
       "index": 49,

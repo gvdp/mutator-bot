@@ -59,34 +59,86 @@ const mutateAndTest = async (mutations, fileName) => {
     const mutatedSourceCode = sourceCode.replace(originalNodeText, mutated);
     console.log(mutatedSourceCode);
     fs.writeFileSync(fileName, mutatedSourceCode);
-    await new Promise((resolve) => {
-      exec("pnpm test", (error, stdout, stderr) => {
-        if (error) {
-          console.log(`error: ${error.message}`);
-          resolve();
-          return;
-        }
-        if (stderr) {
-          console.log(`stderr: ${stderr}`);
-          resolve();
-          return;
-        }
-        console.log(`stdout: ${stdout}`);
-        console.log("test succeeded, mutation survived");
+    // await new Promise((resolve) => {
+    //   exec("pnpm test", (error, stdout, stderr) => {
+    //     if (error) {
+    //       console.log(`error: ${error.message}`);
+    //       resolve();
+    //       return;
+    //     }
+    //     if (stderr) {
+    //       console.log(`stderr: ${stderr}`);
+    //       resolve();
+    //       return;
+    //     }
+    //     console.log(`stdout: ${stdout}`);
+    //     console.log("test succeeded, mutation survived");
 
-        mutations.ifs[`${ifStatement.index}`] = {
+    //            resolve();
+    //   });
+    // });
+
+	const testSucceeded = await executeScript("pnpm test");
+
+		  if(testSucceeded) {
+ mutations.ifs[`${ifStatement.index}`] = {
           ...ifStatement,
           mutationSurvived: true,
         };
-        resolve();
-      });
-    });
+
+		  }
 
     fs.writeFileSync(fileName, sourceCode);
   }
 
   return mutations;
 };
+
+const executeScript = async(script) => {
+return new Promise((resolve) => {
+      exec(script, (error, stdout, stderr) => {
+        if (error) {
+          console.log(`error: ${error.message}`);
+          resolve(false);
+          return;
+        }
+        if (stderr) {
+          console.log(`stderr: ${stderr}`);
+          resolve(false);
+          return;
+        }
+        console.log(`stdout: ${stdout}`);
+        console.log("script executed succesfully");
+
+        resolve(true);
+      });
+    });
+
+
+}
+
+
+const processMutationResults = async (mutations) => {	
+console.log('processing', mutations)
+		// todo: remove outdated issues if needed 
+		for (const mutationType of Object.keys(mutations)) {
+
+for(const mutation of Object.values(mutations[mutationType]).filter(({mutationSurvived, issueCreated}) => mutationSurvived && !issueCreated)){
+console.log('processing', mutation)
+// todo: limit to max number of issues
+		// todo: update existing issue if needed
+
+const issueCreated = await executeScript(`gh issue create --title "Mutation survived in ${mutation.fileName}" --body "Parse location ${mutation.index}"`)
+		// mutation.issueCreated = issueCreated
+
+		mutations[mutationType][mutation.index] = {...mutation, issueCreated}
+break;
+}
+
+		}
+
+return mutations
+}
 
 (async () => {
   const fileName = "./source.js";
@@ -100,4 +152,7 @@ const mutateAndTest = async (mutations, fileName) => {
   const mutationsWithResults = await mutateAndTest(mutations, fileName);
 
   fs.writeFileSync("./mutations.json", JSON.stringify(mutations, null, 2));
+
+const mutationsAfterIssueCreation =		await processMutationResults(mutations);
+  fs.writeFileSync("./mutations.json", JSON.stringify(mutationsAfterIssueCreation, null, 2));
 })();
