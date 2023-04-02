@@ -1,0 +1,21 @@
+{
+  "name": "mutator-bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js",
+    "test": "echo \"no test specified\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "nodemon": "^2.0.22",
+    "tree-sitter": "^0.20.1",
+    "tree-sitter-javascript": "^0.19.0"
+  },
+  "nodemonConfig": {
+    "ignore": ["*/mutations.json", "*/source.js"]
+  }
+}
