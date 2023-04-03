@@ -132,6 +132,9 @@ const issueCreated = await executeScript(`gh issue create --title "Mutation surv
 		// mutation.issueCreated = issueCreated
 
 		mutations[mutationType][mutation.index] = {...mutation, issueCreated}
+		if(!issueCreated) {
+          throw new Error('Creating github issue failed')
+		}
 break;
 }
 
