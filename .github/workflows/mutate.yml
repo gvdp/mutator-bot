@@ -5,19 +5,18 @@ name: Run mutation analysis
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v3
-    - uses: pnpm/action-setup@v2
-      with:
-        run_install: true
-        version: 6.0.2
-    - run: pnpm mutate
-      env:
-        GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v3
+      - uses: pnpm/action-setup@v2
+        with:
+          run_install: true
+          version: 6.0.2
+      - run: pnpm mutate
+        env:
+          GH_TOKEN: ${{ github.token }}
