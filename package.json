@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "nodemon index.js",
-	"mutate": "node index.js",
+    "mutate": "node index.js",
+	"lint": "xo",
+	"format": "xo --prettier",
     "test": "echo \"no test specified\""
   },
   "keywords": [],
@@ -17,6 +19,12 @@
     "tree-sitter-javascript": "^0.19.0"
   },
   "nodemonConfig": {
-    "ignore": ["*/mutations.json", "*/source.js"]
+    "ignore": [
+      "*/mutations.json",
+      "*/source.js"
+    ]
+  },
+  "devDependencies": {
+    "xo": "^0.53.1"
   }
 }
