@@ -1,16 +1,18 @@
 {
-  "14": {
+  "8103be36ce45bcbc7e92efea235ceca5": {
+    "id": "8103be36ce45bcbc7e92efea235ceca5",
+    "fileName": "./source.js",
+    "type": "if",
     "index": 14,
-    "fileName": "./source.js",
-    "type": "if",
     "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/19\n"
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/30\n"
   },
-  "51": {
-    "index": 51,
+  "bb71667e895032b371878030d6433ab2": {
+    "id": "bb71667e895032b371878030d6433ab2",
     "fileName": "./source.js",
     "type": "if",
+    "index": 51,
     "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/20\n"
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/31\n"
   }
 }

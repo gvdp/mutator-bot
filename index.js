@@ -8,29 +8,38 @@ parser.setLanguage(JavaScript);
 
 const identifyMutations = (fileName) => {
   const sourceCode = fs.readFileSync(fileName, "utf8");
-  console.log(sourceCode);
+  console.log("identifyng mutations in", sourceCode);
   const tree = parser.parse(sourceCode);
   const mutations = {};
 
-  console.log(tree.rootNode.toString());
-  console.log(tree.rootNode.text);
-  console.log(tree.rootNode.type);
+  // console.log('tree node toString', tree.rootNode.toString());
+  // console.log('tree node text ', tree.rootNode.text);
+  // console.log(tree.rootNode.type);
   const cursor = tree.rootNode.walk();
 
   cursor.gotoFirstChild();
 
   do {
-    console.log(cursor.currentFieldName);
+    console.log("looping over cursor");
+    // console.log(cursor.currentFieldName);
     console.log(cursor.nodeText);
-    console.log(cursor.currentNode.type, cursor.currentNode.startIndex);
+    // console.log(cursor.currentNode.type, cursor.currentNode.startIndex);
 
     if (cursor.currentNode.type === "if_statement") {
-      // todo: also make this a hash instead of an index
-      mutations[`${cursor.currentNode.startIndex}`] = {
-        index: cursor.currentNode.startIndex,
+      const mutationInfo = {
         fileName,
         type: "if",
+        text: cursor.nodetext,
+
+        index: cursor.currentNode.startIndex,
       };
+      const id = getMutationHash(mutationInfo);
+
+      mutations[`${id}`] = {
+        id,
+        ...mutationInfo,
+      };
+      console.log("identified mutation", mutations);
     }
   } while (cursor.gotoNextSibling());
 
@@ -39,7 +48,7 @@ const identifyMutations = (fileName) => {
 
 const mutateAndTest = async (mutations, fileName) => {
   const sourceCode = fs.readFileSync(fileName, "utf8");
-  console.log(sourceCode);
+  // console.log(sourceCode);
   const tree = parser.parse(sourceCode);
 
   const cursor = tree.rootNode.walk();
@@ -50,13 +59,13 @@ const mutateAndTest = async (mutations, fileName) => {
     console.log("mutating", ifStatement);
     cursor.reset(tree.rootNode);
     cursor.gotoFirstChildForIndex(ifStatement.index);
-    console.log(cursor.currentNode);
-    console.log(cursor.nodeText);
+    // console.log(cursor.currentNode);
+    // console.log(cursor.nodeText);
     const originalNodeText = cursor.nodeText;
     const mutated = cursor.nodeText.replace(">", "<");
-    console.log(mutated);
+    // console.log(mutated);
     const mutatedSourceCode = sourceCode.replace(originalNodeText, mutated);
-    console.log(mutatedSourceCode);
+    console.log("mutated source code");
     fs.writeFileSync(fileName, mutatedSourceCode);
     // Await new Promise((resolve) => {
     //   exec("pnpm test", (error, stdout, stderr) => {
@@ -76,12 +85,13 @@ const mutateAndTest = async (mutations, fileName) => {
     //            resolve();
     //   });
     // });
-
+    console.log("running tests");
     const testSucceeded = await executeScript("pnpm test");
 
     if (testSucceeded) {
+      console.log("test succeeded, added surviving mutation");
       //todo: use a hash here instead of the index
-      mutations[`${ifStatement.index}`] = {
+      mutations[`${ifStatement.id}`] = {
         ...ifStatement,
         mutationSurvived: true,
       };
@@ -133,9 +143,8 @@ const processMutationResults = async (mutations) => {
     const issueCreated = await executeScript(
       `gh issue create --title "Mutation survived in ${mutation.fileName}" --body "Parse location ${mutation.index}"`
     );
-    // Mutation.issueCreated = issueCreated
 
-    mutations[mutation.index] = { ...mutation, issueCreated };
+    mutations[mutation.id] = { ...mutation, issueCreated };
     if (!issueCreated) {
       throw new Error("Creating github issue failed");
     }
@@ -150,6 +159,17 @@ const mergeMutations = (existingMutations, newMutations) => {
   return { ...newMutations, ...existingMutations };
 };
 
+const crypto = require("crypto");
+const getMutationHash = (mutation) =>
+  crypto
+    .createHash("md5")
+    .update(
+      `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`
+    )
+    .digest("hex");
+
+console.log("before iffe");
+
 (async () => {
   const fileName = "./source.js";
   const existingMutations = JSON.parse(
@@ -157,6 +177,7 @@ const mergeMutations = (existingMutations, newMutations) => {
   );
   const newMutations = identifyMutations(fileName);
 
+  console.log("merging old and new mutations");
   const mutations = mergeMutations(existingMutations, newMutations);
 
   fs.writeFileSync("./mutations.json", JSON.stringify(mutations, null, 2));
