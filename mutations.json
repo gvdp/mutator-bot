@@ -1,18 +1,20 @@
 {
-  "c50167c13a1a09ad911d84881e96fc9d": {
-    "id": "c50167c13a1a09ad911d84881e96fc9d",
+  "1c06e9208f9061b17b83e9212787b820": {
+    "id": "1c06e9208f9061b17b83e9212787b820",
     "fileName": "./test/source.js",
     "type": "if",
+    "text": "if (x < 1) {\n  console.log(false);\n}",
     "index": 14,
     "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/37\n"
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/56\n"
   },
-  "9372aab28698c870ae567ab7c59cd0bd": {
-    "id": "9372aab28698c870ae567ab7c59cd0bd",
+  "cf1abb2ae251030fe37546f519a9a4dc": {
+    "id": "cf1abb2ae251030fe37546f519a9a4dc",
     "fileName": "./test/source.js",
     "type": "if",
-    "index": 51,
+    "text": "if (x === 2) {\n  console.log(\"iets anderss\");\n}",
+    "index": 52,
     "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/38\n"
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/57\n"
   }
 }

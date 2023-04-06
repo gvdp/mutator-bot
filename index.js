@@ -29,7 +29,7 @@ const identifyMutations = (fileName) => {
       const mutationInfo = {
         fileName,
         type: "if",
-        text: cursor.nodetext,
+        text: cursor.nodeText,
 
         index: cursor.currentNode.startIndex,
       };
@@ -141,7 +141,9 @@ const processMutationResults = async (mutations) => {
     // todo: update existing issue if needed
 
     const issueCreated = await executeScript(
-      `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body "Parse location ${mutation.index}" --assignee gvdp`
+      `gh issue create --title "Mutation survived in ${mutation.fileName} (${
+        mutation.id
+      })" --body "${getIssueBody(mutation)}" --assignee gvdp`
     );
 
     mutations[mutation.id] = { ...mutation, issueCreated };
@@ -155,10 +157,17 @@ const processMutationResults = async (mutations) => {
   return mutations;
 };
 
+const getIssueBody = (mutation) => {
+  return `Parse location ${mutation.index}
+      ${mutation.text}
+
+		`.replaceAll(`"`, `'`);
+};
+
 const mergeMutations = (existingMutations, newMutations) => {
   // const removedMutations = Object.entries(existingMutations
-
-  return { ...newMutations, ...existingMutations };
+  // todo: mix in existing mutation
+  return { ...newMutations };
 };
 
 const closeObsoleteIssues = async (mutations) => {
@@ -169,9 +178,29 @@ const closeObsoleteIssues = async (mutations) => {
       (mutationKey) => issue.includes(mutationKey)
     );
     console.log(issue, mutationWithIssueKeyExists);
-    if (issue && !mutationWithIssueKeyExists) {
+    if (!issue) {
+      continue;
+    }
+    if (!mutationWithIssueKeyExists) {
+      console.log("issue has key which does not exist as mutation, deleting");
       const issueKey = issue.split("\t")[0];
       await executeScript(`gh issue close ${issueKey}`);
+    } else {
+      const mutationKey = Object.keys(mutations).find((mutationKey) =>
+        issue.includes(mutationKey)
+      );
+
+      const issueKey = issue.split("\t")[0];
+
+      console.log(
+        `issue ${issueKey} exists for mutation`,
+        mutations[mutationKey]
+      );
+      const existingIssue = await executeScript(
+        `gh issue edit ${issueKey} --body "${getIssueBody(
+          mutations[mutationKey]
+        )}"`
+      );
     }
     // todo: remove these from mutations json too?
   }
