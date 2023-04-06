@@ -159,7 +159,9 @@ const processMutationResults = async (mutations) => {
 
 const getIssueBody = (mutation) => {
   return `Parse location ${mutation.index}
-      ${mutation.text}
+      
+	  ${mutation.text}
+
 
 		`.replaceAll(`"`, `'`);
 };
@@ -167,7 +169,7 @@ const getIssueBody = (mutation) => {
 const mergeMutations = (existingMutations, newMutations) => {
   // const removedMutations = Object.entries(existingMutations
   // todo: mix in existing mutation
-  return { ...newMutations };
+  return { ...newMutations, ...existingMutations };
 };
 
 const closeObsoleteIssues = async (mutations) => {
