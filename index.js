@@ -141,7 +141,7 @@ const processMutationResults = async (mutations) => {
     // todo: update existing issue if needed
 
     const issueCreated = await executeScript(
-      `gh issue create --title "Mutation survived in ${mutation.fileName}" --body "Parse location ${mutation.index}"`
+      `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body "Parse location ${mutation.index}" --assignee gvdp`
     );
 
     mutations[mutation.id] = { ...mutation, issueCreated };
@@ -156,7 +156,25 @@ const processMutationResults = async (mutations) => {
 };
 
 const mergeMutations = (existingMutations, newMutations) => {
+  // const removedMutations = Object.entries(existingMutations
+
   return { ...newMutations, ...existingMutations };
+};
+
+const closeObsoleteIssues = async (mutations) => {
+  const existingIssues = await executeScript("gh issue list");
+  console.log("existingIssues", existingIssues.split("\n"));
+  for (const issue of existingIssues.split("\n")) {
+    const mutationWithIssueKeyExists = Object.keys(mutations).some(
+      (mutationKey) => issue.includes(mutationKey)
+    );
+    console.log(issue, mutationWithIssueKeyExists);
+    if (issue && !mutationWithIssueKeyExists) {
+      const issueKey = issue.split("\t")[0];
+      await executeScript(`gh issue close ${issueKey}`);
+    }
+    // todo: remove these from mutations json too?
+  }
 };
 
 const crypto = require("crypto");
@@ -171,10 +189,13 @@ const getMutationHash = (mutation) =>
 console.log("before iffe");
 
 (async () => {
-  const fileName = "./source.js";
+  const fileName = "./test/source.js";
   const existingMutations = JSON.parse(
     fs.readFileSync("./mutations.json", "utf-8")
   );
+
+  // todo: check if the open issues linked to these existingMutations are still open
+
   const newMutations = identifyMutations(fileName);
 
   console.log("merging old and new mutations");
@@ -195,6 +216,8 @@ console.log("before iffe");
   const mutationsAfterIssueCreation = await processMutationResults(
     mutationsWithResults
   );
+
+  await closeObsoleteIssues(mutationsAfterIssueCreation);
 
   fs.writeFileSync(
     "./mutations.json",
