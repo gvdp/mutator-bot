@@ -232,6 +232,15 @@ console.log("before iffe");
   console.log("merging old and new mutations");
   const mutations = mergeMutations(existingMutations, newMutations);
 
+  const oldMutations = Object.keys(existingMutations).filter(
+    (existingKey) => !Object.keys(newMutations).includes(existingKey)
+  );
+
+  console.log("old mutations", oldMutations);
+
+  for (const oldMutation of oldMutations) {
+    delete mutations[oldMutation];
+  }
   fs.writeFileSync("./mutations.json", JSON.stringify(mutations, null, 2));
 
   console.log(mutations);
