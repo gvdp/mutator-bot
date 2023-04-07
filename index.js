@@ -22,7 +22,7 @@ const identifyMutations = (fileName) => {
   do {
     console.log("looping over cursor");
     // console.log(cursor.currentFieldName);
-    console.log(cursor.nodeText);
+    console.log("cursor content", cursor.nodeText);
     // console.log(cursor.currentNode.type, cursor.currentNode.startIndex);
 
     if (cursor.currentNode.type === "if_statement") {
@@ -62,7 +62,7 @@ const mutateAndTest = async (mutations, fileName) => {
     // console.log(cursor.currentNode);
     // console.log(cursor.nodeText);
     const originalNodeText = cursor.nodeText;
-    const mutated = cursor.nodeText.replace(">", "<");
+    const mutated = cursor.nodeText.replace("===", "!==");
     // console.log(mutated);
     const mutatedSourceCode = sourceCode.replace(originalNodeText, mutated);
     console.log("mutated source code");
@@ -219,15 +219,26 @@ const getMutationHash = (mutation) =>
 
 console.log("before iffe");
 
+const glob = require("glob");
+
 (async () => {
   const fileName = "./test/source.js";
+
+  const sourceFiles = await glob("**/test/!(*.test).js", {
+    ignore: "node_modules/**",
+  });
+
+  console.log("sourceFiles", sourceFiles);
+
   const existingMutations = JSON.parse(
     fs.readFileSync("./mutations.json", "utf-8")
   );
 
   // todo: check if the open issues linked to these existingMutations are still open
-
-  const newMutations = identifyMutations(fileName);
+  let newMutations = {};
+  for (const fileName of sourceFiles) {
+    newMutations = { ...newMutations, ...identifyMutations(fileName) };
+  }
 
   console.log("merging old and new mutations");
   const mutations = mergeMutations(existingMutations, newMutations);
