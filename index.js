@@ -15,20 +15,23 @@ const identifyMutations = (fileName) => {
   // console.log('tree node toString', tree.rootNode.toString());
   // console.log('tree node text ', tree.rootNode.text);
   // console.log(tree.rootNode.type);
-  const cursor = tree.rootNode.walk();
-
+  const cursor = tree.walk();
   cursor.gotoFirstChild();
-
+  let count = 0;
   do {
-    console.log("looping over cursor");
+    // console.log("looping over cursor");
     // console.log(cursor.currentFieldName);
-    console.log("cursor content", cursor.nodeText);
+    console.log(
+      `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
+      cursor.nodeText,
+      " \n ----- \n "
+    );
     // console.log(cursor.currentNode.type, cursor.currentNode.startIndex);
 
-    if (cursor.currentNode.type === "if_statement") {
+    if (cursor.currentNode.type === "binary_expression") {
       const mutationInfo = {
         fileName,
-        type: "if",
+        type: "binary_expression",
         text: cursor.nodeText,
 
         index: cursor.currentNode.startIndex,
@@ -41,8 +44,42 @@ const identifyMutations = (fileName) => {
       };
       console.log("identified mutation", mutations);
     }
-  } while (cursor.gotoNextSibling());
+    console.log("children ", cursor.currentNode.childCount);
 
+    console.log("next sibling ", !!cursor.currentNode.nextSibling);
+    if (cursor.gotoFirstChild()) {
+      console.log("walking to child");
+      continue;
+    }
+    if (cursor.gotoNextSibling()) {
+      console.log("walking to sibling");
+      continue;
+    }
+
+    do {
+      // console.log(`cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `, cursor.nodeText , ' \n ----- \n ');
+
+      console.log("walking to parent");
+      cursor.gotoParent();
+      console.log(
+        `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
+        cursor.nodeText,
+        " \n ----- \n "
+      );
+
+      console.log("has siblings ?", !!cursor.currentNode.nextSibling);
+      if (!!cursor.currentNode.nextSibling) {
+      }
+    } while (
+      count++ < 50 &&
+      !cursor.currentNode.nextSibling &&
+      cursor.currentNode !== tree.rootNode
+    ); // && cursor.gotoParent();
+
+    cursor.gotoNextSibling();
+  } while (count++ < 50 && cursor.currentNode !== tree.rootNode);
+
+  console.log("loop took ", count, " iterations");
   return mutations;
 };
 
@@ -54,7 +91,7 @@ const mutateAndTest = async (mutations, fileName) => {
   const cursor = tree.rootNode.walk();
 
   for (const ifStatement of Object.values(mutations).filter(
-    ({ type }) => type === "if"
+    ({ type }) => type === "binary_expression"
   )) {
     console.log("mutating", ifStatement);
     cursor.reset(tree.rootNode);
@@ -94,6 +131,12 @@ const mutateAndTest = async (mutations, fileName) => {
       mutations[`${ifStatement.id}`] = {
         ...ifStatement,
         mutationSurvived: true,
+      };
+    } else {
+      console.log("some test failed, mutation was killed");
+      mutations[`${ifStatement.id}`] = {
+        ...ifStatement,
+        mutationSurvived: false,
       };
     }
 

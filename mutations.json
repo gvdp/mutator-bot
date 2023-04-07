@@ -1,1 +1,10 @@
-{}
+{
+  "3e332e2aa2f3b26fc1d49e6c4349ce8e": {
+    "id": "3e332e2aa2f3b26fc1d49e6c4349ce8e",
+    "fileName": "test/source.js",
+    "type": "binary_expression",
+    "text": "val === 3",
+    "index": 36,
+    "mutationSurvived": false
+  }
+}
