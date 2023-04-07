@@ -4,8 +4,10 @@ if (x < 2) {
   console.log(false);
 }
 
-if (x === 3) {
-  console.log("iets anderss");
-}
+const isThree = (val) => {
+  return val === 3;
+};
 
 console.log(x);
+
+module.exports = { isThree };
