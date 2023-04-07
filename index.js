@@ -138,6 +138,8 @@ const mutateAndTest = async (mutations, fileName) => {
         ...ifStatement,
         mutationSurvived: false,
       };
+
+      // todo: close issue if there was already one made previously
     }
 
     fs.writeFileSync(fileName, sourceCode);
@@ -155,11 +157,11 @@ const executeScript = async (script) =>
         return;
       }
 
-      if (stderr) {
-        console.log(`stderr: ${stderr}`);
-        resolve(false);
-        return;
-      }
+      // if (stderr) {
+      //   console.log(`stderr: ${stderr}`);
+      //   resolve(false);
+      //   return;
+      // }
 
       console.log(`stdout: ${stdout}`);
       console.log("script executed succesfully");

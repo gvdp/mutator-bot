@@ -5,6 +5,7 @@
     "type": "binary_expression",
     "text": "val === 3",
     "index": 36,
-    "mutationSurvived": false
+    "mutationSurvived": false,
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/67\n"
   }
 }
