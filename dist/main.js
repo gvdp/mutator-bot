@@ -1,18 +1,22 @@
-var $c5L0i$nodefs = require("node:fs");
-var $c5L0i$nodechild_process = require("node:child_process");
-var $c5L0i$treesitter = require("tree-sitter");
-var $c5L0i$treesitterjavascript = require("tree-sitter-javascript");
-var $c5L0i$crypto = require("crypto");
-var $c5L0i$glob = require("glob");
+#!/usr/bin/env node
+import {
+  readFileSync as $8C9vV$readFileSync,
+  writeFileSync as $8C9vV$writeFileSync,
+} from "node:fs";
+import { exec as $8C9vV$exec } from "node:child_process";
+import * as $8C9vV$treesitter from "tree-sitter";
+import * as $8C9vV$treesitterjavascript from "tree-sitter-javascript";
+import { createHash as $8C9vV$createHash } from "crypto";
+import * as $8C9vV$glob from "glob";
 
-var $43d7963e56408b24$require$exec = $c5L0i$nodechild_process.exec;
+var $b38bb802aa04b78b$require$exec = $8C9vV$exec;
 
-const $43d7963e56408b24$var$parser = new $c5L0i$treesitter();
-$43d7963e56408b24$var$parser.setLanguage($c5L0i$treesitterjavascript);
-const $43d7963e56408b24$var$identifyMutations = (fileName) => {
-  const sourceCode = $c5L0i$nodefs.readFileSync(fileName, "utf8");
+const $b38bb802aa04b78b$var$parser = new $8C9vV$treesitter();
+$b38bb802aa04b78b$var$parser.setLanguage($8C9vV$treesitterjavascript);
+const $b38bb802aa04b78b$var$identifyMutations = (fileName) => {
+  const sourceCode = $8C9vV$readFileSync(fileName, "utf8");
   console.log("identifyng mutations in", sourceCode);
-  const tree = $43d7963e56408b24$var$parser.parse(sourceCode);
+  const tree = $b38bb802aa04b78b$var$parser.parse(sourceCode);
   const mutations = {};
   // console.log('tree node toString', tree.rootNode.toString());
   // console.log('tree node text ', tree.rootNode.text);
@@ -36,7 +40,7 @@ const $43d7963e56408b24$var$identifyMutations = (fileName) => {
         text: cursor.nodeText,
         index: cursor.currentNode.startIndex,
       };
-      const id = $43d7963e56408b24$var$getMutationHash(mutationInfo);
+      const id = $b38bb802aa04b78b$var$getMutationHash(mutationInfo);
       mutations[`${id}`] = {
         id: id,
         ...mutationInfo,
@@ -74,10 +78,10 @@ const $43d7963e56408b24$var$identifyMutations = (fileName) => {
   console.log("loop took ", count, " iterations");
   return mutations;
 };
-const $43d7963e56408b24$var$mutateAndTest = async (mutations, fileName) => {
-  const sourceCode = $c5L0i$nodefs.readFileSync(fileName, "utf8");
+const $b38bb802aa04b78b$var$mutateAndTest = async (mutations, fileName) => {
+  const sourceCode = $8C9vV$readFileSync(fileName, "utf8");
   // console.log(sourceCode);
-  const tree = $43d7963e56408b24$var$parser.parse(sourceCode);
+  const tree = $b38bb802aa04b78b$var$parser.parse(sourceCode);
   const cursor = tree.rootNode.walk();
   for (const ifStatement of Object.values(mutations).filter(
     ({ type: type }) => type === "binary_expression"
@@ -92,7 +96,7 @@ const $43d7963e56408b24$var$mutateAndTest = async (mutations, fileName) => {
     // console.log(mutated);
     const mutatedSourceCode = sourceCode.replace(originalNodeText, mutated);
     console.log("mutated source code");
-    $c5L0i$nodefs.writeFileSync(fileName, mutatedSourceCode);
+    $8C9vV$writeFileSync(fileName, mutatedSourceCode);
     // Await new Promise((resolve) => {
     //   exec("pnpm test", (error, stdout, stderr) => {
     //     if (error) {
@@ -111,7 +115,7 @@ const $43d7963e56408b24$var$mutateAndTest = async (mutations, fileName) => {
     //   });
     // });
     console.log("running tests");
-    const testSucceeded = await $43d7963e56408b24$var$executeScript(
+    const testSucceeded = await $b38bb802aa04b78b$var$executeScript(
       "pnpm test"
     );
     if (testSucceeded) {
@@ -129,13 +133,13 @@ const $43d7963e56408b24$var$mutateAndTest = async (mutations, fileName) => {
       };
       // todo: close issue if there was already one made previously
     }
-    $c5L0i$nodefs.writeFileSync(fileName, sourceCode);
+    $8C9vV$writeFileSync(fileName, sourceCode);
   }
   return mutations;
 };
-const $43d7963e56408b24$var$executeScript = async (script) =>
+const $b38bb802aa04b78b$var$executeScript = async (script) =>
   new Promise((resolve) => {
-    $43d7963e56408b24$require$exec(script, (error, stdout, stderr) => {
+    $b38bb802aa04b78b$require$exec(script, (error, stdout, stderr) => {
       if (error) {
         console.log(`error: ${error.message}`);
         resolve(false);
@@ -151,7 +155,7 @@ const $43d7963e56408b24$var$executeScript = async (script) =>
       resolve(stdout);
     });
   });
-const $43d7963e56408b24$var$processMutationResults = async (mutations) => {
+const $b38bb802aa04b78b$var$processMutationResults = async (mutations) => {
   console.log("processing mutation results", mutations);
   // Todo: remove outdated issues if needed
   // todo: only create max number of issues
@@ -165,10 +169,10 @@ const $43d7963e56408b24$var$processMutationResults = async (mutations) => {
     console.log("creating issue for ", mutation);
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
-    const issueCreated = await $43d7963e56408b24$var$executeScript(
+    const issueCreated = await $b38bb802aa04b78b$var$executeScript(
       `gh issue create --title "Mutation survived in ${mutation.fileName} (${
         mutation.id
-      })" --body "${$43d7963e56408b24$var$getIssueBody(
+      })" --body "${$b38bb802aa04b78b$var$getIssueBody(
         mutation
       )}" --assignee gvdp`
     );
@@ -181,7 +185,7 @@ const $43d7963e56408b24$var$processMutationResults = async (mutations) => {
   }
   return mutations;
 };
-const $43d7963e56408b24$var$getIssueBody = (mutation) => {
+const $b38bb802aa04b78b$var$getIssueBody = (mutation) => {
   return `Parse location ${mutation.index}
       
 	  ${mutation.text}
@@ -189,7 +193,7 @@ const $43d7963e56408b24$var$getIssueBody = (mutation) => {
 
 		`.replaceAll(`"`, `'`);
 };
-const $43d7963e56408b24$var$mergeMutations = (
+const $b38bb802aa04b78b$var$mergeMutations = (
   existingMutations,
   newMutations
 ) => {
@@ -200,8 +204,8 @@ const $43d7963e56408b24$var$mergeMutations = (
     ...existingMutations,
   };
 };
-const $43d7963e56408b24$var$closeObsoleteIssues = async (mutations) => {
-  const existingIssues = await $43d7963e56408b24$var$executeScript(
+const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations) => {
+  const existingIssues = await $b38bb802aa04b78b$var$executeScript(
     "gh issue list"
   );
   console.log("existingIssues", existingIssues.split("\n"));
@@ -214,7 +218,7 @@ const $43d7963e56408b24$var$closeObsoleteIssues = async (mutations) => {
     if (!mutationWithIssueKeyExists) {
       console.log("issue has key which does not exist as mutation, deleting");
       const issueKey = issue.split("	")[0];
-      await $43d7963e56408b24$var$executeScript(`gh issue close ${issueKey}`);
+      await $b38bb802aa04b78b$var$executeScript(`gh issue close ${issueKey}`);
     } else {
       const mutationKey = Object.keys(mutations).find((mutationKey) =>
         issue.includes(mutationKey)
@@ -224,8 +228,8 @@ const $43d7963e56408b24$var$closeObsoleteIssues = async (mutations) => {
         `issue ${issueKey} exists for mutation`,
         mutations[mutationKey]
       );
-      const existingIssue = await $43d7963e56408b24$var$executeScript(
-        `gh issue edit ${issueKey} --body "${$43d7963e56408b24$var$getIssueBody(
+      const existingIssue = await $b38bb802aa04b78b$var$executeScript(
+        `gh issue edit ${issueKey} --body "${$b38bb802aa04b78b$var$getIssueBody(
           mutations[mutationKey]
         )}"`
       );
@@ -234,9 +238,8 @@ const $43d7963e56408b24$var$closeObsoleteIssues = async (mutations) => {
   }
 };
 
-const $43d7963e56408b24$var$getMutationHash = (mutation) =>
-  $c5L0i$crypto
-    .createHash("md5")
+const $b38bb802aa04b78b$var$getMutationHash = (mutation) =>
+  $8C9vV$createHash("md5")
     .update(
       `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`
     )
@@ -245,22 +248,22 @@ console.log("before iffe");
 
 (async () => {
   const fileName = "./test/source.js";
-  const sourceFiles = await $c5L0i$glob("**/test/!(*.test).js", {
+  const sourceFiles = await $8C9vV$glob("**/test/!(*.test).js", {
     ignore: "node_modules/**",
   });
   console.log("sourceFiles", sourceFiles);
   const existingMutations = JSON.parse(
-    $c5L0i$nodefs.readFileSync("./mutations.json", "utf-8")
+    $8C9vV$readFileSync("./mutations.json", "utf-8")
   );
   // todo: check if the open issues linked to these existingMutations are still open
   let newMutations = {};
   for (const fileName of sourceFiles)
     newMutations = {
       ...newMutations,
-      ...$43d7963e56408b24$var$identifyMutations(fileName),
+      ...$b38bb802aa04b78b$var$identifyMutations(fileName),
     };
   console.log("merging old and new mutations");
-  const mutations = $43d7963e56408b24$var$mergeMutations(
+  const mutations = $b38bb802aa04b78b$var$mergeMutations(
     existingMutations,
     newMutations
   );
@@ -269,24 +272,21 @@ console.log("before iffe");
   );
   console.log("old mutations", oldMutations);
   for (const oldMutation of oldMutations) delete mutations[oldMutation];
-  $c5L0i$nodefs.writeFileSync(
-    "./mutations.json",
-    JSON.stringify(mutations, null, 2)
-  );
+  $8C9vV$writeFileSync("./mutations.json", JSON.stringify(mutations, null, 2));
   console.log(mutations);
   console.log("mutating ifs");
-  const mutationsWithResults = await $43d7963e56408b24$var$mutateAndTest(
+  const mutationsWithResults = await $b38bb802aa04b78b$var$mutateAndTest(
     mutations,
     fileName
   );
-  $c5L0i$nodefs.writeFileSync(
+  $8C9vV$writeFileSync(
     "./mutations.json",
     JSON.stringify(mutationsWithResults, null, 2)
   );
   const mutationsAfterIssueCreation =
-    await $43d7963e56408b24$var$processMutationResults(mutationsWithResults);
-  await $43d7963e56408b24$var$closeObsoleteIssues(mutationsAfterIssueCreation);
-  $c5L0i$nodefs.writeFileSync(
+    await $b38bb802aa04b78b$var$processMutationResults(mutationsWithResults);
+  await $b38bb802aa04b78b$var$closeObsoleteIssues(mutationsAfterIssueCreation);
+  $8C9vV$writeFileSync(
     "./mutations.json",
     JSON.stringify(mutationsAfterIssueCreation, null, 2)
   );

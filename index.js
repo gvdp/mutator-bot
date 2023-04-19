@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 const fs = require("node:fs");
 const { exec } = require("node:child_process");
 const Parser = require("tree-sitter");
