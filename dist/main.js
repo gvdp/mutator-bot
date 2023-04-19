@@ -111,6 +111,11 @@ const $b38bb802aa04b78b$var$mutateAndTest = async (mutations, fileName)=>{
                 ...ifStatement,
                 mutationSurvived: false
             };
+            if (ifStatement.issueCreated) {
+                const issueKey = ifStatement.issueCreated.split("issues/")[1].replaceAll(/\n/g, "");
+                console.log("closing issue ", issueKey);
+                await $b38bb802aa04b78b$var$executeScript(`gh issue close ${issueKey}`);
+            }
         // todo: close issue if there was already one made previously
         }
         (0, $8C9vV$nodefs).writeFileSync(fileName, sourceCode);

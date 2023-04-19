@@ -145,6 +145,14 @@ const mutateAndTest = async (mutations, fileName) => {
         mutationSurvived: false,
       };
 
+      if (ifStatement.issueCreated) {
+        const issueKey = ifStatement.issueCreated
+          .split("issues/")[1]
+          .replaceAll(/\n/g, "");
+        console.log("closing issue ", issueKey);
+        await executeScript(`gh issue close ${issueKey}`);
+      }
+
       // todo: close issue if there was already one made previously
     }
 
