@@ -23,16 +23,11 @@ const identifyMutations = (fileName) => {
   const tree = parser.parse(sourceCode);
   const mutations = {};
 
-  // console.log('tree node toString', tree.rootNode.toString());
-  // console.log('tree node text ', tree.rootNode.text);
-  // console.log(tree.rootNode.type);
   const cursor = tree.walk();
   cursor.gotoFirstChild();
   let count = 0;
   do {
-    // console.log("looping over cursor");
-    // console.log(cursor.currentFieldName);
-    console.log(
+    console.debug(
       `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
       cursor.nodeText,
       " \n ----- \n "
@@ -55,42 +50,42 @@ const identifyMutations = (fileName) => {
       };
       console.log("identified mutation", mutations);
     }
-    console.log("children ", cursor.currentNode.childCount);
+    console.debug("children ", cursor.currentNode.childCount);
 
-    console.log("next sibling ", !!cursor.currentNode.nextSibling);
+    console.debug("next sibling ", !!cursor.currentNode.nextSibling);
     if (cursor.gotoFirstChild()) {
-      console.log("walking to child");
+      console.debug("walking to child");
       continue;
     }
     if (cursor.gotoNextSibling()) {
-      console.log("walking to sibling");
+      console.debug("walking to sibling");
       continue;
     }
 
     do {
       // console.log(`cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `, cursor.nodeText , ' \n ----- \n ');
 
-      console.log("walking to parent");
+      console.debug("walking to parent");
       cursor.gotoParent();
-      console.log(
+      console.debug(
         `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
         cursor.nodeText,
         " \n ----- \n "
       );
 
-      console.log("has siblings ?", !!cursor.currentNode.nextSibling);
+      console.debug("has siblings ?", !!cursor.currentNode.nextSibling);
       if (!!cursor.currentNode.nextSibling) {
       }
     } while (
       count++ < 50 &&
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
-    ); // && cursor.gotoParent();
+    );
 
     cursor.gotoNextSibling();
   } while (count++ < 50 && cursor.currentNode !== tree.rootNode);
 
-  console.log("loop took ", count, " iterations");
+  console.debug("loop took ", count, " iterations");
   return mutations;
 };
 
