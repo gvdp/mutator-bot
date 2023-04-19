@@ -45,5 +45,10 @@
   "type": "module",
   "engines": {
     "node": ">=16"
+  },
+  "targets": {
+    "main": {
+      "includeNodeModules": true
+    }
   }
 }
