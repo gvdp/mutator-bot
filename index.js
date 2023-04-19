@@ -1,9 +1,18 @@
 #!/usr/bin/env node
 
-const fs = require("node:fs");
-const { exec } = require("node:child_process");
-const Parser = require("tree-sitter");
-const JavaScript = require("tree-sitter-javascript");
+// const fs = require("node:fs");
+// const { exec } = require("node:child_process");
+// const Parser = require("tree-sitter");
+// const JavaScript = require("tree-sitter-javascript");
+// const crypto = require("crypto");
+// const glob = require("glob");
+
+import fs from "node:fs";
+import { exec } from "node:child_process";
+import Parser from "tree-sitter";
+import JavaScript from "tree-sitter-javascript";
+import crypto from "crypto";
+import glob from "glob";
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
@@ -255,7 +264,6 @@ const closeObsoleteIssues = async (mutations) => {
   }
 };
 
-const crypto = require("crypto");
 const getMutationHash = (mutation) =>
   crypto
     .createHash("md5")
@@ -265,8 +273,6 @@ const getMutationHash = (mutation) =>
     .digest("hex");
 
 console.log("before iffe");
-
-const glob = require("glob");
 
 (async () => {
   const fileName = "./test/source.js";
