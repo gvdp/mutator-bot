@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+## 1.1.0 (2023-04-20)
+
+### Features
+
+- check if issue already exists before creating ([8064158](https://github.com/gvdp/mutator-bot/commit/80641580a59c553ee3b76b18f29585712f27252a))
+- close issue if mutation was killed ([94388b7](https://github.com/gvdp/mutator-bot/commit/94388b75e1e7ad109c74b4a913e934835fe0220d))
+- close issues for mutations which no longer exist ([f47729f](https://github.com/gvdp/mutator-bot/commit/f47729f14b0d668a940c428f01b3386b35c7c4b3))
+- close outdated mutations ([6b91261](https://github.com/gvdp/mutator-bot/commit/6b91261952fa0639a77f6cf5b5f8b70ceb7bc311))
+- update existing issues with correct body ([a65a967](https://github.com/gvdp/mutator-bot/commit/a65a967ad61f071cf7163f1d387424f3843248be))
+- update issue body ([2ac908f](https://github.com/gvdp/mutator-bot/commit/2ac908f8470cc359d58cc42645d101ce5c00c687))
+- use glob pattern for getting files ([f64ce78](https://github.com/gvdp/mutator-bot/commit/f64ce782e7ae694996fafd1f14c0159185095092))
+- use hash as id ([11d5d80](https://github.com/gvdp/mutator-bot/commit/11d5d80455a4bd68422756d077344d6cb1178911))
+- walk cursor over all code nodes ([0496db3](https://github.com/gvdp/mutator-bot/commit/0496db32b67beb9a2ac889ac85ad877e65059bb4))
+
+### Bug Fixes
+
+- dont use stderr to determine wether test passed or failed ([49664ef](https://github.com/gvdp/mutator-bot/commit/49664eff49df0dfe8c30bdde75f73627f998c9fc))
