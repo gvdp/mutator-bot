@@ -16,6 +16,7 @@
     "lint": "xo",
     "format": "prettier --check .",
     "test": "jest",
+    "release": "npx standard-version",
     "prepare-commit-hook": "husky install"
   },
   "keywords": [],
