@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.1.4](https://github.com/gvdp/mutator-bot/compare/v1.1.3...v1.1.4) (2023-04-20)
+
+### Bug Fixes
+
+- move all deps to dev, they dont need to be installed in consuming package ([6de4302](https://github.com/gvdp/mutator-bot/commit/6de4302ca020efba372ef9041dafe248a81ccc33))
+
 ### [1.1.3](https://github.com/gvdp/mutator-bot/compare/v1.1.2...v1.1.3) (2023-04-20)
 
 ### Bug Fixes
