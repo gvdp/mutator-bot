@@ -16,7 +16,7 @@
     "lint": "xo",
     "format": "prettier --check .",
     "test": "jest",
-    "prepare": "husky install"
+    "postinstall": "husky install"
   },
   "keywords": [],
   "author": "",
