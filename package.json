@@ -6,6 +6,9 @@
   "bin": {
     "mutate": "dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "start": "nodemon index.js",
     "mutate": "node index.js",
