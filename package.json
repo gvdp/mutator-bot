@@ -1,5 +1,5 @@
 {
-  "name": "mutator-bot",
+  "name": "@gvdp/mutator-bot",
   "version": "1.0.0",
   "description": "",
   "source": "/index.js",
