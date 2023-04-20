@@ -16,7 +16,7 @@
     "lint": "xo",
     "format": "prettier --check .",
     "test": "jest",
-    "release": "npx standard-version && git push --follow-tags",
+    "release": "npx standard-version && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"
   },
   "keywords": [],
