@@ -32,7 +32,6 @@ const identifyMutations = (fileName) => {
       cursor.nodeText,
       " \n ----- \n "
     );
-    // console.log(cursor.currentNode.type, cursor.currentNode.startIndex);
 
     if (cursor.currentNode.type === "binary_expression") {
       const mutationInfo = {
@@ -63,8 +62,6 @@ const identifyMutations = (fileName) => {
     }
 
     do {
-      // console.log(`cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `, cursor.nodeText , ' \n ----- \n ');
-
       console.debug("walking to parent");
       cursor.gotoParent();
       console.debug(
@@ -91,7 +88,6 @@ const identifyMutations = (fileName) => {
 
 const mutateAndTest = async (mutations, fileName) => {
   const sourceCode = fs.readFileSync(fileName, "utf8");
-  // console.log(sourceCode);
   const tree = parser.parse(sourceCode);
 
   const cursor = tree.rootNode.walk();
@@ -102,32 +98,11 @@ const mutateAndTest = async (mutations, fileName) => {
     console.log("mutating", ifStatement);
     cursor.reset(tree.rootNode);
     cursor.gotoFirstChildForIndex(ifStatement.index);
-    // console.log(cursor.currentNode);
-    // console.log(cursor.nodeText);
     const originalNodeText = cursor.nodeText;
     const mutated = cursor.nodeText.replace("===", "!==");
-    // console.log(mutated);
     const mutatedSourceCode = sourceCode.replace(originalNodeText, mutated);
     console.log("mutated source code");
     fs.writeFileSync(fileName, mutatedSourceCode);
-    // Await new Promise((resolve) => {
-    //   exec("pnpm test", (error, stdout, stderr) => {
-    //     if (error) {
-    //       console.log(`error: ${error.message}`);
-    //       resolve();
-    //       return;
-    //     }
-    //     if (stderr) {
-    //       console.log(`stderr: ${stderr}`);
-    //       resolve();
-    //       return;
-    //     }
-    //     console.log(`stdout: ${stdout}`);
-    //     console.log("test succeeded, mutation survived");
-
-    //            resolve();
-    //   });
-    // });
     console.log("running tests");
     const testSucceeded = await executeScript("pnpm test");
 
@@ -152,8 +127,6 @@ const mutateAndTest = async (mutations, fileName) => {
         console.log("closing issue ", issueKey);
         await executeScript(`gh issue close ${issueKey}`);
       }
-
-      // todo: close issue if there was already one made previously
     }
 
     fs.writeFileSync(fileName, sourceCode);
@@ -170,12 +143,6 @@ const executeScript = async (script) =>
         resolve(false);
         return;
       }
-
-      // if (stderr) {
-      //   console.log(`stderr: ${stderr}`);
-      //   resolve(false);
-      //   return;
-      // }
 
       console.log(`stdout: ${stdout}`);
       console.log("script executed succesfully");
@@ -226,7 +193,6 @@ const getIssueBody = (mutation) => {
 };
 
 const mergeMutations = (existingMutations, newMutations) => {
-  // const removedMutations = Object.entries(existingMutations
   // todo: mix in existing mutation
   return { ...newMutations, ...existingMutations };
 };
@@ -257,7 +223,7 @@ const closeObsoleteIssues = async (mutations) => {
         `issue ${issueKey} exists for mutation`,
         mutations[mutationKey]
       );
-      const existingIssue = await executeScript(
+      await executeScript(
         `gh issue edit ${issueKey} --body "${getIssueBody(
           mutations[mutationKey]
         )}"`
