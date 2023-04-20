@@ -3,9 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "source": "/index.js",
-  "main": "dist/main.js",
   "bin": {
-    "mutate": "dist/main.js"
+    "mutate": "dist/index.js"
   },
   "scripts": {
     "start": "nodemon index.js",
@@ -47,7 +46,7 @@
     "node": ">=16"
   },
   "targets": {
-    "main": {
+    "default": {
       "includeNodeModules": true
     }
   }
