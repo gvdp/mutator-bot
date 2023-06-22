@@ -4,8 +4,7 @@
   "description": "",
   "source": "/index.js",
   "bin": {
-    "mutate": "dist/index.js",
-    "@gvdp/mutator-bot": "dist/index.js"
+    "@gvdp/mutator-bot": "dist/index.mjs"
   },
   "files": [
     "dist"
@@ -47,7 +46,7 @@
     "xo": "^0.53.1"
   },
   "type": "module",
-  "module": "dist/module.js",
+  "module": "dist/index.mjs",
   "engines": {
     "node": ">=16"
   },
