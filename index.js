@@ -194,7 +194,7 @@ const saveMutationState = (mutationState) => {
 }
 
 (async () => {
-
+ console.log('starting mutation process');
   const sourceFiles = await glob(sourceGlob, {
     ignore: "node_modules/**",
   });
