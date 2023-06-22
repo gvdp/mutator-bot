@@ -125,7 +125,8 @@ const mergeMutations = (existingMutations, newMutations) => {
 };
 
 const closeObsoleteIssues = async (mutations) => {
-  const existingIssues = await executeScript("gh issue list");
+  // todo: or list all the issues, but reopen them if the mutation is still present / present again
+  const existingIssues = await executeScript("gh issue list --state open");
   console.log("existingIssues", existingIssues.split("\n"));
   for (const issue of existingIssues.split("\n")) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
