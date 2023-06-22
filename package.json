@@ -16,8 +16,13 @@
     "lint": "xo",
     "format": "prettier --check .",
     "test": "jest",
-    "release": "pnpm build && git add . && npx standard-version && git add . && git push --follow-tags",
+    "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"
+  },
+  "standard-version": {
+    "scripts": {
+      "prerelease": "pnpm build && git add ."
+    }
   },
   "keywords": [],
   "author": "",
