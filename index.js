@@ -11,6 +11,11 @@ import path from "node:path";
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 
+// todo: make this variable by config or env var
+// todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
+// const TEST_COMMAND = "pnpm test"
+const TEST_COMMAND = "yarn test";
+
 const runMutationsForFile = async (mutations, fileName) => {
   const sourceCode = fs.readFileSync(fileName, "utf8");
   const tree = parser.parse(sourceCode);
@@ -25,7 +30,7 @@ const runMutationsForFile = async (mutations, fileName) => {
     mutateSourceFile(mutation, cursor, tree, sourceCode, fileName);
 
     console.log("running tests for mutation ", mutation);
-    const testSucceeded = await executeScript("pnpm test");
+    const testSucceeded = await executeScript(TEST_COMMAND);
 
     if (testSucceeded) {
       console.log("test succeeded, added surviving mutation");
