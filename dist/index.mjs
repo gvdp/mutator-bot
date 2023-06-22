@@ -64,6 +64,10 @@ const $659aafbdb98efb68$var$getMutationHash = (mutation) =>
 
 const $b38bb802aa04b78b$var$parser = new (0, $8C9vV$treesitter)();
 $b38bb802aa04b78b$var$parser.setLanguage((0, $8C9vV$treesitterjavascript));
+// todo: make this variable by config or env var
+// todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
+// const TEST_COMMAND = "pnpm test"
+const $b38bb802aa04b78b$var$TEST_COMMAND = "yarn test";
 const $b38bb802aa04b78b$var$runMutationsForFile = async (
   mutations,
   fileName
@@ -84,7 +88,7 @@ const $b38bb802aa04b78b$var$runMutationsForFile = async (
     );
     console.log("running tests for mutation ", mutation);
     const testSucceeded = await $b38bb802aa04b78b$var$executeScript(
-      "pnpm test"
+      $b38bb802aa04b78b$var$TEST_COMMAND
     );
     if (testSucceeded) {
       console.log("test succeeded, added surviving mutation");
