@@ -174,8 +174,10 @@ const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations)=>{
     // todo: remove these from mutations json too?
     }
 };
-console.log("before iffe");
-const $b38bb802aa04b78b$var$sourceGlob = "**/test/!(*.test).js";
+// todo: make this variable by config or env var
+// const sourceGlob = '**/test/!(*.test).js'
+// this is hardcode for now to test in private repo
+const $b38bb802aa04b78b$var$sourceGlob = "**/api/!(*.test).ts";
 // todo: could be replaced by this json being stored somewhere else
 const $b38bb802aa04b78b$var$getMutationsState = ()=>{
     const mutationsPath = (0, $8C9vV$nodepath).resolve(process.cwd(), "mutations.json");
@@ -211,8 +213,9 @@ const $b38bb802aa04b78b$var$saveMutationState = (mutationState)=>{
     for (const oldMutation of oldMutations)delete mutations[oldMutation];
     $b38bb802aa04b78b$var$saveMutationState(mutations);
     console.log(mutations);
-    console.log("mutating");
-    const fileName = "./test/source.js";
+    // todo: this should probably also loop?
+    const fileName = sourceFiles[0];
+    console.log("mutating", fileName);
     const mutationsWithResults = await $b38bb802aa04b78b$var$mutateAndTest(mutations, fileName);
     $b38bb802aa04b78b$var$saveMutationState(mutationsWithResults);
     const mutationsAfterIssueCreation = await $b38bb802aa04b78b$var$processMutationResults(mutationsWithResults);
