@@ -2,105 +2,99 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-### [1.2.14](https://github.com/gvdp/mutator-bot/compare/v1.2.13...v1.2.14) (2023-06-22)
-
+### [1.2.15](https://github.com/gvdp/mutator-bot/compare/v1.2.14...v1.2.15) (2023-06-22)
 
 ### Bug Fixes
 
-* log statement ([7eb8386](https://github.com/gvdp/mutator-bot/commit/7eb8386cb99b5d9382b3d71d36bb18a3ef981440))
+- dont include interface files for ts ([19fe076](https://github.com/gvdp/mutator-bot/commit/19fe0761dcc39aa1178729a2daa98401384b2147))
+- exclude some logging ([6715206](https://github.com/gvdp/mutator-bot/commit/671520672406442c16a1046ee1448c78e06bb2b2))
+- some refactor and limiting of mutation runs ([c98db0c](https://github.com/gvdp/mutator-bot/commit/c98db0c25ec398596d3f9425cf6e94edc017d155))
+
+### [1.2.14](https://github.com/gvdp/mutator-bot/compare/v1.2.13...v1.2.14) (2023-06-22)
+
+### Bug Fixes
+
+- log statement ([7eb8386](https://github.com/gvdp/mutator-bot/commit/7eb8386cb99b5d9382b3d71d36bb18a3ef981440))
 
 ### [1.2.13](https://github.com/gvdp/mutator-bot/compare/v1.2.12...v1.2.13) (2023-06-22)
 
-
 ### Bug Fixes
 
-* use standard-version to include all built files ([cd6ed56](https://github.com/gvdp/mutator-bot/commit/cd6ed56cd246a8933cd7b9d2451b7d012f2c88a9))
+- use standard-version to include all built files ([cd6ed56](https://github.com/gvdp/mutator-bot/commit/cd6ed56cd246a8933cd7b9d2451b7d012f2c88a9))
 
 ### [1.2.12](https://github.com/gvdp/mutator-bot/compare/v1.2.11...v1.2.12) (2023-06-22)
 
-
 ### Bug Fixes
 
-* return immediately if there are no files ([4abb417](https://github.com/gvdp/mutator-bot/commit/4abb417bf31b9dcff2c5c88cd08b682795d2d748))
+- return immediately if there are no files ([4abb417](https://github.com/gvdp/mutator-bot/commit/4abb417bf31b9dcff2c5c88cd08b682795d2d748))
 
 ### [1.2.11](https://github.com/gvdp/mutator-bot/compare/v1.2.10...v1.2.11) (2023-06-22)
 
-
 ### Bug Fixes
 
-* add newly built files during release ([b185c85](https://github.com/gvdp/mutator-bot/commit/b185c854faaa254979863ddc0f0af0b0a4b4197c))
+- add newly built files during release ([b185c85](https://github.com/gvdp/mutator-bot/commit/b185c854faaa254979863ddc0f0af0b0a4b4197c))
 
 ### [1.2.10](https://github.com/gvdp/mutator-bot/compare/v1.2.9...v1.2.10) (2023-06-22)
 
-
 ### Bug Fixes
 
-* dont hardcode file to run mutation on ([872bb8e](https://github.com/gvdp/mutator-bot/commit/872bb8ecdb33bd0c6e34e3bc94a7636bd8a46864))
+- dont hardcode file to run mutation on ([872bb8e](https://github.com/gvdp/mutator-bot/commit/872bb8ecdb33bd0c6e34e3bc94a7636bd8a46864))
 
 ### [1.2.9](https://github.com/gvdp/mutator-bot/compare/v1.2.8...v1.2.9) (2023-06-22)
 
-
 ### Bug Fixes
 
-* include built files ([e91ac18](https://github.com/gvdp/mutator-bot/commit/e91ac1853d26347d776471f0ff754b49a064e500))
+- include built files ([e91ac18](https://github.com/gvdp/mutator-bot/commit/e91ac1853d26347d776471f0ff754b49a064e500))
 
 ### [1.2.8](https://github.com/gvdp/mutator-bot/compare/v1.2.7...v1.2.8) (2023-06-22)
 
-
 ### Bug Fixes
 
-* create json file if it doest already exist ([ab0be15](https://github.com/gvdp/mutator-bot/commit/ab0be150cac4d1c00221f0f63233082e8af42b68))
+- create json file if it doest already exist ([ab0be15](https://github.com/gvdp/mutator-bot/commit/ab0be150cac4d1c00221f0f63233082e8af42b68))
 
 ### [1.2.7](https://github.com/gvdp/mutator-bot/compare/v1.2.6...v1.2.7) (2023-06-22)
 
-
 ### Bug Fixes
 
-* create json file if it doest already exist ([7cf0434](https://github.com/gvdp/mutator-bot/commit/7cf043429660e606f32ae3f7d01505b2be860268))
+- create json file if it doest already exist ([7cf0434](https://github.com/gvdp/mutator-bot/commit/7cf043429660e606f32ae3f7d01505b2be860268))
 
 ### [1.2.6](https://github.com/gvdp/mutator-bot/compare/v1.2.5...v1.2.6) (2023-06-22)
 
-
 ### Bug Fixes
 
-* add config to build as esmodule ([48e81e6](https://github.com/gvdp/mutator-bot/commit/48e81e694897f1f2d5620c87cb4a31f2819fe0c6))
+- add config to build as esmodule ([48e81e6](https://github.com/gvdp/mutator-bot/commit/48e81e694897f1f2d5620c87cb4a31f2819fe0c6))
 
 ### [1.2.5](https://github.com/gvdp/mutator-bot/compare/v1.2.4...v1.2.5) (2023-06-22)
 
-
 ### Bug Fixes
 
-* add config to build as esmodule ([f1cda25](https://github.com/gvdp/mutator-bot/commit/f1cda25a6a8f1b80fbd93c1f89d2769b9cf46e27))
+- add config to build as esmodule ([f1cda25](https://github.com/gvdp/mutator-bot/commit/f1cda25a6a8f1b80fbd93c1f89d2769b9cf46e27))
 
 ### [1.2.4](https://github.com/gvdp/mutator-bot/compare/v1.2.3...v1.2.4) (2023-06-22)
 
-
 ### Bug Fixes
 
-* add config to build as esmodule ([d2d1466](https://github.com/gvdp/mutator-bot/commit/d2d14666a400007564a21f54f01bf4fe3791c888))
+- add config to build as esmodule ([d2d1466](https://github.com/gvdp/mutator-bot/commit/d2d14666a400007564a21f54f01bf4fe3791c888))
 
 ### [1.2.3](https://github.com/gvdp/mutator-bot/compare/v1.2.2...v1.2.3) (2023-06-22)
 
-
 ### Bug Fixes
 
-* run the build inside the release command ([b4350d0](https://github.com/gvdp/mutator-bot/commit/b4350d025cca025b54c6422fdeb255440076537b))
+- run the build inside the release command ([b4350d0](https://github.com/gvdp/mutator-bot/commit/b4350d025cca025b54c6422fdeb255440076537b))
 
 ### [1.2.2](https://github.com/gvdp/mutator-bot/compare/v1.2.1...v1.2.2) (2023-06-22)
 
-
 ### Bug Fixes
 
-* rename pnpm scripts ([9cf8bc0](https://github.com/gvdp/mutator-bot/commit/9cf8bc05b184a6d827c9bc4020cbb45ae1f0f36d))
+- rename pnpm scripts ([9cf8bc0](https://github.com/gvdp/mutator-bot/commit/9cf8bc05b184a6d827c9bc4020cbb45ae1f0f36d))
 
 ### [1.2.1](https://github.com/gvdp/mutator-bot/compare/v1.2.0...v1.2.1) (2023-06-22)
 
 ## [1.2.0](https://github.com/gvdp/mutator-bot/compare/v1.1.6...v1.2.0) (2023-06-22)
 
-
 ### Features
 
-* add bin script so the script can be run with npx ([7ba7a35](https://github.com/gvdp/mutator-bot/commit/7ba7a35af5f6b1c427e82e7842ff358e3f613035))
+- add bin script so the script can be run with npx ([7ba7a35](https://github.com/gvdp/mutator-bot/commit/7ba7a35af5f6b1c427e82e7842ff358e3f613035))
 
 ### [1.1.6](https://github.com/gvdp/mutator-bot/compare/v1.1.5...v1.1.6) (2023-06-22)
 
