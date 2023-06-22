@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.2.5](https://github.com/gvdp/mutator-bot/compare/v1.2.4...v1.2.5) (2023-06-22)
+
+
+### Bug Fixes
+
+* add config to build as esmodule ([f1cda25](https://github.com/gvdp/mutator-bot/commit/f1cda25a6a8f1b80fbd93c1f89d2769b9cf46e27))
+
 ### [1.2.4](https://github.com/gvdp/mutator-bot/compare/v1.2.3...v1.2.4) (2023-06-22)
 
 
