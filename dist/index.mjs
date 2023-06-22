@@ -177,7 +177,7 @@ const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations)=>{
 // todo: make this variable by config or env var
 // const sourceGlob = '**/test/!(*.test).js'
 // this is hardcode for now to test in private repo
-const $b38bb802aa04b78b$var$sourceGlob = "**/api/!(*.test).ts";
+const $b38bb802aa04b78b$var$sourceGlob = "**/api/**/!(*.test).ts";
 // todo: could be replaced by this json being stored somewhere else
 const $b38bb802aa04b78b$var$getMutationsState = ()=>{
     const mutationsPath = (0, $8C9vV$nodepath).resolve(process.cwd(), "mutations.json");
@@ -193,9 +193,15 @@ const $b38bb802aa04b78b$var$saveMutationState = (mutationState)=>{
     (0, $8C9vV$nodefs).writeFileSync("./mutations.json", JSON.stringify(mutationState, null, 2));
 };
 (async ()=>{
+    console.log("starting mutation process");
     const sourceFiles = await (0, $8C9vV$glob)($b38bb802aa04b78b$var$sourceGlob, {
         ignore: "node_modules/**"
     });
+    console.log("sourceFiles", sourceFiles);
+    if (!sourceFiles.length) {
+        console.log("no files to mutate");
+        return;
+    }
     const existingMutations = $b38bb802aa04b78b$var$getMutationsState();
     // todo: check if the open issues linked to these existingMutations are still open
     let newMutations = {};

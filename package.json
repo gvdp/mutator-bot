@@ -1,6 +1,6 @@
 {
   "name": "@gvdp/mutator-bot",
-  "version": "1.2.13",
+  "version": "1.2.14",
   "description": "",
   "source": "/index.js",
   "bin": {
