@@ -6,7 +6,7 @@ const parser = new Parser();
 parser.setLanguage(JavaScript);
 
 export const identifyMutations = (sourceCode, fileName) => {
-  console.log("identifyng mutations in", sourceCode);
+  console.log("identifyng mutations in ", fileName);
   const tree = parser.parse(sourceCode);
   const mutations = {};
 
@@ -23,9 +23,8 @@ export const identifyMutations = (sourceCode, fileName) => {
     if (cursor.currentNode.type === "binary_expression") {
       const mutationInfo = {
         fileName,
-        type: "binary_expression",
+        type: cursor.currentNode.type,
         text: cursor.nodeText,
-
         index: cursor.currentNode.startIndex,
       };
       const id = getMutationHash(mutationInfo);
@@ -34,7 +33,7 @@ export const identifyMutations = (sourceCode, fileName) => {
         id,
         ...mutationInfo,
       };
-      console.log("identified mutation", mutations);
+      console.log("identified mutation", mutationInfo);
     }
     // console.debug("children ", cursor.currentNode.childCount);
 
@@ -69,7 +68,7 @@ export const identifyMutations = (sourceCode, fileName) => {
     cursor.gotoNextSibling();
   } while (count++ < 50 && cursor.currentNode !== tree.rootNode);
 
-  console.debug("loop took ", count, " iterations");
+  // console.debug("loop took ", count, " iterations");
   return mutations;
 };
 

@@ -21,9 +21,10 @@ const runMutationsForFile = async (mutations, fileName) => {
     .filter(({ type }) => type === "binary_expression")
     .slice(0, 3)) {
     // todo: remove this slice to just run all , just limiting this for testing
+
     mutateSourceFile(mutation, cursor, tree, sourceCode, fileName);
 
-    console.log("running tests");
+    console.log("running tests for mutation ", mutation);
     const testSucceeded = await executeScript("pnpm test");
 
     if (testSucceeded) {
@@ -35,18 +36,20 @@ const runMutationsForFile = async (mutations, fileName) => {
       };
     } else {
       console.log("some test failed, mutation was killed");
-      mutations[`${mutation.id}`] = {
-        ...mutation,
-        mutationSurvived: false,
-      };
 
       if (mutation.issueCreated) {
         const issueKey = mutation.issueCreated
           .split("issues/")[1]
           .replaceAll(/\n/g, "");
-        console.log("closing issue ", issueKey);
+        console.log("mutation was killed now, closing issue ", issueKey);
         await executeScript(`gh issue close ${issueKey}`);
       }
+
+      mutations[`${mutation.id}`] = {
+        ...mutation,
+        mutationSurvived: false,
+        issueCreated: undefined,
+      };
     }
 
     // todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
@@ -74,15 +77,17 @@ const executeScript = async (script) =>
 
 const processMutationResults = async (mutations) => {
   console.log("processing mutation results", mutations);
+
   // Todo: remove outdated issues if needed
-  // todo: only create max number of issues
-  for (const mutation of Object.values(mutations).filter(
-    ({ mutationSurvived }) => mutationSurvived
-  )) {
+  // todo: only create max number of issues, but more clever than just slicing
+  for (const mutation of Object.values(mutations)
+    .filter(({ mutationSurvived }) => mutationSurvived)
+    .slice(0, 3)) {
     if (mutation.issueCreated) {
       console.log("issue ", mutation.issueCreated, " already exists");
       continue;
     }
+
     console.log("creating issue for ", mutation);
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
@@ -98,16 +103,18 @@ const processMutationResults = async (mutations) => {
       throw new Error("Creating github issue failed");
     }
 
-    console.log("created issue for ", mutation);
+    console.log("created issue ", issueCreated);
   }
 
   return mutations;
 };
 
 const getIssueBody = (mutation) => {
-  return `Parse location ${mutation.index}
-      
-	  ${mutation.text}
+  return `Mutation location: ${mutation.fileName} - ${mutation.index}
+
+
+
+    ${mutation.text}
 
 
 		`.replaceAll(`"`, `'`);
@@ -125,9 +132,11 @@ const closeObsoleteIssues = async (mutations) => {
       (mutationKey) => issue.includes(mutationKey)
     );
     console.log(issue, mutationWithIssueKeyExists);
+
     if (!issue) {
       continue;
     }
+
     if (!mutationWithIssueKeyExists) {
       console.log("issue has key which does not exist as mutation, deleting");
       const issueKey = issue.split("\t")[0];
@@ -143,6 +152,7 @@ const closeObsoleteIssues = async (mutations) => {
         `issue ${issueKey} exists for mutation`,
         mutations[mutationKey]
       );
+      console.log("updating issue with latest form of body");
       await executeScript(
         `gh issue edit ${issueKey} --body "${getIssueBody(
           mutations[mutationKey]
