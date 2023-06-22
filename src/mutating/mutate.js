@@ -14,11 +14,11 @@ export const identifyMutations = (sourceCode, fileName) => {
   cursor.gotoFirstChild();
   let count = 0;
   do {
-    console.debug(
-      `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-      cursor.nodeText,
-      " \n ----- \n "
-    );
+    // console.debug(
+    //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
+    //   cursor.nodeText,
+    //   " \n ----- \n "
+    // );
 
     if (cursor.currentNode.type === "binary_expression") {
       const mutationInfo = {
@@ -36,28 +36,28 @@ export const identifyMutations = (sourceCode, fileName) => {
       };
       console.log("identified mutation", mutations);
     }
-    console.debug("children ", cursor.currentNode.childCount);
+    // console.debug("children ", cursor.currentNode.childCount);
 
-    console.debug("next sibling ", !!cursor.currentNode.nextSibling);
+    // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
     if (cursor.gotoFirstChild()) {
-      console.debug("walking to child");
+      // console.debug("walking to child");
       continue;
     }
     if (cursor.gotoNextSibling()) {
-      console.debug("walking to sibling");
+      // console.debug("walking to sibling");
       continue;
     }
 
     do {
-      console.debug("walking to parent");
+      // console.debug("walking to parent");
       cursor.gotoParent();
-      console.debug(
-        `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-        cursor.nodeText,
-        " \n ----- \n "
-      );
+      // console.debug(
+      //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
+      //   cursor.nodeText,
+      //   " \n ----- \n "
+      // );
 
-      console.debug("has siblings ?", !!cursor.currentNode.nextSibling);
+      // console.debug("has siblings ?", !!cursor.currentNode.nextSibling);
       if (!!cursor.currentNode.nextSibling) {
       }
     } while (

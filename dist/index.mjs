@@ -25,7 +25,11 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName)=>{
     cursor.gotoFirstChild();
     let count = 0;
     do {
-        console.debug(`cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `, cursor.nodeText, " \n ----- \n ");
+        // console.debug(
+        //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
+        //   cursor.nodeText,
+        //   " \n ----- \n "
+        // );
         if (cursor.currentNode.type === "binary_expression") {
             const mutationInfo = {
                 fileName: fileName,
@@ -40,21 +44,13 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName)=>{
             };
             console.log("identified mutation", mutations);
         }
-        console.debug("children ", cursor.currentNode.childCount);
-        console.debug("next sibling ", !!cursor.currentNode.nextSibling);
-        if (cursor.gotoFirstChild()) {
-            console.debug("walking to child");
-            continue;
-        }
-        if (cursor.gotoNextSibling()) {
-            console.debug("walking to sibling");
-            continue;
-        }
+        // console.debug("children ", cursor.currentNode.childCount);
+        // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
+        if (cursor.gotoFirstChild()) continue;
+        if (cursor.gotoNextSibling()) continue;
         do {
-            console.debug("walking to parent");
+            // console.debug("walking to parent");
             cursor.gotoParent();
-            console.debug(`cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `, cursor.nodeText, " \n ----- \n ");
-            console.debug("has siblings ?", !!cursor.currentNode.nextSibling);
             cursor.currentNode.nextSibling;
         }while (count++ < 50 && !cursor.currentNode.nextSibling && cursor.currentNode !== tree.rootNode);
         cursor.gotoNextSibling();
