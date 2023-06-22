@@ -17,6 +17,7 @@
     "lint": "xo",
     "format": "prettier --check .",
     "test": "jest",
+    "prerelease": "pnpm build",
     "release": "npx standard-version && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"
   },
