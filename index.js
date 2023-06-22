@@ -11,43 +11,36 @@ import path from "node:path";
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 
-
-const mutateAndTest = async (mutations, fileName) => {
+const runMutationsForFile = async (mutations, fileName) => {
   const sourceCode = fs.readFileSync(fileName, "utf8");
   const tree = parser.parse(sourceCode);
 
   const cursor = tree.rootNode.walk();
 
-  for (const ifStatement of Object.values(mutations).filter(
-    ({ type }) => type === "binary_expression"
-  )) {
-    console.log("mutating", ifStatement);
-    cursor.reset(tree.rootNode);
-    cursor.gotoFirstChildForIndex(ifStatement.index);
-    const originalNodeText = cursor.nodeText;
-    const mutated = cursor.nodeText.replace("===", "!==");
-    const mutatedSourceCode = sourceCode.replace(originalNodeText, mutated);
-    console.log("mutated source code");
-    fs.writeFileSync(fileName, mutatedSourceCode);
+  for (const mutation of Object.values(mutations)
+    .filter(({ type }) => type === "binary_expression")
+    .slice(0, 3)) { // todo: remove this slice to just run all , just limiting this for testing
+    mutateSourceFile(mutation, cursor, tree, sourceCode, fileName);
+
     console.log("running tests");
     const testSucceeded = await executeScript("pnpm test");
 
     if (testSucceeded) {
       console.log("test succeeded, added surviving mutation");
       //todo: use a hash here instead of the index
-      mutations[`${ifStatement.id}`] = {
-        ...ifStatement,
+      mutations[`${mutation.id}`] = {
+        ...mutation,
         mutationSurvived: true,
       };
     } else {
       console.log("some test failed, mutation was killed");
-      mutations[`${ifStatement.id}`] = {
-        ...ifStatement,
+      mutations[`${mutation.id}`] = {
+        ...mutation,
         mutationSurvived: false,
       };
 
-      if (ifStatement.issueCreated) {
-        const issueKey = ifStatement.issueCreated
+      if (mutation.issueCreated) {
+        const issueKey = mutation.issueCreated
           .split("issues/")[1]
           .replaceAll(/\n/g, "");
         console.log("closing issue ", issueKey);
@@ -55,6 +48,7 @@ const mutateAndTest = async (mutations, fileName) => {
       }
     }
 
+    // todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
     fs.writeFileSync(fileName, sourceCode);
   }
 
@@ -158,21 +152,18 @@ const closeObsoleteIssues = async (mutations) => {
   }
 };
 
-
-
 // todo: make this variable by config or env var
 // const sourceGlob = '**/test/!(*.test).js'
 
 // this is hardcode for now to test in private repo
-const sourceGlob = '**/api/**/!(*.test).ts'
-
+const sourceGlob = "**/api/**/!(*.test).ts";
 
 // todo: could be replaced by this json being stored somewhere else
 
 const getMutationsState = () => {
   const mutationsPath = path.resolve(process.cwd(), "mutations.json");
   let mutations;
-  console.log('mutationsPath', mutationsPath); 
+  console.log("mutationsPath", mutationsPath);
   if (fs.existsSync(mutationsPath)) {
     // If the file exists, read it and parse the JSON
     mutations = JSON.parse(fs.readFileSync(mutationsPath, "utf8"));
@@ -181,29 +172,25 @@ const getMutationsState = () => {
     mutations = {};
     // fs.writeFileSync(mutationsPath, JSON.stringify(mutations));
   }
-  
-  
+
   return mutations;
 };
 
-
-
-
 const saveMutationState = (mutationState) => {
   fs.writeFileSync("./mutations.json", JSON.stringify(mutationState, null, 2));
-}
+};
 
 (async () => {
- console.log('starting mutation process');
+  console.log("starting mutation process");
   const sourceFiles = await glob(sourceGlob, {
     ignore: "node_modules/**",
   });
-console.log('sourceFiles', sourceFiles);
+  console.log("sourceFiles", sourceFiles);
 
-if(!sourceFiles.length){
-  console.log('no files to mutate');
-  return;
-}
+  if (!sourceFiles.length) {
+    console.log("no files to mutate");
+    return;
+  }
 
   const existingMutations = getMutationsState();
 
@@ -211,7 +198,10 @@ if(!sourceFiles.length){
   let newMutations = {};
   for (const fileName of sourceFiles) {
     const sourceCode = fs.readFileSync(fileName, "utf8");
-    newMutations = { ...newMutations, ...identifyMutations(sourceCode, fileName) };
+    newMutations = {
+      ...newMutations,
+      ...identifyMutations(sourceCode, fileName),
+    };
   }
 
   console.log("merging old and new mutations");
@@ -230,10 +220,10 @@ if(!sourceFiles.length){
 
   console.log(mutations);
 
-  // todo: this should probably also loop?
+  // todo: this should also loop over all files // or maybe only take certain mutations every time and pass those to the run method
   const fileName = sourceFiles[0];
   console.log("mutating", fileName);
-  const mutationsWithResults = await mutateAndTest(mutations, fileName);
+  const mutationsWithResults = await runMutationsForFile(mutations, fileName);
 
   saveMutationState(mutationsWithResults);
 
@@ -243,5 +233,16 @@ if(!sourceFiles.length){
 
   await closeObsoleteIssues(mutationsAfterIssueCreation);
   saveMutationState(mutationsAfterIssueCreation);
-
 })();
+
+function mutateSourceFile(mutation, cursor, tree, sourceCode, fileName) {
+  console.log("mutating", mutation);
+  cursor.reset(tree.rootNode);
+  cursor.gotoFirstChildForIndex(mutation.index);
+  const originalNodeText = cursor.nodeText;
+  const mutated = cursor.nodeText.replace("===", "!=="); // todo: make this change dependend on the type of identified mutation
+  const mutatedSourceCode = sourceCode.replace(originalNodeText, mutated);
+  console.log("mutated source code");
+
+  fs.writeFileSync(fileName, mutatedSourceCode); // todo: return this so its a pure function and doesnt write to disk
+}
