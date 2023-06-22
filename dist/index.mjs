@@ -73,6 +73,7 @@ const $b38bb802aa04b78b$var$runMutationsForFile = async (mutations, fileName)=>{
     const tree = $b38bb802aa04b78b$var$parser.parse(sourceCode);
     const cursor = tree.rootNode.walk();
     for (const mutation of Object.values(mutations).filter(({ type: type  })=>type === "binary_expression").slice(0, 3)){
+        // todo: remove this slice to just run all , just limiting this for testing
         $b38bb802aa04b78b$var$mutateSourceFile(mutation, cursor, tree, sourceCode, fileName);
         console.log("running tests");
         const testSucceeded = await $b38bb802aa04b78b$var$executeScript("pnpm test");
@@ -171,7 +172,7 @@ const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations)=>{
 // todo: make this variable by config or env var
 // const sourceGlob = '**/test/!(*.test).js'
 // this is hardcode for now to test in private repo
-const $b38bb802aa04b78b$var$sourceGlob = "**/api/**/!(*.test).ts";
+const $b38bb802aa04b78b$var$sourceGlob = "**/api/**/!(*.test|*.interface).ts";
 // todo: could be replaced by this json being stored somewhere else
 const $b38bb802aa04b78b$var$getMutationsState = ()=>{
     const mutationsPath = (0, $8C9vV$nodepath).resolve(process.cwd(), "mutations.json");

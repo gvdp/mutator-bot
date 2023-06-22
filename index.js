@@ -19,7 +19,8 @@ const runMutationsForFile = async (mutations, fileName) => {
 
   for (const mutation of Object.values(mutations)
     .filter(({ type }) => type === "binary_expression")
-    .slice(0, 3)) { // todo: remove this slice to just run all , just limiting this for testing
+    .slice(0, 3)) {
+    // todo: remove this slice to just run all , just limiting this for testing
     mutateSourceFile(mutation, cursor, tree, sourceCode, fileName);
 
     console.log("running tests");
@@ -156,7 +157,7 @@ const closeObsoleteIssues = async (mutations) => {
 // const sourceGlob = '**/test/!(*.test).js'
 
 // this is hardcode for now to test in private repo
-const sourceGlob = "**/api/**/!(*.test).ts";
+const sourceGlob = "**/api/**/!(*.test|*.interface).ts";
 
 // todo: could be replaced by this json being stored somewhere else
 
