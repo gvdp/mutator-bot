@@ -3,4 +3,4 @@
 
 npx lint-staged
 
-pnpm build && git add dist
+# pnpm build && git add dist
