@@ -1,90 +1,15 @@
 #!/usr/bin/env node
 
-// const fs = require("node:fs");
-// const { exec } = require("node:child_process");
-// const Parser = require("tree-sitter");
-// const JavaScript = require("tree-sitter-javascript");
-// const crypto = require("crypto");
-// const glob = require("glob");
-
 import fs from "node:fs";
 import { exec } from "node:child_process";
 import Parser from "tree-sitter";
 import JavaScript from "tree-sitter-javascript";
-import crypto from "crypto";
 import glob from "glob";
+import { identifyMutations } from "./src/mutating/mutate.js";
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 
-const identifyMutations = (fileName) => {
-  const sourceCode = fs.readFileSync(fileName, "utf8");
-  console.log("identifyng mutations in", sourceCode);
-  const tree = parser.parse(sourceCode);
-  const mutations = {};
-
-  const cursor = tree.walk();
-  cursor.gotoFirstChild();
-  let count = 0;
-  do {
-    console.debug(
-      `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-      cursor.nodeText,
-      " \n ----- \n "
-    );
-
-    if (cursor.currentNode.type === "binary_expression") {
-      const mutationInfo = {
-        fileName,
-        type: "binary_expression",
-        text: cursor.nodeText,
-
-        index: cursor.currentNode.startIndex,
-      };
-      const id = getMutationHash(mutationInfo);
-
-      mutations[`${id}`] = {
-        id,
-        ...mutationInfo,
-      };
-      console.log("identified mutation", mutations);
-    }
-    console.debug("children ", cursor.currentNode.childCount);
-
-    console.debug("next sibling ", !!cursor.currentNode.nextSibling);
-    if (cursor.gotoFirstChild()) {
-      console.debug("walking to child");
-      continue;
-    }
-    if (cursor.gotoNextSibling()) {
-      console.debug("walking to sibling");
-      continue;
-    }
-
-    do {
-      console.debug("walking to parent");
-      cursor.gotoParent();
-      console.debug(
-        `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-        cursor.nodeText,
-        " \n ----- \n "
-      );
-
-      console.debug("has siblings ?", !!cursor.currentNode.nextSibling);
-      if (!!cursor.currentNode.nextSibling) {
-      }
-    } while (
-      count++ < 50 &&
-      !cursor.currentNode.nextSibling &&
-      cursor.currentNode !== tree.rootNode
-    );
-
-    cursor.gotoNextSibling();
-  } while (count++ < 50 && cursor.currentNode !== tree.rootNode);
-
-  console.debug("loop took ", count, " iterations");
-  return mutations;
-};
 
 const mutateAndTest = async (mutations, fileName) => {
   const sourceCode = fs.readFileSync(fileName, "utf8");
@@ -193,7 +118,6 @@ const getIssueBody = (mutation) => {
 };
 
 const mergeMutations = (existingMutations, newMutations) => {
-  // todo: mix in existing mutation
   return { ...newMutations, ...existingMutations };
 };
 
@@ -233,33 +157,38 @@ const closeObsoleteIssues = async (mutations) => {
   }
 };
 
-const getMutationHash = (mutation) =>
-  crypto
-    .createHash("md5")
-    .update(
-      `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`
-    )
-    .digest("hex");
+
 
 console.log("before iffe");
 
-(async () => {
-  const fileName = "./test/source.js";
+const sourceGlob = '**/test/!(*.test).js'
 
-  const sourceFiles = await glob("**/test/!(*.test).js", {
+
+const getMutationsState = () => {
+  // todo: could be replaced by this json being stored somewhere else
+  const mutations = JSON.parse(
+    fs.readFileSync("./mutations.json", "utf-8")
+  );
+  return mutations
+}
+
+const saveMutationState = (mutationState) => {
+  fs.writeFileSync("./mutations.json", JSON.stringify(mutationState, null, 2));
+}
+
+(async () => {
+
+  const sourceFiles = await glob(sourceGlob, {
     ignore: "node_modules/**",
   });
 
-  console.log("sourceFiles", sourceFiles);
-
-  const existingMutations = JSON.parse(
-    fs.readFileSync("./mutations.json", "utf-8")
-  );
+  const existingMutations = getMutationsState();
 
   // todo: check if the open issues linked to these existingMutations are still open
   let newMutations = {};
   for (const fileName of sourceFiles) {
-    newMutations = { ...newMutations, ...identifyMutations(fileName) };
+    const sourceCode = fs.readFileSync(fileName, "utf8");
+    newMutations = { ...newMutations, ...identifyMutations(sourceCode, fileName) };
   }
 
   console.log("merging old and new mutations");
@@ -274,26 +203,21 @@ console.log("before iffe");
   for (const oldMutation of oldMutations) {
     delete mutations[oldMutation];
   }
-  fs.writeFileSync("./mutations.json", JSON.stringify(mutations, null, 2));
+  saveMutationState(mutations);
 
   console.log(mutations);
 
-  console.log("mutating ifs");
+  console.log("mutating");
+  const fileName = "./test/source.js";
   const mutationsWithResults = await mutateAndTest(mutations, fileName);
 
-  fs.writeFileSync(
-    "./mutations.json",
-    JSON.stringify(mutationsWithResults, null, 2)
-  );
+  saveMutationState(mutationsWithResults);
 
   const mutationsAfterIssueCreation = await processMutationResults(
     mutationsWithResults
   );
 
   await closeObsoleteIssues(mutationsAfterIssueCreation);
+  saveMutationState(mutationsAfterIssueCreation);
 
-  fs.writeFileSync(
-    "./mutations.json",
-    JSON.stringify(mutationsAfterIssueCreation, null, 2)
-  );
 })();
