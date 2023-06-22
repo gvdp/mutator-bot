@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.2.13](https://github.com/gvdp/mutator-bot/compare/v1.2.12...v1.2.13) (2023-06-22)
+
+
+### Bug Fixes
+
+* use standard-version to include all built files ([cd6ed56](https://github.com/gvdp/mutator-bot/commit/cd6ed56cd246a8933cd7b9d2451b7d012f2c88a9))
+
 ### [1.2.12](https://github.com/gvdp/mutator-bot/compare/v1.2.11...v1.2.12) (2023-06-22)
 
 
