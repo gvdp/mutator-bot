@@ -6,6 +6,7 @@ import Parser from "tree-sitter";
 import JavaScript from "tree-sitter-javascript";
 import glob from "glob";
 import { identifyMutations } from "./src/mutating/mutate.js";
+import path from "node:path";
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
@@ -164,13 +165,27 @@ console.log("before iffe");
 const sourceGlob = '**/test/!(*.test).js'
 
 
+// todo: could be replaced by this json being stored somewhere else
+
 const getMutationsState = () => {
-  // todo: could be replaced by this json being stored somewhere else
-  const mutations = JSON.parse(
-    fs.readFileSync("./mutations.json", "utf-8")
-  );
-  return mutations
-}
+  const mutationsPath = path.resolve(process.cwd(), "mutations.json");
+  let mutations;
+  
+  if (fs.existsSync(mutationsPath)) {
+    // If the file exists, read it and parse the JSON
+    mutations = JSON.parse(fs.readFileSync(mutationsPath, "utf8"));
+  } else {
+    // Otherwise, create a default mutations object and write it to the file
+    mutations = {};
+    fs.writeFileSync(mutationsPath, JSON.stringify(mutations));
+  }
+  
+  
+  return mutations;
+};
+
+
+
 
 const saveMutationState = (mutationState) => {
   fs.writeFileSync("./mutations.json", JSON.stringify(mutationState, null, 2));
