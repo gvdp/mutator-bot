@@ -1,10 +1,11 @@
 {
   "name": "@gvdp/mutator-bot",
-  "version": "1.1.6",
+  "version": "1.1.5",
   "description": "",
   "source": "/index.js",
   "bin": {
-    "mutate": "dist/index.js"
+    "mutate": "dist/index.js",
+    "@gvdp/mutator-bot": "dist/index.js"
   },
   "files": [
     "dist"
