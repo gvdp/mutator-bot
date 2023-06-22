@@ -164,7 +164,7 @@ const closeObsoleteIssues = async (mutations) => {
 // const sourceGlob = '**/test/!(*.test).js'
 
 // this is hardcode for now to test in private repo
-const sourceGlob = '**/api/!(*.test).ts'
+const sourceGlob = '**/api/**/!(*.test).ts'
 
 
 // todo: could be replaced by this json being stored somewhere else
@@ -198,6 +198,12 @@ const saveMutationState = (mutationState) => {
   const sourceFiles = await glob(sourceGlob, {
     ignore: "node_modules/**",
   });
+console.log('sourceFiles', sourceFiles);
+
+if(!sourceFiles.length){
+  console.log('no files to mutate');
+  return;
+}
 
   const existingMutations = getMutationsState();
 
