@@ -160,9 +160,11 @@ const closeObsoleteIssues = async (mutations) => {
 
 
 
-console.log("before iffe");
+// todo: make this variable by config or env var
+// const sourceGlob = '**/test/!(*.test).js'
 
-const sourceGlob = '**/test/!(*.test).js'
+// this is hardcode for now to test in private repo
+const sourceGlob = '**/api/!(*.test).ts'
 
 
 // todo: could be replaced by this json being stored somewhere else
@@ -222,8 +224,9 @@ const saveMutationState = (mutationState) => {
 
   console.log(mutations);
 
-  console.log("mutating");
-  const fileName = "./test/source.js";
+  // todo: this should probably also loop?
+  const fileName = sourceFiles[0];
+  console.log("mutating", fileName);
   const mutationsWithResults = await mutateAndTest(mutations, fileName);
 
   saveMutationState(mutationsWithResults);
