@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.2.0](https://github.com/gvdp/mutator-bot/compare/v1.1.6...v1.2.0) (2023-06-22)
+
+
+### Features
+
+* add bin script so the script can be run with npx ([7ba7a35](https://github.com/gvdp/mutator-bot/commit/7ba7a35af5f6b1c427e82e7842ff358e3f613035))
+
 ### [1.1.6](https://github.com/gvdp/mutator-bot/compare/v1.1.5...v1.1.6) (2023-06-22)
 
 ### [1.1.5](https://github.com/gvdp/mutator-bot/compare/v1.1.4...v1.1.5) (2023-04-20)
