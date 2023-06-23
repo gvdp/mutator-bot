@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import $8C9vV$nodefs from "node:fs";
-import { exec as $8C9vV$exec } from "node:child_process";
 import $8C9vV$treesitter from "tree-sitter";
 import $8C9vV$treesitterjavascript from "tree-sitter-javascript";
 import $8C9vV$glob from "glob";
 import $8C9vV$nodepath from "node:path";
 import $8C9vV$crypto from "crypto";
+import { exec as $8C9vV$exec } from "node:child_process";
 
 const $659aafbdb98efb68$var$parser = new (0, $8C9vV$treesitter)();
 $659aafbdb98efb68$var$parser.setLanguage((0, $8C9vV$treesitterjavascript));
@@ -62,12 +62,27 @@ const $659aafbdb98efb68$var$getMutationHash = (mutation) =>
     )
     .digest("hex");
 
+const $e4ec2580e58eaf4c$export$9087f1a05b437404 = async (script) =>
+  new Promise((resolve) => {
+    (0, $8C9vV$exec)(script, (error, stdout, stderr) => {
+      if (error) {
+        console.log(`error: ${error.message}`);
+        resolve(false);
+        return;
+      }
+      console.log(`stdout: ${stdout}`);
+      console.log("script executed succesfully");
+      resolve(stdout);
+    });
+  });
+
 const $b38bb802aa04b78b$var$parser = new (0, $8C9vV$treesitter)();
 $b38bb802aa04b78b$var$parser.setLanguage((0, $8C9vV$treesitterjavascript));
-// todo: make this variable by config or env var
 // todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
-// const TEST_COMMAND = "pnpm test"
-const $b38bb802aa04b78b$var$TEST_COMMAND = "yarn test";
+const $b38bb802aa04b78b$var$TEST_COMMAND =
+  process.env.TEST_COMMAND || "pnpm test";
+const $b38bb802aa04b78b$var$sourceGlob =
+  process.env.FILE_GLOB || "**/test/!(*.test).js";
 const $b38bb802aa04b78b$var$runMutationsForFile = async (
   mutations,
   fileName
@@ -87,7 +102,7 @@ const $b38bb802aa04b78b$var$runMutationsForFile = async (
       fileName
     );
     console.log("running tests for mutation ", mutation);
-    const testSucceeded = await $b38bb802aa04b78b$var$executeScript(
+    const testSucceeded = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
       $b38bb802aa04b78b$var$TEST_COMMAND
     );
     if (testSucceeded) {
@@ -104,7 +119,9 @@ const $b38bb802aa04b78b$var$runMutationsForFile = async (
           .split("issues/")[1]
           .replaceAll(/\n/g, "");
         console.log("mutation was killed now, closing issue ", issueKey);
-        await $b38bb802aa04b78b$var$executeScript(`gh issue close ${issueKey}`);
+        await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+          `gh issue close ${issueKey}`
+        );
       }
       mutations[`${mutation.id}`] = {
         ...mutation,
@@ -117,19 +134,6 @@ const $b38bb802aa04b78b$var$runMutationsForFile = async (
   }
   return mutations;
 };
-const $b38bb802aa04b78b$var$executeScript = async (script) =>
-  new Promise((resolve) => {
-    (0, $8C9vV$exec)(script, (error, stdout, stderr) => {
-      if (error) {
-        console.log(`error: ${error.message}`);
-        resolve(false);
-        return;
-      }
-      console.log(`stdout: ${stdout}`);
-      console.log("script executed succesfully");
-      resolve(stdout);
-    });
-  });
 const $b38bb802aa04b78b$var$processMutationResults = async (mutations) => {
   console.log("processing mutation results", mutations);
   // Todo: remove outdated issues if needed
@@ -144,7 +148,7 @@ const $b38bb802aa04b78b$var$processMutationResults = async (mutations) => {
     console.log("creating issue for ", mutation);
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
-    const issueCreated = await $b38bb802aa04b78b$var$executeScript(
+    const issueCreated = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
       `gh issue create --title "Mutation survived in ${mutation.fileName} (${
         mutation.id
       })" --body "${$b38bb802aa04b78b$var$getIssueBody(
@@ -161,6 +165,8 @@ const $b38bb802aa04b78b$var$processMutationResults = async (mutations) => {
   return mutations;
 };
 const $b38bb802aa04b78b$var$getIssueBody = (mutation) => {
+  // todo: add the complete source file? Or at least some more context?
+  // todo: add a link to the source code on gh / glab / whatever?
   return `Mutation location: ${mutation.fileName} - ${mutation.index}
 
 
@@ -181,7 +187,7 @@ const $b38bb802aa04b78b$var$mergeMutations = (
 };
 const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations) => {
   // todo: or list all the issues, but reopen them if the mutation is still present / present again
-  const existingIssues = await $b38bb802aa04b78b$var$executeScript(
+  const existingIssues = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
     "gh issue list --state open"
   );
   console.log("existingIssues", existingIssues.split("\n"));
@@ -194,7 +200,9 @@ const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations) => {
     if (!mutationWithIssueKeyExists) {
       console.log("issue has key which does not exist as mutation, deleting");
       const issueKey = issue.split("	")[0];
-      await $b38bb802aa04b78b$var$executeScript(`gh issue close ${issueKey}`);
+      await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+        `gh issue close ${issueKey}`
+      );
     } else {
       const mutationKey = Object.keys(mutations).find((mutationKey) =>
         issue.includes(mutationKey)
@@ -205,7 +213,7 @@ const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations) => {
         mutations[mutationKey]
       );
       console.log("updating issue with latest form of body");
-      await $b38bb802aa04b78b$var$executeScript(
+      await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
         `gh issue edit ${issueKey} --body "${$b38bb802aa04b78b$var$getIssueBody(
           mutations[mutationKey]
         )}"`
@@ -214,10 +222,6 @@ const $b38bb802aa04b78b$var$closeObsoleteIssues = async (mutations) => {
     // todo: remove these from mutations json too?
   }
 };
-// todo: make this variable by config or env var
-// const sourceGlob = '**/test/!(*.test).js'
-// this is hardcode for now to test in private repo
-const $b38bb802aa04b78b$var$sourceGlob = "**/api/**/!(*.test|*.interface).ts";
 // todo: could be replaced by this json being stored somewhere else
 const $b38bb802aa04b78b$var$getMutationsState = () => {
   const mutationsPath = (0, $8C9vV$nodepath).resolve(

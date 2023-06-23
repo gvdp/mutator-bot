@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 var $dQujo$util = require("util"),
   $dQujo$nodefs = require("node:fs"),
-  $dQujo$nodechild_process = require("node:child_process"),
   $dQujo$nodepath = require("node:path"),
   $dQujo$url = require("url"),
   $dQujo$path = require("path"),
@@ -10,7 +9,8 @@ var $dQujo$util = require("util"),
   $dQujo$events = require("events"),
   $dQujo$stream = require("stream"),
   $dQujo$string_decoder = require("string_decoder"),
-  $dQujo$crypto = require("crypto");
+  $dQujo$crypto = require("crypto"),
+  $dQujo$nodechild_process = require("node:child_process");
 function $parcel$interopDefault(e) {
   return e && e.__esModule ? e.default : e;
 }
@@ -913,20 +913,20 @@ function $9c302df6337b9c1b$var$expand(e, t) {
         else if (((E = String(g)), v)) {
           var x = m - E.length;
           if (x > 0) {
-            var S = new Array(x + 1).join("0");
-            E = g < 0 ? "-" + S + E.slice(1) : S + E;
+            var w = new Array(x + 1).join("0");
+            E = g < 0 ? "-" + w + E.slice(1) : w + E;
           }
         }
         $.push(E);
       }
     } else {
       $ = [];
-      for (var w = 0; w < o.length; w++)
-        $.push.apply($, $9c302df6337b9c1b$var$expand(o[w], !1));
+      for (var S = 0; S < o.length; S++)
+        $.push.apply($, $9c302df6337b9c1b$var$expand(o[S], !1));
     }
-    for (w = 0; w < $.length; w++)
+    for (S = 0; S < $.length; S++)
       for (d = 0; d < i.length; d++) {
-        n = s + $[w] + i[d];
+        n = s + $[S] + i[d];
         (!t || c || n) && a.push(n);
       }
   }
@@ -2133,8 +2133,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   #g;
   #E;
   #x;
-  #S;
   #w;
+  #S;
   #T;
   #N;
   #_;
@@ -2153,8 +2153,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       ttls: e.#C,
       sizes: e.#F,
       keyMap: e.#x,
-      keyList: e.#S,
-      valList: e.#w,
+      keyList: e.#w,
+      valList: e.#S,
       next: e.#T,
       prev: e.#N,
       get head() {
@@ -2240,8 +2240,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       ((this.#v = u),
       (this.#A = !!u),
       (this.#x = new Map()),
-      (this.#S = new Array(t).fill(void 0)),
       (this.#w = new Array(t).fill(void 0)),
+      (this.#S = new Array(t).fill(void 0)),
       (this.#T = new E(t)),
       (this.#N = new E(t)),
       (this.#_ = 0),
@@ -2314,7 +2314,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           ((t[a] = 0 !== r ? s : 0), (e[a] = r), 0 !== r && this.ttlAutopurge)
         ) {
           const e = setTimeout(() => {
-            this.#j(a) && this.delete(this.#S[a]);
+            this.#j(a) && this.delete(this.#w[a]);
           }, r + 1);
           e.unref && e.unref();
         }
@@ -2416,42 +2416,42 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         t = this.#T[t];
   }
   #V(e) {
-    return void 0 !== e && this.#x.get(this.#S[e]) === e;
+    return void 0 !== e && this.#x.get(this.#w[e]) === e;
   }
   *entries() {
     for (const e of this.#U())
-      void 0 === this.#w[e] ||
-        void 0 === this.#S[e] ||
-        this.#P(this.#w[e]) ||
-        (yield [this.#S[e], this.#w[e]]);
+      void 0 === this.#S[e] ||
+        void 0 === this.#w[e] ||
+        this.#P(this.#S[e]) ||
+        (yield [this.#w[e], this.#S[e]]);
   }
   *rentries() {
     for (const e of this.#q())
-      void 0 === this.#w[e] ||
-        void 0 === this.#S[e] ||
-        this.#P(this.#w[e]) ||
-        (yield [this.#S[e], this.#w[e]]);
+      void 0 === this.#S[e] ||
+        void 0 === this.#w[e] ||
+        this.#P(this.#S[e]) ||
+        (yield [this.#w[e], this.#S[e]]);
   }
   *keys() {
     for (const e of this.#U()) {
-      const t = this.#S[e];
-      void 0 === t || this.#P(this.#w[e]) || (yield t);
+      const t = this.#w[e];
+      void 0 === t || this.#P(this.#S[e]) || (yield t);
     }
   }
   *rkeys() {
     for (const e of this.#q()) {
-      const t = this.#S[e];
-      void 0 === t || this.#P(this.#w[e]) || (yield t);
+      const t = this.#w[e];
+      void 0 === t || this.#P(this.#S[e]) || (yield t);
     }
   }
   *values() {
     for (const e of this.#U()) {
-      void 0 === this.#w[e] || this.#P(this.#w[e]) || (yield this.#w[e]);
+      void 0 === this.#S[e] || this.#P(this.#S[e]) || (yield this.#S[e]);
     }
   }
   *rvalues() {
     for (const e of this.#q()) {
-      void 0 === this.#w[e] || this.#P(this.#w[e]) || (yield this.#w[e]);
+      void 0 === this.#S[e] || this.#P(this.#S[e]) || (yield this.#S[e]);
     }
   }
   [Symbol.iterator]() {
@@ -2459,37 +2459,37 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   }
   find(e, t = {}) {
     for (const a of this.#U()) {
-      const r = this.#w[a],
+      const r = this.#S[a],
         s = this.#P(r) ? r.__staleWhileFetching : r;
-      if (void 0 !== s && e(s, this.#S[a], this))
-        return this.get(this.#S[a], t);
+      if (void 0 !== s && e(s, this.#w[a], this))
+        return this.get(this.#w[a], t);
     }
   }
   forEach(e, t = this) {
     for (const a of this.#U()) {
-      const r = this.#w[a],
+      const r = this.#S[a],
         s = this.#P(r) ? r.__staleWhileFetching : r;
-      void 0 !== s && e.call(t, s, this.#S[a], this);
+      void 0 !== s && e.call(t, s, this.#w[a], this);
     }
   }
   rforEach(e, t = this) {
     for (const a of this.#q()) {
-      const r = this.#w[a],
+      const r = this.#S[a],
         s = this.#P(r) ? r.__staleWhileFetching : r;
-      void 0 !== s && e.call(t, s, this.#S[a], this);
+      void 0 !== s && e.call(t, s, this.#w[a], this);
     }
   }
   purgeStale() {
     let e = !1;
     for (const t of this.#q({ allowStale: !0 }))
-      this.#j(t) && (this.delete(this.#S[t]), (e = !0));
+      this.#j(t) && (this.delete(this.#w[t]), (e = !0));
     return e;
   }
   dump() {
     const e = [];
     for (const t of this.#U({ allowStale: !0 })) {
-      const a = this.#S[t],
-        r = this.#w[t],
+      const a = this.#w[t],
+        r = this.#S[t],
         s = this.#P(r) ? r.__staleWhileFetching : r;
       if (void 0 === s || void 0 === a) continue;
       const i = { value: s };
@@ -2539,8 +2539,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           : this.#g === this.#u
           ? this.#Z(!1)
           : this.#g),
-        (this.#S[l] = e),
-        (this.#w[l] = t),
+        (this.#w[l] = e),
+        (this.#S[l] = t),
         this.#x.set(e, l),
         (this.#T[this.#D] = l),
         (this.#N[l] = this.#D),
@@ -2551,7 +2551,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         (o = !1);
     else {
       this.#B(l);
-      const a = this.#w[l];
+      const a = this.#S[l];
       if (t !== a) {
         if (
           (this.#A && this.#P(a)
@@ -2561,7 +2561,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
               this.#L && this.#O?.push([a, e, "set"])),
           this.#Q(l),
           this.#J(l, $, n),
-          (this.#w[l] = t),
+          (this.#S[l] = t),
           n)
         ) {
           n.set = "replace";
@@ -2584,7 +2584,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   pop() {
     try {
       for (; this.#g; ) {
-        const e = this.#w[this.#_];
+        const e = this.#S[this.#_];
         if ((this.#Z(!0), this.#P(e))) {
           if (e.__staleWhileFetching) return e.__staleWhileFetching;
         } else if (void 0 !== e) return e;
@@ -2599,8 +2599,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   }
   #Z(e) {
     const t = this.#_,
-      a = this.#S[t],
-      r = this.#w[t];
+      a = this.#w[t],
+      r = this.#S[t];
     return (
       this.#A && this.#P(r)
         ? r.__abortController.abort(new Error("evicted"))
@@ -2608,7 +2608,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           (this.#M && this.#b?.(r, a, "evict"),
           this.#L && this.#O?.push([r, a, "evict"])),
       this.#Q(t),
-      e && ((this.#S[t] = void 0), (this.#w[t] = void 0), this.#R.push(t)),
+      e && ((this.#w[t] = void 0), (this.#S[t] = void 0), this.#R.push(t)),
       1 === this.#g
         ? ((this.#_ = this.#D = 0), (this.#R.length = 0))
         : (this.#_ = this.#T[t]),
@@ -2621,7 +2621,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     const { updateAgeOnHas: a = this.updateAgeOnHas, status: r } = t,
       s = this.#x.get(e);
     if (void 0 !== s) {
-      const e = this.#w[s];
+      const e = this.#S[s];
       if (this.#P(e) && void 0 === e.__staleWhileFetching) return !1;
       if (!this.#j(s))
         return a && this.#Y(s), r && ((r.has = "hit"), this.#H(r, s)), !0;
@@ -2633,12 +2633,12 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     const { allowStale: a = this.allowStale } = t,
       r = this.#x.get(e);
     if (void 0 !== r && (a || !this.#j(r))) {
-      const e = this.#w[r];
+      const e = this.#S[r];
       return this.#P(e) ? e.__staleWhileFetching : e;
     }
   }
   #k(e, t, a, r) {
-    const s = void 0 === t ? void 0 : this.#w[t];
+    const s = void 0 === t ? void 0 : this.#S[t];
     if (this.#P(s)) return s;
     const i = new $49199a572bc720bc$var$AC(),
       { signal: d } = a;
@@ -2659,10 +2659,10 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           return $(i.signal.reason);
         const h = l;
         return (
-          this.#w[t] === l &&
+          this.#S[t] === l &&
             (void 0 === r
               ? h.__staleWhileFetching
-                ? (this.#w[t] = h.__staleWhileFetching)
+                ? (this.#S[t] = h.__staleWhileFetching)
                 : this.delete(e)
               : (a.status && (a.status.fetchUpdated = !0),
                 this.set(e, r, n.options))),
@@ -2675,10 +2675,10 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           n = d || a.allowStaleOnFetchRejection,
           o = n || a.noDeleteOnFetchRejection,
           $ = l;
-        if (this.#w[t] === l) {
+        if (this.#S[t] === l) {
           !o || void 0 === $.__staleWhileFetching
             ? this.delete(e)
-            : d || (this.#w[t] = $.__staleWhileFetching);
+            : d || (this.#S[t] = $.__staleWhileFetching);
         }
         if (n)
           return (
@@ -2714,7 +2714,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       void 0 === t
         ? (this.set(e, h, { ...n.options, status: void 0 }),
           (t = this.#x.get(e)))
-        : (this.#w[t] = h),
+        : (this.#S[t] = h),
       h
     );
   }
@@ -2780,7 +2780,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       return (t.__returned = t);
     }
     {
-      const t = this.#w[v];
+      const t = this.#S[v];
       if (this.#P(t)) {
         const e = a && void 0 !== t.__staleWhileFetching;
         return (
@@ -2816,7 +2816,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       } = t,
       d = this.#x.get(e);
     if (void 0 !== d) {
-      const t = this.#w[d],
+      const t = this.#S[d],
         n = this.#P(t);
       return (
         i && this.#H(i, d),
@@ -2854,15 +2854,15 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         if (((t = !0), 1 === this.#g)) this.clear();
         else {
           this.#Q(a);
-          const t = this.#w[a];
+          const t = this.#S[a];
           this.#P(t)
             ? t.__abortController.abort(new Error("deleted"))
             : (this.#M || this.#L) &&
               (this.#M && this.#b?.(t, e, "delete"),
               this.#L && this.#O?.push([t, e, "delete"])),
             this.#x.delete(e),
-            (this.#S[a] = void 0),
             (this.#w[a] = void 0),
+            (this.#S[a] = void 0),
             a === this.#D
               ? (this.#D = this.#N[a])
               : a === this.#_
@@ -2882,18 +2882,18 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   }
   clear() {
     for (const e of this.#q({ allowStale: !0 })) {
-      const t = this.#w[e];
+      const t = this.#S[e];
       if (this.#P(t)) t.__abortController.abort(new Error("deleted"));
       else {
-        const a = this.#S[e];
+        const a = this.#w[e];
         this.#M && this.#b?.(t, a, "delete"),
           this.#L && this.#O?.push([t, a, "delete"]);
       }
     }
     if (
       (this.#x.clear(),
-      this.#w.fill(void 0),
       this.#S.fill(void 0),
+      this.#w.fill(void 0),
       this.#C && this.#I && (this.#C.fill(0), this.#I.fill(0)),
       this.#F && this.#F.fill(0),
       (this.#_ = 0),
@@ -3722,8 +3722,8 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   #ge;
   #Ee;
   #xe;
-  #Se;
   #we;
+  #Se;
   #Te;
   #Ne;
   #_e;
@@ -3732,14 +3732,14 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       (this.#ye = s
         ? $78d92f95d7fda476$var$normalizeNocase(e)
         : $78d92f95d7fda476$var$normalize(e)),
-      (this.#we = t & $78d92f95d7fda476$var$TYPEMASK),
+      (this.#Se = t & $78d92f95d7fda476$var$TYPEMASK),
       (this.nocase = s),
       (this.roots = r),
       (this.root = a || this),
       (this.#Te = i),
       (this.#ge = d.fullpath),
       (this.#xe = d.relative),
-      (this.#Se = d.relativePosix),
+      (this.#we = d.relativePosix),
       (this.parent = d.parent),
       this.parent
         ? (this.#ee = this.parent.#ee)
@@ -3772,7 +3772,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     const t = Object.assign([], { provisional: 0 });
     return (
       this.#Te.set(this, t),
-      (this.#we &= ~$78d92f95d7fda476$var$READDIR_CALLED),
+      (this.#Se &= ~$78d92f95d7fda476$var$READDIR_CALLED),
       t
     );
   }
@@ -3792,7 +3792,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
         fullpath: i,
       });
     return (
-      this.canReaddir() || (d.#we |= $78d92f95d7fda476$var$ENOENT), a.push(d), d
+      this.canReaddir() || (d.#Se |= $78d92f95d7fda476$var$ENOENT), a.push(d), d
     );
   }
   relative() {
@@ -3806,13 +3806,13 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   }
   relativePosix() {
     if ("/" === this.sep) return this.relative();
-    if (void 0 !== this.#Se) return this.#Se;
+    if (void 0 !== this.#we) return this.#we;
     const e = this.name,
       t = this.parent;
-    if (!t) return (this.#Se = this.fullpathPosix());
+    if (!t) return (this.#we = this.fullpathPosix());
     const a = t.relativePosix(),
       r = a + (a && t.parent ? "/" : "") + e;
-    return (this.#Se = r);
+    return (this.#we = r);
   }
   fullpath() {
     if (void 0 !== this.#ge) return this.#ge;
@@ -3836,46 +3836,46 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   }
   isUnknown() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$UNKNOWN
+      (this.#Se & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$UNKNOWN
     );
   }
   isFile() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFREG
+      (this.#Se & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFREG
     );
   }
   isDirectory() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFDIR
+      (this.#Se & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFDIR
     );
   }
   isCharacterDevice() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFCHR
+      (this.#Se & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFCHR
     );
   }
   isBlockDevice() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFBLK
+      (this.#Se & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFBLK
     );
   }
   isFIFO() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFIFO
+      (this.#Se & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFIFO
     );
   }
   isSocket() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFSOCK
+      (this.#Se & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFSOCK
     );
   }
   isSymbolicLink() {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFLNK) === $78d92f95d7fda476$var$IFLNK
+      (this.#Se & $78d92f95d7fda476$var$IFLNK) === $78d92f95d7fda476$var$IFLNK
     );
   }
   lstatCached() {
-    return this.#we & $78d92f95d7fda476$var$LSTAT_CALLED ? this : void 0;
+    return this.#Se & $78d92f95d7fda476$var$LSTAT_CALLED ? this : void 0;
   }
   readlinkCached() {
     return this.#Ne;
@@ -3890,19 +3890,19 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   canReadlink() {
     if (this.#Ne) return !0;
     if (!this.parent) return !1;
-    const e = this.#we & $78d92f95d7fda476$var$IFMT;
+    const e = this.#Se & $78d92f95d7fda476$var$IFMT;
     return !(
       (e !== $78d92f95d7fda476$var$UNKNOWN &&
         e !== $78d92f95d7fda476$var$IFLNK) ||
-      this.#we & $78d92f95d7fda476$var$ENOREADLINK ||
-      this.#we & $78d92f95d7fda476$var$ENOENT
+      this.#Se & $78d92f95d7fda476$var$ENOREADLINK ||
+      this.#Se & $78d92f95d7fda476$var$ENOENT
     );
   }
   calledReaddir() {
-    return !!(this.#we & $78d92f95d7fda476$var$READDIR_CALLED);
+    return !!(this.#Se & $78d92f95d7fda476$var$READDIR_CALLED);
   }
   isENOENT() {
-    return !!(this.#we & $78d92f95d7fda476$var$ENOENT);
+    return !!(this.#Se & $78d92f95d7fda476$var$ENOENT);
   }
   isNamed(e) {
     return this.nocase
@@ -3934,13 +3934,13 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       }
   }
   #Oe(e) {
-    this.#we |= $78d92f95d7fda476$var$READDIR_CALLED;
+    this.#Se |= $78d92f95d7fda476$var$READDIR_CALLED;
     for (let t = e.provisional; t < e.length; t++) e[t].#Fe();
   }
   #Fe() {
-    this.#we & $78d92f95d7fda476$var$ENOENT ||
-      ((this.#we =
-        (this.#we | $78d92f95d7fda476$var$ENOENT) &
+    this.#Se & $78d92f95d7fda476$var$ENOENT ||
+      ((this.#Se =
+        (this.#Se | $78d92f95d7fda476$var$ENOENT) &
         $78d92f95d7fda476$var$IFMT_UNKNOWN),
       this.#Ie());
   }
@@ -3950,14 +3950,14 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     for (const t of e) t.#Fe();
   }
   #Ce() {
-    (this.#we |= $78d92f95d7fda476$var$ENOREALPATH), this.#Me();
+    (this.#Se |= $78d92f95d7fda476$var$ENOREALPATH), this.#Me();
   }
   #Me() {
-    if (this.#we & $78d92f95d7fda476$var$ENOTDIR) return;
-    let e = this.#we;
+    if (this.#Se & $78d92f95d7fda476$var$ENOTDIR) return;
+    let e = this.#Se;
     (e & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFDIR &&
       (e &= $78d92f95d7fda476$var$IFMT_UNKNOWN),
-      (this.#we = e | $78d92f95d7fda476$var$ENOTDIR),
+      (this.#Se = e | $78d92f95d7fda476$var$ENOTDIR),
       this.#Ie();
   }
   #Ae(e = "") {
@@ -3973,12 +3973,12 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     } else "ENOENT" === e && this.#Fe();
   }
   #Re(e = "") {
-    let t = this.#we;
+    let t = this.#Se;
     (t |= $78d92f95d7fda476$var$ENOREADLINK),
       "ENOENT" === e && (t |= $78d92f95d7fda476$var$ENOENT),
       ("EINVAL" !== e && "UNKNOWN" !== e) ||
         (t &= $78d92f95d7fda476$var$IFMT_UNKNOWN),
-      (this.#we = t),
+      (this.#Se = t),
       "ENOTDIR" === e && this.parent && this.parent.#Me();
   }
   #Pe(e, t) {
@@ -3987,12 +3987,12 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   #Be(e, t) {
     const a = $78d92f95d7fda476$var$entToType(e),
       r = this.newChild(e.name, a, { parent: this }),
-      s = r.#we & $78d92f95d7fda476$var$IFMT;
+      s = r.#Se & $78d92f95d7fda476$var$IFMT;
     return (
       s !== $78d92f95d7fda476$var$IFDIR &&
         s !== $78d92f95d7fda476$var$IFLNK &&
         s !== $78d92f95d7fda476$var$UNKNOWN &&
-        (r.#we |= $78d92f95d7fda476$var$ENOTDIR),
+        (r.#Se |= $78d92f95d7fda476$var$ENOTDIR),
       t.unshift(r),
       t.provisional++,
       r
@@ -4012,8 +4012,8 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   #Ue(e, t, a, r) {
     const s = t.name;
     return (
-      (t.#we =
-        (t.#we & $78d92f95d7fda476$var$IFMT_UNKNOWN) |
+      (t.#Se =
+        (t.#Se & $78d92f95d7fda476$var$IFMT_UNKNOWN) |
         $78d92f95d7fda476$var$entToType(e)),
       s !== e.name && (t.name = e.name),
       a !== r.provisional &&
@@ -4023,7 +4023,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     );
   }
   async lstat() {
-    if (0 == (this.#we & $78d92f95d7fda476$var$ENOENT))
+    if (0 == (this.#Se & $78d92f95d7fda476$var$ENOENT))
       try {
         return this.#qe(await this.#ee.promises.lstat(this.fullpath())), this;
       } catch (e) {
@@ -4031,7 +4031,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       }
   }
   lstatSync() {
-    if (0 == (this.#we & $78d92f95d7fda476$var$ENOENT))
+    if (0 == (this.#Se & $78d92f95d7fda476$var$ENOENT))
       try {
         return this.#qe(this.#ee.lstatSync(this.fullpath())), this;
       } catch (e) {
@@ -4078,14 +4078,14 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       (this.#g = b),
       (this.#se = y);
     const v = $78d92f95d7fda476$var$entToType(e);
-    (this.#we =
-      (this.#we & $78d92f95d7fda476$var$IFMT_UNKNOWN) |
+    (this.#Se =
+      (this.#Se & $78d92f95d7fda476$var$IFMT_UNKNOWN) |
       v |
       $78d92f95d7fda476$var$LSTAT_CALLED),
       v !== $78d92f95d7fda476$var$UNKNOWN &&
         v !== $78d92f95d7fda476$var$IFDIR &&
         v !== $78d92f95d7fda476$var$IFLNK &&
-        (this.#we |= $78d92f95d7fda476$var$ENOTDIR);
+        (this.#Se |= $78d92f95d7fda476$var$ENOTDIR);
   }
   #je = [];
   #ze = !1;
@@ -4152,8 +4152,8 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     return e.slice(0, e.provisional);
   }
   canReaddir() {
-    if (this.#we & $78d92f95d7fda476$var$ENOCHILD) return !1;
-    const e = $78d92f95d7fda476$var$IFMT & this.#we;
+    if (this.#Se & $78d92f95d7fda476$var$ENOCHILD) return !1;
+    const e = $78d92f95d7fda476$var$IFMT & this.#Se;
     return (
       e === $78d92f95d7fda476$var$UNKNOWN ||
       e === $78d92f95d7fda476$var$IFDIR ||
@@ -4162,9 +4162,9 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   }
   shouldWalk(e, t) {
     return (
-      (this.#we & $78d92f95d7fda476$var$IFDIR) ===
+      (this.#Se & $78d92f95d7fda476$var$IFDIR) ===
         $78d92f95d7fda476$var$IFDIR &&
-      !(this.#we & $78d92f95d7fda476$var$ENOCHILD) &&
+      !(this.#Se & $78d92f95d7fda476$var$ENOCHILD) &&
       !e.has(this) &&
       (!t || t(this))
     );
@@ -4176,7 +4176,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
         ($78d92f95d7fda476$var$ENOREALPATH |
           $78d92f95d7fda476$var$ENOREADLINK |
           $78d92f95d7fda476$var$ENOENT) &
-        this.#we
+        this.#Se
       )
     )
       try {
@@ -4193,7 +4193,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
         ($78d92f95d7fda476$var$ENOREALPATH |
           $78d92f95d7fda476$var$ENOREADLINK |
           $78d92f95d7fda476$var$ENOENT) &
-        this.#we
+        this.#Se
       )
     )
       try {
@@ -6255,11 +6255,23 @@ const $9ed1a9793ead15f8$export$3de0d8a7e2a67195 = (e, t) => {
       .createHash("md5")
       .update(`${e.index}-${e.fileName}-${e.type}-${e.text}`)
       .digest("hex"),
+  $394c362111c05ced$export$9087f1a05b437404 = async (e) =>
+    new Promise((t) => {
+      (0, $dQujo$nodechild_process.exec)(e, (e, a, r) => {
+        if (e) return console.log(`error: ${e.message}`), void t(!1);
+        console.log(`stdout: ${a}`),
+          console.log("script executed succesfully"),
+          t(a);
+      });
+    }),
   $26f1f8f57da52e64$var$parser = new ($parcel$interopDefault($cT3hc))();
 $26f1f8f57da52e64$var$parser.setLanguage(
   $parcel$interopDefault($0d55d9cfb7ed619d$exports)
 );
-const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
+const $26f1f8f57da52e64$var$TEST_COMMAND =
+    process.env.TEST_COMMAND || "pnpm test",
+  $26f1f8f57da52e64$var$sourceGlob =
+    process.env.FILE_GLOB || "**/test/!(*.test).js",
   $26f1f8f57da52e64$var$runMutationsForFile = async (e, t) => {
     const a = $parcel$interopDefault($dQujo$nodefs).readFileSync(t, "utf8"),
       r = $26f1f8f57da52e64$var$parser.parse(a),
@@ -6270,7 +6282,7 @@ const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
       $26f1f8f57da52e64$var$mutateSourceFile(i, s, r, a, t),
         console.log("running tests for mutation ", i);
       if (
-        await $26f1f8f57da52e64$var$executeScript(
+        await $394c362111c05ced$export$9087f1a05b437404(
           $26f1f8f57da52e64$var$TEST_COMMAND
         )
       )
@@ -6282,7 +6294,9 @@ const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
         ) {
           const e = i.issueCreated.split("issues/")[1].replaceAll(/\n/g, "");
           console.log("mutation was killed now, closing issue ", e),
-            await $26f1f8f57da52e64$var$executeScript(`gh issue close ${e}`);
+            await $394c362111c05ced$export$9087f1a05b437404(
+              `gh issue close ${e}`
+            );
         }
         e[`${i.id}`] = { ...i, mutationSurvived: !1, issueCreated: void 0 };
       }
@@ -6290,15 +6304,6 @@ const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
     }
     return e;
   },
-  $26f1f8f57da52e64$var$executeScript = async (e) =>
-    new Promise((t) => {
-      (0, $dQujo$nodechild_process.exec)(e, (e, a, r) => {
-        if (e) return console.log(`error: ${e.message}`), void t(!1);
-        console.log(`stdout: ${a}`),
-          console.log("script executed succesfully"),
-          t(a);
-      });
-    }),
   $26f1f8f57da52e64$var$processMutationResults = async (e) => {
     console.log("processing mutation results", e);
     for (const t of Object.values(e)
@@ -6309,7 +6314,7 @@ const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
         continue;
       }
       console.log("creating issue for ", t);
-      const a = await $26f1f8f57da52e64$var$executeScript(
+      const a = await $394c362111c05ced$export$9087f1a05b437404(
         `gh issue create --title "Mutation survived in ${t.fileName} (${
           t.id
         })" --body "${$26f1f8f57da52e64$var$getIssueBody(t)}" --assignee gvdp`
@@ -6327,7 +6332,7 @@ const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
     ),
   $26f1f8f57da52e64$var$mergeMutations = (e, t) => ({ ...t, ...e }),
   $26f1f8f57da52e64$var$closeObsoleteIssues = async (e) => {
-    const t = await $26f1f8f57da52e64$var$executeScript(
+    const t = await $394c362111c05ced$export$9087f1a05b437404(
       "gh issue list --state open"
     );
     console.log("existingIssues", t.split("\n"));
@@ -6339,7 +6344,7 @@ const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
             r = a.split("\t")[0];
           console.log(`issue ${r} exists for mutation`, e[t]),
             console.log("updating issue with latest form of body"),
-            await $26f1f8f57da52e64$var$executeScript(
+            await $394c362111c05ced$export$9087f1a05b437404(
               `gh issue edit ${r} --body "${$26f1f8f57da52e64$var$getIssueBody(
                 e[t]
               )}"`
@@ -6349,11 +6354,12 @@ const $26f1f8f57da52e64$var$TEST_COMMAND = "yarn test",
             "issue has key which does not exist as mutation, deleting"
           );
           const e = a.split("\t")[0];
-          await $26f1f8f57da52e64$var$executeScript(`gh issue close ${e}`);
+          await $394c362111c05ced$export$9087f1a05b437404(
+            `gh issue close ${e}`
+          );
         }
     }
   },
-  $26f1f8f57da52e64$var$sourceGlob = "**/api/**/!(*.test|*.interface).ts",
   $26f1f8f57da52e64$var$getMutationsState = () => {
     const e = $parcel$interopDefault($dQujo$nodepath).resolve(
       process.cwd(),
