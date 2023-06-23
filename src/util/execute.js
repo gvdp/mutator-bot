@@ -1,0 +1,17 @@
+import { exec } from "node:child_process";
+
+export const executeScript = async (script) =>
+  new Promise((resolve) => {
+    exec(script, (error, stdout, stderr) => {
+      if (error) {
+        console.log(`error: ${error.message}`);
+        resolve(false);
+        return;
+      }
+
+      console.log(`stdout: ${stdout}`);
+      console.log("script executed succesfully");
+
+      resolve(stdout);
+    });
+  });

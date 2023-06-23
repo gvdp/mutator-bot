@@ -1,1 +1,10 @@
-{}
+{
+  "13ff2e3f588398b58e67d1e616829142": {
+    "id": "13ff2e3f588398b58e67d1e616829142",
+    "fileName": "test/source.js",
+    "type": "binary_expression",
+    "text": "val !== 3",
+    "index": 36,
+    "mutationSurvived": false
+  }
+}

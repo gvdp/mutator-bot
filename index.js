@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 
 import fs from "node:fs";
-import { exec } from "node:child_process";
 import Parser from "tree-sitter";
 import JavaScript from "tree-sitter-javascript";
 import glob from "glob";
 import { identifyMutations } from "./src/mutating/mutate.js";
 import path from "node:path";
+import { executeScript } from "./src/util/execute.js";
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 
-// todo: make this variable by config or env var
 // todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
-// const TEST_COMMAND = "pnpm test"
-const TEST_COMMAND = "yarn test";
+const TEST_COMMAND = process.env.TEST_COMMAND || "pnpm test";
+const sourceGlob = process.env.FILE_GLOB || "**/test/!(*.test).js";
 
 const runMutationsForFile = async (mutations, fileName) => {
   const sourceCode = fs.readFileSync(fileName, "utf8");
@@ -63,22 +62,6 @@ const runMutationsForFile = async (mutations, fileName) => {
 
   return mutations;
 };
-
-const executeScript = async (script) =>
-  new Promise((resolve) => {
-    exec(script, (error, stdout, stderr) => {
-      if (error) {
-        console.log(`error: ${error.message}`);
-        resolve(false);
-        return;
-      }
-
-      console.log(`stdout: ${stdout}`);
-      console.log("script executed succesfully");
-
-      resolve(stdout);
-    });
-  });
 
 const processMutationResults = async (mutations) => {
   console.log("processing mutation results", mutations);
@@ -171,14 +154,7 @@ const closeObsoleteIssues = async (mutations) => {
   }
 };
 
-// todo: make this variable by config or env var
-// const sourceGlob = '**/test/!(*.test).js'
-
-// this is hardcode for now to test in private repo
-const sourceGlob = "**/api/**/!(*.test|*.interface).ts";
-
 // todo: could be replaced by this json being stored somewhere else
-
 const getMutationsState = () => {
   const mutationsPath = path.resolve(process.cwd(), "mutations.json");
   let mutations;
