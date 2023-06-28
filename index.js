@@ -15,10 +15,10 @@ parser.setLanguage(JavaScript);
 const TEST_COMMAND = process.env.TEST_COMMAND || "pnpm test";
 const sourceGlob = process.env.FILE_GLOB || "**/test/!(*.test).js";
 
-const runMutationForFile = async (mutations, mutation, fileName) => {
+const runMutationForFile = async (mutations, mutation) => {
+  const {fileName} = mutation
   const sourceCode = fs.readFileSync(fileName, "utf8");
   const tree = parser.parse(sourceCode);
-
   const cursor = tree.rootNode.walk();
 
   // todo: remove this slice to just run all , just limiting this for testing
@@ -218,6 +218,7 @@ function mutateSourceFile(mutation, cursor, tree, sourceCode) {
 
   console.log("merging old and new mutations");
   const mutations = mergeMutations(existingMutations, newMutations);
+  console.log('mutations', mutations);
 
   const oldMutations = Object.keys(existingMutations).filter(
     (existingKey) => !Object.keys(newMutations).includes(existingKey)
@@ -230,19 +231,19 @@ function mutateSourceFile(mutation, cursor, tree, sourceCode) {
   }
   saveMutationState(mutations);
 
-  console.log(mutations);
+  console.log('mutations', mutations);
 
-  // todo: this should also loop over all files // or maybe only take certain mutations every time and pass those to the run method
-  const fileName = sourceFiles[0];
-  console.log("mutating", fileName);
-let mutationsWithResults;
+  if(!Object.values(mutations)) {
+    console.log('no mutations, exiting');
+    return;
+  }
+  let mutationsWithResults;
   for (const mutation of Object.values(mutations).filter(
     ({ type }) => type === "binary_expression"
   )) {
     mutationsWithResults = await runMutationForFile(
       mutations,
       mutation,
-      fileName
     );
 
     saveMutationState(mutationsWithResults);

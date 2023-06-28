@@ -4,6 +4,7 @@ import crypto from "crypto";
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
+const max_iterations = 500;
 
 export const identifyMutations = (sourceCode, fileName) => {
   console.log("identifyng mutations in ", fileName);
@@ -60,15 +61,16 @@ export const identifyMutations = (sourceCode, fileName) => {
       if (!!cursor.currentNode.nextSibling) {
       }
     } while (
-      count++ < 50 &&
+      count++ < max_iterations &&
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
     );
 
     cursor.gotoNextSibling();
-  } while (count++ < 50 && cursor.currentNode !== tree.rootNode);
+    // todo: check how many nodes there are in any file s
+  } while (count++ < max_iterations && cursor.currentNode !== tree.rootNode);
 
-  // console.debug("loop took ", count, " iterations");
+  console.debug("loop took ", count, " iterations");
   return mutations;
 };
 
