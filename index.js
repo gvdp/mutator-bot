@@ -93,9 +93,12 @@ const processMutationResults = async (mutations) => {
     mutations[mutation.id] = { ...mutation, issueCreated };
     if (!issueCreated) {
       throw new Error("Creating github issue failed");
+    } else {
+      // todo: configure limit of how many issues to create
+      console.log("created issue ", issueCreated);
+      break;
     }
 
-    console.log("created issue ", issueCreated);
   }
 
   return mutations;
@@ -241,6 +244,7 @@ function mutateSourceFile(mutation, cursor, tree, sourceCode) {
   for (const mutation of Object.values(mutations).filter(
     ({ type }) => type === "binary_expression"
   )) {
+    //  todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
     mutationsWithResults = await runMutationForFile(
       mutations,
       mutation,
@@ -249,9 +253,10 @@ function mutateSourceFile(mutation, cursor, tree, sourceCode) {
     saveMutationState(mutationsWithResults);
     console.log('issuesCreated', Object.values(mutationsWithResults).map(({ issueCreated }) => issueCreated));
     if (
-      Object.values(mutationsWithResults).some(({ issueCreated }) => !!issueCreated)
+      Object.values(mutationsWithResults).some(({ mutationSurvived }) => !!mutationSurvived)
     ) {
-      console.log('no more mutations, there is an issue');
+      // todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though
+      console.log('found a survived mutation');
       break;
     }
   }
