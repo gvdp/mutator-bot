@@ -1,10 +1,31 @@
 {
-  "13ff2e3f588398b58e67d1e616829142": {
-    "id": "13ff2e3f588398b58e67d1e616829142",
+  "425cabef89351501f81250debe184902": {
+    "id": "425cabef89351501f81250debe184902",
     "fileName": "test/source.js",
     "type": "binary_expression",
-    "text": "val !== 3",
+    "text": "val === 3 || val < 5",
     "index": 36,
-    "mutationSurvived": false
+    "mutationTested": true,
+    "mutatedStatement": "const isThree = (val) => {\n  return val !== 3 || val < 5;\n};",
+    "mutationSurvived": true,
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/72\n"
+  },
+  "3e332e2aa2f3b26fc1d49e6c4349ce8e": {
+    "id": "3e332e2aa2f3b26fc1d49e6c4349ce8e",
+    "fileName": "test/source.js",
+    "type": "binary_expression",
+    "text": "val === 3",
+    "index": 36
+  },
+  "c01448b3f34b0c332b4f67cd23a20b41": {
+    "id": "c01448b3f34b0c332b4f67cd23a20b41",
+    "fileName": "test/source.js",
+    "type": "binary_expression",
+    "text": "val < 5",
+    "index": 49,
+    "mutationTested": true,
+    "mutatedStatement": "const isThree = (val) => {\n  return val !== 3 || val < 5;\n};",
+    "mutationSurvived": true,
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/70\n"
   }
 }
