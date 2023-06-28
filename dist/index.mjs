@@ -16,6 +16,7 @@ import {exec as $8C9vV$exec} from "node:child_process";
 
 const $659aafbdb98efb68$var$parser = new (0, $8C9vV$treesitter)();
 $659aafbdb98efb68$var$parser.setLanguage((0, $8C9vV$treesitterjavascript));
+const $659aafbdb98efb68$var$max_iterations = 500;
 const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName)=>{
     console.log("identifyng mutations in ", fileName);
     const tree = $659aafbdb98efb68$var$parser.parse(sourceCode);
@@ -51,10 +52,11 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName)=>{
             // console.debug("walking to parent");
             cursor.gotoParent();
             cursor.currentNode.nextSibling;
-        }while (count++ < 50 && !cursor.currentNode.nextSibling && cursor.currentNode !== tree.rootNode);
+        }while (count++ < $659aafbdb98efb68$var$max_iterations && !cursor.currentNode.nextSibling && cursor.currentNode !== tree.rootNode);
         cursor.gotoNextSibling();
-    }while (count++ < 50 && cursor.currentNode !== tree.rootNode);
-    // console.debug("loop took ", count, " iterations");
+    // todo: check how many nodes there are in any file s
+    }while (count++ < $659aafbdb98efb68$var$max_iterations && cursor.currentNode !== tree.rootNode);
+    console.debug("loop took ", count, " iterations");
     return mutations;
 };
 const $659aafbdb98efb68$var$getMutationHash = (mutation)=>(0, $8C9vV$crypto).createHash("md5").update(`${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`).digest("hex");
@@ -81,7 +83,8 @@ $b38bb802aa04b78b$var$parser.setLanguage((0, $8C9vV$treesitterjavascript));
 // todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
 const $b38bb802aa04b78b$var$TEST_COMMAND = process.env.TEST_COMMAND || "pnpm test";
 const $b38bb802aa04b78b$var$sourceGlob = process.env.FILE_GLOB || "**/test/!(*.test).js";
-const $b38bb802aa04b78b$var$runMutationForFile = async (mutations, mutation, fileName)=>{
+const $b38bb802aa04b78b$var$runMutationForFile = async (mutations, mutation)=>{
+    const { fileName: fileName  } = mutation;
     const sourceCode = (0, $8C9vV$nodefs).readFileSync(fileName, "utf8");
     const tree = $b38bb802aa04b78b$var$parser.parse(sourceCode);
     const cursor = tree.rootNode.walk();
@@ -233,17 +236,19 @@ function $b38bb802aa04b78b$var$mutateSourceFile(mutation, cursor, tree, sourceCo
     }
     console.log("merging old and new mutations");
     const mutations = $b38bb802aa04b78b$var$mergeMutations(existingMutations, newMutations);
+    console.log("mutations", mutations);
     const oldMutations = Object.keys(existingMutations).filter((existingKey)=>!Object.keys(newMutations).includes(existingKey));
     console.log("old mutations", oldMutations);
     for (const oldMutation of oldMutations)delete mutations[oldMutation];
     $b38bb802aa04b78b$var$saveMutationState(mutations);
-    console.log(mutations);
-    // todo: this should also loop over all files // or maybe only take certain mutations every time and pass those to the run method
-    const fileName = sourceFiles[0];
-    console.log("mutating", fileName);
+    console.log("mutations", mutations);
+    if (!Object.values(mutations)) {
+        console.log("no mutations, exiting");
+        return;
+    }
     let mutationsWithResults;
     for (const mutation of Object.values(mutations).filter(({ type: type  })=>type === "binary_expression")){
-        mutationsWithResults = await $b38bb802aa04b78b$var$runMutationForFile(mutations, mutation, fileName);
+        mutationsWithResults = await $b38bb802aa04b78b$var$runMutationForFile(mutations, mutation);
         $b38bb802aa04b78b$var$saveMutationState(mutationsWithResults);
         console.log("issuesCreated", Object.values(mutationsWithResults).map(({ issueCreated: issueCreated  })=>issueCreated));
         if (Object.values(mutationsWithResults).some(({ issueCreated: issueCreated  })=>!!issueCreated)) {
