@@ -1,31 +1,28 @@
 {
-  "4e5aa5efd5c162a317586dd7ecd74222": {
-    "id": "4e5aa5efd5c162a317586dd7ecd74222",
-    "fileName": "test/source.js",
+  "id": "df66d2fe9a2ec14dd772e787c2886818",
+  "type": "binary_expression",
+  "text": "val !== 3 || val < 5",
+  "index": 36,
+  "fileName": "test/source.js",
+  "9b0226a283dd6e97c241e65bdf76a866": {
+    "id": "9b0226a283dd6e97c241e65bdf76a866",
     "type": "binary_expression",
-    "text": "val !== 3 || val < 5",
+    "text": "val !== 3",
     "index": 36,
+    "fileName": "test/source.js",
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3 || val < 5;\n};",
     "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/73\n"
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/81\n"
   },
-  "13ff2e3f588398b58e67d1e616829142": {
-    "id": "13ff2e3f588398b58e67d1e616829142",
-    "fileName": "test/source.js",
-    "type": "binary_expression",
-    "text": "val !== 3",
-    "index": 36
-  },
-  "c01448b3f34b0c332b4f67cd23a20b41": {
-    "id": "c01448b3f34b0c332b4f67cd23a20b41",
-    "fileName": "test/source.js",
+  "0a015075a6977671ccf636abe40799e2": {
+    "id": "0a015075a6977671ccf636abe40799e2",
     "type": "binary_expression",
     "text": "val < 5",
     "index": 49,
+    "fileName": "test/source.js",
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3 || val < 5;\n};",
-    "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/70\n"
+    "mutationSurvived": false
   }
 }
