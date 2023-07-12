@@ -182,7 +182,6 @@ const saveMutationState = (mutationState) => {
   fs.writeFileSync('./mutations.json', JSON.stringify(mutationState, null, 2));
 };
 
-
 (async () => {
   console.log('starting mutation process');
   const sourceFiles = await glob(sourceGlob, {
@@ -205,10 +204,13 @@ const saveMutationState = (mutationState) => {
       ...mut,
       fileName,
     }));
-    const mutationMap = mutationsForThisFile.reduce((mutMap, mutation) => ({
-      ...mutMap,
-      [mutation.id]: mutation,
-    }));
+    const mutationMap = mutationsForThisFile.reduce(
+      (mutMap, mutation) => ({
+        ...mutMap,
+        [mutation.id]: mutation,
+      }),
+      {}
+    );
     newMutations = {
       ...newMutations,
       ...mutationMap,
@@ -216,8 +218,9 @@ const saveMutationState = (mutationState) => {
   }
 
   console.log('merging old and new mutations');
+  console.log('newMutations', newMutations);
   const mutations = mergeMutations(existingMutations, newMutations);
-  console.log('mutations', mutations);
+  console.log('mutations after merge', mutations);
 
   const oldMutations = Object.keys(existingMutations).filter(
     (existingKey) => !Object.keys(newMutations).includes(existingKey)
@@ -230,13 +233,13 @@ const saveMutationState = (mutationState) => {
   }
   saveMutationState(mutations);
 
-  console.log('mutations', mutations);
+  console.log('mutations found', mutations);
 
   if (!Object.values(mutations)) {
     console.log('no mutations, exiting');
     return;
   }
-  let mutationsWithResults;
+  let mutationsWithResults = [];
   for (const mutation of Object.values(mutations).filter(
     ({ type }) => type === 'binary_expression'
   )) {

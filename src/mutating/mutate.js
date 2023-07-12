@@ -88,7 +88,7 @@ export const identifyMutations = (sourceCode) => {
     // todo: check how many nodes there are in any file s
   } while (count++ < max_iterations && cursor.currentNode !== tree.rootNode);
 
-  console.debug('loop took ', count, ' iterations');
+  console.debug('loop took ', count, ' iterations found mutations', mutations);
   return mutations;
 };
 
