@@ -7,6 +7,7 @@ import glob from 'glob';
 import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
 import path from 'node:path';
 import { executeScript } from './util/execute.js';
+import { getIssueBody } from './issues/issue-body.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
@@ -26,7 +27,7 @@ const processMutationResults = async (mutations) => {
       continue;
     }
 
-    console.log('creating issue for ', mutation);
+    console.log('creating issue for ', mutation, getIssueBody(mutation));
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
 
@@ -47,21 +48,6 @@ const processMutationResults = async (mutations) => {
   }
 
   return mutations;
-};
-
-const getIssueBody = (mutation) => {
-  // todo: add the complete source file? Or at least some more context?
-  // todo: add a link to the source code on gh / glab / whatever?
-  return `Mutation location: ${mutation.fileName} - ${mutation.index}
-
-
-
-    ${mutation.text}
-
-    ${mutation.mutatedStatement}
-
-
-		`.replaceAll(`"`, `'`);
 };
 
 const mergeMutations = (existingMutations, newMutations) => {
@@ -97,7 +83,10 @@ const closeObsoleteIssues = async (mutations) => {
         `issue ${issueKey} exists for mutation`,
         mutations[mutationKey]
       );
-      console.log('updating issue with latest form of body');
+      console.log(
+        'updating issue with latest form of body',
+        getIssueBody(mutations[mutationKey])
+      );
       await executeScript(
         `gh issue edit ${issueKey} --body "${getIssueBody(
           mutations[mutationKey]

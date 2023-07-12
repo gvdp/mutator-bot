@@ -7,7 +7,6 @@
     "fileName": "test/source.js",
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
-    "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/83\n"
+    "mutationSurvived": false
   }
 }
