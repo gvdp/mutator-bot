@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.4.3](https://github.com/gvdp/mutator-bot/compare/v1.4.2...v1.4.3) (2023-07-12)
+
+### Bug Fixes
+
+- pin dependencies ([08641bc](https://github.com/gvdp/mutator-bot/commit/08641bc52dfaa19f6df7d34312dbaaab8287e4ac))
+
 ### [1.4.2](https://github.com/gvdp/mutator-bot/compare/v1.4.1...v1.4.2) (2023-07-12)
 
 ### Bug Fixes
