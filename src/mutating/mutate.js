@@ -1,10 +1,15 @@
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import crypto from 'crypto';
+import fs from 'node:fs';
+import { executeScript } from '../util/execute.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 const max_iterations = 500;
+
+// todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
+const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
 
 export const mutateSourceFile = (mutation, sourceCode) => {
   console.log('mutating', mutation);
@@ -99,3 +104,54 @@ const getMutationHash = (mutation) =>
       `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`
     )
     .digest('hex');
+
+export const runMutationForFile = async (mutations, mutation) => {
+  const { fileName } = mutation;
+
+  const sourceCode = fs.readFileSync(fileName, 'utf8');
+  const { mutatedStatement, mutatedSourceCode } = mutateSourceFile(
+    mutation,
+    sourceCode
+  );
+
+  fs.writeFileSync(fileName, mutatedSourceCode); // todo: return this so its a pure function and doesnt write to disk
+
+  console.log('running tests for mutation ', mutation);
+  const testSucceeded = await executeScript(TEST_COMMAND);
+  mutations[`${mutation.id}`] = {
+    ...mutations[`${mutation.id}`],
+    mutationTested: true,
+    mutatedStatement,
+  };
+
+  if (testSucceeded) {
+    console.log('test succeeded, added surviving mutation');
+    //todo: use a hash here instead of the index
+    mutations[`${mutation.id}`] = {
+      ...mutations[`${mutation.id}`],
+      mutationSurvived: true,
+    };
+  } else {
+    console.log('some test failed, mutation was killed');
+
+    if (mutation.issueCreated) {
+      // todo: this should happen separate from this method
+      const issueKey = mutation.issueCreated
+        .split('issues/')[1]
+        .replaceAll(/\n/g, '');
+      console.log('mutation was killed now, closing issue ', issueKey);
+      await executeScript(`gh issue close ${issueKey}`);
+    }
+
+    mutations[`${mutation.id}`] = {
+      ...mutations[`${mutation.id}`],
+      mutationSurvived: false,
+      issueCreated: undefined,
+    };
+  }
+
+  // todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
+  fs.writeFileSync(fileName, sourceCode);
+
+  return mutations;
+};
