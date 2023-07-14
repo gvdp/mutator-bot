@@ -42,6 +42,8 @@ const runEntireProcess = async () => {
     const mutationsForThisFile = identifyMutations(sourceCode).map((mut) => ({
       ...mut,
       fileName,
+      mutationTested: false,
+      mutationSurvived: false,
     }));
     const mutationMap = Object.fromEntries(
       mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
