@@ -7,6 +7,7 @@
     "fileName": "test/source.js",
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
-    "mutationSurvived": false
+    "mutationSurvived": true,
+    "issueCreated": "Dummy issue 9b0226a283dd6e97c241e65bdf76a866"
   }
 }

@@ -5,118 +5,19 @@ import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import glob from 'glob';
 import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
-import path from 'node:path';
-import { executeScript } from './util/execute.js';
-import { getIssueBody } from './issues/issue-body.js';
+import { saveMutationState, getMutationState } from './state/state.js';
+import { closeObsoleteIssues, createIssuesForSurvivingMutations } from './issues/issues.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 
 const sourceGlob = process.env.FILE_GLOB || '**/test/!(*.test).js';
 
-const processMutationResults = async (mutations) => {
-  console.log('processing mutation results', mutations);
-
-  // Todo: remove outdated issues if needed
-  // todo: only create max number of issues, but more clever than just slicing
-  for (const mutation of Object.values(mutations).filter(
-    ({ mutationSurvived }) => mutationSurvived
-  )) {
-    if (mutation.issueCreated) {
-      console.log('issue ', mutation.issueCreated, ' already exists');
-      continue;
-    }
-
-    console.log('creating issue for ', mutation, getIssueBody(mutation));
-    // Todo: limit to max number of issues
-    // todo: update existing issue if needed
-
-    const issueCreated = await executeScript(
-      `gh issue create --title "Mutation survived in ${mutation.fileName} (${
-        mutation.id
-      })" --body "${getIssueBody(mutation)}" --assignee gvdp`
-    );
-
-    mutations[mutation.id] = { ...mutation, issueCreated };
-    if (!issueCreated) {
-      throw new Error('Creating github issue failed');
-    } else {
-      // todo: configure limit of how many issues to create
-      console.log('created issue ', issueCreated);
-      break;
-    }
-  }
-
-  return mutations;
-};
 
 const mergeMutations = (existingMutations, newMutations) => {
   return { ...newMutations, ...existingMutations };
 };
 
-const closeObsoleteIssues = async (mutations) => {
-  // todo: or list all the issues, but reopen them if the mutation is still present / present again
-  const existingIssues = await executeScript('gh issue list --state open');
-  console.log('existingIssues', existingIssues.split('\n'));
-  for (const issue of existingIssues.split('\n')) {
-    const mutationWithIssueKeyExists = Object.keys(mutations).some(
-      (mutationKey) => issue.includes(mutationKey)
-    );
-    console.log(issue, mutationWithIssueKeyExists);
-
-    if (!issue) {
-      continue;
-    }
-
-    if (!mutationWithIssueKeyExists) {
-      console.log('issue has key which does not exist as mutation, deleting');
-      const issueKey = issue.split('\t')[0];
-      await executeScript(`gh issue close ${issueKey}`);
-    } else {
-      const mutationKey = Object.keys(mutations).find((mutationKey) =>
-        issue.includes(mutationKey)
-      );
-
-      const issueKey = issue.split('\t')[0];
-
-      console.log(
-        `issue ${issueKey} exists for mutation`,
-        mutations[mutationKey]
-      );
-      console.log(
-        'updating issue with latest form of body',
-        getIssueBody(mutations[mutationKey])
-      );
-      await executeScript(
-        `gh issue edit ${issueKey} --body "${getIssueBody(
-          mutations[mutationKey]
-        )}"`
-      );
-    }
-    // todo: remove these from mutations json too?
-  }
-};
-
-// todo: could be replaced by this json being stored somewhere else
-const getMutationsState = () => {
-  const mutationsPath = path.resolve(process.cwd(), 'mutations.json');
-  let mutations;
-  console.log('mutationsPath', mutationsPath);
-  if (fs.existsSync(mutationsPath)) {
-    // If the file exists, read it and parse the JSON
-    mutations = JSON.parse(fs.readFileSync(mutationsPath, 'utf8'));
-  } else {
-    // Otherwise, create a default mutations object and write it to the file
-    mutations = {};
-    // fs.writeFileSync(mutationsPath, JSON.stringify(mutations));
-  }
-
-  return mutations;
-};
-
-const saveMutationState = (mutationState) => {
-  fs.writeFileSync('./mutations.json', JSON.stringify(mutationState, null, 2));
-};
 
 (async () => {
   console.log('starting mutation process');
@@ -130,7 +31,7 @@ const saveMutationState = (mutationState) => {
     return;
   }
 
-  const existingMutations = getMutationsState();
+  const existingMutations = getMutationState();
 
   // todo: check if the open issues linked to these existingMutations are still open
   let newMutations = {};
@@ -200,7 +101,7 @@ const saveMutationState = (mutationState) => {
     }
   }
 
-  const mutationsAfterIssueCreation = await processMutationResults(
+  const mutationsAfterIssueCreation = await createIssuesForSurvivingMutations(
     mutationsWithResults
   );
 

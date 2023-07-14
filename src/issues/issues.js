@@ -1,0 +1,86 @@
+// todo: fix these imports so the .js is not needed
+import { executeScript } from "../util/execute.js";
+import { getIssueBody } from "./issue-body.js";
+
+
+// todo: replace env variables with envalid
+const CREATE_ISSUES = process.env.CREATE_ISSUES === 'true'
+
+export const closeObsoleteIssues = async (mutations) => {
+  // todo: or list all the issues, but reopen them if the mutation is still present / present again
+  const existingIssues = await executeScript('gh issue list --state open');
+  console.log('existingIssues', existingIssues.split('\n'));
+  for (const issue of existingIssues.split('\n')) {
+    const mutationWithIssueKeyExists = Object.keys(mutations).some(
+      (mutationKey) => issue.includes(mutationKey)
+    );
+    console.log(issue, mutationWithIssueKeyExists);
+
+    if (!issue) {
+      continue;
+    }
+
+    if (!mutationWithIssueKeyExists) {
+      console.log('issue has key which does not exist as mutation, deleting');
+      const issueKey = issue.split('\t')[0];
+      await executeScript(`gh issue close ${issueKey}`);
+    } else {
+      const mutationKey = Object.keys(mutations).find((mutationKey) =>
+        issue.includes(mutationKey)
+      );
+
+      const issueKey = issue.split('\t')[0];
+
+      console.log(
+        `issue ${issueKey} exists for mutation`,
+        mutations[mutationKey]
+      );
+      console.log(
+        'updating issue with latest form of body',
+        getIssueBody(mutations[mutationKey])
+      );
+      await executeScript(
+        `gh issue edit ${issueKey} --body "${getIssueBody(
+          mutations[mutationKey]
+        )}"`
+      );
+    }
+    // todo: remove these from mutations json too?
+  }
+};
+
+export const createIssuesForSurvivingMutations = async (mutations) => {
+  console.log('processing mutation results', mutations);
+
+  // Todo: remove outdated issues if needed
+  // todo: only create max number of issues, but more clever than just slicing
+  for (const mutation of Object.values(mutations).filter(
+    ({ mutationSurvived }) => mutationSurvived
+  )) {
+    if (mutation.issueCreated) {
+      console.log('issue ', mutation.issueCreated, ' already exists');
+      continue;
+    }
+
+    console.log('creating issue for ', mutation, getIssueBody(mutation));
+    // Todo: limit to max number of issues
+    // todo: update existing issue if needed
+
+    const issueCreated = CREATE_ISSUES ? await executeScript(
+      `gh issue create --title "Mutation survived in ${mutation.fileName} (${
+        mutation.id
+      })" --body "${getIssueBody(mutation)}" --assignee gvdp`
+    ) : `Dummy issue ${mutation.id}`;
+
+    mutations[mutation.id] = { ...mutation, issueCreated };
+    if (!issueCreated) {
+      throw new Error('Creating github issue failed');
+    } else {
+      // todo: configure limit of how many issues to create
+      console.log('created issue ', issueCreated);
+      break;
+    }
+  }
+
+  return mutations;
+};
