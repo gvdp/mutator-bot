@@ -5,7 +5,7 @@ export const saveMutationState = (mutationState) => {
   fs.writeFileSync('./mutations.json', JSON.stringify(mutationState, null, 2));
 };
 
-// todo: could be replaced by this json being stored somewhere else
+// Todo: could be replaced by this json being stored somewhere else
 export const getMutationState = () => {
   const mutationsPath = path.resolve(process.cwd(), 'mutations.json');
   let mutations;
@@ -16,7 +16,7 @@ export const getMutationState = () => {
   } else {
     // Otherwise, create a default mutations object and write it to the file
     mutations = {};
-    // fs.writeFileSync(mutationsPath, JSON.stringify(mutations));
+    // Fs.writeFileSync(mutationsPath, JSON.stringify(mutations));
   }
 
   return mutations;

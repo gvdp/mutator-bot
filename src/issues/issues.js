@@ -1,12 +1,12 @@
-// todo: fix these imports so the .js is not needed
+// Todo: fix these imports so the .js is not needed
 import { executeScript } from '../util/execute.js';
 import { getIssueBody } from './issue-body.js';
 
-// todo: replace env variables with envalid
+// Todo: replace env variables with envalid
 const CREATE_ISSUES = process.env.CREATE_ISSUES === 'true';
 
 export const closeObsoleteIssues = async (mutations) => {
-  // todo: or list all the issues, but reopen them if the mutation is still present / present again
+  // Todo: or list all the issues, but reopen them if the mutation is still present / present again
   const existingIssues = await executeScript('gh issue list --state open');
   console.log('existingIssues', existingIssues.split('\n'));
   for (const issue of existingIssues.split('\n')) {
@@ -44,7 +44,7 @@ export const closeObsoleteIssues = async (mutations) => {
         )}"`
       );
     }
-    // todo: remove these from mutations json too?
+    // Todo: remove these from mutations json too?
   }
 };
 
@@ -57,11 +57,11 @@ export const createIssuesForSurvivingMutations = async (mutations) => {
     ({ mutationSurvived }) => mutationSurvived
   )) {
     if (mutation.issueCreated) {
-      console.log('issue ', mutation.issueCreated, ' already exists');
+      console.log('issue', mutation.issueCreated, 'already exists');
       continue;
     }
 
-    console.log('creating issue for ', mutation, getIssueBody(mutation));
+    console.log('creating issue for', mutation, getIssueBody(mutation));
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
 
@@ -79,8 +79,8 @@ export const createIssuesForSurvivingMutations = async (mutations) => {
     if (!issueCreated) {
       throw new Error('Creating github issue failed');
     } else {
-      // todo: configure limit of how many issues to create
-      console.log('created issue ', issueCreated);
+      // Todo: configure limit of how many issues to create
+      console.log('created issue', issueCreated);
       break;
     }
   }

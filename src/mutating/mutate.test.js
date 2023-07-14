@@ -1,4 +1,4 @@
-import { identifyMutations, mutateSourceFile } from './mutate';
+import { identifyMutations, mutateSourceFile } from './mutate.js';
 
 const EXPECTED_MUTATION = {
   id: 'a509a3fe94ee53beea5c94aea0dc0b2e',

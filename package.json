@@ -14,8 +14,8 @@
     "mutate": "node src/index.js",
     "mutate:build": "node dist/index.mjs",
     "build": "parcel build",
-    "lint": "xo",
-    "format": "prettier --check .",
+    "lint": "xo src",
+    "format": "prettier --write .",
     "test-src": "jest src",
     "test": "jest test",
     "test:mutation": "jest test -c jest.config.mutation.cjs",
@@ -32,7 +32,8 @@
   "author": "",
   "license": "ISC",
   "lint-staged": {
-    "*": "prettier --write"
+    "*": "prettier --write",
+    "src/*": "xo --fix"
   },
   "nodemonConfig": {
     "ignore": [
@@ -65,6 +66,18 @@
   "targets": {
     "default": {
       "includeNodeModules": true
+    }
+  },
+  "xo": {
+    "rules": {
+      "n/prefer-global/process": [
+        "error",
+        "always"
+      ],
+      "prettier/prettier": "off",
+      "indent": "off",
+      "arrow-parens": "off",
+      "quotes": "off"
     }
   }
 }

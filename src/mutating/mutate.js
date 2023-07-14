@@ -1,14 +1,14 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
-import crypto from 'crypto';
-import fs from 'node:fs';
 import { executeScript } from '../util/execute.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 const max_iterations = 500;
 
-// todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
+// Todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
 
 export const mutateSourceFile = (mutation, sourceCode) => {
@@ -19,7 +19,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
   cursor.gotoFirstChildForIndex(mutation.index);
 
   const originalStatement = cursor.nodeText;
-  const mutatedStatement = cursor.nodeText.replace('===', '!=='); // todo: make this change dependend on the type of identified mutation
+  const mutatedStatement = cursor.nodeText.replace('===', '!=='); // Todo: make this change dependend on the type of identified mutation
   const mutatedSourceCode = sourceCode.replace(
     originalStatement,
     mutatedStatement
@@ -29,7 +29,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
 };
 
 export const identifyMutations = (sourceCode) => {
-  console.log('identifyng mutations in ', sourceCode);
+  console.log('identifyng mutations in', sourceCode);
 
   const tree = parser.parse(sourceCode);
   const mutations = [];
@@ -38,7 +38,7 @@ export const identifyMutations = (sourceCode) => {
   cursor.gotoFirstChild();
   let count = 0;
   do {
-    // console.debug(
+    // Console.debug(
     //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
     //   cursor.nodeText,
     //   " \n ----- \n "
@@ -48,40 +48,41 @@ export const identifyMutations = (sourceCode) => {
       const mutationInfo = {
         type: cursor.currentNode.type,
         text: cursor.nodeText,
-        index: cursor.currentNode.startIndex, // this is an index in the sourceTree, would also be good to have a lineNumber here
+        index: cursor.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
       };
       const id = getMutationHash(mutationInfo);
 
       mutations.push({ id, ...mutationInfo });
-      // mutations[`${id}`] = {
+      // Mutations[`${id}`] = {
       //   id,
       //   ...mutationInfo,
       // };
       console.log('identified mutation', mutationInfo);
     }
-    // console.debug("children ", cursor.currentNode.childCount);
+    // Console.debug("children ", cursor.currentNode.childCount);
 
     // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
     if (cursor.gotoFirstChild()) {
-      // console.debug("walking to child");
+      // Console.debug("walking to child");
       continue;
     }
+
     if (cursor.gotoNextSibling()) {
-      // console.debug("walking to sibling");
+      // Console.debug("walking to sibling");
       continue;
     }
 
     do {
-      // console.debug("walking to parent");
+      // Console.debug("walking to parent");
       cursor.gotoParent();
-      // console.debug(
+      // Console.debug(
       //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
       //   cursor.nodeText,
       //   " \n ----- \n "
       // );
 
       // console.debug("has siblings ?", !!cursor.currentNode.nextSibling);
-      if (!!cursor.currentNode.nextSibling) {
+      if (cursor.currentNode.nextSibling) {
       }
     } while (
       count++ < max_iterations &&
@@ -90,10 +91,10 @@ export const identifyMutations = (sourceCode) => {
     );
 
     cursor.gotoNextSibling();
-    // todo: check how many nodes there are in any file s
+    // Todo: check how many nodes there are in any file s
   } while (count++ < max_iterations && cursor.currentNode !== tree.rootNode);
 
-  console.debug('loop took ', count, ' iterations found mutations', mutations);
+  console.debug('loop took', count, 'iterations found mutations', mutations);
   return mutations;
 };
 
@@ -114,9 +115,9 @@ export const runMutationForFile = async (mutations, mutation) => {
     sourceCode
   );
 
-  fs.writeFileSync(fileName, mutatedSourceCode); // todo: return this so its a pure function and doesnt write to disk
+  fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
 
-  console.log('running tests for mutation ', mutation);
+  console.log('running tests for mutation', mutation);
   const testSucceeded = await executeScript(TEST_COMMAND);
   mutations[`${mutation.id}`] = {
     ...mutations[`${mutation.id}`],
@@ -126,7 +127,7 @@ export const runMutationForFile = async (mutations, mutation) => {
 
   if (testSucceeded) {
     console.log('test succeeded, added surviving mutation');
-    //todo: use a hash here instead of the index
+    // Todo: use a hash here instead of the index
     mutations[`${mutation.id}`] = {
       ...mutations[`${mutation.id}`],
       mutationSurvived: true,
@@ -135,11 +136,11 @@ export const runMutationForFile = async (mutations, mutation) => {
     console.log('some test failed, mutation was killed');
 
     if (mutation.issueCreated) {
-      // todo: this should happen separate from this method
+      // Todo: this should happen separate from this method
       const issueKey = mutation.issueCreated
         .split('issues/')[1]
         .replaceAll(/\n/g, '');
-      console.log('mutation was killed now, closing issue ', issueKey);
+      console.log('mutation was killed now, closing issue', issueKey);
       await executeScript(`gh issue close ${issueKey}`);
     }
 
@@ -150,7 +151,7 @@ export const runMutationForFile = async (mutations, mutation) => {
     };
   }
 
-  // todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
+  // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
   fs.writeFileSync(fileName, sourceCode);
 
   return mutations;
