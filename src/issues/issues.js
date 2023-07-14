@@ -9,6 +9,8 @@ export const closeObsoleteIssues = async (mutations) => {
   // Todo: or list all the issues, but reopen them if the mutation is still present / present again
   const existingIssues = await executeScript('gh issue list --state open');
   console.log('existingIssues', existingIssues.split('\n'));
+  /* eslint-disable no-await-in-loop */
+
   for (const issue of existingIssues.split('\n')) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
       (mutationKey) => issue.includes(mutationKey)
@@ -19,11 +21,7 @@ export const closeObsoleteIssues = async (mutations) => {
       continue;
     }
 
-    if (!mutationWithIssueKeyExists) {
-      console.log('issue has key which does not exist as mutation, deleting');
-      const issueKey = issue.split('\t')[0];
-      await executeScript(`gh issue close ${issueKey}`);
-    } else {
+    if (mutationWithIssueKeyExists) {
       const mutationKey = Object.keys(mutations).find((mutationKey) =>
         issue.includes(mutationKey)
       );
@@ -43,13 +41,20 @@ export const closeObsoleteIssues = async (mutations) => {
           mutations[mutationKey]
         )}"`
       );
+    } else {
+      console.log('issue has key which does not exist as mutation, deleting');
+      const issueKey = issue.split('\t')[0];
+      await executeScript(`gh issue close ${issueKey}`);
     }
     // Todo: remove these from mutations json too?
   }
+  /* eslint-enable no-await-in-loop */
 };
 
 export const createIssuesForSurvivingMutations = async (mutations) => {
   console.log('processing mutation results', mutations);
+
+  /* eslint-disable no-await-in-loop */
 
   // Todo: remove outdated issues if needed
   // todo: only create max number of issues, but more clever than just slicing
@@ -76,14 +81,15 @@ export const createIssuesForSurvivingMutations = async (mutations) => {
       : `Dummy issue ${mutation.id}`;
 
     mutations[mutation.id] = { ...mutation, issueCreated };
-    if (!issueCreated) {
-      throw new Error('Creating github issue failed');
-    } else {
+    if (issueCreated) {
       // Todo: configure limit of how many issues to create
       console.log('created issue', issueCreated);
       break;
+    } else {
+      throw new Error('Creating github issue failed');
     }
   }
+  /* eslint-enable no-await-in-loop */
 
   return mutations;
 };

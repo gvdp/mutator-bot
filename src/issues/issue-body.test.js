@@ -1,4 +1,7 @@
-const { getIssueBody } = require('./issue-body');
+import { getIssueBody } from './issue-body.js';
+// Todo; these globals should be defined centrally, also shoule be consistently test or it
+
+/* global test, expect */
 
 const MUTATION = {
   id: '9b0226a283dd6e97c241e65bdf76a866',

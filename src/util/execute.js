@@ -4,7 +4,7 @@ export const executeScript = async (script) =>
   new Promise((resolve) => {
     exec(script, (error, stdout, stderr) => {
       if (error) {
-        console.log(`error: ${error.message}`);
+        console.log(`error: ${error.message}`, stderr);
         resolve(false);
         return;
       }

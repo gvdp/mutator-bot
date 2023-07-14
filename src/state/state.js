@@ -8,16 +8,8 @@ export const saveMutationState = (mutationState) => {
 // Todo: could be replaced by this json being stored somewhere else
 export const getMutationState = () => {
   const mutationsPath = path.resolve(process.cwd(), 'mutations.json');
-  let mutations;
   console.log('mutationsPath', mutationsPath);
-  if (fs.existsSync(mutationsPath)) {
-    // If the file exists, read it and parse the JSON
-    mutations = JSON.parse(fs.readFileSync(mutationsPath, 'utf8'));
-  } else {
-    // Otherwise, create a default mutations object and write it to the file
-    mutations = {};
-    // Fs.writeFileSync(mutationsPath, JSON.stringify(mutations));
-  }
-
-  return mutations;
+  return fs.existsSync(mutationsPath)
+    ? JSON.parse(fs.readFileSync(mutationsPath, 'utf8'))
+    : {};
 };

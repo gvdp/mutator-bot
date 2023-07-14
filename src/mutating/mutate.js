@@ -6,7 +6,7 @@ import { executeScript } from '../util/execute.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
-const max_iterations = 500;
+const MAX_ITERATIONS = 500;
 
 // Todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
@@ -81,18 +81,21 @@ export const identifyMutations = (sourceCode) => {
       //   " \n ----- \n "
       // );
 
-      // console.debug("has siblings ?", !!cursor.currentNode.nextSibling);
       if (cursor.currentNode.nextSibling) {
+        console.debug(
+          'has siblings ?',
+          Boolean(cursor.currentNode.nextSibling)
+        );
       }
     } while (
-      count++ < max_iterations &&
+      count++ < MAX_ITERATIONS &&
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
     );
 
     cursor.gotoNextSibling();
     // Todo: check how many nodes there are in any file s
-  } while (count++ < max_iterations && cursor.currentNode !== tree.rootNode);
+  } while (count++ < MAX_ITERATIONS && cursor.currentNode !== tree.rootNode);
 
   console.debug('loop took', count, 'iterations found mutations', mutations);
   return mutations;

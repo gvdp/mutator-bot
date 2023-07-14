@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import glob from 'glob';
-import {identifyMutations, runMutationForFile} from './mutating/mutate.js';
-import {saveMutationState, getMutationState} from './state/state.js';
+import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
+import { saveMutationState, getMutationState } from './state/state.js';
 import {
   closeObsoleteIssues,
   createIssuesForSurvivingMutations,
@@ -16,7 +16,10 @@ parser.setLanguage(JavaScript);
 
 const sourceGlob = process.env.FILE_GLOB || '**/test/!(*.test).js';
 
-const mergeMutations = (existingMutations, newMutations) => ({...newMutations, ...existingMutations});
+const mergeMutations = (existingMutations, newMutations) => ({
+  ...newMutations,
+  ...existingMutations,
+});
 
 const runEntireProcess = async () => {
   console.log('starting mutation process');
@@ -75,7 +78,7 @@ const runEntireProcess = async () => {
 
   let mutationsWithResults = [];
   for (const mutation of Object.values(mutations).filter(
-    ({type}) => type === 'binary_expression',
+    ({ type }) => type === 'binary_expression',
   )) {
     //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
     /* eslint-disable no-await-in-loop */
@@ -86,11 +89,11 @@ const runEntireProcess = async () => {
     console.log(
       'issuesCreated',
       Object.values(mutationsWithResults).map(
-        ({issueCreated}) => issueCreated,
+        ({ issueCreated }) => issueCreated,
       ),
     );
     if (
-      Object.values(mutationsWithResults).some(({mutationSurvived}) =>
+      Object.values(mutationsWithResults).some(({ mutationSurvived }) =>
         Boolean(mutationSurvived),
       )
     ) {
