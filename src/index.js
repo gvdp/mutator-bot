@@ -1,18 +1,12 @@
 #!/usr/bin/env node
 
-import fs from 'node:fs';
-import Parser from 'tree-sitter';
-import JavaScript from 'tree-sitter-javascript';
 import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
 import { saveMutationState, getMutationState } from './state/state.js';
 import {
   closeObsoleteIssues,
   createIssuesForSurvivingMutations,
 } from './issues/issues.js';
-import { getSourceFiles } from './util/files.js';
-
-const parser = new Parser();
-parser.setLanguage(JavaScript);
+import { getCodeFromFile, getSourceFiles } from './util/files.js';
 
 const mergeMutations = (existingMutations, newMutations) => ({
   ...newMutations,
@@ -28,12 +22,13 @@ const runEntireProcess = async () => {
     return;
   }
 
-  const existingMutations = getMutationState();
+  const existingMutationState = getMutationState();
 
   // Todo: check if the open issues linked to these existingMutations are still open
-  let newMutations = {};
+  let mutationsForCurrentSourceFiles = {};
   for (const fileName of sourceFiles) {
-    const sourceCode = fs.readFileSync(fileName, 'utf8');
+    const sourceCode = getCodeFromFile(fileName);
+
     const mutationsForThisFile = identifyMutations(sourceCode).map((mut) => ({
       ...mut,
       fileName,
@@ -43,19 +38,22 @@ const runEntireProcess = async () => {
     const mutationMap = Object.fromEntries(
       mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
     );
-    newMutations = {
-      ...newMutations,
+    mutationsForCurrentSourceFiles = {
+      ...mutationsForCurrentSourceFiles,
       ...mutationMap,
     };
   }
 
   console.log('merging old and new mutations');
-  console.log('newMutations', newMutations);
-  const mutations = mergeMutations(existingMutations, newMutations);
+  const mutations = mergeMutations(
+    existingMutationState,
+    mutationsForCurrentSourceFiles,
+  );
   console.log('mutations after merge', mutations);
 
-  const oldMutations = Object.keys(existingMutations).filter(
-    (existingKey) => !Object.keys(newMutations).includes(existingKey),
+  const oldMutations = Object.keys(existingMutationState).filter(
+    (existingKey) =>
+      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),
   );
 
   console.log('old mutations', oldMutations);
@@ -74,21 +72,25 @@ const runEntireProcess = async () => {
   }
 
   let mutationsWithResults = [];
-  for (const mutation of Object.values(mutations).filter(
-    ({ type }) => type === 'binary_expression',
-  )) {
+  for (const mutation of Object.values(mutations)) {
     //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
-    /* eslint-disable no-await-in-loop */
-    mutationsWithResults = await runMutationForFile(mutations, mutation);
-    /* eslint-enable no-await-in-loop */
+
+    if (
+      mutation.mutationTested === false ||
+      (mutation.mutationTested === true && mutation.mutationSurvived === true)
+    ) {
+      /* eslint-disable no-await-in-loop */
+      mutationsWithResults = await runMutationForFile(mutations, mutation);
+      /* eslint-enable no-await-in-loop */
+    }
 
     saveMutationState(mutationsWithResults);
-    console.log(
-      'issuesCreated',
-      Object.values(mutationsWithResults).map(
-        ({ issueCreated }) => issueCreated,
-      ),
-    );
+    // Console.log(
+    //   'issuesCreated',
+    //   Object.values(mutationsWithResults).map(
+    //     ({ issueCreated }) => issueCreated,
+    //   ),
+    // );
     if (
       Object.values(mutationsWithResults).some(({ mutationSurvived }) =>
         Boolean(mutationSurvived),

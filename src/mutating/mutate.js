@@ -18,14 +18,19 @@ export const mutateSourceFile = (mutation, sourceCode) => {
   cursor.reset(tree.rootNode);
   cursor.gotoFirstChildForIndex(mutation.index);
 
-  const originalStatement = cursor.nodeText;
-  const mutatedStatement = cursor.nodeText.replace('===', '!=='); // Todo: make this change dependend on the type of identified mutation
-  const mutatedSourceCode = sourceCode.replace(
-    originalStatement,
-    mutatedStatement,
-  );
-  console.log('mutated source code', mutatedStatement);
-  return { mutatedStatement, mutatedSourceCode, originalStatement };
+  if (mutation.type === 'binary_expression') {
+    const originalStatement = cursor.nodeText;
+    const mutatedStatement = cursor.nodeText.replace('===', '!=='); // Todo: make this change dependend on the type of identified mutation
+    const mutatedSourceCode = sourceCode.replace(
+      originalStatement,
+      mutatedStatement,
+    );
+    console.log('mutated source code', mutatedStatement);
+    return { mutatedStatement, mutatedSourceCode, originalStatement };
+  } else {
+    console.log('no possible mutation for ', mutation, 'should be skipped');
+    return {};
+  }
 };
 
 export const identifyMutations = (sourceCode) => {
@@ -117,6 +122,10 @@ export const runMutationForFile = async (mutations, mutation) => {
     mutation,
     sourceCode,
   );
+
+  if (!mutatedSourceCode) {
+    return mutations;
+  }
 
   fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
 

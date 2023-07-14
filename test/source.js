@@ -1,9 +1,9 @@
 const isThree = (val) => {
-  return val === 3;
+  return val !== 3;
 };
 
 const isFour = (val) => {
-  return val === 4;
+  return val !== 4;
 };
 
 const isFive = (val) => {
