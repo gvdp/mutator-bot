@@ -20,6 +20,7 @@
     "test": "jest test",
     "test:mutation": "jest test -c jest.config.mutation.cjs",
     "test:watch": "jest --watch",
+    "compare-results": "json-diff mutations.json expected-mutations.json",
     "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"
   },
@@ -52,6 +53,7 @@
     "babel-jest": "29.5.0",
     "husky": "8.0.3",
     "jest": "29.5.0",
+    "json-diff": "^1.0.6",
     "lint-staged": "13.2.0",
     "nodemon": "2.0.22",
     "parcel": "2.8.3",
