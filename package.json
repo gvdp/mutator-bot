@@ -34,7 +34,7 @@
   "license": "ISC",
   "lint-staged": {
     "*": "prettier --write",
-    "src/*": "xo --fix"
+    "src/**/*": "xo --fix"
   },
   "nodemonConfig": {
     "ignore": [
