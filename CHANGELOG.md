@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.4.4](https://github.com/gvdp/mutator-bot/compare/v1.4.3...v1.4.4) (2023-07-14)
+
+
+### Bug Fixes
+
+* only use babel transpilation for jest tests ([4c1ff6b](https://github.com/gvdp/mutator-bot/commit/4c1ff6bbb514be6e5f2fe9d4183b848a8270ccca))
+
 ### [1.4.3](https://github.com/gvdp/mutator-bot/compare/v1.4.2...v1.4.3) (2023-07-12)
 
 ### Bug Fixes
