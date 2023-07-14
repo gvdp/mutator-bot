@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 var $7bVUU$util = require('util'),
   $7bVUU$nodefs = require('node:fs'),
+  $7bVUU$nodecrypto = require('node:crypto'),
+  $7bVUU$nodechild_process = require('node:child_process'),
   $7bVUU$nodepath = require('node:path'),
   $7bVUU$url = require('url'),
   $7bVUU$path = require('path'),
@@ -8,9 +10,7 @@ var $7bVUU$util = require('util'),
   $7bVUU$fspromises = require('fs/promises'),
   $7bVUU$events = require('events'),
   $7bVUU$stream = require('stream'),
-  $7bVUU$string_decoder = require('string_decoder'),
-  $7bVUU$crypto = require('crypto'),
-  $7bVUU$nodechild_process = require('node:child_process');
+  $7bVUU$string_decoder = require('string_decoder');
 function $parcel$interopDefault(e) {
   return e && e.__esModule ? e.default : e;
 }
@@ -746,6 +746,194 @@ try {
 try {
   $0d55d9cfb7ed619d$exports.nodeTypeInfo = parcelRequire('9Mj8t');
 } catch (e) {}
+const $394c362111c05ced$export$9087f1a05b437404 = async (e) =>
+    new Promise((t) => {
+      (0, $7bVUU$nodechild_process.exec)(e, (e, a, r) => {
+        if (e) return console.log(`error: ${e.message}`, r), void t(!1);
+        console.debug(`stdout: ${a}`),
+          console.log('script executed succesfully'),
+          t(a);
+      });
+    }),
+  $9ed1a9793ead15f8$var$parser = new ($parcel$interopDefault($cT3hc))();
+$9ed1a9793ead15f8$var$parser.setLanguage(
+  $parcel$interopDefault($0d55d9cfb7ed619d$exports),
+);
+const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 500,
+  $9ed1a9793ead15f8$var$TEST_COMMAND =
+    process.env.TEST_COMMAND || 'pnpm test:mutation',
+  $9ed1a9793ead15f8$export$94d46e3680b411b6 = (e, t) => {
+    console.log('mutating', e);
+    const a = $9ed1a9793ead15f8$var$parser.parse(t),
+      r = a.rootNode.walk();
+    if (
+      (r.reset(a.rootNode),
+      r.gotoFirstChildForIndex(e.index),
+      'binary_expression' === e.type)
+    ) {
+      const e = r.nodeText,
+        a = r.nodeText.replace('===', '!=='),
+        s = t.replace(e, a);
+      return (
+        console.log('mutated source code', a),
+        { mutatedStatement: a, mutatedSourceCode: s, originalStatement: e }
+      );
+    }
+    return console.log('no possible mutation for ', e, 'should be skipped'), {};
+  },
+  $9ed1a9793ead15f8$export$3de0d8a7e2a67195 = (e) => {
+    console.log('identifyng mutations in', e);
+    const t = $9ed1a9793ead15f8$var$parser.parse(e),
+      a = [],
+      r = t.walk();
+    r.gotoFirstChild();
+    let s = 0;
+    do {
+      if ('binary_expression' === r.currentNode.type) {
+        const e = {
+            type: r.currentNode.type,
+            text: r.nodeText,
+            index: r.currentNode.startIndex,
+          },
+          t = $9ed1a9793ead15f8$var$getMutationHash(e);
+        a.push({ id: t, ...e }), console.log('identified mutation', e);
+      }
+      if (!r.gotoFirstChild() && !r.gotoNextSibling()) {
+        do {
+          r.gotoParent(),
+            r.currentNode.nextSibling &&
+              console.debug(
+                'has siblings ?',
+                Boolean(r.currentNode.nextSibling),
+              );
+        } while (
+          s++ < $9ed1a9793ead15f8$var$MAX_ITERATIONS &&
+          !r.currentNode.nextSibling &&
+          r.currentNode !== t.rootNode
+        );
+        r.gotoNextSibling();
+      }
+    } while (
+      s++ < $9ed1a9793ead15f8$var$MAX_ITERATIONS &&
+      r.currentNode !== t.rootNode
+    );
+    return console.debug('loop took', s, 'iterations found mutations', a), a;
+  },
+  $9ed1a9793ead15f8$var$getMutationHash = (e) =>
+    $parcel$interopDefault($7bVUU$nodecrypto)
+      .createHash('md5')
+      .update(`${e.index}-${e.fileName}-${e.type}-${e.text}`)
+      .digest('hex'),
+  $9ed1a9793ead15f8$export$662128ae2b41f8c4 = async (e) => {
+    console.log('running mutation', e);
+    const { fileName: t } = e,
+      a = $parcel$interopDefault($7bVUU$nodefs).readFileSync(t, 'utf8'),
+      { mutatedStatement: r, mutatedSourceCode: s } =
+        $9ed1a9793ead15f8$export$94d46e3680b411b6(e, a);
+    if (!s) return e;
+    $parcel$interopDefault($7bVUU$nodefs).writeFileSync(t, s),
+      console.log('running tests for mutation', e);
+    const i = await $394c362111c05ced$export$9087f1a05b437404(
+      $9ed1a9793ead15f8$var$TEST_COMMAND,
+    );
+    return (
+      (e.mutationTested = !0),
+      (e.mutatedStatement = r),
+      $parcel$interopDefault($7bVUU$nodefs).writeFileSync(t, a),
+      i
+        ? (console.log('test succeeded, added surviving mutation'),
+          { ...e, mutationSurvived: !0 })
+        : (console.log('some test failed, mutation was killed'),
+          { ...e, mutationSurvived: !1 })
+    );
+  },
+  $46d527f233cbc10b$export$f441c743ab9c3137 = (e) => {
+    $parcel$interopDefault($7bVUU$nodefs).writeFileSync(
+      './mutations.json',
+      JSON.stringify(e, null, 2),
+    );
+  },
+  $46d527f233cbc10b$export$9c1a4d5435a29982 = () => {
+    const e = $parcel$interopDefault($7bVUU$nodepath).resolve(
+      process.cwd(),
+      'mutations.json',
+    );
+    return (
+      console.log('mutationsPath', e),
+      $parcel$interopDefault($7bVUU$nodefs).existsSync(e)
+        ? JSON.parse(
+            $parcel$interopDefault($7bVUU$nodefs).readFileSync(e, 'utf8'),
+          )
+        : {}
+    );
+  },
+  $6be7fdedcc278f38$export$b443de428723626 = (e) =>
+    `Mutation location: ${e.fileName} - ${e.index}\n\nOriginal statement: "${e.text}"\n\nMutated code:\n\n  ${e.mutatedStatement}\n\n`.replaceAll(
+      '"',
+      "'",
+    ),
+  $f01ac2257014783f$var$CREATE_ISSUES = 'true' === process.env.CREATE_ISSUES,
+  $f01ac2257014783f$export$9092d3cc2535bc46 = async (e) => {
+    const t = await $394c362111c05ced$export$9087f1a05b437404(
+      'gh issue list --state open',
+    );
+    console.log('existingIssues', t.split('\n'));
+    for (const a of t.split('\n')) {
+      const t = Object.keys(e).some((e) => a.includes(e));
+      if ((console.log(a, t), a))
+        if (t) {
+          const t = Object.keys(e).find((e) => a.includes(e)),
+            r = a.split('\t')[0];
+          console.log(`issue ${r} exists for mutation`, e[t]),
+            console.log(
+              'updating issue with latest form of body',
+              $6be7fdedcc278f38$export$b443de428723626(e[t]),
+            ),
+            await $394c362111c05ced$export$9087f1a05b437404(
+              `gh issue edit ${r} --body "${$6be7fdedcc278f38$export$b443de428723626(
+                e[t],
+              )}"`,
+            );
+        } else {
+          console.log(
+            'issue has key which does not exist as mutation, deleting',
+          );
+          const e = a.split('\t')[0];
+          await $394c362111c05ced$export$9087f1a05b437404(
+            `gh issue close ${e}`,
+          );
+        }
+    }
+  },
+  $f01ac2257014783f$export$f79202d882741b4a = async (e) => {
+    console.log('processing mutation results', e);
+    for (const t of Object.values(e).filter(({ mutationSurvived: e }) => e)) {
+      if (t.issueCreated) {
+        console.log('issue', t.issueCreated, 'already exists');
+        continue;
+      }
+      console.log(
+        'creating issue for',
+        t,
+        $6be7fdedcc278f38$export$b443de428723626(t),
+      );
+      const a = $f01ac2257014783f$var$CREATE_ISSUES
+        ? await $394c362111c05ced$export$9087f1a05b437404(
+            `gh issue create --title "Mutation survived in ${t.fileName} (${
+              t.id
+            })" --body "${$6be7fdedcc278f38$export$b443de428723626(
+              t,
+            )}" --assignee gvdp`,
+          )
+        : `Dummy issue ${t.id}`;
+      if (((e[t.id] = { ...t, issueCreated: a }), a)) {
+        console.log('created issue', a);
+        break;
+      }
+      throw new Error('Creating github issue failed');
+    }
+    return e;
+  };
 var $9c302df6337b9c1b$exports = {},
   $1cc36badb7e9491b$exports = {};
 function $1cc36badb7e9491b$var$balanced(e, t, a) {
@@ -2145,8 +2333,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   #F;
   #I;
   #C;
-  #M;
   #A;
+  #M;
   #L;
   static unsafeExposeInternals(e) {
     return {
@@ -2239,7 +2427,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       throw new TypeError('fetchMethod must be a function if specified');
     if (
       ((this.#v = u),
-      (this.#A = !!u),
+      (this.#M = !!u),
       (this.#x = new Map()),
       (this.#S = new Array(t).fill(void 0)),
       (this.#w = new Array(t).fill(void 0)),
@@ -2254,7 +2442,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       'function' == typeof $
         ? ((this.#y = $), (this.#R = []))
         : ((this.#y = void 0), (this.#R = void 0)),
-      (this.#M = !!this.#b),
+      (this.#A = !!this.#b),
       (this.#L = !!this.#y),
       (this.noDisposeOnSet = !!l),
       (this.noUpdateTTL = !!h),
@@ -2555,10 +2743,10 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       const a = this.#w[l];
       if (t !== a) {
         if (
-          (this.#A && this.#P(a)
+          (this.#M && this.#P(a)
             ? a.__abortController.abort(new Error('replaced'))
             : i ||
-              (this.#M && this.#b?.(a, e, 'set'),
+              (this.#A && this.#b?.(a, e, 'set'),
               this.#L && this.#R?.push([a, e, 'set'])),
           this.#V(l),
           this.#J(l, $, n),
@@ -2603,10 +2791,10 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       a = this.#S[t],
       r = this.#w[t];
     return (
-      this.#A && this.#P(r)
+      this.#M && this.#P(r)
         ? r.__abortController.abort(new Error('evicted'))
-        : (this.#M || this.#L) &&
-          (this.#M && this.#b?.(r, a, 'evict'),
+        : (this.#A || this.#L) &&
+          (this.#A && this.#b?.(r, a, 'evict'),
           this.#L && this.#R?.push([r, a, 'evict'])),
       this.#V(t),
       e && ((this.#S[t] = void 0), (this.#w[t] = void 0), this.#O.push(t)),
@@ -2720,7 +2908,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     );
   }
   #P(e) {
-    if (!this.#A) return !1;
+    if (!this.#M) return !1;
     const t = e;
     return (
       !!t &&
@@ -2748,7 +2936,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       status: m,
       signal: b,
     } = t;
-    if (!this.#A)
+    if (!this.#M)
       return (
         m && (m.fetch = 'get'),
         this.get(e, {
@@ -2858,8 +3046,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           const t = this.#w[a];
           this.#P(t)
             ? t.__abortController.abort(new Error('deleted'))
-            : (this.#M || this.#L) &&
-              (this.#M && this.#b?.(t, e, 'delete'),
+            : (this.#A || this.#L) &&
+              (this.#A && this.#b?.(t, e, 'delete'),
               this.#L && this.#R?.push([t, e, 'delete'])),
             this.#x.delete(e),
             (this.#S[a] = void 0),
@@ -2887,7 +3075,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       if (this.#P(t)) t.__abortController.abort(new Error('deleted'));
       else {
         const a = this.#S[e];
-        this.#M && this.#b?.(t, a, 'delete'),
+        this.#A && this.#b?.(t, a, 'delete'),
           this.#L && this.#R?.push([t, a, 'delete']);
       }
     }
@@ -3951,9 +4139,9 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     for (const t of e) t.#Fe();
   }
   #Ce() {
-    (this.#we |= $78d92f95d7fda476$var$ENOREALPATH), this.#Me();
+    (this.#we |= $78d92f95d7fda476$var$ENOREALPATH), this.#Ae();
   }
-  #Me() {
+  #Ae() {
     if (this.#we & $78d92f95d7fda476$var$ENOTDIR) return;
     let e = this.#we;
     (e & $78d92f95d7fda476$var$IFMT) === $78d92f95d7fda476$var$IFDIR &&
@@ -3961,16 +4149,16 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       (this.#we = e | $78d92f95d7fda476$var$ENOTDIR),
       this.#Ie();
   }
-  #Ae(e = '') {
+  #Me(e = '') {
     'ENOTDIR' === e || 'EPERM' === e
-      ? this.#Me()
+      ? this.#Ae()
       : 'ENOENT' === e
       ? this.#Fe()
       : (this.children().provisional = 0);
   }
   #Le(e = '') {
     if ('ENOTDIR' === e) {
-      this.parent.#Me();
+      this.parent.#Ae();
     } else 'ENOENT' === e && this.#Fe();
   }
   #Oe(e = '') {
@@ -3980,7 +4168,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       ('EINVAL' !== e && 'UNKNOWN' !== e) ||
         (t &= $78d92f95d7fda476$var$IFMT_UNKNOWN),
       (this.#we = t),
-      'ENOTDIR' === e && this.parent && this.parent.#Me();
+      'ENOTDIR' === e && this.parent && this.parent.#Ae();
   }
   #Pe(e, t) {
     return this.#ke(e, t) || this.#Ue(e, t);
@@ -4107,7 +4295,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     this.#je = !0;
     const r = this.fullpath();
     this.#ee.readdir(r, { withFileTypes: !0 }, (e, t) => {
-      if (e) this.#Ae(e.code), (a.provisional = 0);
+      if (e) this.#Me(e.code), (a.provisional = 0);
       else {
         for (const e of t) this.#Pe(e, a);
         this.#Re(a);
@@ -4132,7 +4320,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
           this.#Pe(a, e);
         this.#Re(e);
       } catch (t) {
-        this.#Ae(t.code), (e.provisional = 0);
+        this.#Me(t.code), (e.provisional = 0);
       }
       (this.#We = void 0), a();
     }
@@ -4148,7 +4336,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
         this.#Pe(a, e);
       this.#Re(e);
     } catch (t) {
-      this.#Ae(t.code), (e.provisional = 0);
+      this.#Me(t.code), (e.provisional = 0);
     }
     return e.slice(0, e.provisional);
   }
@@ -6200,270 +6388,86 @@ const $1f66299ae5e21dba$export$13dba9b86051d7d8 =
     },
   );
 var $1f66299ae5e21dba$export$2e2bcd8739ae039 = Object.assign(
-    $1f66299ae5e21dba$export$442f1a04865e4790,
-    {
-      glob: $1f66299ae5e21dba$export$442f1a04865e4790,
-      globSync: $1f66299ae5e21dba$export$42275ba87174c828,
-      sync: $1f66299ae5e21dba$export$92d6409d68f0739a,
-      globStream: $1f66299ae5e21dba$export$35a98d5687b39067,
-      stream: $1f66299ae5e21dba$export$4938110305e6185f,
-      globStreamSync: $1f66299ae5e21dba$export$1cd6fcc327dcced6,
-      streamSync: $1f66299ae5e21dba$export$13dba9b86051d7d8,
-      globIterate: $1f66299ae5e21dba$export$92a34a48fc0f2337,
-      iterate: $1f66299ae5e21dba$export$c1a059043cc9c119,
-      globIterateSync: $1f66299ae5e21dba$export$8a4b1ec4aab5a609,
-      iterateSync: $1f66299ae5e21dba$export$65bf8fd3304d501a,
-      Glob: $abd4e84ae94d3b67$export$e1c4d8357a9b5598,
-      hasMagic: $620b1f6f1cfdd4da$export$5827b259f9bc75ad,
-      escape: $2e5a9e6cfa92b559$export$4e7f196112fea3c5,
-      unescape: $c1f1f150d511627a$export$e8bacd2802a88316,
-    },
-  ),
-  $cT3hc = parcelRequire('cT3hc');
-const $394c362111c05ced$export$9087f1a05b437404 = async (e) =>
-    new Promise((t) => {
-      (0, $7bVUU$nodechild_process.exec)(e, (e, a, r) => {
-        if (e) return console.log(`error: ${e.message}`), void t(!1);
-        console.log(`stdout: ${a}`),
-          console.log('script executed succesfully'),
-          t(a);
-      });
-    }),
-  $9ed1a9793ead15f8$var$parser = new ($parcel$interopDefault($cT3hc))();
-$9ed1a9793ead15f8$var$parser.setLanguage(
-  $parcel$interopDefault($0d55d9cfb7ed619d$exports),
+  $1f66299ae5e21dba$export$442f1a04865e4790,
+  {
+    glob: $1f66299ae5e21dba$export$442f1a04865e4790,
+    globSync: $1f66299ae5e21dba$export$42275ba87174c828,
+    sync: $1f66299ae5e21dba$export$92d6409d68f0739a,
+    globStream: $1f66299ae5e21dba$export$35a98d5687b39067,
+    stream: $1f66299ae5e21dba$export$4938110305e6185f,
+    globStreamSync: $1f66299ae5e21dba$export$1cd6fcc327dcced6,
+    streamSync: $1f66299ae5e21dba$export$13dba9b86051d7d8,
+    globIterate: $1f66299ae5e21dba$export$92a34a48fc0f2337,
+    iterate: $1f66299ae5e21dba$export$c1a059043cc9c119,
+    globIterateSync: $1f66299ae5e21dba$export$8a4b1ec4aab5a609,
+    iterateSync: $1f66299ae5e21dba$export$65bf8fd3304d501a,
+    Glob: $abd4e84ae94d3b67$export$e1c4d8357a9b5598,
+    hasMagic: $620b1f6f1cfdd4da$export$5827b259f9bc75ad,
+    escape: $2e5a9e6cfa92b559$export$4e7f196112fea3c5,
+    unescape: $c1f1f150d511627a$export$e8bacd2802a88316,
+  },
 );
-const $9ed1a9793ead15f8$var$max_iterations = 500,
-  $9ed1a9793ead15f8$var$TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test',
-  $9ed1a9793ead15f8$export$94d46e3680b411b6 = (e, t) => {
-    console.log('mutating', e);
-    const a = $9ed1a9793ead15f8$var$parser.parse(t),
-      r = a.rootNode.walk();
-    r.reset(a.rootNode), r.gotoFirstChildForIndex(e.index);
-    const s = r.nodeText,
-      i = r.nodeText.replace('===', '!=='),
-      d = t.replace(s, i);
-    return (
-      console.log('mutated source code', i),
-      { mutatedStatement: i, mutatedSourceCode: d, originalStatement: s }
-    );
-  },
-  $9ed1a9793ead15f8$export$3de0d8a7e2a67195 = (e) => {
-    console.log('identifyng mutations in ', e);
-    const t = $9ed1a9793ead15f8$var$parser.parse(e),
-      a = [],
-      r = t.walk();
-    r.gotoFirstChild();
-    let s = 0;
-    do {
-      if ('binary_expression' === r.currentNode.type) {
-        const e = {
-            type: r.currentNode.type,
-            text: r.nodeText,
-            index: r.currentNode.startIndex,
-          },
-          t = $9ed1a9793ead15f8$var$getMutationHash(e);
-        a.push({ id: t, ...e }), console.log('identified mutation', e);
-      }
-      if (!r.gotoFirstChild() && !r.gotoNextSibling()) {
-        do {
-          r.gotoParent(), r.currentNode.nextSibling;
-        } while (
-          s++ < $9ed1a9793ead15f8$var$max_iterations &&
-          !r.currentNode.nextSibling &&
-          r.currentNode !== t.rootNode
-        );
-        r.gotoNextSibling();
-      }
-    } while (
-      s++ < $9ed1a9793ead15f8$var$max_iterations &&
-      r.currentNode !== t.rootNode
-    );
-    return console.debug('loop took ', s, ' iterations found mutations', a), a;
-  },
-  $9ed1a9793ead15f8$var$getMutationHash = (e) =>
-    $parcel$interopDefault($7bVUU$crypto)
-      .createHash('md5')
-      .update(`${e.index}-${e.fileName}-${e.type}-${e.text}`)
-      .digest('hex'),
-  $9ed1a9793ead15f8$export$662128ae2b41f8c4 = async (e, t) => {
-    const { fileName: a } = t,
-      r = $parcel$interopDefault($7bVUU$nodefs).readFileSync(a, 'utf8'),
-      { mutatedStatement: s, mutatedSourceCode: i } =
-        $9ed1a9793ead15f8$export$94d46e3680b411b6(t, r);
-    $parcel$interopDefault($7bVUU$nodefs).writeFileSync(a, i),
-      console.log('running tests for mutation ', t);
-    const d = await $394c362111c05ced$export$9087f1a05b437404(
-      $9ed1a9793ead15f8$var$TEST_COMMAND,
-    );
-    if (
-      ((e[`${t.id}`] = {
-        ...e[`${t.id}`],
-        mutationTested: !0,
-        mutatedStatement: s,
-      }),
-      d)
-    )
-      console.log('test succeeded, added surviving mutation'),
-        (e[`${t.id}`] = { ...e[`${t.id}`], mutationSurvived: !0 });
-    else {
-      if (
-        (console.log('some test failed, mutation was killed'), t.issueCreated)
-      ) {
-        const e = t.issueCreated.split('issues/')[1].replaceAll(/\n/g, '');
-        console.log('mutation was killed now, closing issue ', e),
-          await $394c362111c05ced$export$9087f1a05b437404(
-            `gh issue close ${e}`,
-          );
-      }
-      e[`${t.id}`] = {
-        ...e[`${t.id}`],
-        mutationSurvived: !1,
-        issueCreated: void 0,
-      };
-    }
-    return $parcel$interopDefault($7bVUU$nodefs).writeFileSync(a, r), e;
-  },
-  $6be7fdedcc278f38$export$b443de428723626 = (e) =>
-    `Mutation location: ${e.fileName} - ${e.index}\n\nOriginal statement: "${e.text}"\n\nMutated code:\n\n  ${e.mutatedStatement}\n\n`.replaceAll(
-      '"',
-      "'",
-    ),
-  $f897722ffed11529$var$parser = new ($parcel$interopDefault($cT3hc))();
-$f897722ffed11529$var$parser.setLanguage(
-  $parcel$interopDefault($0d55d9cfb7ed619d$exports),
-);
-const $f897722ffed11529$var$sourceGlob =
+const $bdbee4c86e8098a8$var$sourceGlob =
     process.env.FILE_GLOB || '**/test/!(*.test).js',
-  $f897722ffed11529$var$processMutationResults = async (e) => {
-    console.log('processing mutation results', e);
-    for (const t of Object.values(e).filter(({ mutationSurvived: e }) => e)) {
-      if (t.issueCreated) {
-        console.log('issue ', t.issueCreated, ' already exists');
-        continue;
+  $bdbee4c86e8098a8$export$f6d34475a0e8221d = async () => {
+    const e = await $1f66299ae5e21dba$export$2e2bcd8739ae039(
+      $bdbee4c86e8098a8$var$sourceGlob,
+      { ignore: 'node_modules/**' },
+    );
+    return console.log('sourceFiles', e), e;
+  },
+  $bdbee4c86e8098a8$export$5f54b0fc788e33ee = (e) =>
+    $parcel$interopDefault($7bVUU$nodefs).readFileSync(e, 'utf8'),
+  $f897722ffed11529$var$mergeMutations = (e, t) => ({ ...t, ...e }),
+  $f897722ffed11529$var$runEntireProcess = async () => {
+    console.log('starting mutation process');
+    const e = await $bdbee4c86e8098a8$export$f6d34475a0e8221d();
+    if (0 === e.length) return void console.log('no files to mutate');
+    const t = $46d527f233cbc10b$export$9c1a4d5435a29982();
+    let a = {};
+    for (const t of e) {
+      const e = $bdbee4c86e8098a8$export$5f54b0fc788e33ee(t),
+        r = $9ed1a9793ead15f8$export$3de0d8a7e2a67195(e).map((e) => ({
+          ...e,
+          fileName: t,
+          mutationTested: !1,
+        })),
+        s = Object.fromEntries(r.map((e) => [e.id, e]));
+      a = { ...a, ...s };
+    }
+    console.log('merging old and new mutations');
+    const r = $f897722ffed11529$var$mergeMutations(t, a);
+    console.log('mutations after merge', r);
+    const s = Object.keys(t).filter((e) => !Object.keys(a).includes(e));
+    console.log('old mutations', s);
+    for (const e of s) delete r[e];
+    if (
+      ($46d527f233cbc10b$export$f441c743ab9c3137(r),
+      console.log('mutations found', r),
+      !Object.values(r))
+    )
+      return void console.log('no mutations, exiting');
+    for (const e of Object.values(r)) {
+      if (
+        !1 === e.mutationTested ||
+        (!0 === e.mutationTested && !0 === e.mutationSurvived)
+      ) {
+        const t = await $9ed1a9793ead15f8$export$662128ae2b41f8c4(e);
+        r[`${t.id}`] = t;
       }
-      console.log(
-        'creating issue for ',
-        t,
-        $6be7fdedcc278f38$export$b443de428723626(t),
-      );
-      const a = await $394c362111c05ced$export$9087f1a05b437404(
-        `gh issue create --title "Mutation survived in ${t.fileName} (${
-          t.id
-        })" --body "${$6be7fdedcc278f38$export$b443de428723626(
-          t,
-        )}" --assignee gvdp`,
-      );
-      if (((e[t.id] = { ...t, issueCreated: a }), a)) {
-        console.log('created issue ', a);
+      if (
+        ($46d527f233cbc10b$export$f441c743ab9c3137(r),
+        Object.values(r).some(({ mutationSurvived: e }) => Boolean(e)))
+      ) {
+        console.log('found a survived mutation');
         break;
       }
-      throw new Error('Creating github issue failed');
     }
-    return e;
-  },
-  $f897722ffed11529$var$mergeMutations = (e, t) => ({ ...t, ...e }),
-  $f897722ffed11529$var$closeObsoleteIssues = async (e) => {
-    const t = await $394c362111c05ced$export$9087f1a05b437404(
-      'gh issue list --state open',
-    );
-    console.log('existingIssues', t.split('\n'));
-    for (const a of t.split('\n')) {
-      const t = Object.keys(e).some((e) => a.includes(e));
-      if ((console.log(a, t), a))
-        if (t) {
-          const t = Object.keys(e).find((e) => a.includes(e)),
-            r = a.split('\t')[0];
-          console.log(`issue ${r} exists for mutation`, e[t]),
-            console.log(
-              'updating issue with latest form of body',
-              $6be7fdedcc278f38$export$b443de428723626(e[t]),
-            ),
-            await $394c362111c05ced$export$9087f1a05b437404(
-              `gh issue edit ${r} --body "${$6be7fdedcc278f38$export$b443de428723626(
-                e[t],
-              )}"`,
-            );
-        } else {
-          console.log(
-            'issue has key which does not exist as mutation, deleting',
-          );
-          const e = a.split('\t')[0];
-          await $394c362111c05ced$export$9087f1a05b437404(
-            `gh issue close ${e}`,
-          );
-        }
-    }
-  },
-  $f897722ffed11529$var$getMutationsState = () => {
-    const e = $parcel$interopDefault($7bVUU$nodepath).resolve(
-      process.cwd(),
-      'mutations.json',
-    );
-    let t;
-    return (
-      console.log('mutationsPath', e),
-      (t = $parcel$interopDefault($7bVUU$nodefs).existsSync(e)
-        ? JSON.parse(
-            $parcel$interopDefault($7bVUU$nodefs).readFileSync(e, 'utf8'),
-          )
-        : {}),
-      t
-    );
-  },
-  $f897722ffed11529$var$saveMutationState = (e) => {
-    $parcel$interopDefault($7bVUU$nodefs).writeFileSync(
-      './mutations.json',
-      JSON.stringify(e, null, 2),
-    );
+    const i = await $f01ac2257014783f$export$f79202d882741b4a(r);
+    await $f01ac2257014783f$export$9092d3cc2535bc46(i),
+      $46d527f233cbc10b$export$f441c743ab9c3137(i);
   };
 (async () => {
-  console.log('starting mutation process');
-  const e = await $1f66299ae5e21dba$export$2e2bcd8739ae039(
-    $f897722ffed11529$var$sourceGlob,
-    { ignore: 'node_modules/**' },
-  );
-  if ((console.log('sourceFiles', e), !e.length))
-    return void console.log('no files to mutate');
-  const t = $f897722ffed11529$var$getMutationsState();
-  let a = {};
-  for (const t of e) {
-    const e = $parcel$interopDefault($7bVUU$nodefs).readFileSync(t, 'utf8'),
-      r = $9ed1a9793ead15f8$export$3de0d8a7e2a67195(e)
-        .map((e) => ({ ...e, fileName: t }))
-        .reduce((e, t) => ({ ...e, [t.id]: t }), {});
-    a = { ...a, ...r };
-  }
-  console.log('merging old and new mutations'), console.log('newMutations', a);
-  const r = $f897722ffed11529$var$mergeMutations(t, a);
-  console.log('mutations after merge', r);
-  const s = Object.keys(t).filter((e) => !Object.keys(a).includes(e));
-  console.log('old mutations', s);
-  for (const e of s) delete r[e];
-  if (
-    ($f897722ffed11529$var$saveMutationState(r),
-    console.log('mutations found', r),
-    !Object.values(r))
-  )
-    return void console.log('no mutations, exiting');
-  let i = [];
-  for (const e of Object.values(r).filter(
-    ({ type: e }) => 'binary_expression' === e,
-  ))
-    if (
-      ((i = await $9ed1a9793ead15f8$export$662128ae2b41f8c4(r, e)),
-      $f897722ffed11529$var$saveMutationState(i),
-      console.log(
-        'issuesCreated',
-        Object.values(i).map(({ issueCreated: e }) => e),
-      ),
-      Object.values(i).some(({ mutationSurvived: e }) => !!e))
-    ) {
-      console.log('found a survived mutation');
-      break;
-    }
-  const d = await $f897722ffed11529$var$processMutationResults(i);
-  await $f897722ffed11529$var$closeObsoleteIssues(d),
-    $f897722ffed11529$var$saveMutationState(d);
+  await $f897722ffed11529$var$runEntireProcess();
 })();
 //# sourceMappingURL=index.js.map

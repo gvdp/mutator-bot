@@ -110,4 +110,6 @@ const runEntireProcess = async () => {
   saveMutationState(mutationsAfterIssueCreation);
 };
 
-await runEntireProcess();
+(async () => {
+  await runEntireProcess();
+})();

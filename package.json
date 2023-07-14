@@ -80,6 +80,7 @@
       "indent": "off",
       "arrow-parens": "off",
       "object-curly-spacing": "off",
+      "unicorn/prefer-top-level-await": "off",
       "operator-linebreak": "off",
       "quotes": "off"
     }

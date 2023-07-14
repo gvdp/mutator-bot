@@ -15,7 +15,7 @@ const $e4ec2580e58eaf4c$export$9087f1a05b437404 = async (script) =>
         resolve(false);
         return;
       }
-      console.log(`stdout: ${stdout}`);
+      console.debug(`stdout: ${stdout}`);
       console.log('script executed succesfully');
       resolve(stdout);
     });
@@ -119,55 +119,46 @@ const $659aafbdb98efb68$var$getMutationHash = (mutation) =>
       `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
     )
     .digest('hex');
-const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
-  mutations,
-  mutation,
-) => {
+const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (mutation) => {
+  console.log('running mutation', mutation);
   const { fileName: fileName } = mutation;
   const sourceCode = (0, $1sMsk$nodefs).readFileSync(fileName, 'utf8');
   const {
     mutatedStatement: mutatedStatement,
     mutatedSourceCode: mutatedSourceCode,
   } = $659aafbdb98efb68$export$94d46e3680b411b6(mutation, sourceCode);
-  if (!mutatedSourceCode) return mutations;
+  if (!mutatedSourceCode) return mutation;
   (0, $1sMsk$nodefs).writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
   console.log('running tests for mutation', mutation);
   const testSucceeded = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
     $659aafbdb98efb68$var$TEST_COMMAND,
   );
-  mutations[`${mutation.id}`] = {
-    ...mutations[`${mutation.id}`],
-    mutationTested: true,
-    mutatedStatement: mutatedStatement,
-  };
+  mutation.mutationTested = true;
+  mutation.mutatedStatement = mutatedStatement;
+  // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
+  (0, $1sMsk$nodefs).writeFileSync(fileName, sourceCode);
   if (testSucceeded) {
     console.log('test succeeded, added surviving mutation');
     // Todo: use a hash here instead of the index
-    mutations[`${mutation.id}`] = {
-      ...mutations[`${mutation.id}`],
+    return {
+      ...mutation,
       mutationSurvived: true,
     };
   } else {
     console.log('some test failed, mutation was killed');
-    if (mutation.issueCreated) {
-      // Todo: this should happen separate from this method
-      const issueKey = mutation.issueCreated
-        .split('issues/')[1]
-        .replaceAll(/\n/g, '');
-      console.log('mutation was killed now, closing issue', issueKey);
-      await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-        `gh issue close ${issueKey}`,
-      );
-    }
-    mutations[`${mutation.id}`] = {
-      ...mutations[`${mutation.id}`],
+    // if (mutation.issueCreated) {
+    //   // Todo: this should happen separate from this method
+    //   const issueKey = mutation.issueCreated
+    //     .split('issues/')[1]
+    //     .replaceAll(/\n/g, '');
+    //   console.log('mutation was killed now, closing issue', issueKey);
+    //   await executeScript(`gh issue close ${issueKey}`);
+    // }
+    return {
+      ...mutation,
       mutationSurvived: false,
-      issueCreated: undefined,
     };
   }
-  // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
-  (0, $1sMsk$nodefs).writeFileSync(fileName, sourceCode);
-  return mutations;
 };
 
 const $a7742686e5f6217f$export$f441c743ab9c3137 = (mutationState) => {
@@ -328,7 +319,6 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
       ...mut,
       fileName: fileName,
       mutationTested: false,
-      mutationSurvived: false,
     }));
     const mutationMap = Object.fromEntries(
       mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
@@ -356,16 +346,19 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
     console.log('no mutations, exiting');
     return;
   }
-  let mutationsWithResults = [];
+  // Const mutationsWithResults = [];
   for (const mutation of Object.values(mutations)) {
     //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
     if (
       mutation.mutationTested === false ||
       (mutation.mutationTested === true && mutation.mutationSurvived === true)
-    )
-      /* eslint-disable no-await-in-loop */ mutationsWithResults = await (0,
-      $659aafbdb98efb68$export$662128ae2b41f8c4)(mutations, mutation);
-    (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutationsWithResults);
+    ) {
+      /* eslint-disable no-await-in-loop */ const mutationResult = await (0,
+      $659aafbdb98efb68$export$662128ae2b41f8c4)(mutation);
+      mutations[`${mutationResult.id}`] = mutationResult;
+      /* eslint-enable no-await-in-loop */
+    }
+    (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutations);
     // Console.log(
     //   'issuesCreated',
     //   Object.values(mutationsWithResults).map(
@@ -373,8 +366,8 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
     //   ),
     // );
     if (
-      Object.values(mutationsWithResults).some(
-        ({ mutationSurvived: mutationSurvived }) => Boolean(mutationSurvived),
+      Object.values(mutations).some(({ mutationSurvived: mutationSurvived }) =>
+        Boolean(mutationSurvived),
       )
     ) {
       // Todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though
@@ -383,12 +376,14 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
     }
   }
   const mutationsAfterIssueCreation = await (0,
-  $0f7d40ef8b7f97ed$export$f79202d882741b4a)(mutationsWithResults);
+  $0f7d40ef8b7f97ed$export$f79202d882741b4a)(mutations);
   await (0, $0f7d40ef8b7f97ed$export$9092d3cc2535bc46)(
     mutationsAfterIssueCreation,
   );
   (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutationsAfterIssueCreation);
 };
-await $a9325d8260b8a7f9$var$runEntireProcess();
+(async () => {
+  await $a9325d8260b8a7f9$var$runEntireProcess();
+})();
 
 //# sourceMappingURL=index.mjs.map
