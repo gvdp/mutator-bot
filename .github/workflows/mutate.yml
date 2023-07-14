@@ -17,7 +17,7 @@ jobs:
       - uses: pnpm/action-setup@v2
         with:
           run_install: true
-          version: 6.0.2
+          version: latest
       - run: pnpm mutate:build
         env:
           GH_TOKEN: ${{ github.token }}
