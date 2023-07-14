@@ -27,10 +27,10 @@ export const mutateSourceFile = (mutation, sourceCode) => {
     );
     console.log('mutated source code', mutatedStatement);
     return { mutatedStatement, mutatedSourceCode, originalStatement };
-  } else {
-    console.log('no possible mutation for ', mutation, 'should be skipped');
-    return {};
   }
+
+  console.log('no possible mutation for', mutation, 'should be skipped');
+  return {};
 };
 
 export const identifyMutations = (sourceCode) => {
@@ -141,17 +141,17 @@ export const runMutationForFile = async (mutation) => {
     console.log('test succeeded, added surviving mutation');
     // Todo: use a hash here instead of the index
     return { ...mutation, mutationSurvived: true };
-  } else {
-    console.log('some test failed, mutation was killed');
-
-    // if (mutation.issueCreated) {
-    //   // Todo: this should happen separate from this method
-    //   const issueKey = mutation.issueCreated
-    //     .split('issues/')[1]
-    //     .replaceAll(/\n/g, '');
-    //   console.log('mutation was killed now, closing issue', issueKey);
-    //   await executeScript(`gh issue close ${issueKey}`);
-    // }
-    return { ...mutation, mutationSurvived: false };
   }
+
+  console.log('some test failed, mutation was killed');
+
+  // If (mutation.issueCreated) {
+  //   // Todo: this should happen separate from this method
+  //   const issueKey = mutation.issueCreated
+  //     .split('issues/')[1]
+  //     .replaceAll(/\n/g, '');
+  //   console.log('mutation was killed now, closing issue', issueKey);
+  //   await executeScript(`gh issue close ${issueKey}`);
+  // }
+  return { ...mutation, mutationSurvived: false };
 };

@@ -1,5 +1,5 @@
-import glob from 'glob';
 import fs from 'node:fs';
+import glob from 'glob';
 
 const sourceGlob = process.env.FILE_GLOB || '**/test/!(*.test).js';
 
@@ -11,6 +11,4 @@ export const getSourceFiles = async () => {
   return sourceFiles;
 };
 
-export const getCodeFromFile = (fileName) => {
-  return fs.readFileSync(fileName, 'utf8');
-};
+export const getCodeFromFile = (fileName) => fs.readFileSync(fileName, 'utf8');
