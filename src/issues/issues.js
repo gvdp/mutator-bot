@@ -13,7 +13,7 @@ export const closeObsoleteIssues = async (mutations) => {
 
   for (const issue of existingIssues.split('\n')) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
-      (mutationKey) => issue.includes(mutationKey)
+      (mutationKey) => issue.includes(mutationKey),
     );
     console.log(issue, mutationWithIssueKeyExists);
 
@@ -23,23 +23,23 @@ export const closeObsoleteIssues = async (mutations) => {
 
     if (mutationWithIssueKeyExists) {
       const mutationKey = Object.keys(mutations).find((mutationKey) =>
-        issue.includes(mutationKey)
+        issue.includes(mutationKey),
       );
 
       const issueKey = issue.split('\t')[0];
 
       console.log(
         `issue ${issueKey} exists for mutation`,
-        mutations[mutationKey]
+        mutations[mutationKey],
       );
       console.log(
         'updating issue with latest form of body',
-        getIssueBody(mutations[mutationKey])
+        getIssueBody(mutations[mutationKey]),
       );
       await executeScript(
         `gh issue edit ${issueKey} --body "${getIssueBody(
-          mutations[mutationKey]
-        )}"`
+          mutations[mutationKey],
+        )}"`,
       );
     } else {
       console.log('issue has key which does not exist as mutation, deleting');
@@ -59,7 +59,7 @@ export const createIssuesForSurvivingMutations = async (mutations) => {
   // Todo: remove outdated issues if needed
   // todo: only create max number of issues, but more clever than just slicing
   for (const mutation of Object.values(mutations).filter(
-    ({ mutationSurvived }) => mutationSurvived
+    ({ mutationSurvived }) => mutationSurvived,
   )) {
     if (mutation.issueCreated) {
       console.log('issue', mutation.issueCreated, 'already exists');
@@ -75,8 +75,8 @@ export const createIssuesForSurvivingMutations = async (mutations) => {
           `gh issue create --title "Mutation survived in ${
             mutation.fileName
           } (${mutation.id})" --body "${getIssueBody(
-            mutation
-          )}" --assignee gvdp`
+            mutation,
+          )}" --assignee gvdp`,
         )
       : `Dummy issue ${mutation.id}`;
 

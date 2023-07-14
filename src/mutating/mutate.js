@@ -22,7 +22,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
   const mutatedStatement = cursor.nodeText.replace('===', '!=='); // Todo: make this change dependend on the type of identified mutation
   const mutatedSourceCode = sourceCode.replace(
     originalStatement,
-    mutatedStatement
+    mutatedStatement,
   );
   console.log('mutated source code', mutatedStatement);
   return { mutatedStatement, mutatedSourceCode, originalStatement };
@@ -84,7 +84,7 @@ export const identifyMutations = (sourceCode) => {
       if (cursor.currentNode.nextSibling) {
         console.debug(
           'has siblings ?',
-          Boolean(cursor.currentNode.nextSibling)
+          Boolean(cursor.currentNode.nextSibling),
         );
       }
     } while (
@@ -105,7 +105,7 @@ const getMutationHash = (mutation) =>
   crypto
     .createHash('md5')
     .update(
-      `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`
+      `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
     )
     .digest('hex');
 
@@ -115,7 +115,7 @@ export const runMutationForFile = async (mutations, mutation) => {
   const sourceCode = fs.readFileSync(fileName, 'utf8');
   const { mutatedStatement, mutatedSourceCode } = mutateSourceFile(
     mutation,
-    sourceCode
+    sourceCode,
   );
 
   fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk

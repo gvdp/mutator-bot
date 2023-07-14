@@ -80,7 +80,7 @@ null == parcelRequire &&
           e.newEndPosition.column,
           e.startIndex,
           e.oldEndIndex,
-          e.newEndIndex
+          e.newEndIndex,
         );
       }),
       (Tree.prototype.walk = function () {
@@ -243,7 +243,7 @@ null == parcelRequire &&
           marshalNode(this),
           unmarshalNode(
             NodeMethods.firstNamedChildForIndex(this.tree, e),
-            this.tree
+            this.tree,
           )
         );
       }
@@ -253,7 +253,7 @@ null == parcelRequire &&
           null == t && (t = e),
           unmarshalNode(
             NodeMethods.namedDescendantForIndex(this.tree, e, t),
-            this.tree
+            this.tree,
           )
         );
       }
@@ -263,7 +263,7 @@ null == parcelRequire &&
           null == t && (t = e),
           unmarshalNode(
             NodeMethods.descendantForIndex(this.tree, e, t),
-            this.tree
+            this.tree,
           )
         );
       }
@@ -273,7 +273,7 @@ null == parcelRequire &&
           'string' == typeof e && (e = [e]),
           unmarshalNodes(
             NodeMethods.descendantsOfType(this.tree, e, t, a),
-            this.tree
+            this.tree,
           )
         );
       }
@@ -283,7 +283,7 @@ null == parcelRequire &&
           null == t && (t = e),
           unmarshalNode(
             NodeMethods.namedDescendantForPosition(this.tree, e, t),
-            this.tree
+            this.tree,
           )
         );
       }
@@ -293,7 +293,7 @@ null == parcelRequire &&
           null == t && (t = e),
           unmarshalNode(
             NodeMethods.descendantForPosition(this.tree, e, t),
-            this.tree
+            this.tree,
           )
         );
       }
@@ -331,7 +331,7 @@ null == parcelRequire &&
       (Parser.prototype.parse = function (
         e,
         t,
-        { bufferSize: a, includedRanges: r } = {}
+        { bufferSize: a, includedRanges: r } = {},
       ) {
         let s,
           i = e;
@@ -349,7 +349,7 @@ null == parcelRequire &&
       (Parser.prototype.parseTextBuffer = function (
         e,
         t,
-        { syncTimeoutMicros: a, includedRanges: r } = {}
+        { syncTimeoutMicros: a, includedRanges: r } = {},
       ) {
         let s, i;
         const d = new Promise((e) => {
@@ -371,7 +371,7 @@ null == parcelRequire &&
             n,
             t,
             r,
-            a
+            a,
           ),
           s || d
         );
@@ -379,7 +379,7 @@ null == parcelRequire &&
       (Parser.prototype.parseTextBufferSync = function (
         e,
         t,
-        { includedRanges: a } = {}
+        { includedRanges: a } = {},
       ) {
         const r = e.getSnapshot(),
           s = parseTextBufferSync.call(this, r, t, a);
@@ -464,11 +464,11 @@ null == parcelRequire &&
               if (3 !== o)
                 throw new Error(
                   'Wrong number of arguments to `#eq?` predicate. Expected 2, got ' +
-                    (o - 1)
+                    (o - 1),
                 );
               if (n[2] !== PREDICATE_STEP_TYPE.CAPTURE)
                 throw new Error(
-                  `First argument of \`#eq?\` predicate must be a capture. Got "${n[3]}"`
+                  `First argument of \`#eq?\` predicate must be a capture. Got "${n[3]}"`,
                 );
               if (n[4] === PREDICATE_STEP_TYPE.CAPTURE) {
                 const e = n[3],
@@ -496,15 +496,15 @@ null == parcelRequire &&
                 throw new Error(
                   `Wrong number of arguments to \`#match?\` predicate. Expected 2, got ${
                     o - 1
-                  }.`
+                  }.`,
                 );
               if (n[2] !== PREDICATE_STEP_TYPE.CAPTURE)
                 throw new Error(
-                  `First argument of \`#match?\` predicate must be a capture. Got "${n[3]}".`
+                  `First argument of \`#match?\` predicate must be a capture. Got "${n[3]}".`,
                 );
               if (n[4] !== PREDICATE_STEP_TYPE.STRING)
                 throw new Error(
-                  `Second argument of \`#match?\` predicate must be a string. Got @${n[5]}.`
+                  `Second argument of \`#match?\` predicate must be a string. Got @${n[5]}.`,
                 );
               const e = n[3],
                 d = new RegExp(n[5]);
@@ -518,13 +518,13 @@ null == parcelRequire &&
                 throw new Error(
                   `Wrong number of arguments to \`#set!\` predicate. Expected 1 or 2. Got ${
                     o - 1
-                  }.`
+                  }.`,
                 );
               if (
                 n.some((e, t) => t % 2 != 1 && e !== PREDICATE_STEP_TYPE.STRING)
               )
                 throw new Error(
-                  'Arguments to `#set!` predicate must be a strings.".'
+                  'Arguments to `#set!` predicate must be a strings.".',
                 );
               a[t] || (a[t] = {}), (a[t][n[3]] = n[4] ? n[5] : null);
               break;
@@ -534,13 +534,13 @@ null == parcelRequire &&
                 throw new Error(
                   `Wrong number of arguments to \`#${$}\` predicate. Expected 1 or 2. Got ${
                     o - 1
-                  }.`
+                  }.`,
                 );
               if (
                 n.some((e, t) => t % 2 != 1 && e !== PREDICATE_STEP_TYPE.STRING)
               )
                 throw new Error(
-                  `Arguments to \`#${$}\` predicate must be a strings.".`
+                  `Arguments to \`#${$}\` predicate must be a strings.".`,
                 );
               const h = 'is?' === $ ? r : s;
               h[t] || (h[t] = {}), (h[t][n[3]] = n[4] ? n[5] : null);
@@ -563,7 +563,7 @@ null == parcelRequire &&
             t.row,
             t.column,
             a.row,
-            a.column
+            a.column,
           ),
           i = unmarshalNodes(s, e.tree),
           d = [];
@@ -597,7 +597,7 @@ null == parcelRequire &&
             t.row,
             t.column,
             a.row,
-            a.column
+            a.column,
           ),
           i = unmarshalNodes(s, e.tree),
           d = [];
@@ -675,7 +675,7 @@ null == parcelRequire &&
         const typeName = nodeTypeNamesById[id];
         if (!typeName) continue;
         const typeInfo = nodeTypeInfo.find(
-          (e) => e.named && e.type === typeName
+          (e) => e.named && e.type === typeName,
         );
         if (!typeInfo) continue;
         const fieldNames = [];
@@ -690,7 +690,7 @@ null == parcelRequire &&
                   (classBody +=
                     `\n            get ${a}() {\n              marshalNode(this);\n              return unmarshalNodes(NodeMethods.childNodesForFieldId(this.tree, ${t}), this.tree);\n            }\n          `.replace(
                       /\s+/g,
-                      ' '
+                      ' ',
                     ) + '\n');
               } else {
                 const a = camelCase(e, !1) + 'Node';
@@ -698,13 +698,13 @@ null == parcelRequire &&
                   (classBody +=
                     `\n            get ${a}() {\n              marshalNode(this);\n              return unmarshalNode(NodeMethods.childNodeForFieldId(this.tree, ${t}), this.tree);\n            }\n          `.replace(
                       /\s+/g,
-                      ' '
+                      ' ',
                     ) + '\n');
               }
           }
         const className = camelCase(typeName, !0) + 'Node',
           nodeSubclass = eval(
-            `class ${className} extends SyntaxNode {${classBody}}; ${className}`
+            `class ${className} extends SyntaxNode {${classBody}}; ${className}`,
           );
         (nodeSubclass.prototype.type = typeName),
           (nodeSubclass.prototype.fields = Object.freeze(fieldNames.sort())),
@@ -727,7 +727,7 @@ null == parcelRequire &&
   }),
   parcelRequire.register('9Mj8t', function (e, t) {
     e.exports = JSON.parse(
-      '[{"type":"declaration","named":true,"subtypes":[{"type":"class_declaration","named":true},{"type":"function_declaration","named":true},{"type":"generator_function_declaration","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]},{"type":"expression","named":true,"subtypes":[{"type":"assignment_expression","named":true},{"type":"augmented_assignment_expression","named":true},{"type":"await_expression","named":true},{"type":"binary_expression","named":true},{"type":"jsx_element","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"new_expression","named":true},{"type":"primary_expression","named":true},{"type":"ternary_expression","named":true},{"type":"unary_expression","named":true},{"type":"update_expression","named":true},{"type":"yield_expression","named":true}]},{"type":"pattern","named":true,"subtypes":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true},{"type":"rest_pattern","named":true}]},{"type":"primary_expression","named":true,"subtypes":[{"type":"array","named":true},{"type":"arrow_function","named":true},{"type":"call_expression","named":true},{"type":"class","named":true},{"type":"false","named":true},{"type":"function","named":true},{"type":"generator_function","named":true},{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"meta_property","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"object","named":true},{"type":"parenthesized_expression","named":true},{"type":"regex","named":true},{"type":"string","named":true},{"type":"subscript_expression","named":true},{"type":"super","named":true},{"type":"template_string","named":true},{"type":"this","named":true},{"type":"true","named":true},{"type":"undefined","named":true}]},{"type":"statement","named":true,"subtypes":[{"type":"break_statement","named":true},{"type":"continue_statement","named":true},{"type":"debugger_statement","named":true},{"type":"declaration","named":true},{"type":"do_statement","named":true},{"type":"empty_statement","named":true},{"type":"export_statement","named":true},{"type":"expression_statement","named":true},{"type":"for_in_statement","named":true},{"type":"for_statement","named":true},{"type":"if_statement","named":true},{"type":"import_statement","named":true},{"type":"labeled_statement","named":true},{"type":"return_statement","named":true},{"type":"statement_block","named":true},{"type":"switch_statement","named":true},{"type":"throw_statement","named":true},{"type":"try_statement","named":true},{"type":"while_statement","named":true},{"type":"with_statement","named":true}]},{"type":"arguments","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"arrow_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":false,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"augmented_assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"await_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"binary_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!=","named":false},{"type":"!==","named":false},{"type":"%","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"/","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>>","named":false},{"type":"??","named":false},{"type":"^","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"|","named":false},{"type":"||","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"break_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"call_expression","named":true,"fields":{"arguments":{"multiple":false,"required":true,"types":[{"type":"arguments","named":true},{"type":"template_string","named":true}]},"function":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"catch_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}}},{"type":"class","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_body","named":true,"fields":{"member":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"public_field_definition","named":true}]}}},{"type":"class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_heritage","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"computed_property_name","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"continue_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"debugger_statement","named":true,"fields":{}},{"type":"decorator","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true}]}},{"type":"do_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"else_clause","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"empty_statement","named":true,"fields":{}},{"type":"export_clause","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"export_specifier","named":true}]}},{"type":"export_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}}},{"type":"export_statement","named":true,"fields":{"declaration":{"multiple":false,"required":false,"types":[{"type":"declaration","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"export_clause","named":true}]}},{"type":"expression_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"finally_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"for_in_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"for_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true}]},"increment":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"initializer":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]}}},{"type":"formal_parameters","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"if_statement","named":true,"fields":{"alternative":{"multiple":false,"required":false,"types":[{"type":"else_clause","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}}},{"type":"import","named":true,"fields":{}},{"type":"import_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"named_imports","named":true},{"type":"namespace_import","named":true}]}},{"type":"import_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}}},{"type":"import_statement","named":true,"fields":{"source":{"multiple":false,"required":true,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"import_clause","named":true}]}},{"type":"jsx_attribute","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_namespace_name","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},{"type":"jsx_closing_element","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"jsx_element","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_closing_element","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_opening_element","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true},{"type":"spread_element","named":true}]}},{"type":"jsx_fragment","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_namespace_name","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"jsx_opening_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"jsx_self_closing_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"labeled_statement","named":true,"fields":{"label":{"multiple":false,"required":true,"types":[{"type":"statement_identifier","named":true}]}},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"lexical_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"member_expression","named":true,"fields":{"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"property":{"multiple":false,"required":true,"types":[{"type":"property_identifier","named":true}]}}},{"type":"meta_property","named":true,"fields":{}},{"type":"method_definition","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"named_imports","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"import_specifier","named":true}]}},{"type":"namespace_import","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"nested_identifier","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"nested_identifier","named":true}]}},{"type":"new_expression","named":true,"fields":{"arguments":{"multiple":false,"required":false,"types":[{"type":"arguments","named":true}]},"constructor":{"multiple":false,"required":true,"types":[{"type":"primary_expression","named":true}]}}},{"type":"object","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"pair","named":true},{"type":"shorthand_property_identifier","named":true},{"type":"spread_element","named":true}]}},{"type":"object_assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"object_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"object_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"object_assignment_pattern","named":true},{"type":"pair_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]}},{"type":"pair","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"pair_pattern","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]}}},{"type":"parenthesized_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"program","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"hash_bang_line","named":true},{"type":"statement","named":true}]}},{"type":"public_field_definition","named":true,"fields":{"property":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"regex","named":true,"fields":{"flags":{"multiple":false,"required":false,"types":[{"type":"regex_flags","named":true}]},"pattern":{"multiple":false,"required":true,"types":[{"type":"regex_pattern","named":true}]}}},{"type":"rest_pattern","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}},{"type":"return_statement","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"sequence_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"spread_element","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"statement_block","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true}]}},{"type":"subscript_expression","named":true,"fields":{"index":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"switch_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"switch_case","named":true},{"type":"switch_default","named":true}]}},{"type":"switch_case","named":true,"fields":{"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"switch_default","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"switch_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"switch_body","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"template_string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"template_substitution","named":true}]}},{"type":"template_substitution","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"ternary_expression","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"throw_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"try_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"finalizer":{"multiple":false,"required":false,"types":[{"type":"finally_clause","named":true}]},"handler":{"multiple":false,"required":false,"types":[{"type":"catch_clause","named":true}]}}},{"type":"unary_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"delete","named":false},{"type":"typeof","named":false},{"type":"void","named":false},{"type":"~","named":false}]}}},{"type":"update_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"++","named":false},{"type":"--","named":false}]}}},{"type":"variable_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"variable_declarator","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"while_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"with_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"yield_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"!","named":false},{"type":"!=","named":false},{"type":"!==","named":false},{"type":"\\"","named":false},{"type":"${","named":false},{"type":"%","named":false},{"type":"%=","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"\'","named":false},{"type":"(","named":false},{"type":")","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+","named":false},{"type":"++","named":false},{"type":"+=","named":false},{"type":",","named":false},{"type":"-","named":false},{"type":"--","named":false},{"type":"-=","named":false},{"type":".","named":false},{"type":"...","named":false},{"type":"/","named":false},{"type":"/=","named":false},{"type":":","named":false},{"type":";","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<<=","named":false},{"type":"<=","named":false},{"type":"=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":"=>","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>=","named":false},{"type":">>>","named":false},{"type":">>>=","named":false},{"type":"?","named":false},{"type":"?.","named":false},{"type":"??","named":false},{"type":"??=","named":false},{"type":"@","named":false},{"type":"[","named":false},{"type":"]","named":false},{"type":"^","named":false},{"type":"^=","named":false},{"type":"`","named":false},{"type":"as","named":false},{"type":"async","named":false},{"type":"await","named":false},{"type":"break","named":false},{"type":"case","named":false},{"type":"catch","named":false},{"type":"class","named":false},{"type":"comment","named":true},{"type":"const","named":false},{"type":"continue","named":false},{"type":"debugger","named":false},{"type":"default","named":false},{"type":"delete","named":false},{"type":"do","named":false},{"type":"else","named":false},{"type":"escape_sequence","named":true},{"type":"export","named":false},{"type":"extends","named":false},{"type":"false","named":true},{"type":"finally","named":false},{"type":"for","named":false},{"type":"from","named":false},{"type":"function","named":false},{"type":"get","named":false},{"type":"hash_bang_line","named":true},{"type":"identifier","named":true},{"type":"if","named":false},{"type":"import","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"jsx_text","named":true},{"type":"let","named":false},{"type":"new","named":false},{"type":"null","named":true},{"type":"number","named":true},{"type":"of","named":false},{"type":"property_identifier","named":true},{"type":"regex_flags","named":true},{"type":"regex_pattern","named":true},{"type":"return","named":false},{"type":"set","named":false},{"type":"shorthand_property_identifier","named":true},{"type":"shorthand_property_identifier_pattern","named":true},{"type":"statement_identifier","named":true},{"type":"static","named":false},{"type":"super","named":true},{"type":"switch","named":false},{"type":"target","named":false},{"type":"this","named":true},{"type":"throw","named":false},{"type":"true","named":true},{"type":"try","named":false},{"type":"typeof","named":false},{"type":"undefined","named":true},{"type":"var","named":false},{"type":"void","named":false},{"type":"while","named":false},{"type":"with","named":false},{"type":"yield","named":false},{"type":"{","named":false},{"type":"|","named":false},{"type":"|=","named":false},{"type":"||","named":false},{"type":"||=","named":false},{"type":"}","named":false},{"type":"~","named":false}]'
+      '[{"type":"declaration","named":true,"subtypes":[{"type":"class_declaration","named":true},{"type":"function_declaration","named":true},{"type":"generator_function_declaration","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]},{"type":"expression","named":true,"subtypes":[{"type":"assignment_expression","named":true},{"type":"augmented_assignment_expression","named":true},{"type":"await_expression","named":true},{"type":"binary_expression","named":true},{"type":"jsx_element","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"new_expression","named":true},{"type":"primary_expression","named":true},{"type":"ternary_expression","named":true},{"type":"unary_expression","named":true},{"type":"update_expression","named":true},{"type":"yield_expression","named":true}]},{"type":"pattern","named":true,"subtypes":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true},{"type":"rest_pattern","named":true}]},{"type":"primary_expression","named":true,"subtypes":[{"type":"array","named":true},{"type":"arrow_function","named":true},{"type":"call_expression","named":true},{"type":"class","named":true},{"type":"false","named":true},{"type":"function","named":true},{"type":"generator_function","named":true},{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"meta_property","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"object","named":true},{"type":"parenthesized_expression","named":true},{"type":"regex","named":true},{"type":"string","named":true},{"type":"subscript_expression","named":true},{"type":"super","named":true},{"type":"template_string","named":true},{"type":"this","named":true},{"type":"true","named":true},{"type":"undefined","named":true}]},{"type":"statement","named":true,"subtypes":[{"type":"break_statement","named":true},{"type":"continue_statement","named":true},{"type":"debugger_statement","named":true},{"type":"declaration","named":true},{"type":"do_statement","named":true},{"type":"empty_statement","named":true},{"type":"export_statement","named":true},{"type":"expression_statement","named":true},{"type":"for_in_statement","named":true},{"type":"for_statement","named":true},{"type":"if_statement","named":true},{"type":"import_statement","named":true},{"type":"labeled_statement","named":true},{"type":"return_statement","named":true},{"type":"statement_block","named":true},{"type":"switch_statement","named":true},{"type":"throw_statement","named":true},{"type":"try_statement","named":true},{"type":"while_statement","named":true},{"type":"with_statement","named":true}]},{"type":"arguments","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"arrow_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":false,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"augmented_assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"await_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"binary_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!=","named":false},{"type":"!==","named":false},{"type":"%","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"/","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>>","named":false},{"type":"??","named":false},{"type":"^","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"|","named":false},{"type":"||","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"break_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"call_expression","named":true,"fields":{"arguments":{"multiple":false,"required":true,"types":[{"type":"arguments","named":true},{"type":"template_string","named":true}]},"function":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"catch_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}}},{"type":"class","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_body","named":true,"fields":{"member":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"public_field_definition","named":true}]}}},{"type":"class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_heritage","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"computed_property_name","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"continue_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"debugger_statement","named":true,"fields":{}},{"type":"decorator","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true}]}},{"type":"do_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"else_clause","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"empty_statement","named":true,"fields":{}},{"type":"export_clause","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"export_specifier","named":true}]}},{"type":"export_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}}},{"type":"export_statement","named":true,"fields":{"declaration":{"multiple":false,"required":false,"types":[{"type":"declaration","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"export_clause","named":true}]}},{"type":"expression_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"finally_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"for_in_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"for_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true}]},"increment":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"initializer":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]}}},{"type":"formal_parameters","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"if_statement","named":true,"fields":{"alternative":{"multiple":false,"required":false,"types":[{"type":"else_clause","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}}},{"type":"import","named":true,"fields":{}},{"type":"import_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"named_imports","named":true},{"type":"namespace_import","named":true}]}},{"type":"import_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}}},{"type":"import_statement","named":true,"fields":{"source":{"multiple":false,"required":true,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"import_clause","named":true}]}},{"type":"jsx_attribute","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_namespace_name","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},{"type":"jsx_closing_element","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"jsx_element","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_closing_element","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_opening_element","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true},{"type":"spread_element","named":true}]}},{"type":"jsx_fragment","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_namespace_name","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"jsx_opening_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"jsx_self_closing_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"labeled_statement","named":true,"fields":{"label":{"multiple":false,"required":true,"types":[{"type":"statement_identifier","named":true}]}},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"lexical_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"member_expression","named":true,"fields":{"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"property":{"multiple":false,"required":true,"types":[{"type":"property_identifier","named":true}]}}},{"type":"meta_property","named":true,"fields":{}},{"type":"method_definition","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"named_imports","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"import_specifier","named":true}]}},{"type":"namespace_import","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"nested_identifier","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"nested_identifier","named":true}]}},{"type":"new_expression","named":true,"fields":{"arguments":{"multiple":false,"required":false,"types":[{"type":"arguments","named":true}]},"constructor":{"multiple":false,"required":true,"types":[{"type":"primary_expression","named":true}]}}},{"type":"object","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"pair","named":true},{"type":"shorthand_property_identifier","named":true},{"type":"spread_element","named":true}]}},{"type":"object_assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"object_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"object_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"object_assignment_pattern","named":true},{"type":"pair_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]}},{"type":"pair","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"pair_pattern","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]}}},{"type":"parenthesized_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"program","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"hash_bang_line","named":true},{"type":"statement","named":true}]}},{"type":"public_field_definition","named":true,"fields":{"property":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"regex","named":true,"fields":{"flags":{"multiple":false,"required":false,"types":[{"type":"regex_flags","named":true}]},"pattern":{"multiple":false,"required":true,"types":[{"type":"regex_pattern","named":true}]}}},{"type":"rest_pattern","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}},{"type":"return_statement","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"sequence_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"spread_element","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"statement_block","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true}]}},{"type":"subscript_expression","named":true,"fields":{"index":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"switch_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"switch_case","named":true},{"type":"switch_default","named":true}]}},{"type":"switch_case","named":true,"fields":{"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"switch_default","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"switch_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"switch_body","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"template_string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"template_substitution","named":true}]}},{"type":"template_substitution","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"ternary_expression","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"throw_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"try_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"finalizer":{"multiple":false,"required":false,"types":[{"type":"finally_clause","named":true}]},"handler":{"multiple":false,"required":false,"types":[{"type":"catch_clause","named":true}]}}},{"type":"unary_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"delete","named":false},{"type":"typeof","named":false},{"type":"void","named":false},{"type":"~","named":false}]}}},{"type":"update_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"++","named":false},{"type":"--","named":false}]}}},{"type":"variable_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"variable_declarator","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"while_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"with_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"yield_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"!","named":false},{"type":"!=","named":false},{"type":"!==","named":false},{"type":"\\"","named":false},{"type":"${","named":false},{"type":"%","named":false},{"type":"%=","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"\'","named":false},{"type":"(","named":false},{"type":")","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+","named":false},{"type":"++","named":false},{"type":"+=","named":false},{"type":",","named":false},{"type":"-","named":false},{"type":"--","named":false},{"type":"-=","named":false},{"type":".","named":false},{"type":"...","named":false},{"type":"/","named":false},{"type":"/=","named":false},{"type":":","named":false},{"type":";","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<<=","named":false},{"type":"<=","named":false},{"type":"=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":"=>","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>=","named":false},{"type":">>>","named":false},{"type":">>>=","named":false},{"type":"?","named":false},{"type":"?.","named":false},{"type":"??","named":false},{"type":"??=","named":false},{"type":"@","named":false},{"type":"[","named":false},{"type":"]","named":false},{"type":"^","named":false},{"type":"^=","named":false},{"type":"`","named":false},{"type":"as","named":false},{"type":"async","named":false},{"type":"await","named":false},{"type":"break","named":false},{"type":"case","named":false},{"type":"catch","named":false},{"type":"class","named":false},{"type":"comment","named":true},{"type":"const","named":false},{"type":"continue","named":false},{"type":"debugger","named":false},{"type":"default","named":false},{"type":"delete","named":false},{"type":"do","named":false},{"type":"else","named":false},{"type":"escape_sequence","named":true},{"type":"export","named":false},{"type":"extends","named":false},{"type":"false","named":true},{"type":"finally","named":false},{"type":"for","named":false},{"type":"from","named":false},{"type":"function","named":false},{"type":"get","named":false},{"type":"hash_bang_line","named":true},{"type":"identifier","named":true},{"type":"if","named":false},{"type":"import","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"jsx_text","named":true},{"type":"let","named":false},{"type":"new","named":false},{"type":"null","named":true},{"type":"number","named":true},{"type":"of","named":false},{"type":"property_identifier","named":true},{"type":"regex_flags","named":true},{"type":"regex_pattern","named":true},{"type":"return","named":false},{"type":"set","named":false},{"type":"shorthand_property_identifier","named":true},{"type":"shorthand_property_identifier_pattern","named":true},{"type":"statement_identifier","named":true},{"type":"static","named":false},{"type":"super","named":true},{"type":"switch","named":false},{"type":"target","named":false},{"type":"this","named":true},{"type":"throw","named":false},{"type":"true","named":true},{"type":"try","named":false},{"type":"typeof","named":false},{"type":"undefined","named":true},{"type":"var","named":false},{"type":"void","named":false},{"type":"while","named":false},{"type":"with","named":false},{"type":"yield","named":false},{"type":"{","named":false},{"type":"|","named":false},{"type":"|=","named":false},{"type":"||","named":false},{"type":"||=","named":false},{"type":"}","named":false},{"type":"~","named":false}]',
     );
   });
 var $cT3hc = parcelRequire('cT3hc'),
@@ -847,7 +847,7 @@ function $9c302df6337b9c1b$var$expandTop(e) {
     ? ('{}' === e.substr(0, 2) && (e = '\\{\\}' + e.substr(2)),
       $9c302df6337b9c1b$var$expand(
         $9c302df6337b9c1b$var$escapeBraces(e),
-        !0
+        !0,
       ).map($9c302df6337b9c1b$var$unescapeBraces))
     : [];
 }
@@ -884,7 +884,8 @@ function $9c302df6337b9c1b$var$expand(e, t) {
     if (!c && !p)
       return r.post.match(/,.*\}/)
         ? $9c302df6337b9c1b$var$expand(
-            (e = r.pre + '{' + r.body + $9c302df6337b9c1b$var$escClose + r.post)
+            (e =
+              r.pre + '{' + r.body + $9c302df6337b9c1b$var$escClose + r.post),
           )
         : [e];
     if (c) o = r.body.split(/\.\./);
@@ -892,7 +893,7 @@ function $9c302df6337b9c1b$var$expand(e, t) {
       1 === (o = $9c302df6337b9c1b$var$parseCommaParts(r.body)).length &&
       1 ===
         (o = $9c302df6337b9c1b$var$expand(o[0], !1).map(
-          $9c302df6337b9c1b$var$embrace
+          $9c302df6337b9c1b$var$embrace,
         )).length
     )
       return i.map(function (e) {
@@ -980,7 +981,7 @@ const $55691eba3b64ff49$var$MAX_PATTERN_LENGTH = 65536,
         if (((d = !0), '\\' !== t || o)) {
           if ('[' === t && !o)
             for (const [t, [d, o, $]] of Object.entries(
-              $7ab59614c1db5253$var$posixClasses
+              $7ab59614c1db5253$var$posixClasses,
             ))
               if (e.startsWith(t, i)) {
                 if (h) return ['$.', !1, e.length - a, !0];
@@ -993,7 +994,7 @@ const $55691eba3b64ff49$var$MAX_PATTERN_LENGTH = 65536,
                   ? r.push(
                       $7ab59614c1db5253$var$braceEscape(h) +
                         '-' +
-                        $7ab59614c1db5253$var$braceEscape(t)
+                        $7ab59614c1db5253$var$braceEscape(t),
                     )
                   : t === h && r.push($7ab59614c1db5253$var$braceEscape(t)),
                 (h = ''),
@@ -1024,7 +1025,7 @@ const $55691eba3b64ff49$var$MAX_PATTERN_LENGTH = 65536,
   },
   $c1f1f150d511627a$export$e8bacd2802a88316 = (
     e,
-    { windowsPathsNoEscape: t = !1 } = {}
+    { windowsPathsNoEscape: t = !1 } = {},
   ) =>
     t
       ? e.replace(/\[([^\/\\])\]/g, '$1')
@@ -1374,7 +1375,7 @@ class $3b0b72abd2ede558$export$f65a2bad84928952 {
 }
 const $2e5a9e6cfa92b559$export$4e7f196112fea3c5 = (
     e,
-    { windowsPathsNoEscape: t = !1 } = {}
+    { windowsPathsNoEscape: t = !1 } = {},
   ) =>
     t ? e.replace(/[?*()[\]]/g, '[$&]') : e.replace(/[?*()[\]\\]/g, '\\$&'),
   $d7caf7a69d0c032c$export$262af1bf5171b3a1 = (e, t, a = {}) => (
@@ -1497,7 +1498,7 @@ const $d7caf7a69d0c032c$var$ext = (e, t = {}) => Object.assign({}, e, t),
         match: (a, r, s = {}) => t.match(a, r, $d7caf7a69d0c032c$var$ext(e, s)),
         sep: t.sep,
         GLOBSTAR: $d7caf7a69d0c032c$export$6c01ffe652e570ac,
-      }
+      },
     );
   };
 $d7caf7a69d0c032c$export$262af1bf5171b3a1.defaults =
@@ -1663,7 +1664,7 @@ class $d7caf7a69d0c032c$export$cdceb28afdae3ea9 {
           : (e.push(t), e);
       }, [])).length
         ? ['']
-        : e
+        : e,
     );
   }
   levelTwoFileOptimize(e) {
@@ -1875,7 +1876,7 @@ class $d7caf7a69d0c032c$export$cdceb28afdae3ea9 {
   braceExpand() {
     return $d7caf7a69d0c032c$export$3dcea0790d30fa81(
       this.pattern,
-      this.options
+      this.options,
     );
   }
   parse(e) {
@@ -2060,7 +2061,7 @@ if (void 0 === $49199a572bc720bc$var$AC) {
         'AbortController is not defined. If using lru-cache in node 14, load an AbortController polyfill from the `node-abort-controller` package. A minimal polyfill is provided for use by LRUCache.fetch(), but it should not be relied upon in other contexts (eg, passing it to other APIs that use AbortController/AbortSignal might have undesirable effects). You may disable this with LRU_CACHE_IGNORE_AC_WARNING=1 in the env.',
         'NO_ABORT_CONTROLLER',
         'ENOTSUP',
-        t
+        t,
       ));
   };
 }
@@ -2229,7 +2230,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     ) {
       if (!this.#m && !this.maxEntrySize)
         throw new TypeError(
-          'cannot set sizeCalculation without setting maxSize or maxEntrySize'
+          'cannot set sizeCalculation without setting maxSize or maxEntrySize',
         );
       if ('function' != typeof this.sizeCalculation)
         throw new TypeError('sizeCalculation set to non-function');
@@ -2267,7 +2268,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         throw new TypeError('maxSize must be a positive integer if specified');
       if (!$49199a572bc720bc$var$isPosInt(this.maxEntrySize))
         throw new TypeError(
-          'maxEntrySize must be a positive integer if specified'
+          'maxEntrySize must be a positive integer if specified',
         );
       this.#j();
     }
@@ -2296,7 +2297,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           'TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.',
           'UnboundedCacheWarning',
           e,
-          $49199a572bc720bc$export$182500e6725aad9a
+          $49199a572bc720bc$export$182500e6725aad9a,
         );
       }
     }
@@ -2368,13 +2369,13 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         if (!$49199a572bc720bc$var$isPosInt(a)) {
           if (!r)
             throw new TypeError(
-              'invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.'
+              'invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.',
             );
           if ('function' != typeof r)
             throw new TypeError('sizeCalculation must be a function');
           if (((a = r(t, e)), !$49199a572bc720bc$var$isPosInt(a)))
             throw new TypeError(
-              'sizeCalculation return invalid (expect positive integer)'
+              'sizeCalculation return invalid (expect positive integer)',
             );
         }
         return a;
@@ -2393,7 +2394,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   #K = (e, t, a, r) => {
     if (a || r)
       throw new TypeError(
-        'cannot set size without setting maxSize or maxEntrySize on cache'
+        'cannot set size without setting maxSize or maxEntrySize on cache',
       );
     return 0;
   };
@@ -2703,7 +2704,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           a.status &&
             ((a.status.fetchRejected = !0), (a.status.fetchError = e)),
           $(e)
-        )
+        ),
       ),
       h = Object.assign(l, {
         __abortController: i,
@@ -2914,7 +2915,7 @@ const $21daa9be784d3d01$var$proc =
       ? process
       : { stdout: null, stderr: null },
   $21daa9be784d3d01$var$SD = $parcel$interopDefault(
-    $7bVUU$string_decoder
+    $7bVUU$string_decoder,
   ).StringDecoder,
   $21daa9be784d3d01$var$EOF = Symbol('EOF'),
   $21daa9be784d3d01$var$MAYBE_EMIT_END = Symbol('maybeEmitEnd'),
@@ -2991,7 +2992,7 @@ class $21daa9be784d3d01$var$PipeProxyErrors extends $21daa9be784d3d01$var$Pipe {
   }
 }
 class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
-  $7bVUU$stream
+  $7bVUU$stream,
 ) {
   constructor(e) {
     super(),
@@ -3034,7 +3035,7 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
       (this[$21daa9be784d3d01$var$ABORTED] = !1),
       this[$21daa9be784d3d01$var$SIGNAL] &&
         (this[$21daa9be784d3d01$var$SIGNAL].addEventListener('abort', () =>
-          this[$21daa9be784d3d01$var$ABORT]()
+          this[$21daa9be784d3d01$var$ABORT](),
         ),
         this[$21daa9be784d3d01$var$SIGNAL].aborted &&
           this[$21daa9be784d3d01$var$ABORT]());
@@ -3101,8 +3102,8 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
           'error',
           Object.assign(
             new Error('Cannot call write after a stream was destroyed'),
-            { code: 'ERR_STREAM_DESTROYED' }
-          )
+            { code: 'ERR_STREAM_DESTROYED' },
+          ),
         ),
         !0
       );
@@ -3171,12 +3172,12 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
           : (this[$21daa9be784d3d01$var$BUFFER] = [
               Buffer.concat(
                 this[$21daa9be784d3d01$var$BUFFER],
-                this[$21daa9be784d3d01$var$BUFFERLENGTH]
+                this[$21daa9be784d3d01$var$BUFFERLENGTH],
               ),
             ]));
     const t = this[$21daa9be784d3d01$var$READ](
       e || null,
-      this[$21daa9be784d3d01$var$BUFFER][0]
+      this[$21daa9be784d3d01$var$BUFFER][0],
     );
     return this[$21daa9be784d3d01$var$MAYBE_EMIT_END](), t;
   }
@@ -3252,7 +3253,7 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
   [$21daa9be784d3d01$var$FLUSH](e) {
     do {} while (
       this[$21daa9be784d3d01$var$FLUSHCHUNK](
-        this[$21daa9be784d3d01$var$BUFFERSHIFT]()
+        this[$21daa9be784d3d01$var$BUFFERSHIFT](),
       ) &&
       this[$21daa9be784d3d01$var$BUFFER].length
     );
@@ -3279,11 +3280,11 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
         : (this[$21daa9be784d3d01$var$PIPES].push(
             t.proxyErrors
               ? new $21daa9be784d3d01$var$PipeProxyErrors(this, e, t)
-              : new $21daa9be784d3d01$var$Pipe(this, e, t)
+              : new $21daa9be784d3d01$var$Pipe(this, e, t),
           ),
           this[$21daa9be784d3d01$var$ASYNC]
             ? $21daa9be784d3d01$var$defer(() =>
-                this[$21daa9be784d3d01$var$RESUME]()
+                this[$21daa9be784d3d01$var$RESUME](),
               )
             : this[$21daa9be784d3d01$var$RESUME]()),
       e
@@ -3294,7 +3295,7 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
     t &&
       (this[$21daa9be784d3d01$var$PIPES].splice(
         this[$21daa9be784d3d01$var$PIPES].indexOf(t),
-        1
+        1,
       ),
       t.unpipe());
   }
@@ -3314,7 +3315,7 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
             this[$21daa9be784d3d01$var$EMITTED_ERROR] &&
             (this[$21daa9be784d3d01$var$ASYNC]
               ? $21daa9be784d3d01$var$defer(() =>
-                  t.call(this, this[$21daa9be784d3d01$var$EMITTED_ERROR])
+                  t.call(this, this[$21daa9be784d3d01$var$EMITTED_ERROR]),
                 )
               : t.call(this, this[$21daa9be784d3d01$var$EMITTED_ERROR]))
         : this[$21daa9be784d3d01$var$RESUME](),
@@ -3350,7 +3351,7 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
         !(!this[$21daa9be784d3d01$var$OBJECTMODE] && !t) &&
         (this[$21daa9be784d3d01$var$ASYNC]
           ? $21daa9be784d3d01$var$defer(() =>
-              this[$21daa9be784d3d01$var$EMITDATA](t)
+              this[$21daa9be784d3d01$var$EMITDATA](t),
             )
           : this[$21daa9be784d3d01$var$EMITDATA](t))
       );
@@ -3397,7 +3398,7 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
       (this.readable = !1),
       this[$21daa9be784d3d01$var$ASYNC]
         ? $21daa9be784d3d01$var$defer(() =>
-            this[$21daa9be784d3d01$var$EMITEND2]()
+            this[$21daa9be784d3d01$var$EMITEND2](),
           )
         : this[$21daa9be784d3d01$var$EMITEND2]());
   }
@@ -3433,13 +3434,13 @@ class $21daa9be784d3d01$export$b58754842f4821b1 extends $parcel$interopDefault(
             ? Promise.reject(new Error('cannot concat in objectMode'))
             : this[$21daa9be784d3d01$var$ENCODING]
             ? e.join('')
-            : Buffer.concat(e, e.dataLength)
+            : Buffer.concat(e, e.dataLength),
         );
   }
   promise() {
     return new Promise((e, t) => {
       this.on($21daa9be784d3d01$var$DESTROYED, () =>
-        t(new Error('stream destroyed'))
+        t(new Error('stream destroyed')),
       ),
         this.on('error', (e) => t(e)),
         this.on('end', () => e());
@@ -4218,7 +4219,7 @@ class $78d92f95d7fda476$export$2c925c1f0fc8307d extends $78d92f95d7fda476$export
       this.roots,
       this.nocase,
       this.childrenCache(),
-      a
+      a,
     );
   }
   getRootString(e) {
@@ -4233,7 +4234,7 @@ class $78d92f95d7fda476$export$2c925c1f0fc8307d extends $78d92f95d7fda476$export
       if (this.sameRoot(e, t)) return (this.roots[e] = a);
     return (this.roots[e] = new $78d92f95d7fda476$export$a0220c82ee548576(
       e,
-      this
+      this,
     ).root);
   }
   sameRoot(e, t = this.root.name) {
@@ -4265,7 +4266,7 @@ class $78d92f95d7fda476$export$bc4289a1f512bf0 extends $78d92f95d7fda476$export$
       this.roots,
       this.nocase,
       this.childrenCache(),
-      a
+      a,
     );
   }
 }
@@ -4287,7 +4288,7 @@ class $78d92f95d7fda476$export$8fbe38ce532e888d {
       nocase: r,
       childrenCacheSize: s = 16384,
       fs: i = $78d92f95d7fda476$var$defaultFS,
-    } = {}
+    } = {},
   ) {
     (this.#ee = $78d92f95d7fda476$var$fsFromOption(i)),
       (e instanceof URL || e.startsWith('file://')) &&
@@ -4568,7 +4569,7 @@ class $78d92f95d7fda476$export$8fbe38ce532e888d {
             for (const t of p)
               t.isSymbolicLink() &&
                 e.push(
-                  t.realpath().then((e) => (e?.isUnknown() ? e.lstat() : e))
+                  t.realpath().then((e) => (e?.isUnknown() ? e.lstat() : e)),
                 );
             if (e.length) return void Promise.all(e).then(() => h(null, p, !0));
           }
@@ -4645,7 +4646,7 @@ class $78d92f95d7fda476$export$a0220c82ee548576 extends $78d92f95d7fda476$export
       this.roots,
       this.nocase,
       this.childrenCache(),
-      { fs: e }
+      { fs: e },
     );
   }
   isAbsolute(e) {
@@ -4669,7 +4670,7 @@ class $78d92f95d7fda476$export$89019861ba1f0ca0 extends $78d92f95d7fda476$export
       this.roots,
       this.nocase,
       this.childrenCache(),
-      { fs: e }
+      { fs: e },
     );
   }
   isAbsolute(e) {
@@ -4774,7 +4775,7 @@ class $9ae2cd984590e75c$export$47606a6ae3eaed8e {
           this.#Ve,
           this.#Ke,
           this.#Je + 1,
-          this.#Ze
+          this.#Ze,
         )),
         (this.#Qe.#at = this.#at),
         (this.#Qe.#tt = this.#tt),
@@ -4833,7 +4834,7 @@ const $a70644e3005e962d$var$proc =
       ? process
       : { stdout: null, stderr: null },
   $a70644e3005e962d$var$SD = $parcel$interopDefault(
-    $7bVUU$string_decoder
+    $7bVUU$string_decoder,
   ).StringDecoder,
   $a70644e3005e962d$var$EOF = Symbol('EOF'),
   $a70644e3005e962d$var$MAYBE_EMIT_END = Symbol('maybeEmitEnd'),
@@ -4910,7 +4911,7 @@ class $a70644e3005e962d$var$PipeProxyErrors extends $a70644e3005e962d$var$Pipe {
   }
 }
 class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
-  $7bVUU$stream
+  $7bVUU$stream,
 ) {
   constructor(e) {
     super(),
@@ -4953,7 +4954,7 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
       (this[$a70644e3005e962d$var$ABORTED] = !1),
       this[$a70644e3005e962d$var$SIGNAL] &&
         (this[$a70644e3005e962d$var$SIGNAL].addEventListener('abort', () =>
-          this[$a70644e3005e962d$var$ABORT]()
+          this[$a70644e3005e962d$var$ABORT](),
         ),
         this[$a70644e3005e962d$var$SIGNAL].aborted &&
           this[$a70644e3005e962d$var$ABORT]());
@@ -5020,8 +5021,8 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
           'error',
           Object.assign(
             new Error('Cannot call write after a stream was destroyed'),
-            { code: 'ERR_STREAM_DESTROYED' }
-          )
+            { code: 'ERR_STREAM_DESTROYED' },
+          ),
         ),
         !0
       );
@@ -5090,12 +5091,12 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
           : (this[$a70644e3005e962d$var$BUFFER] = [
               Buffer.concat(
                 this[$a70644e3005e962d$var$BUFFER],
-                this[$a70644e3005e962d$var$BUFFERLENGTH]
+                this[$a70644e3005e962d$var$BUFFERLENGTH],
               ),
             ]));
     const t = this[$a70644e3005e962d$var$READ](
       e || null,
-      this[$a70644e3005e962d$var$BUFFER][0]
+      this[$a70644e3005e962d$var$BUFFER][0],
     );
     return this[$a70644e3005e962d$var$MAYBE_EMIT_END](), t;
   }
@@ -5171,7 +5172,7 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
   [$a70644e3005e962d$var$FLUSH](e) {
     do {} while (
       this[$a70644e3005e962d$var$FLUSHCHUNK](
-        this[$a70644e3005e962d$var$BUFFERSHIFT]()
+        this[$a70644e3005e962d$var$BUFFERSHIFT](),
       ) &&
       this[$a70644e3005e962d$var$BUFFER].length
     );
@@ -5198,11 +5199,11 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
         : (this[$a70644e3005e962d$var$PIPES].push(
             t.proxyErrors
               ? new $a70644e3005e962d$var$PipeProxyErrors(this, e, t)
-              : new $a70644e3005e962d$var$Pipe(this, e, t)
+              : new $a70644e3005e962d$var$Pipe(this, e, t),
           ),
           this[$a70644e3005e962d$var$ASYNC]
             ? $a70644e3005e962d$var$defer(() =>
-                this[$a70644e3005e962d$var$RESUME]()
+                this[$a70644e3005e962d$var$RESUME](),
               )
             : this[$a70644e3005e962d$var$RESUME]()),
       e
@@ -5213,7 +5214,7 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
     t &&
       (this[$a70644e3005e962d$var$PIPES].splice(
         this[$a70644e3005e962d$var$PIPES].indexOf(t),
-        1
+        1,
       ),
       t.unpipe());
   }
@@ -5233,7 +5234,7 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
             this[$a70644e3005e962d$var$EMITTED_ERROR] &&
             (this[$a70644e3005e962d$var$ASYNC]
               ? $a70644e3005e962d$var$defer(() =>
-                  t.call(this, this[$a70644e3005e962d$var$EMITTED_ERROR])
+                  t.call(this, this[$a70644e3005e962d$var$EMITTED_ERROR]),
                 )
               : t.call(this, this[$a70644e3005e962d$var$EMITTED_ERROR]))
         : this[$a70644e3005e962d$var$RESUME](),
@@ -5269,7 +5270,7 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
         !(!this[$a70644e3005e962d$var$OBJECTMODE] && !t) &&
         (this[$a70644e3005e962d$var$ASYNC]
           ? $a70644e3005e962d$var$defer(() =>
-              this[$a70644e3005e962d$var$EMITDATA](t)
+              this[$a70644e3005e962d$var$EMITDATA](t),
             )
           : this[$a70644e3005e962d$var$EMITDATA](t))
       );
@@ -5316,7 +5317,7 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
       (this.readable = !1),
       this[$a70644e3005e962d$var$ASYNC]
         ? $a70644e3005e962d$var$defer(() =>
-            this[$a70644e3005e962d$var$EMITEND2]()
+            this[$a70644e3005e962d$var$EMITEND2](),
           )
         : this[$a70644e3005e962d$var$EMITEND2]());
   }
@@ -5352,13 +5353,13 @@ class $a70644e3005e962d$var$Minipass extends $parcel$interopDefault(
             ? Promise.reject(new Error('cannot concat in objectMode'))
             : this[$a70644e3005e962d$var$ENCODING]
             ? e.join('')
-            : Buffer.concat(e, e.dataLength)
+            : Buffer.concat(e, e.dataLength),
         );
   }
   promise() {
     return new Promise((e, t) => {
       this.on($a70644e3005e962d$var$DESTROYED, () =>
-        t(new Error('stream destroyed'))
+        t(new Error('stream destroyed')),
       ),
         this.on('error', (e) => t(e)),
         this.on('end', () => e());
@@ -5483,7 +5484,7 @@ class $a0e7f17e28f712ff$export$e92c65af050aed9a {
       noext: r,
       noglobstar: s,
       platform: i = $a0e7f17e28f712ff$var$defaultPlatform,
-    }
+    },
   ) {
     (this.relative = []),
       (this.absolute = []),
@@ -5606,7 +5607,7 @@ class $6316b0e490483f12$export$c30cd198d731db19 {
         r = t.isAbsolute() && !1 !== this.opts.absolute;
       if (a) {
         e = e.resolve(
-          '/' === a && void 0 !== this.opts.root ? this.opts.root : a
+          '/' === a && void 0 !== this.opts.root ? this.opts.root : a,
         );
         const r = t.rest();
         if (!r) {
@@ -5657,7 +5658,7 @@ class $6316b0e490483f12$export$c30cd198d731db19 {
   child() {
     return new $6316b0e490483f12$export$c30cd198d731db19(
       this.opts,
-      this.hasWalkedCache
+      this.hasWalkedCache,
     );
   }
   filterEntries(e, t) {
@@ -5813,7 +5814,7 @@ class $20c4e7a46a8275af$export$3165cefe45946982 {
         e,
         t,
         new $6316b0e490483f12$export$c30cd198d731db19(this.opts),
-        a
+        a,
       );
   }
   walkCB2(e, t, a, r) {
@@ -5855,7 +5856,7 @@ class $20c4e7a46a8275af$export$3165cefe45946982 {
         e,
         t,
         new $6316b0e490483f12$export$c30cd198d731db19(this.opts),
-        a
+        a,
       );
   }
   walkCB2Sync(e, t, a, r) {
@@ -6061,15 +6062,20 @@ class $abd4e84ae94d3b67$export$e1c4d8357a9b5598 {
         windowsPathsNoEscape: this.windowsPathsNoEscape,
       },
       r = this.pattern.map(
-        (e) => new $d7caf7a69d0c032c$export$cdceb28afdae3ea9(e, a)
+        (e) => new $d7caf7a69d0c032c$export$cdceb28afdae3ea9(e, a),
       ),
       [s, i] = r.reduce(
         (e, t) => (e[0].push(...t.set), e[1].push(...t.globParts), e),
-        [[], []]
+        [[], []],
       );
     this.patterns = s.map(
       (e, t) =>
-        new $9ae2cd984590e75c$export$47606a6ae3eaed8e(e, i[t], 0, this.platform)
+        new $9ae2cd984590e75c$export$47606a6ae3eaed8e(
+          e,
+          i[t],
+          0,
+          this.platform,
+        ),
     );
   }
   async walk() {
@@ -6085,7 +6091,7 @@ class $abd4e84ae94d3b67$export$e1c4d8357a9b5598 {
               : 1 / 0,
           platform: this.platform,
           nocase: this.nocase,
-        }
+        },
       ).walk()),
     ];
   }
@@ -6102,7 +6108,7 @@ class $abd4e84ae94d3b67$export$e1c4d8357a9b5598 {
               : 1 / 0,
           platform: this.platform,
           nocase: this.nocase,
-        }
+        },
       ).walkSync(),
     ];
   }
@@ -6118,7 +6124,7 @@ class $abd4e84ae94d3b67$export$e1c4d8357a9b5598 {
             : 1 / 0,
         platform: this.platform,
         nocase: this.nocase,
-      }
+      },
     ).stream();
   }
   streamSync() {
@@ -6133,7 +6139,7 @@ class $abd4e84ae94d3b67$export$e1c4d8357a9b5598 {
             : 1 / 0,
         platform: this.platform,
         nocase: this.nocase,
-      }
+      },
     ).streamSync();
   }
   iterateSync() {
@@ -6178,20 +6184,20 @@ const $1f66299ae5e21dba$export$13dba9b86051d7d8 =
     $1f66299ae5e21dba$export$1cd6fcc327dcced6,
   $1f66299ae5e21dba$export$4938110305e6185f = Object.assign(
     $1f66299ae5e21dba$export$35a98d5687b39067,
-    { sync: $1f66299ae5e21dba$export$1cd6fcc327dcced6 }
+    { sync: $1f66299ae5e21dba$export$1cd6fcc327dcced6 },
   ),
   $1f66299ae5e21dba$export$65bf8fd3304d501a =
     $1f66299ae5e21dba$export$8a4b1ec4aab5a609,
   $1f66299ae5e21dba$export$c1a059043cc9c119 = Object.assign(
     $1f66299ae5e21dba$export$92a34a48fc0f2337,
-    { sync: $1f66299ae5e21dba$export$8a4b1ec4aab5a609 }
+    { sync: $1f66299ae5e21dba$export$8a4b1ec4aab5a609 },
   ),
   $1f66299ae5e21dba$export$92d6409d68f0739a = Object.assign(
     $1f66299ae5e21dba$export$42275ba87174c828,
     {
       stream: $1f66299ae5e21dba$export$1cd6fcc327dcced6,
       iterate: $1f66299ae5e21dba$export$8a4b1ec4aab5a609,
-    }
+    },
   );
 var $1f66299ae5e21dba$export$2e2bcd8739ae039 = Object.assign(
     $1f66299ae5e21dba$export$442f1a04865e4790,
@@ -6211,7 +6217,7 @@ var $1f66299ae5e21dba$export$2e2bcd8739ae039 = Object.assign(
       hasMagic: $620b1f6f1cfdd4da$export$5827b259f9bc75ad,
       escape: $2e5a9e6cfa92b559$export$4e7f196112fea3c5,
       unescape: $c1f1f150d511627a$export$e8bacd2802a88316,
-    }
+    },
   ),
   $cT3hc = parcelRequire('cT3hc');
 const $394c362111c05ced$export$9087f1a05b437404 = async (e) =>
@@ -6225,7 +6231,7 @@ const $394c362111c05ced$export$9087f1a05b437404 = async (e) =>
     }),
   $9ed1a9793ead15f8$var$parser = new ($parcel$interopDefault($cT3hc))();
 $9ed1a9793ead15f8$var$parser.setLanguage(
-  $parcel$interopDefault($0d55d9cfb7ed619d$exports)
+  $parcel$interopDefault($0d55d9cfb7ed619d$exports),
 );
 const $9ed1a9793ead15f8$var$max_iterations = 500,
   $9ed1a9793ead15f8$var$TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test',
@@ -6288,7 +6294,7 @@ const $9ed1a9793ead15f8$var$max_iterations = 500,
     $parcel$interopDefault($7bVUU$nodefs).writeFileSync(a, i),
       console.log('running tests for mutation ', t);
     const d = await $394c362111c05ced$export$9087f1a05b437404(
-      $9ed1a9793ead15f8$var$TEST_COMMAND
+      $9ed1a9793ead15f8$var$TEST_COMMAND,
     );
     if (
       ((e[`${t.id}`] = {
@@ -6307,7 +6313,7 @@ const $9ed1a9793ead15f8$var$max_iterations = 500,
         const e = t.issueCreated.split('issues/')[1].replaceAll(/\n/g, '');
         console.log('mutation was killed now, closing issue ', e),
           await $394c362111c05ced$export$9087f1a05b437404(
-            `gh issue close ${e}`
+            `gh issue close ${e}`,
           );
       }
       e[`${t.id}`] = {
@@ -6321,11 +6327,11 @@ const $9ed1a9793ead15f8$var$max_iterations = 500,
   $6be7fdedcc278f38$export$b443de428723626 = (e) =>
     `Mutation location: ${e.fileName} - ${e.index}\n\nOriginal statement: "${e.text}"\n\nMutated code:\n\n  ${e.mutatedStatement}\n\n`.replaceAll(
       '"',
-      "'"
+      "'",
     ),
   $f897722ffed11529$var$parser = new ($parcel$interopDefault($cT3hc))();
 $f897722ffed11529$var$parser.setLanguage(
-  $parcel$interopDefault($0d55d9cfb7ed619d$exports)
+  $parcel$interopDefault($0d55d9cfb7ed619d$exports),
 );
 const $f897722ffed11529$var$sourceGlob =
     process.env.FILE_GLOB || '**/test/!(*.test).js',
@@ -6339,14 +6345,14 @@ const $f897722ffed11529$var$sourceGlob =
       console.log(
         'creating issue for ',
         t,
-        $6be7fdedcc278f38$export$b443de428723626(t)
+        $6be7fdedcc278f38$export$b443de428723626(t),
       );
       const a = await $394c362111c05ced$export$9087f1a05b437404(
         `gh issue create --title "Mutation survived in ${t.fileName} (${
           t.id
         })" --body "${$6be7fdedcc278f38$export$b443de428723626(
-          t
-        )}" --assignee gvdp`
+          t,
+        )}" --assignee gvdp`,
       );
       if (((e[t.id] = { ...t, issueCreated: a }), a)) {
         console.log('created issue ', a);
@@ -6359,7 +6365,7 @@ const $f897722ffed11529$var$sourceGlob =
   $f897722ffed11529$var$mergeMutations = (e, t) => ({ ...t, ...e }),
   $f897722ffed11529$var$closeObsoleteIssues = async (e) => {
     const t = await $394c362111c05ced$export$9087f1a05b437404(
-      'gh issue list --state open'
+      'gh issue list --state open',
     );
     console.log('existingIssues', t.split('\n'));
     for (const a of t.split('\n')) {
@@ -6371,20 +6377,20 @@ const $f897722ffed11529$var$sourceGlob =
           console.log(`issue ${r} exists for mutation`, e[t]),
             console.log(
               'updating issue with latest form of body',
-              $6be7fdedcc278f38$export$b443de428723626(e[t])
+              $6be7fdedcc278f38$export$b443de428723626(e[t]),
             ),
             await $394c362111c05ced$export$9087f1a05b437404(
               `gh issue edit ${r} --body "${$6be7fdedcc278f38$export$b443de428723626(
-                e[t]
-              )}"`
+                e[t],
+              )}"`,
             );
         } else {
           console.log(
-            'issue has key which does not exist as mutation, deleting'
+            'issue has key which does not exist as mutation, deleting',
           );
           const e = a.split('\t')[0];
           await $394c362111c05ced$export$9087f1a05b437404(
-            `gh issue close ${e}`
+            `gh issue close ${e}`,
           );
         }
     }
@@ -6392,14 +6398,14 @@ const $f897722ffed11529$var$sourceGlob =
   $f897722ffed11529$var$getMutationsState = () => {
     const e = $parcel$interopDefault($7bVUU$nodepath).resolve(
       process.cwd(),
-      'mutations.json'
+      'mutations.json',
     );
     let t;
     return (
       console.log('mutationsPath', e),
       (t = $parcel$interopDefault($7bVUU$nodefs).existsSync(e)
         ? JSON.parse(
-            $parcel$interopDefault($7bVUU$nodefs).readFileSync(e, 'utf8')
+            $parcel$interopDefault($7bVUU$nodefs).readFileSync(e, 'utf8'),
           )
         : {}),
       t
@@ -6408,14 +6414,14 @@ const $f897722ffed11529$var$sourceGlob =
   $f897722ffed11529$var$saveMutationState = (e) => {
     $parcel$interopDefault($7bVUU$nodefs).writeFileSync(
       './mutations.json',
-      JSON.stringify(e, null, 2)
+      JSON.stringify(e, null, 2),
     );
   };
 (async () => {
   console.log('starting mutation process');
   const e = await $1f66299ae5e21dba$export$2e2bcd8739ae039(
     $f897722ffed11529$var$sourceGlob,
-    { ignore: 'node_modules/**' }
+    { ignore: 'node_modules/**' },
   );
   if ((console.log('sourceFiles', e), !e.length))
     return void console.log('no files to mutate');
@@ -6442,14 +6448,14 @@ const $f897722ffed11529$var$sourceGlob =
     return void console.log('no mutations, exiting');
   let i = [];
   for (const e of Object.values(r).filter(
-    ({ type: e }) => 'binary_expression' === e
+    ({ type: e }) => 'binary_expression' === e,
   ))
     if (
       ((i = await $9ed1a9793ead15f8$export$662128ae2b41f8c4(r, e)),
       $f897722ffed11529$var$saveMutationState(i),
       console.log(
         'issuesCreated',
-        Object.values(i).map(({ issueCreated: e }) => e)
+        Object.values(i).map(({ issueCreated: e }) => e),
       ),
       Object.values(i).some(({ mutationSurvived: e }) => !!e))
     ) {

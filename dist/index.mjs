@@ -37,7 +37,7 @@ const $659aafbdb98efb68$export$94d46e3680b411b6 = (mutation, sourceCode) => {
   const mutatedStatement = cursor.nodeText.replace('===', '!=='); // todo: make this change dependend on the type of identified mutation
   const mutatedSourceCode = sourceCode.replace(
     originalStatement,
-    mutatedStatement
+    mutatedStatement,
   );
   console.log('mutated source code', mutatedStatement);
   return {
@@ -102,12 +102,12 @@ const $659aafbdb98efb68$var$getMutationHash = (mutation) =>
   (0, $1sMsk$crypto)
     .createHash('md5')
     .update(
-      `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`
+      `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
     )
     .digest('hex');
 const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
   mutations,
-  mutation
+  mutation,
 ) => {
   const { fileName: fileName } = mutation;
   const sourceCode = (0, $1sMsk$nodefs).readFileSync(fileName, 'utf8');
@@ -118,7 +118,7 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
   (0, $1sMsk$nodefs).writeFileSync(fileName, mutatedSourceCode); // todo: return this so its a pure function and doesnt write to disk
   console.log('running tests for mutation ', mutation);
   const testSucceeded = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-    $659aafbdb98efb68$var$TEST_COMMAND
+    $659aafbdb98efb68$var$TEST_COMMAND,
   );
   mutations[`${mutation.id}`] = {
     ...mutations[`${mutation.id}`],
@@ -141,7 +141,7 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
         .replaceAll(/\n/g, '');
       console.log('mutation was killed now, closing issue ', issueKey);
       await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-        `gh issue close ${issueKey}`
+        `gh issue close ${issueKey}`,
       );
     }
     mutations[`${mutation.id}`] = {
@@ -179,7 +179,7 @@ const $a9325d8260b8a7f9$var$processMutationResults = async (mutations) => {
   // Todo: remove outdated issues if needed
   // todo: only create max number of issues, but more clever than just slicing
   for (const mutation of Object.values(mutations).filter(
-    ({ mutationSurvived: mutationSurvived }) => mutationSurvived
+    ({ mutationSurvived: mutationSurvived }) => mutationSurvived,
   )) {
     if (mutation.issueCreated) {
       console.log('issue ', mutation.issueCreated, ' already exists');
@@ -188,7 +188,7 @@ const $a9325d8260b8a7f9$var$processMutationResults = async (mutations) => {
     console.log(
       'creating issue for ',
       mutation,
-      (0, $8b8575e17d0f864f$export$b443de428723626)(mutation)
+      (0, $8b8575e17d0f864f$export$b443de428723626)(mutation),
     );
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
@@ -196,8 +196,8 @@ const $a9325d8260b8a7f9$var$processMutationResults = async (mutations) => {
       `gh issue create --title "Mutation survived in ${mutation.fileName} (${
         mutation.id
       })" --body "${(0, $8b8575e17d0f864f$export$b443de428723626)(
-        mutation
-      )}" --assignee gvdp`
+        mutation,
+      )}" --assignee gvdp`,
     );
     mutations[mutation.id] = {
       ...mutation,
@@ -214,7 +214,7 @@ const $a9325d8260b8a7f9$var$processMutationResults = async (mutations) => {
 };
 const $a9325d8260b8a7f9$var$mergeMutations = (
   existingMutations,
-  newMutations
+  newMutations,
 ) => {
   return {
     ...newMutations,
@@ -224,12 +224,12 @@ const $a9325d8260b8a7f9$var$mergeMutations = (
 const $a9325d8260b8a7f9$var$closeObsoleteIssues = async (mutations) => {
   // todo: or list all the issues, but reopen them if the mutation is still present / present again
   const existingIssues = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-    'gh issue list --state open'
+    'gh issue list --state open',
   );
   console.log('existingIssues', existingIssues.split('\n'));
   for (const issue of existingIssues.split('\n')) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
-      (mutationKey) => issue.includes(mutationKey)
+      (mutationKey) => issue.includes(mutationKey),
     );
     console.log(issue, mutationWithIssueKeyExists);
     if (!issue) continue;
@@ -237,24 +237,24 @@ const $a9325d8260b8a7f9$var$closeObsoleteIssues = async (mutations) => {
       console.log('issue has key which does not exist as mutation, deleting');
       const issueKey = issue.split('	')[0];
       await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-        `gh issue close ${issueKey}`
+        `gh issue close ${issueKey}`,
       );
     } else {
       const mutationKey = Object.keys(mutations).find((mutationKey) =>
-        issue.includes(mutationKey)
+        issue.includes(mutationKey),
       );
       const issueKey = issue.split('	')[0];
       console.log(
         `issue ${issueKey} exists for mutation`,
-        mutations[mutationKey]
+        mutations[mutationKey],
       );
       console.log(
         'updating issue with latest form of body',
-        (0, $8b8575e17d0f864f$export$b443de428723626)(mutations[mutationKey])
+        (0, $8b8575e17d0f864f$export$b443de428723626)(mutations[mutationKey]),
       );
       await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
         `gh issue edit ${issueKey} --body "${(0,
-        $8b8575e17d0f864f$export$b443de428723626)(mutations[mutationKey])}"`
+        $8b8575e17d0f864f$export$b443de428723626)(mutations[mutationKey])}"`,
       );
     }
     // todo: remove these from mutations json too?
@@ -264,14 +264,14 @@ const $a9325d8260b8a7f9$var$closeObsoleteIssues = async (mutations) => {
 const $a9325d8260b8a7f9$var$getMutationsState = () => {
   const mutationsPath = (0, $1sMsk$nodepath).resolve(
     process.cwd(),
-    'mutations.json'
+    'mutations.json',
   );
   let mutations;
   console.log('mutationsPath', mutationsPath);
   if ((0, $1sMsk$nodefs).existsSync(mutationsPath))
     // If the file exists, read it and parse the JSON
     mutations = JSON.parse(
-      (0, $1sMsk$nodefs).readFileSync(mutationsPath, 'utf8')
+      (0, $1sMsk$nodefs).readFileSync(mutationsPath, 'utf8'),
     );
   // Otherwise, create a default mutations object and write it to the file
   else mutations = {};
@@ -280,7 +280,7 @@ const $a9325d8260b8a7f9$var$getMutationsState = () => {
 const $a9325d8260b8a7f9$var$saveMutationState = (mutationState) => {
   (0, $1sMsk$nodefs).writeFileSync(
     './mutations.json',
-    JSON.stringify(mutationState, null, 2)
+    JSON.stringify(mutationState, null, 2),
   );
 };
 (async () => {
@@ -299,7 +299,7 @@ const $a9325d8260b8a7f9$var$saveMutationState = (mutationState) => {
   for (const fileName of sourceFiles) {
     const sourceCode = (0, $1sMsk$nodefs).readFileSync(fileName, 'utf8');
     const mutationsForThisFile = (0, $659aafbdb98efb68$export$3de0d8a7e2a67195)(
-      sourceCode
+      sourceCode,
     ).map((mut) => ({
       ...mut,
       fileName: fileName,
@@ -309,7 +309,7 @@ const $a9325d8260b8a7f9$var$saveMutationState = (mutationState) => {
         ...mutMap,
         [mutation.id]: mutation,
       }),
-      {}
+      {},
     );
     newMutations = {
       ...newMutations,
@@ -320,11 +320,11 @@ const $a9325d8260b8a7f9$var$saveMutationState = (mutationState) => {
   console.log('newMutations', newMutations);
   const mutations = $a9325d8260b8a7f9$var$mergeMutations(
     existingMutations,
-    newMutations
+    newMutations,
   );
   console.log('mutations after merge', mutations);
   const oldMutations = Object.keys(existingMutations).filter(
-    (existingKey) => !Object.keys(newMutations).includes(existingKey)
+    (existingKey) => !Object.keys(newMutations).includes(existingKey),
   );
   console.log('old mutations', oldMutations);
   for (const oldMutation of oldMutations) delete mutations[oldMutation];
@@ -336,23 +336,23 @@ const $a9325d8260b8a7f9$var$saveMutationState = (mutationState) => {
   }
   let mutationsWithResults = [];
   for (const mutation of Object.values(mutations).filter(
-    ({ type: type }) => type === 'binary_expression'
+    ({ type: type }) => type === 'binary_expression',
   )) {
     //  todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
     mutationsWithResults = await (0, $659aafbdb98efb68$export$662128ae2b41f8c4)(
       mutations,
-      mutation
+      mutation,
     );
     $a9325d8260b8a7f9$var$saveMutationState(mutationsWithResults);
     console.log(
       'issuesCreated',
       Object.values(mutationsWithResults).map(
-        ({ issueCreated: issueCreated }) => issueCreated
-      )
+        ({ issueCreated: issueCreated }) => issueCreated,
+      ),
     );
     if (
       Object.values(mutationsWithResults).some(
-        ({ mutationSurvived: mutationSurvived }) => !!mutationSurvived
+        ({ mutationSurvived: mutationSurvived }) => !!mutationSurvived,
       )
     ) {
       // todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though

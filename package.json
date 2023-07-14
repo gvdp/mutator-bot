@@ -78,6 +78,7 @@
       "indent": "off",
       "arrow-parens": "off",
       "object-curly-spacing": "off",
+      "operator-linebreak": "off",
       "quotes": "off"
     }
   }
