@@ -12,6 +12,7 @@
   "scripts": {
     "start": "nodemon src/index.js",
     "mutate": "node src/index.js",
+    "mutate:build": "node dist/index.mjs",
     "build": "parcel build",
     "lint": "xo",
     "format": "prettier --check .",

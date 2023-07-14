@@ -17,6 +17,6 @@ jobs:
         with:
           run_install: true
           version: 6.0.2
-      - run: pnpm mutate
+      - run: pnpm mutate:build
         env:
           GH_TOKEN: ${{ github.token }}
