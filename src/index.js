@@ -33,7 +33,6 @@ const runEntireProcess = async () => {
       ...mut,
       fileName,
       mutationTested: false,
-      mutationSurvived: false,
     }));
     const mutationMap = Object.fromEntries(
       mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
@@ -71,7 +70,7 @@ const runEntireProcess = async () => {
     return;
   }
 
-  let mutationsWithResults = [];
+  // Const mutationsWithResults = [];
   for (const mutation of Object.values(mutations)) {
     //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
 
@@ -80,11 +79,12 @@ const runEntireProcess = async () => {
       (mutation.mutationTested === true && mutation.mutationSurvived === true)
     ) {
       /* eslint-disable no-await-in-loop */
-      mutationsWithResults = await runMutationForFile(mutations, mutation);
+      const mutationResult = await runMutationForFile(mutation);
+      mutations[`${mutationResult.id}`] = mutationResult;
       /* eslint-enable no-await-in-loop */
     }
 
-    saveMutationState(mutationsWithResults);
+    saveMutationState(mutations);
     // Console.log(
     //   'issuesCreated',
     //   Object.values(mutationsWithResults).map(
@@ -92,7 +92,7 @@ const runEntireProcess = async () => {
     //   ),
     // );
     if (
-      Object.values(mutationsWithResults).some(({ mutationSurvived }) =>
+      Object.values(mutations).some(({ mutationSurvived }) =>
         Boolean(mutationSurvived),
       )
     ) {
@@ -103,7 +103,7 @@ const runEntireProcess = async () => {
   }
 
   const mutationsAfterIssueCreation = await createIssuesForSurvivingMutations(
-    mutationsWithResults,
+    mutations,
   );
 
   await closeObsoleteIssues(mutationsAfterIssueCreation);

@@ -114,7 +114,8 @@ const getMutationHash = (mutation) =>
     )
     .digest('hex');
 
-export const runMutationForFile = async (mutations, mutation) => {
+export const runMutationForFile = async (mutation) => {
+  console.log('running mutation', mutation);
   const { fileName } = mutation;
 
   const sourceCode = fs.readFileSync(fileName, 'utf8');
@@ -124,47 +125,33 @@ export const runMutationForFile = async (mutations, mutation) => {
   );
 
   if (!mutatedSourceCode) {
-    return mutations;
+    return mutation;
   }
 
   fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
 
   console.log('running tests for mutation', mutation);
   const testSucceeded = await executeScript(TEST_COMMAND);
-  mutations[`${mutation.id}`] = {
-    ...mutations[`${mutation.id}`],
-    mutationTested: true,
-    mutatedStatement,
-  };
+  mutation.mutationTested = true;
+  mutation.mutatedStatement = mutatedStatement;
+  // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
+  fs.writeFileSync(fileName, sourceCode);
 
   if (testSucceeded) {
     console.log('test succeeded, added surviving mutation');
     // Todo: use a hash here instead of the index
-    mutations[`${mutation.id}`] = {
-      ...mutations[`${mutation.id}`],
-      mutationSurvived: true,
-    };
+    return { ...mutation, mutationSurvived: true };
   } else {
     console.log('some test failed, mutation was killed');
 
-    if (mutation.issueCreated) {
-      // Todo: this should happen separate from this method
-      const issueKey = mutation.issueCreated
-        .split('issues/')[1]
-        .replaceAll(/\n/g, '');
-      console.log('mutation was killed now, closing issue', issueKey);
-      await executeScript(`gh issue close ${issueKey}`);
-    }
-
-    mutations[`${mutation.id}`] = {
-      ...mutations[`${mutation.id}`],
-      mutationSurvived: false,
-      issueCreated: undefined,
-    };
+    // if (mutation.issueCreated) {
+    //   // Todo: this should happen separate from this method
+    //   const issueKey = mutation.issueCreated
+    //     .split('issues/')[1]
+    //     .replaceAll(/\n/g, '');
+    //   console.log('mutation was killed now, closing issue', issueKey);
+    //   await executeScript(`gh issue close ${issueKey}`);
+    // }
+    return { ...mutation, mutationSurvived: false };
   }
-
-  // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
-  fs.writeFileSync(fileName, sourceCode);
-
-  return mutations;
 };

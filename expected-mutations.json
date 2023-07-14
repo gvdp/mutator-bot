@@ -26,7 +26,6 @@
     "text": "val === 5",
     "index": 136,
     "fileName": "test/source.js",
-    "mutationTested": false,
-    "mutationSurvived": false
+    "mutationTested": false
   }
 }

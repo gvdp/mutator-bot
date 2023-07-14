@@ -1,17 +1,17 @@
 #!/usr/bin/env node
+import $1sMsk$nodecrypto from 'node:crypto';
 import $1sMsk$nodefs from 'node:fs';
 import $1sMsk$treesitter from 'tree-sitter';
 import $1sMsk$treesitterjavascript from 'tree-sitter-javascript';
-import $1sMsk$glob from 'glob';
-import $1sMsk$nodepath from 'node:path';
-import $1sMsk$crypto from 'crypto';
 import { exec as $1sMsk$exec } from 'node:child_process';
+import $1sMsk$nodepath from 'node:path';
+import $1sMsk$glob from 'glob';
 
 const $e4ec2580e58eaf4c$export$9087f1a05b437404 = async (script) =>
   new Promise((resolve) => {
     (0, $1sMsk$exec)(script, (error, stdout, stderr) => {
       if (error) {
-        console.log(`error: ${error.message}`);
+        console.log(`error: ${error.message}`, stderr);
         resolve(false);
         return;
       }
@@ -23,38 +23,43 @@ const $e4ec2580e58eaf4c$export$9087f1a05b437404 = async (script) =>
 
 const $659aafbdb98efb68$var$parser = new (0, $1sMsk$treesitter)();
 $659aafbdb98efb68$var$parser.setLanguage((0, $1sMsk$treesitterjavascript));
-const $659aafbdb98efb68$var$max_iterations = 500;
-// todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
+const $659aafbdb98efb68$var$MAX_ITERATIONS = 500;
+// Todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
 const $659aafbdb98efb68$var$TEST_COMMAND =
-  process.env.TEST_COMMAND || 'pnpm test';
+  process.env.TEST_COMMAND || 'pnpm test:mutation';
 const $659aafbdb98efb68$export$94d46e3680b411b6 = (mutation, sourceCode) => {
   console.log('mutating', mutation);
   const tree = $659aafbdb98efb68$var$parser.parse(sourceCode);
   const cursor = tree.rootNode.walk();
   cursor.reset(tree.rootNode);
   cursor.gotoFirstChildForIndex(mutation.index);
-  const originalStatement = cursor.nodeText;
-  const mutatedStatement = cursor.nodeText.replace('===', '!=='); // todo: make this change dependend on the type of identified mutation
-  const mutatedSourceCode = sourceCode.replace(
-    originalStatement,
-    mutatedStatement,
-  );
-  console.log('mutated source code', mutatedStatement);
-  return {
-    mutatedStatement: mutatedStatement,
-    mutatedSourceCode: mutatedSourceCode,
-    originalStatement: originalStatement,
-  };
+  if (mutation.type === 'binary_expression') {
+    const originalStatement = cursor.nodeText;
+    const mutatedStatement = cursor.nodeText.replace('===', '!=='); // Todo: make this change dependend on the type of identified mutation
+    const mutatedSourceCode = sourceCode.replace(
+      originalStatement,
+      mutatedStatement,
+    );
+    console.log('mutated source code', mutatedStatement);
+    return {
+      mutatedStatement: mutatedStatement,
+      mutatedSourceCode: mutatedSourceCode,
+      originalStatement: originalStatement,
+    };
+  } else {
+    console.log('no possible mutation for ', mutation, 'should be skipped');
+    return {};
+  }
 };
 const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode) => {
-  console.log('identifyng mutations in ', sourceCode);
+  console.log('identifyng mutations in', sourceCode);
   const tree = $659aafbdb98efb68$var$parser.parse(sourceCode);
   const mutations = [];
   const cursor = tree.walk();
   cursor.gotoFirstChild();
   let count = 0;
   do {
-    // console.debug(
+    // Console.debug(
     //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
     //   cursor.nodeText,
     //   " \n ----- \n "
@@ -70,36 +75,45 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode) => {
         id: id,
         ...mutationInfo,
       });
-      // mutations[`${id}`] = {
+      // Mutations[`${id}`] = {
       //   id,
       //   ...mutationInfo,
       // };
       console.log('identified mutation', mutationInfo);
     }
-    // console.debug("children ", cursor.currentNode.childCount);
+    // Console.debug("children ", cursor.currentNode.childCount);
     // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
     if (cursor.gotoFirstChild()) continue;
     if (cursor.gotoNextSibling()) continue;
     do {
-      // console.debug("walking to parent");
+      // Console.debug("walking to parent");
       cursor.gotoParent();
-      cursor.currentNode.nextSibling;
+      // Console.debug(
+      //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
+      //   cursor.nodeText,
+      //   " \n ----- \n "
+      // );
+      if (cursor.currentNode.nextSibling)
+        console.debug(
+          'has siblings ?',
+          Boolean(cursor.currentNode.nextSibling),
+        );
     } while (
-      count++ < $659aafbdb98efb68$var$max_iterations &&
+      count++ < $659aafbdb98efb68$var$MAX_ITERATIONS &&
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
     );
     cursor.gotoNextSibling();
-    // todo: check how many nodes there are in any file s
+    // Todo: check how many nodes there are in any file s
   } while (
-    count++ < $659aafbdb98efb68$var$max_iterations &&
+    count++ < $659aafbdb98efb68$var$MAX_ITERATIONS &&
     cursor.currentNode !== tree.rootNode
   );
-  console.debug('loop took ', count, ' iterations found mutations', mutations);
+  console.debug('loop took', count, 'iterations found mutations', mutations);
   return mutations;
 };
 const $659aafbdb98efb68$var$getMutationHash = (mutation) =>
-  (0, $1sMsk$crypto)
+  (0, $1sMsk$nodecrypto)
     .createHash('md5')
     .update(
       `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
@@ -115,8 +129,9 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
     mutatedStatement: mutatedStatement,
     mutatedSourceCode: mutatedSourceCode,
   } = $659aafbdb98efb68$export$94d46e3680b411b6(mutation, sourceCode);
-  (0, $1sMsk$nodefs).writeFileSync(fileName, mutatedSourceCode); // todo: return this so its a pure function and doesnt write to disk
-  console.log('running tests for mutation ', mutation);
+  if (!mutatedSourceCode) return mutations;
+  (0, $1sMsk$nodefs).writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
+  console.log('running tests for mutation', mutation);
   const testSucceeded = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
     $659aafbdb98efb68$var$TEST_COMMAND,
   );
@@ -127,7 +142,7 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
   };
   if (testSucceeded) {
     console.log('test succeeded, added surviving mutation');
-    //todo: use a hash here instead of the index
+    // Todo: use a hash here instead of the index
     mutations[`${mutation.id}`] = {
       ...mutations[`${mutation.id}`],
       mutationSurvived: true,
@@ -135,11 +150,11 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
   } else {
     console.log('some test failed, mutation was killed');
     if (mutation.issueCreated) {
-      // todo: this should happen separate from this method
+      // Todo: this should happen separate from this method
       const issueKey = mutation.issueCreated
         .split('issues/')[1]
         .replaceAll(/\n/g, '');
-      console.log('mutation was killed now, closing issue ', issueKey);
+      console.log('mutation was killed now, closing issue', issueKey);
       await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
         `gh issue close ${issueKey}`,
       );
@@ -150,16 +165,35 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (
       issueCreated: undefined,
     };
   }
-  // todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
+  // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
   (0, $1sMsk$nodefs).writeFileSync(fileName, sourceCode);
   return mutations;
 };
 
-const $8b8575e17d0f864f$export$b443de428723626 = (mutation) => {
-  // todo: add the complete source file? Or at least some more context?
-  // todo: correctly add code formatting
-  // todo: add a link to the source code on gh / glab / whatever?
-  return `Mutation location: ${mutation.fileName} - ${mutation.index}
+const $a7742686e5f6217f$export$f441c743ab9c3137 = (mutationState) => {
+  (0, $1sMsk$nodefs).writeFileSync(
+    './mutations.json',
+    JSON.stringify(mutationState, null, 2),
+  );
+};
+const $a7742686e5f6217f$export$9c1a4d5435a29982 = () => {
+  const mutationsPath = (0, $1sMsk$nodepath).resolve(
+    process.cwd(),
+    'mutations.json',
+  );
+  console.log('mutationsPath', mutationsPath);
+  return (0, $1sMsk$nodefs).existsSync(mutationsPath)
+    ? JSON.parse((0, $1sMsk$nodefs).readFileSync(mutationsPath, 'utf8'))
+    : {};
+};
+
+// Todo: fix these imports so the .js is not needed
+
+// Todo: add the complete source file? Or at least some more context?
+// todo: correctly add code formatting
+// todo: add a link to the source code on gh / glab / whatever?
+const $8b8575e17d0f864f$export$b443de428723626 = (mutation) =>
+  `Mutation location: ${mutation.fileName} - ${mutation.index}
 
 Original statement: "${mutation.text}"
 
@@ -168,78 +202,25 @@ Mutated code:
   ${mutation.mutatedStatement}
 
 `.replaceAll(`"`, `'`);
-};
 
-const $a9325d8260b8a7f9$var$parser = new (0, $1sMsk$treesitter)();
-$a9325d8260b8a7f9$var$parser.setLanguage((0, $1sMsk$treesitterjavascript));
-const $a9325d8260b8a7f9$var$sourceGlob =
-  process.env.FILE_GLOB || '**/test/!(*.test).js';
-const $a9325d8260b8a7f9$var$processMutationResults = async (mutations) => {
-  console.log('processing mutation results', mutations);
-  // Todo: remove outdated issues if needed
-  // todo: only create max number of issues, but more clever than just slicing
-  for (const mutation of Object.values(mutations).filter(
-    ({ mutationSurvived: mutationSurvived }) => mutationSurvived,
-  )) {
-    if (mutation.issueCreated) {
-      console.log('issue ', mutation.issueCreated, ' already exists');
-      continue;
-    }
-    console.log(
-      'creating issue for ',
-      mutation,
-      (0, $8b8575e17d0f864f$export$b443de428723626)(mutation),
-    );
-    // Todo: limit to max number of issues
-    // todo: update existing issue if needed
-    const issueCreated = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-      `gh issue create --title "Mutation survived in ${mutation.fileName} (${
-        mutation.id
-      })" --body "${(0, $8b8575e17d0f864f$export$b443de428723626)(
-        mutation,
-      )}" --assignee gvdp`,
-    );
-    mutations[mutation.id] = {
-      ...mutation,
-      issueCreated: issueCreated,
-    };
-    if (!issueCreated) throw new Error('Creating github issue failed');
-    else {
-      // todo: configure limit of how many issues to create
-      console.log('created issue ', issueCreated);
-      break;
-    }
-  }
-  return mutations;
-};
-const $a9325d8260b8a7f9$var$mergeMutations = (
-  existingMutations,
-  newMutations,
-) => {
-  return {
-    ...newMutations,
-    ...existingMutations,
-  };
-};
-const $a9325d8260b8a7f9$var$closeObsoleteIssues = async (mutations) => {
-  // todo: or list all the issues, but reopen them if the mutation is still present / present again
+// Todo: replace env variables with envalid
+const $0f7d40ef8b7f97ed$var$CREATE_ISSUES =
+  process.env.CREATE_ISSUES === 'true';
+const $0f7d40ef8b7f97ed$export$9092d3cc2535bc46 = async (mutations) => {
+  // Todo: or list all the issues, but reopen them if the mutation is still present / present again
   const existingIssues = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
     'gh issue list --state open',
   );
   console.log('existingIssues', existingIssues.split('\n'));
-  for (const issue of existingIssues.split('\n')) {
+  /* eslint-disable no-await-in-loop */ for (const issue of existingIssues.split(
+    '\n',
+  )) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
       (mutationKey) => issue.includes(mutationKey),
     );
     console.log(issue, mutationWithIssueKeyExists);
     if (!issue) continue;
-    if (!mutationWithIssueKeyExists) {
-      console.log('issue has key which does not exist as mutation, deleting');
-      const issueKey = issue.split('	')[0];
-      await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-        `gh issue close ${issueKey}`,
-      );
-    } else {
+    if (mutationWithIssueKeyExists) {
       const mutationKey = Object.keys(mutations).find((mutationKey) =>
         issue.includes(mutationKey),
       );
@@ -256,114 +237,158 @@ const $a9325d8260b8a7f9$var$closeObsoleteIssues = async (mutations) => {
         `gh issue edit ${issueKey} --body "${(0,
         $8b8575e17d0f864f$export$b443de428723626)(mutations[mutationKey])}"`,
       );
+    } else {
+      console.log('issue has key which does not exist as mutation, deleting');
+      const issueKey = issue.split('	')[0];
+      await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+        `gh issue close ${issueKey}`,
+      );
     }
-    // todo: remove these from mutations json too?
+    // Todo: remove these from mutations json too?
   }
+  /* eslint-enable no-await-in-loop */
 };
-// todo: could be replaced by this json being stored somewhere else
-const $a9325d8260b8a7f9$var$getMutationsState = () => {
-  const mutationsPath = (0, $1sMsk$nodepath).resolve(
-    process.cwd(),
-    'mutations.json',
-  );
-  let mutations;
-  console.log('mutationsPath', mutationsPath);
-  if ((0, $1sMsk$nodefs).existsSync(mutationsPath))
-    // If the file exists, read it and parse the JSON
-    mutations = JSON.parse(
-      (0, $1sMsk$nodefs).readFileSync(mutationsPath, 'utf8'),
+const $0f7d40ef8b7f97ed$export$f79202d882741b4a = async (mutations) => {
+  console.log('processing mutation results', mutations);
+  /* eslint-disable no-await-in-loop */ // Todo: remove outdated issues if needed
+  // todo: only create max number of issues, but more clever than just slicing
+  for (const mutation of Object.values(mutations).filter(
+    ({ mutationSurvived: mutationSurvived }) => mutationSurvived,
+  )) {
+    if (mutation.issueCreated) {
+      console.log('issue', mutation.issueCreated, 'already exists');
+      continue;
+    }
+    console.log(
+      'creating issue for',
+      mutation,
+      (0, $8b8575e17d0f864f$export$b443de428723626)(mutation),
     );
-  // Otherwise, create a default mutations object and write it to the file
-  else mutations = {};
-  return mutations;
+    // Todo: limit to max number of issues
+    // todo: update existing issue if needed
+    const issueCreated = $0f7d40ef8b7f97ed$var$CREATE_ISSUES
+      ? await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+          `gh issue create --title "Mutation survived in ${
+            mutation.fileName
+          } (${mutation.id})" --body "${(0,
+          $8b8575e17d0f864f$export$b443de428723626)(
+            mutation,
+          )}" --assignee gvdp`,
+        )
+      : `Dummy issue ${mutation.id}`;
+    mutations[mutation.id] = {
+      ...mutation,
+      issueCreated: issueCreated,
+    };
+    if (issueCreated) {
+      // Todo: configure limit of how many issues to create
+      console.log('created issue', issueCreated);
+      break;
+    } else throw new Error('Creating github issue failed');
+  }
+  /* eslint-enable no-await-in-loop */ return mutations;
 };
-const $a9325d8260b8a7f9$var$saveMutationState = (mutationState) => {
-  (0, $1sMsk$nodefs).writeFileSync(
-    './mutations.json',
-    JSON.stringify(mutationState, null, 2),
-  );
-};
-(async () => {
-  console.log('starting mutation process');
-  const sourceFiles = await (0, $1sMsk$glob)($a9325d8260b8a7f9$var$sourceGlob, {
+
+const $4f3bba1b57caf66d$var$sourceGlob =
+  process.env.FILE_GLOB || '**/test/!(*.test).js';
+const $4f3bba1b57caf66d$export$f6d34475a0e8221d = async () => {
+  const sourceFiles = await (0, $1sMsk$glob)($4f3bba1b57caf66d$var$sourceGlob, {
     ignore: 'node_modules/**',
   });
   console.log('sourceFiles', sourceFiles);
-  if (!sourceFiles.length) {
+  return sourceFiles;
+};
+const $4f3bba1b57caf66d$export$5f54b0fc788e33ee = (fileName) => {
+  return (0, $1sMsk$nodefs).readFileSync(fileName, 'utf8');
+};
+
+const $a9325d8260b8a7f9$var$mergeMutations = (
+  existingMutations,
+  newMutations,
+) => ({
+  ...newMutations,
+  ...existingMutations,
+});
+const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
+  console.log('starting mutation process');
+  const sourceFiles = await (0, $4f3bba1b57caf66d$export$f6d34475a0e8221d)();
+  if (sourceFiles.length === 0) {
     console.log('no files to mutate');
     return;
   }
-  const existingMutations = $a9325d8260b8a7f9$var$getMutationsState();
-  // todo: check if the open issues linked to these existingMutations are still open
-  let newMutations = {};
+  const existingMutationState = (0,
+  $a7742686e5f6217f$export$9c1a4d5435a29982)();
+  // Todo: check if the open issues linked to these existingMutations are still open
+  let mutationsForCurrentSourceFiles = {};
   for (const fileName of sourceFiles) {
-    const sourceCode = (0, $1sMsk$nodefs).readFileSync(fileName, 'utf8');
+    const sourceCode = (0, $4f3bba1b57caf66d$export$5f54b0fc788e33ee)(fileName);
     const mutationsForThisFile = (0, $659aafbdb98efb68$export$3de0d8a7e2a67195)(
       sourceCode,
     ).map((mut) => ({
       ...mut,
       fileName: fileName,
+      mutationTested: false,
+      mutationSurvived: false,
     }));
-    const mutationMap = mutationsForThisFile.reduce(
-      (mutMap, mutation) => ({
-        ...mutMap,
-        [mutation.id]: mutation,
-      }),
-      {},
+    const mutationMap = Object.fromEntries(
+      mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
     );
-    newMutations = {
-      ...newMutations,
+    mutationsForCurrentSourceFiles = {
+      ...mutationsForCurrentSourceFiles,
       ...mutationMap,
     };
   }
   console.log('merging old and new mutations');
-  console.log('newMutations', newMutations);
   const mutations = $a9325d8260b8a7f9$var$mergeMutations(
-    existingMutations,
-    newMutations,
+    existingMutationState,
+    mutationsForCurrentSourceFiles,
   );
   console.log('mutations after merge', mutations);
-  const oldMutations = Object.keys(existingMutations).filter(
-    (existingKey) => !Object.keys(newMutations).includes(existingKey),
+  const oldMutations = Object.keys(existingMutationState).filter(
+    (existingKey) =>
+      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),
   );
   console.log('old mutations', oldMutations);
   for (const oldMutation of oldMutations) delete mutations[oldMutation];
-  $a9325d8260b8a7f9$var$saveMutationState(mutations);
+  (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutations);
   console.log('mutations found', mutations);
   if (!Object.values(mutations)) {
     console.log('no mutations, exiting');
     return;
   }
   let mutationsWithResults = [];
-  for (const mutation of Object.values(mutations).filter(
-    ({ type: type }) => type === 'binary_expression',
-  )) {
-    //  todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
-    mutationsWithResults = await (0, $659aafbdb98efb68$export$662128ae2b41f8c4)(
-      mutations,
-      mutation,
-    );
-    $a9325d8260b8a7f9$var$saveMutationState(mutationsWithResults);
-    console.log(
-      'issuesCreated',
-      Object.values(mutationsWithResults).map(
-        ({ issueCreated: issueCreated }) => issueCreated,
-      ),
-    );
+  for (const mutation of Object.values(mutations)) {
+    //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
+    if (
+      mutation.mutationTested === false ||
+      (mutation.mutationTested === true && mutation.mutationSurvived === true)
+    )
+      /* eslint-disable no-await-in-loop */ mutationsWithResults = await (0,
+      $659aafbdb98efb68$export$662128ae2b41f8c4)(mutations, mutation);
+    (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutationsWithResults);
+    // Console.log(
+    //   'issuesCreated',
+    //   Object.values(mutationsWithResults).map(
+    //     ({ issueCreated }) => issueCreated,
+    //   ),
+    // );
     if (
       Object.values(mutationsWithResults).some(
-        ({ mutationSurvived: mutationSurvived }) => !!mutationSurvived,
+        ({ mutationSurvived: mutationSurvived }) => Boolean(mutationSurvived),
       )
     ) {
-      // todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though
+      // Todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though
       console.log('found a survived mutation');
       break;
     }
   }
-  const mutationsAfterIssueCreation =
-    await $a9325d8260b8a7f9$var$processMutationResults(mutationsWithResults);
-  await $a9325d8260b8a7f9$var$closeObsoleteIssues(mutationsAfterIssueCreation);
-  $a9325d8260b8a7f9$var$saveMutationState(mutationsAfterIssueCreation);
-})();
+  const mutationsAfterIssueCreation = await (0,
+  $0f7d40ef8b7f97ed$export$f79202d882741b4a)(mutationsWithResults);
+  await (0, $0f7d40ef8b7f97ed$export$9092d3cc2535bc46)(
+    mutationsAfterIssueCreation,
+  );
+  (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutationsAfterIssueCreation);
+};
+await $a9325d8260b8a7f9$var$runEntireProcess();
 
 //# sourceMappingURL=index.mjs.map

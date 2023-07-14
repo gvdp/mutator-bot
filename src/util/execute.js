@@ -9,7 +9,7 @@ export const executeScript = async (script) =>
         return;
       }
 
-      console.log(`stdout: ${stdout}`);
+      console.debug(`stdout: ${stdout}`);
       console.log('script executed succesfully');
 
       resolve(stdout);

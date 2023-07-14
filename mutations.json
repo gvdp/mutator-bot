@@ -1,21 +1,24 @@
 {
-  "9b0226a283dd6e97c241e65bdf76a866": {
-    "id": "9b0226a283dd6e97c241e65bdf76a866",
+  "29308a5ad1cc9e9422501f0d350c8d08": {
+    "id": "29308a5ad1cc9e9422501f0d350c8d08",
     "type": "binary_expression",
-    "text": "val !== 3",
+    "text": "val === 3",
     "index": 36,
     "fileName": "test/source.js",
-    "mutationTested": false,
+    "mutationTested": true,
+    "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
     "mutationSurvived": false
   },
-  "40b05e84b729637255bd917b89197c90": {
-    "id": "40b05e84b729637255bd917b89197c90",
+  "e713b9566b356bd5a1c05232588ae10f": {
+    "id": "e713b9566b356bd5a1c05232588ae10f",
     "type": "binary_expression",
-    "text": "val !== 4",
+    "text": "val === 4",
     "index": 86,
     "fileName": "test/source.js",
-    "mutationTested": false,
-    "mutationSurvived": false
+    "mutationTested": true,
+    "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
+    "mutationSurvived": true,
+    "issueCreated": "Dummy issue e713b9566b356bd5a1c05232588ae10f"
   },
   "ea2053f0c589cae2fd6ba0228d7f6fe2": {
     "id": "ea2053f0c589cae2fd6ba0228d7f6fe2",
@@ -23,7 +26,6 @@
     "text": "val === 5",
     "index": 136,
     "fileName": "test/source.js",
-    "mutationTested": false,
-    "mutationSurvived": false
+    "mutationTested": false
   }
 }
