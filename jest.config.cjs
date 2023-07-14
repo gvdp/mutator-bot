@@ -31,7 +31,7 @@ module.exports = {
   // ],
 
   // Indicates which provider should be used to instrument code for coverage
-  coverageProvider: "v8",
+  coverageProvider: 'v8',
 
   // A list of reporter names that Jest uses when writing coverage reports
   // coverageReporters: [
@@ -163,9 +163,7 @@ module.exports = {
   // testLocationInResults: false,
 
   // The glob patterns Jest uses to detect test files
-  testMatch: [
-    "<rootDir>/src/**/*.test.[tj]s"
-  ],
+  testMatch: ['<rootDir>/src/**/*.test.[tj]s'],
 
   // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
   // testPathIgnorePatterns: [
@@ -183,7 +181,7 @@ module.exports = {
 
   // A map from regular expressions to paths to transformers
   transform: {
-    "\\.[jt]sx?$": ["babel-jest", { configFile: './.babelrc.test' }]
+    '\\.[jt]sx?$': ['babel-jest', { configFile: './.babelrc.test' }],
   },
 
   // An array of regexp pattern strings that are matched against all source file paths, matched files will skip transformation

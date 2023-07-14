@@ -1,4 +1,4 @@
-import { exec } from "node:child_process";
+import { exec } from 'node:child_process';
 
 export const executeScript = async (script) =>
   new Promise((resolve) => {
@@ -10,7 +10,7 @@ export const executeScript = async (script) =>
       }
 
       console.log(`stdout: ${stdout}`);
-      console.log("script executed succesfully");
+      console.log('script executed succesfully');
 
       resolve(stdout);
     });

@@ -6,18 +6,19 @@ import JavaScript from 'tree-sitter-javascript';
 import glob from 'glob';
 import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
 import { saveMutationState, getMutationState } from './state/state.js';
-import { closeObsoleteIssues, createIssuesForSurvivingMutations } from './issues/issues.js';
+import {
+  closeObsoleteIssues,
+  createIssuesForSurvivingMutations,
+} from './issues/issues.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 
 const sourceGlob = process.env.FILE_GLOB || '**/test/!(*.test).js';
 
-
 const mergeMutations = (existingMutations, newMutations) => {
   return { ...newMutations, ...existingMutations };
 };
-
 
 (async () => {
   console.log('starting mutation process');

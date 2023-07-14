@@ -5,7 +5,7 @@ name: Run mutation analysis
 
 on:
   push:
-    branches: ["main"]
+    branches: ['main']
 
 jobs:
   mutate:
@@ -21,5 +21,5 @@ jobs:
       - run: pnpm mutate:build
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: npx json-diff mutations.json expected-mutations.json 
+      - run: npx json-diff mutations.json expected-mutations.json
         name: Check mutation json output

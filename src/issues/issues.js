@@ -1,10 +1,9 @@
 // todo: fix these imports so the .js is not needed
-import { executeScript } from "../util/execute.js";
-import { getIssueBody } from "./issue-body.js";
-
+import { executeScript } from '../util/execute.js';
+import { getIssueBody } from './issue-body.js';
 
 // todo: replace env variables with envalid
-const CREATE_ISSUES = process.env.CREATE_ISSUES === 'true'
+const CREATE_ISSUES = process.env.CREATE_ISSUES === 'true';
 
 export const closeObsoleteIssues = async (mutations) => {
   // todo: or list all the issues, but reopen them if the mutation is still present / present again
@@ -66,11 +65,15 @@ export const createIssuesForSurvivingMutations = async (mutations) => {
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
 
-    const issueCreated = CREATE_ISSUES ? await executeScript(
-      `gh issue create --title "Mutation survived in ${mutation.fileName} (${
-        mutation.id
-      })" --body "${getIssueBody(mutation)}" --assignee gvdp`
-    ) : `Dummy issue ${mutation.id}`;
+    const issueCreated = CREATE_ISSUES
+      ? await executeScript(
+          `gh issue create --title "Mutation survived in ${
+            mutation.fileName
+          } (${mutation.id})" --body "${getIssueBody(
+            mutation
+          )}" --assignee gvdp`
+        )
+      : `Dummy issue ${mutation.id}`;
 
     mutations[mutation.id] = { ...mutation, issueCreated };
     if (!issueCreated) {

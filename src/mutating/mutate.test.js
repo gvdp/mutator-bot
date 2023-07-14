@@ -7,7 +7,6 @@ const EXPECTED_MUTATION = {
   type: 'binary_expression',
 };
 
-
 it('should identify binary mutation', () => {
   const mutations = identifyMutations(`const a = 1 === 2`);
   expect(mutations).toEqual([EXPECTED_MUTATION]);
