@@ -18,6 +18,7 @@
     "format": "prettier --check .",
     "test-src": "jest src",
     "test": "jest test",
+    "test:mutation": "jest test -c jest.config.mutation.cjs",
     "test:watch": "jest --watch",
     "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"

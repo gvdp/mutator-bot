@@ -104,6 +104,16 @@ module.exports = {
 
   // Run tests from one or more projects
   // projects: undefined,
+  // projects: [
+  //   {
+  //     displayName: 'mutate-source',
+  //     testMatch: ['<rootDir>/test/**/*.test.js'],
+  //   },
+  //   {
+  //     displayName: 'unit-test',
+  //     testMatch: ['<rootDir>/src/**/*.test.js'],
+  //   },
+  // ],
 
   // Use this configuration option to add custom reporters to Jest
   // reporters: undefined,
@@ -153,10 +163,9 @@ module.exports = {
   // testLocationInResults: false,
 
   // The glob patterns Jest uses to detect test files
-  // testMatch: [
-  //   "**/__tests__/**/*.[jt]s?(x)",
-  //   "**/?(*.)+(spec|test).[tj]s?(x)"
-  // ],
+  testMatch: [
+    "<rootDir>/src/**/*.test.[tj]s"
+  ],
 
   // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
   // testPathIgnorePatterns: [

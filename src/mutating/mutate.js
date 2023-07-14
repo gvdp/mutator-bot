@@ -9,7 +9,7 @@ parser.setLanguage(JavaScript);
 const max_iterations = 500;
 
 // todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
-const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
+const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
 
 export const mutateSourceFile = (mutation, sourceCode) => {
   console.log('mutating', mutation);
