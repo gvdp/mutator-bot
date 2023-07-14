@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.5.0](https://github.com/gvdp/mutator-bot/compare/v1.4.4...v1.5.0) (2023-07-14)
+
+### Features
+
+- turn off creating real issues in this repo ([38fe36d](https://github.com/gvdp/mutator-bot/commit/38fe36da8c182d08de43eba5c0c37c34cad1ba8d))
+
+### Bug Fixes
+
+- parcel doesnt support top level await so go back to iife ([5584c8f](https://github.com/gvdp/mutator-bot/commit/5584c8fd801f9fe21758c70f4473e24e0faa39a1))
+
 ### [1.4.4](https://github.com/gvdp/mutator-bot/compare/v1.4.3...v1.4.4) (2023-07-14)
 
 ### Bug Fixes
