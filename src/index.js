@@ -3,18 +3,16 @@
 import fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
-import glob from 'glob';
 import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
 import { saveMutationState, getMutationState } from './state/state.js';
 import {
   closeObsoleteIssues,
   createIssuesForSurvivingMutations,
 } from './issues/issues.js';
+import { getSourceFiles } from './util/files.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
-
-const sourceGlob = process.env.FILE_GLOB || '**/test/!(*.test).js';
 
 const mergeMutations = (existingMutations, newMutations) => ({
   ...newMutations,
@@ -23,10 +21,7 @@ const mergeMutations = (existingMutations, newMutations) => ({
 
 const runEntireProcess = async () => {
   console.log('starting mutation process');
-  const sourceFiles = await glob(sourceGlob, {
-    ignore: 'node_modules/**',
-  });
-  console.log('sourceFiles', sourceFiles);
+  const sourceFiles = await getSourceFiles();
 
   if (sourceFiles.length === 0) {
     console.log('no files to mutate');
