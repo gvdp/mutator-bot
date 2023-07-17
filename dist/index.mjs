@@ -258,7 +258,7 @@ const $0f7d40ef8b7f97ed$export$9092d3cc2535bc46 = async (mutations) => {
   /* eslint-enable no-await-in-loop */
 };
 const $0f7d40ef8b7f97ed$export$f79202d882741b4a = async (mutations) => {
-  console.log('processing mutation results', mutations);
+  console.log('processing mutation results, creating issues if needed');
   /* eslint-disable no-await-in-loop */ // Todo: remove outdated issues if needed
   // todo: only create max number of issues, but more clever than just slicing
   for (const mutation of Object.values(mutations).filter(
@@ -367,8 +367,10 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
   // Const mutationsWithResults = [];
   for (const mutation of Object.values(mutations)) {
     //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
+    console.log('running mutation', mutation, mutation.mutationTested);
     if (
       mutation.mutationTested === false ||
+      mutation.mutationTested === undefined ||
       (mutation.mutationTested === true && mutation.mutationSurvived === true)
     ) {
       /* eslint-disable no-await-in-loop */ const mutationResult = await (0,
@@ -389,7 +391,7 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
       )
     ) {
       // Todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though
-      console.log('found a survived mutation');
+      console.log('found a surviving mutation, exiting');
       break;
     }
   }

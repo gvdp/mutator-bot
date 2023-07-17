@@ -950,7 +950,7 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 500,
     }
   },
   $f01ac2257014783f$export$f79202d882741b4a = async (e) => {
-    console.log('processing mutation results', e);
+    console.log('processing mutation results, creating issues if needed');
     for (const t of Object.values(e).filter(({ mutationSurvived: e }) => e)) {
       if (t.issueCreated) {
         console.log('issue', t.issueCreated, 'already exists');
@@ -6493,8 +6493,10 @@ const $bdbee4c86e8098a8$var$sourceGlob =
       return void console.log('no mutations, exiting');
     for (const e of Object.values(a)) {
       if (
+        (console.log('running mutation', e, e.mutationTested),
         !1 === e.mutationTested ||
-        (!0 === e.mutationTested && !0 === e.mutationSurvived)
+          void 0 === e.mutationTested ||
+          (!0 === e.mutationTested && !0 === e.mutationSurvived))
       ) {
         const t = await $9ed1a9793ead15f8$export$662128ae2b41f8c4(e);
         a[`${t.id}`] = t;
@@ -6503,7 +6505,7 @@ const $bdbee4c86e8098a8$var$sourceGlob =
         ($46d527f233cbc10b$export$f441c743ab9c3137(a),
         Object.values(a).some(({ mutationSurvived: e }) => Boolean(e)))
       ) {
-        console.log('found a survived mutation');
+        console.log('found a surviving mutation, exiting');
         break;
       }
     }
