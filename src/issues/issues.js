@@ -52,7 +52,7 @@ export const closeObsoleteIssues = async (mutations) => {
 };
 
 export const createIssuesForSurvivingMutations = async (mutations) => {
-  console.log('processing mutation results', mutations);
+  console.log('processing mutation results, creating issues if needed');
 
   /* eslint-disable no-await-in-loop */
 

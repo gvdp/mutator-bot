@@ -76,8 +76,10 @@ const runEntireProcess = async () => {
   for (const mutation of Object.values(mutations)) {
     //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
 
+    console.log('running mutation', mutation, mutation.mutationTested);
     if (
       mutation.mutationTested === false ||
+      mutation.mutationTested === undefined ||
       (mutation.mutationTested === true && mutation.mutationSurvived === true)
     ) {
       /* eslint-disable no-await-in-loop */
@@ -99,7 +101,7 @@ const runEntireProcess = async () => {
       )
     ) {
       // Todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though
-      console.log('found a survived mutation');
+      console.log('found a surviving mutation, exiting');
       break;
     }
   }
