@@ -2,17 +2,38 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
+import TreeSitterTypescript from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 const MAX_ITERATIONS = 500;
 
+const parsersForFileExtension = {
+  js: JavaScript,
+  ts: TreeSitterTypescript.typescript,
+};
+
+const getParserForFile = (fileName) => {
+  const extension = fileName.split('.')[fileName.split('.').length - 1];
+  console.log('getting parser for', fileName, extension);
+  const parser = parsersForFileExtension[extension];
+  if (!parser) {
+    throw new Error(`No parser available for .${extension} file`);
+  }
+
+  return parser;
+};
+
 // Todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
 
 export const mutateSourceFile = (mutation, sourceCode) => {
   console.log('mutating', mutation);
+
+  // Todo: is this costly? If so group files by type and only switch when necessary
+  parser.setLanguage(getParserForFile(mutation.fileName));
+
   const tree = parser.parse(sourceCode);
   const cursor = tree.rootNode.walk();
   cursor.reset(tree.rootNode);
@@ -33,8 +54,11 @@ export const mutateSourceFile = (mutation, sourceCode) => {
   return {};
 };
 
-export const identifyMutations = (sourceCode) => {
-  console.log('identifyng mutations in', sourceCode);
+export const identifyMutations = (sourceCode, fileName) => {
+  console.log('identifyng mutations in', fileName);
+  console.debug(sourceCode);
+
+  parser.setLanguage(getParserForFile(fileName));
 
   const tree = parser.parse(sourceCode);
   const mutations = [];

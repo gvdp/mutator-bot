@@ -29,11 +29,13 @@ const runEntireProcess = async () => {
   for (const fileName of sourceFiles) {
     const sourceCode = getCodeFromFile(fileName);
 
-    const mutationsForThisFile = identifyMutations(sourceCode).map((mut) => ({
-      ...mut,
-      fileName,
-      mutationTested: false,
-    }));
+    const mutationsForThisFile = identifyMutations(sourceCode, fileName).map(
+      (mut) => ({
+        ...mut,
+        fileName,
+        mutationTested: false,
+      }),
+    );
     const mutationMap = Object.fromEntries(
       mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
     );

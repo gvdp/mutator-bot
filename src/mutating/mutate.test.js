@@ -9,12 +9,15 @@ const EXPECTED_MUTATION = {
 };
 
 it('should identify binary mutation', () => {
-  const mutations = identifyMutations(`const a = 1 === 2`);
+  const mutations = identifyMutations(`const a = 1 === 2`, 'test.js');
   expect(mutations).toEqual([EXPECTED_MUTATION]);
 });
 
 it('should return modified source code', () => {
-  const mutation = mutateSourceFile(EXPECTED_MUTATION, `const a = 1 === 2`);
+  const mutation = mutateSourceFile(
+    { ...EXPECTED_MUTATION, fileName: 'test.js' },
+    `const a = 1 === 2`,
+  );
 
   expect(mutation).toEqual({
     mutatedSourceCode: 'const a = 1 !== 2',
