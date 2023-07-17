@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.6.0](https://github.com/gvdp/mutator-bot/compare/v1.5.0...v1.6.0) (2023-07-17)
+
+### Features
+
+- set different treesitter parser for typescript ([63d804c](https://github.com/gvdp/mutator-bot/commit/63d804c673688684da1b4ea82aff7e99720dd363))
+
 ## [1.5.0](https://github.com/gvdp/mutator-bot/compare/v1.4.4...v1.5.0) (2023-07-14)
 
 ### Features
