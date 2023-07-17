@@ -1,4 +1,15 @@
 {
+  "918743056a5ec18d98931803c4bff1cc": {
+    "id": "918743056a5ec18d98931803c4bff1cc",
+    "type": "binary_expression",
+    "text": "val === 3",
+    "index": 92,
+    "fileName": "test/source.ts",
+    "mutationTested": true,
+    "mutatedStatement": "const isThreeTs = (val) => {\n  return val !== 3;\n};",
+    "mutationSurvived": true,
+    "issueCreated": "Dummy issue 918743056a5ec18d98931803c4bff1cc"
+  },
   "29308a5ad1cc9e9422501f0d350c8d08": {
     "id": "29308a5ad1cc9e9422501f0d350c8d08",
     "type": "binary_expression",
@@ -6,8 +17,8 @@
     "index": 36,
     "fileName": "test/source.js",
     "mutationTested": true,
-    "mutationSurvived": false,
-    "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};"
+    "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
+    "mutationSurvived": false
   },
   "e713b9566b356bd5a1c05232588ae10f": {
     "id": "e713b9566b356bd5a1c05232588ae10f",
@@ -16,8 +27,8 @@
     "index": 86,
     "fileName": "test/source.js",
     "mutationTested": true,
-    "mutationSurvived": true,
     "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
+    "mutationSurvived": true,
     "issueCreated": "Dummy issue e713b9566b356bd5a1c05232588ae10f"
   },
   "ea2053f0c589cae2fd6ba0228d7f6fe2": {

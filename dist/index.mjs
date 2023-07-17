@@ -3,6 +3,7 @@ import $1sMsk$nodecrypto from 'node:crypto';
 import $1sMsk$nodefs from 'node:fs';
 import $1sMsk$treesitter from 'tree-sitter';
 import $1sMsk$treesitterjavascript from 'tree-sitter-javascript';
+import $1sMsk$treesittertypescript from 'tree-sitter-typescript';
 import { exec as $1sMsk$exec } from 'node:child_process';
 import $1sMsk$nodepath from 'node:path';
 import $1sMsk$glob from 'glob';
@@ -24,11 +25,26 @@ const $e4ec2580e58eaf4c$export$9087f1a05b437404 = async (script) =>
 const $659aafbdb98efb68$var$parser = new (0, $1sMsk$treesitter)();
 $659aafbdb98efb68$var$parser.setLanguage((0, $1sMsk$treesitterjavascript));
 const $659aafbdb98efb68$var$MAX_ITERATIONS = 500;
+const $659aafbdb98efb68$var$parsersForFileExtension = {
+  js: (0, $1sMsk$treesitterjavascript),
+  ts: (0, $1sMsk$treesittertypescript).typescript,
+};
+const $659aafbdb98efb68$var$getParserForFile = (fileName) => {
+  const extension = fileName.split('.')[fileName.split('.').length - 1];
+  console.log('getting parser for', fileName, extension);
+  const parser = $659aafbdb98efb68$var$parsersForFileExtension[extension];
+  if (!parser) throw new Error(`No parser available for .${extension} file`);
+  return parser;
+};
 // Todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
 const $659aafbdb98efb68$var$TEST_COMMAND =
   process.env.TEST_COMMAND || 'pnpm test:mutation';
 const $659aafbdb98efb68$export$94d46e3680b411b6 = (mutation, sourceCode) => {
   console.log('mutating', mutation);
+  // Todo: is this costly? If so group files by type and only switch when necessary
+  $659aafbdb98efb68$var$parser.setLanguage(
+    $659aafbdb98efb68$var$getParserForFile(mutation.fileName),
+  );
   const tree = $659aafbdb98efb68$var$parser.parse(sourceCode);
   const cursor = tree.rootNode.walk();
   cursor.reset(tree.rootNode);
@@ -46,13 +62,16 @@ const $659aafbdb98efb68$export$94d46e3680b411b6 = (mutation, sourceCode) => {
       mutatedSourceCode: mutatedSourceCode,
       originalStatement: originalStatement,
     };
-  } else {
-    console.log('no possible mutation for ', mutation, 'should be skipped');
-    return {};
   }
+  console.log('no possible mutation for', mutation, 'should be skipped');
+  return {};
 };
-const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode) => {
-  console.log('identifyng mutations in', sourceCode);
+const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
+  console.log('identifyng mutations in', fileName);
+  console.debug(sourceCode);
+  $659aafbdb98efb68$var$parser.setLanguage(
+    $659aafbdb98efb68$var$getParserForFile(fileName),
+  );
   const tree = $659aafbdb98efb68$var$parser.parse(sourceCode);
   const mutations = [];
   const cursor = tree.walk();
@@ -144,21 +163,20 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (mutation) => {
       ...mutation,
       mutationSurvived: true,
     };
-  } else {
-    console.log('some test failed, mutation was killed');
-    // if (mutation.issueCreated) {
-    //   // Todo: this should happen separate from this method
-    //   const issueKey = mutation.issueCreated
-    //     .split('issues/')[1]
-    //     .replaceAll(/\n/g, '');
-    //   console.log('mutation was killed now, closing issue', issueKey);
-    //   await executeScript(`gh issue close ${issueKey}`);
-    // }
-    return {
-      ...mutation,
-      mutationSurvived: false,
-    };
   }
+  console.log('some test failed, mutation was killed');
+  // If (mutation.issueCreated) {
+  //   // Todo: this should happen separate from this method
+  //   const issueKey = mutation.issueCreated
+  //     .split('issues/')[1]
+  //     .replaceAll(/\n/g, '');
+  //   console.log('mutation was killed now, closing issue', issueKey);
+  //   await executeScript(`gh issue close ${issueKey}`);
+  // }
+  return {
+    ...mutation,
+    mutationSurvived: false,
+  };
 };
 
 const $a7742686e5f6217f$export$f441c743ab9c3137 = (mutationState) => {
@@ -281,7 +299,7 @@ const $0f7d40ef8b7f97ed$export$f79202d882741b4a = async (mutations) => {
 };
 
 const $4f3bba1b57caf66d$var$sourceGlob =
-  process.env.FILE_GLOB || '**/test/!(*.test).js';
+  process.env.FILE_GLOB || '**/test/*!(*.test).+(js|ts)';
 const $4f3bba1b57caf66d$export$f6d34475a0e8221d = async () => {
   const sourceFiles = await (0, $1sMsk$glob)($4f3bba1b57caf66d$var$sourceGlob, {
     ignore: 'node_modules/**',
@@ -289,9 +307,8 @@ const $4f3bba1b57caf66d$export$f6d34475a0e8221d = async () => {
   console.log('sourceFiles', sourceFiles);
   return sourceFiles;
 };
-const $4f3bba1b57caf66d$export$5f54b0fc788e33ee = (fileName) => {
-  return (0, $1sMsk$nodefs).readFileSync(fileName, 'utf8');
-};
+const $4f3bba1b57caf66d$export$5f54b0fc788e33ee = (fileName) =>
+  (0, $1sMsk$nodefs).readFileSync(fileName, 'utf8');
 
 const $a9325d8260b8a7f9$var$mergeMutations = (
   existingMutations,
@@ -315,6 +332,7 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
     const sourceCode = (0, $4f3bba1b57caf66d$export$5f54b0fc788e33ee)(fileName);
     const mutationsForThisFile = (0, $659aafbdb98efb68$export$3de0d8a7e2a67195)(
       sourceCode,
+      fileName,
     ).map((mut) => ({
       ...mut,
       fileName: fileName,
