@@ -806,20 +806,15 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 500,
       );
     const r = $9ed1a9793ead15f8$var$parser.parse(t),
       a = r.rootNode.walk();
-    if (
-      (a.reset(r.rootNode),
-      a.gotoFirstChildForIndex(e.index),
-      'binary_expression' === e.type)
-    ) {
-      const e = a.nodeText,
-        r = a.nodeText.replace('===', '!=='),
-        s = t.replace(e, r);
-      return (
-        console.log('mutated source code', r),
-        { mutatedStatement: r, mutatedSourceCode: s, originalStatement: e }
-      );
-    }
-    return console.log('no possible mutation for', e, 'should be skipped'), {};
+    a.reset(r.rootNode), a.gotoFirstChildForIndex(e.index);
+    const s = $9ed1a9793ead15f8$var$mutationTypes[e.type],
+      i = a.nodeText,
+      n = a.nodeText.replace(s.stringToReplace, s.replacement),
+      d = t.replace(i, n);
+    return (
+      console.log('mutated source code', n),
+      { mutatedStatement: n, mutatedSourceCode: d, originalStatement: i }
+    );
   },
   $9ed1a9793ead15f8$export$3de0d8a7e2a67195 = (e, t) => {
     console.log('identifyng mutations in', t),
@@ -833,14 +828,18 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 500,
     s.gotoFirstChild();
     let i = 0;
     do {
-      if ('binary_expression' === s.currentNode.type) {
-        const e = {
-            type: s.currentNode.type,
+      const e = Object.entries($9ed1a9793ead15f8$var$mutationTypes).find(
+        ([e, { nodeType: t, stringToReplace: r }]) =>
+          s.currentNode.type === t && s.nodeText.includes(r),
+      );
+      if ((console.log('found mutationType', e), e)) {
+        const t = {
+            type: e[0],
             text: s.nodeText,
             index: s.currentNode.startIndex,
           },
-          t = $9ed1a9793ead15f8$var$getMutationHash(e);
-        a.push({ id: t, ...e }), console.log('identified mutation', e);
+          r = $9ed1a9793ead15f8$var$getMutationHash(t);
+        a.push({ id: r, ...t }), console.log('identified mutation', t);
       }
       if (!s.gotoFirstChild() && !s.gotoNextSibling()) {
         do {
@@ -890,6 +889,13 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 500,
         : (console.log('some test failed, mutation was killed'),
           { ...e, mutationSurvived: !1 })
     );
+  },
+  $9ed1a9793ead15f8$var$mutationTypes = {
+    'binary_===': {
+      nodeType: 'binary_expression',
+      stringToReplace: '===',
+      replacement: '!==',
+    },
   },
   $46d527f233cbc10b$export$f441c743ab9c3137 = (e) => {
     $parcel$interopDefault($7bVUU$nodefs).writeFileSync(

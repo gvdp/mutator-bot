@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.7.0](https://github.com/gvdp/mutator-bot/compare/v1.6.2...v1.7.0) (2023-07-18)
+
+### Features
+
+- define mutation config so it doesnt take any binary expression ([b78810a](https://github.com/gvdp/mutator-bot/commit/b78810a1b4188caf6674900055e00ba11dd5203b))
+
 ### [1.6.2](https://github.com/gvdp/mutator-bot/compare/v1.6.1...v1.6.2) (2023-07-17)
 
 ### Bug Fixes

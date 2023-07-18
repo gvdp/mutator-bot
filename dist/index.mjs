@@ -49,22 +49,22 @@ const $659aafbdb98efb68$export$94d46e3680b411b6 = (mutation, sourceCode) => {
   const cursor = tree.rootNode.walk();
   cursor.reset(tree.rootNode);
   cursor.gotoFirstChildForIndex(mutation.index);
-  if (mutation.type === 'binary_expression') {
-    const originalStatement = cursor.nodeText;
-    const mutatedStatement = cursor.nodeText.replace('===', '!=='); // Todo: make this change dependend on the type of identified mutation
-    const mutatedSourceCode = sourceCode.replace(
-      originalStatement,
-      mutatedStatement,
-    );
-    console.log('mutated source code', mutatedStatement);
-    return {
-      mutatedStatement: mutatedStatement,
-      mutatedSourceCode: mutatedSourceCode,
-      originalStatement: originalStatement,
-    };
-  }
-  console.log('no possible mutation for', mutation, 'should be skipped');
-  return {};
+  const mutationType = $659aafbdb98efb68$var$mutationTypes[mutation.type];
+  const originalStatement = cursor.nodeText;
+  const mutatedStatement = cursor.nodeText.replace(
+    mutationType.stringToReplace,
+    mutationType.replacement,
+  );
+  const mutatedSourceCode = sourceCode.replace(
+    originalStatement,
+    mutatedStatement,
+  );
+  console.log('mutated source code', mutatedStatement);
+  return {
+    mutatedStatement: mutatedStatement,
+    mutatedSourceCode: mutatedSourceCode,
+    originalStatement: originalStatement,
+  };
 };
 const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
   console.log('identifyng mutations in', fileName);
@@ -83,9 +83,17 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
     //   cursor.nodeText,
     //   " \n ----- \n "
     // );
-    if (cursor.currentNode.type === 'binary_expression') {
+    const mutationType = Object.entries(
+      $659aafbdb98efb68$var$mutationTypes,
+    ).find(
+      ([_key, { nodeType: nodeType, stringToReplace: stringToReplace }]) =>
+        cursor.currentNode.type === nodeType &&
+        cursor.nodeText.includes(stringToReplace),
+    );
+    console.log('found mutationType', mutationType);
+    if (mutationType) {
       const mutationInfo = {
-        type: cursor.currentNode.type,
+        type: mutationType[0],
         text: cursor.nodeText,
         index: cursor.currentNode.startIndex,
       };
@@ -100,6 +108,7 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
       // };
       console.log('identified mutation', mutationInfo);
     }
+    // Todo: log which nodes dont match a defined type so the mutationTypes can be expanded
     // Console.debug("children ", cursor.currentNode.childCount);
     // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
     if (cursor.gotoFirstChild()) continue;
@@ -177,6 +186,13 @@ const $659aafbdb98efb68$export$662128ae2b41f8c4 = async (mutation) => {
     ...mutation,
     mutationSurvived: false,
   };
+};
+const $659aafbdb98efb68$var$mutationTypes = {
+  'binary_===': {
+    nodeType: 'binary_expression',
+    stringToReplace: '===',
+    replacement: '!==',
+  },
 };
 
 const $a7742686e5f6217f$export$f441c743ab9c3137 = (mutationState) => {
