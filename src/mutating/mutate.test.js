@@ -2,10 +2,10 @@ import { identifyMutations, mutateSourceFile } from './mutate.js';
 /* global it, expect */
 
 const EXPECTED_MUTATION = {
-  id: 'a509a3fe94ee53beea5c94aea0dc0b2e',
+  id: 'bfc02cd572db0fb838bd1d8a8b29238a',
   index: 10,
   text: '1 === 2',
-  type: 'binary_expression',
+  type: 'binary_===',
 };
 
 it('should identify binary mutation', () => {

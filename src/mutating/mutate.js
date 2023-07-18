@@ -39,19 +39,18 @@ export const mutateSourceFile = (mutation, sourceCode) => {
   cursor.reset(tree.rootNode);
   cursor.gotoFirstChildForIndex(mutation.index);
 
-  if (mutation.type === 'binary_expression') {
-    const originalStatement = cursor.nodeText;
-    const mutatedStatement = cursor.nodeText.replace('===', '!=='); // Todo: make this change dependend on the type of identified mutation
-    const mutatedSourceCode = sourceCode.replace(
-      originalStatement,
-      mutatedStatement,
-    );
-    console.log('mutated source code', mutatedStatement);
-    return { mutatedStatement, mutatedSourceCode, originalStatement };
-  }
-
-  console.log('no possible mutation for', mutation, 'should be skipped');
-  return {};
+  const mutationType = mutationTypes[mutation.type];
+  const originalStatement = cursor.nodeText;
+  const mutatedStatement = cursor.nodeText.replace(
+    mutationType.stringToReplace,
+    mutationType.replacement,
+  );
+  const mutatedSourceCode = sourceCode.replace(
+    originalStatement,
+    mutatedStatement,
+  );
+  console.log('mutated source code', mutatedStatement);
+  return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
 export const identifyMutations = (sourceCode, fileName) => {
@@ -73,12 +72,21 @@ export const identifyMutations = (sourceCode, fileName) => {
     //   " \n ----- \n "
     // );
 
-    if (cursor.currentNode.type === 'binary_expression') {
+    const mutationType = Object.entries(mutationTypes).find(
+      ([_key, { nodeType, stringToReplace }]) =>
+        cursor.currentNode.type === nodeType &&
+        cursor.nodeText.includes(stringToReplace),
+    );
+
+    console.log('found mutationType', mutationType);
+
+    if (mutationType) {
       const mutationInfo = {
-        type: cursor.currentNode.type,
+        type: mutationType[0],
         text: cursor.nodeText,
         index: cursor.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
       };
+
       const id = getMutationHash(mutationInfo);
 
       mutations.push({ id, ...mutationInfo });
@@ -88,6 +96,8 @@ export const identifyMutations = (sourceCode, fileName) => {
       // };
       console.log('identified mutation', mutationInfo);
     }
+    // Todo: log which nodes dont match a defined type so the mutationTypes can be expanded
+
     // Console.debug("children ", cursor.currentNode.childCount);
 
     // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
@@ -178,4 +188,12 @@ export const runMutationForFile = async (mutation) => {
   //   await executeScript(`gh issue close ${issueKey}`);
   // }
   return { ...mutation, mutationSurvived: false };
+};
+
+const mutationTypes = {
+  'binary_===': {
+    nodeType: 'binary_expression',
+    stringToReplace: '===',
+    replacement: '!==',
+  },
 };
