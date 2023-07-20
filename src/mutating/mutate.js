@@ -7,7 +7,7 @@ import { executeScript } from '../util/execute.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
-const MAX_ITERATIONS = 500;
+const MAX_ITERATIONS = 1000;
 
 const parsersForFileExtension = {
   js: JavaScript,
