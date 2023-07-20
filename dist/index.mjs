@@ -24,7 +24,7 @@ const $e4ec2580e58eaf4c$export$9087f1a05b437404 = async (script) =>
 
 const $659aafbdb98efb68$var$parser = new (0, $1sMsk$treesitter)();
 $659aafbdb98efb68$var$parser.setLanguage((0, $1sMsk$treesitterjavascript));
-const $659aafbdb98efb68$var$MAX_ITERATIONS = 500;
+const $659aafbdb98efb68$var$MAX_ITERATIONS = 1000;
 const $659aafbdb98efb68$var$parsersForFileExtension = {
   js: (0, $1sMsk$treesitterjavascript),
   ts: (0, $1sMsk$treesittertypescript).typescript,

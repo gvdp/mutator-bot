@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.7.1](https://github.com/gvdp/mutator-bot/compare/v1.7.0...v1.7.1) (2023-07-20)
+
+### Bug Fixes
+
+- improve max iterations to loop through source code tree ([46d6693](https://github.com/gvdp/mutator-bot/commit/46d6693942d0d01dd6517aa56f26d6a8b079e9c3))
+
 ## [1.7.0](https://github.com/gvdp/mutator-bot/compare/v1.6.2...v1.7.0) (2023-07-18)
 
 ### Features

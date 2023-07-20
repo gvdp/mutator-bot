@@ -785,7 +785,7 @@ const $394c362111c05ced$export$9087f1a05b437404 = async (e) =>
 $9ed1a9793ead15f8$var$parser.setLanguage(
   $parcel$interopDefault($0d55d9cfb7ed619d$exports),
 );
-const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 500,
+const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
   $9ed1a9793ead15f8$var$parsersForFileExtension = {
     js: $parcel$interopDefault($0d55d9cfb7ed619d$exports),
     ts: $parcel$interopDefault($b1f8f63ad843fa8d$exports).typescript,
