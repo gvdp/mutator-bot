@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.7.2](https://github.com/gvdp/mutator-bot/compare/v1.7.1...v1.7.2) (2023-08-02)
+
+### Bug Fixes
+
+- use tmpfile to post body to Github issue ([20153b0](https://github.com/gvdp/mutator-bot/commit/20153b0f9971ecd3dff000da65ccec0f21c2e9b1))
+
 ### [1.7.1](https://github.com/gvdp/mutator-bot/compare/v1.7.0...v1.7.1) (2023-07-20)
 
 ### Bug Fixes
