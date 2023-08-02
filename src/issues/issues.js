@@ -1,4 +1,5 @@
 // Todo: fix these imports so the .js is not needed
+import fs from 'node:fs';
 import { executeScript } from '../util/execute.js';
 import { getIssueBody } from './issue-body.js';
 
@@ -32,15 +33,14 @@ export const closeObsoleteIssues = async (mutations) => {
         `issue ${issueKey} exists for mutation`,
         mutations[mutationKey],
       );
-      console.log(
-        'updating issue with latest form of body',
-        getIssueBody(mutations[mutationKey]),
-      );
-      await executeScript(
-        `gh issue edit ${issueKey} --body "${getIssueBody(
-          mutations[mutationKey],
-        )}"`,
-      );
+      const body = getIssueBody(mutations[mutationKey]);
+      console.log('updating issue with latest form of body', body);
+
+      // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+      const tmpfile = '.tmp-issue-body';
+      fs.writeFileSync(tmpfile, body);
+      await executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
+      fs.rmSync(tmpfile);
     } else {
       console.log('issue has key which does not exist as mutation, deleting');
       const issueKey = issue.split('\t')[0];
@@ -70,15 +70,16 @@ export const createIssuesForSurvivingMutations = async (mutations) => {
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
 
+    const body = getIssueBody(mutation);
+    const tmpfile = '.tmp-issue-body';
+    fs.writeFileSync(tmpfile, body);
+
     const issueCreated = CREATE_ISSUES
       ? await executeScript(
-          `gh issue create --title "Mutation survived in ${
-            mutation.fileName
-          } (${mutation.id})" --body "${getIssueBody(
-            mutation,
-          )}" --assignee gvdp`,
+          `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
         )
       : `Dummy issue ${mutation.id}`;
+    fs.rmSync(tmpfile);
 
     mutations[mutation.id] = { ...mutation, issueCreated };
     if (issueCreated) {

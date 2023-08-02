@@ -16,13 +16,17 @@ const MUTATION = {
 };
 
 test('should transform mutation into readable issue body', () => {
-  expect(getIssueBody(MUTATION)).toEqual(`Mutation location: test/source.js - 36
+  // Todo: make a matcher here which ignores white space
+  expect(getIssueBody(MUTATION)).toEqual(`Mutation location: 'test/source.js:36'
 
-Original statement: 'val === 3'
+Original statement: 
+\`\`\`
+val === 3
+\`\`\`
 
 Mutated code:
-
-  const isThree = (val) => {\n  return val !== 3;\n};
-
+\`\`\`
+const isThree = (val) => {\n  return val !== 3;\n};
+\`\`\`
 `);
 });
