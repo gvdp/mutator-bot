@@ -1,18 +1,7 @@
 {
-  "918743056a5ec18d98931803c4bff1cc": {
-    "id": "918743056a5ec18d98931803c4bff1cc",
-    "type": "binary_expression",
-    "text": "val === 3",
-    "index": 92,
-    "fileName": "test/source.ts",
-    "mutationTested": true,
-    "mutatedStatement": "const isThreeTs = (val) => {\n  return val !== 3;\n};",
-    "mutationSurvived": true,
-    "issueCreated": "Dummy issue 918743056a5ec18d98931803c4bff1cc"
-  },
-  "29308a5ad1cc9e9422501f0d350c8d08": {
-    "id": "29308a5ad1cc9e9422501f0d350c8d08",
-    "type": "binary_expression",
+  "d954d0b047f673ffab5a36060d579da1": {
+    "id": "d954d0b047f673ffab5a36060d579da1",
+    "type": "binary_===",
     "text": "val === 3",
     "index": 36,
     "fileName": "test/source.js",
@@ -20,20 +9,20 @@
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
     "mutationSurvived": false
   },
-  "e713b9566b356bd5a1c05232588ae10f": {
-    "id": "e713b9566b356bd5a1c05232588ae10f",
-    "type": "binary_expression",
+  "2ed580765cd3c966075716811ba7b41b": {
+    "id": "2ed580765cd3c966075716811ba7b41b",
+    "type": "binary_===",
     "text": "val === 4",
     "index": 86,
     "fileName": "test/source.js",
     "mutationTested": true,
     "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
     "mutationSurvived": true,
-    "issueCreated": "Dummy issue e713b9566b356bd5a1c05232588ae10f"
+    "issueCreated": "Dummy issue 2ed580765cd3c966075716811ba7b41b"
   },
-  "ea2053f0c589cae2fd6ba0228d7f6fe2": {
-    "id": "ea2053f0c589cae2fd6ba0228d7f6fe2",
-    "type": "binary_expression",
+  "41c19c5c111a50ae90899b1f110fd966": {
+    "id": "41c19c5c111a50ae90899b1f110fd966",
+    "type": "binary_===",
     "text": "val === 5",
     "index": 136,
     "fileName": "test/source.js",

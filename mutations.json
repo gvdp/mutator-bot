@@ -18,7 +18,7 @@
     "mutationTested": true,
     "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
     "mutationSurvived": true,
-    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/88\n"
+    "issueCreated": "Dummy issue 2ed580765cd3c966075716811ba7b41b"
   },
   "41c19c5c111a50ae90899b1f110fd966": {
     "id": "41c19c5c111a50ae90899b1f110fd966",
