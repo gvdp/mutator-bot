@@ -13,7 +13,7 @@
     "start": "nodemon src/index.js",
     "mutate": "node src/index.js",
     "mutate:build": "node dist/index.mjs",
-    "build": "parcel build",
+    "build": "rm -rf dist && parcel build",
     "lint": "xo src",
     "format": "prettier --write .",
     "test-src": "jest src",
