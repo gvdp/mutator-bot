@@ -918,7 +918,7 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
     );
   },
   $6be7fdedcc278f38$export$b443de428723626 = (e) =>
-    `Mutation location: ${e.fileName} - ${e.index}\n\nOriginal statement: "${e.text}"\n\nMutated code:\n\n  ${e.mutatedStatement}\n\n`.replaceAll(
+    `Mutation location: "${e.fileName}:${e.index}"\n\nOriginal statement: \n\`\`\`\n${e.text}\n\`\`\`\n\nMutated code:\n\`\`\`\n${e.mutatedStatement}\n\`\`\`\n`.replaceAll(
       '"',
       "'",
     ),
@@ -934,16 +934,15 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
         if (t) {
           const t = Object.keys(e).find((e) => r.includes(e)),
             a = r.split('\t')[0];
-          console.log(`issue ${a} exists for mutation`, e[t]),
-            console.log(
-              'updating issue with latest form of body',
-              $6be7fdedcc278f38$export$b443de428723626(e[t]),
-            ),
+          console.log(`issue ${a} exists for mutation`, e[t]);
+          const s = $6be7fdedcc278f38$export$b443de428723626(e[t]);
+          console.log('updating issue with latest form of body', s);
+          const i = '.tmp-issue-body';
+          $parcel$interopDefault($7bVUU$nodefs).writeFileSync(i, s),
             await $394c362111c05ced$export$9087f1a05b437404(
-              `gh issue edit ${a} --body "${$6be7fdedcc278f38$export$b443de428723626(
-                e[t],
-              )}"`,
-            );
+              `gh issue edit ${a} --body-file ${i}`,
+            ),
+            $parcel$interopDefault($7bVUU$nodefs).rmSync(i);
         } else {
           console.log(
             'issue has key which does not exist as mutation, deleting',
@@ -967,17 +966,20 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
         t,
         $6be7fdedcc278f38$export$b443de428723626(t),
       );
-      const r = $f01ac2257014783f$var$CREATE_ISSUES
+      const r = $6be7fdedcc278f38$export$b443de428723626(t),
+        a = '.tmp-issue-body';
+      $parcel$interopDefault($7bVUU$nodefs).writeFileSync(a, r);
+      const s = $f01ac2257014783f$var$CREATE_ISSUES
         ? await $394c362111c05ced$export$9087f1a05b437404(
-            `gh issue create --title "Mutation survived in ${t.fileName} (${
-              t.id
-            })" --body "${$6be7fdedcc278f38$export$b443de428723626(
-              t,
-            )}" --assignee gvdp`,
+            `gh issue create --title "Mutation survived in ${t.fileName} (${t.id})" --body-file "${a}" --assignee gvdp`,
           )
         : `Dummy issue ${t.id}`;
-      if (((e[t.id] = { ...t, issueCreated: r }), r)) {
-        console.log('created issue', r);
+      if (
+        ($parcel$interopDefault($7bVUU$nodefs).rmSync(a),
+        (e[t.id] = { ...t, issueCreated: s }),
+        s)
+      ) {
+        console.log('created issue', s);
         break;
       }
       throw new Error('Creating github issue failed');

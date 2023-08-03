@@ -218,14 +218,17 @@ const $a7742686e5f6217f$export$9c1a4d5435a29982 = () => {
 // todo: correctly add code formatting
 // todo: add a link to the source code on gh / glab / whatever?
 const $8b8575e17d0f864f$export$b443de428723626 = (mutation) =>
-  `Mutation location: ${mutation.fileName} - ${mutation.index}
+  `Mutation location: "${mutation.fileName}:${mutation.index}"
 
-Original statement: "${mutation.text}"
+Original statement: 
+\`\`\`
+${mutation.text}
+\`\`\`
 
 Mutated code:
-
-  ${mutation.mutatedStatement}
-
+\`\`\`
+${mutation.mutatedStatement}
+\`\`\`
 `.replaceAll(`"`, `'`);
 
 // Todo: replace env variables with envalid
@@ -254,14 +257,17 @@ const $0f7d40ef8b7f97ed$export$9092d3cc2535bc46 = async (mutations) => {
         `issue ${issueKey} exists for mutation`,
         mutations[mutationKey],
       );
-      console.log(
-        'updating issue with latest form of body',
-        (0, $8b8575e17d0f864f$export$b443de428723626)(mutations[mutationKey]),
+      const body = (0, $8b8575e17d0f864f$export$b443de428723626)(
+        mutations[mutationKey],
       );
+      console.log('updating issue with latest form of body', body);
+      // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+      const tmpfile = '.tmp-issue-body';
+      (0, $1sMsk$nodefs).writeFileSync(tmpfile, body);
       await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-        `gh issue edit ${issueKey} --body "${(0,
-        $8b8575e17d0f864f$export$b443de428723626)(mutations[mutationKey])}"`,
+        `gh issue edit ${issueKey} --body-file ${tmpfile}`,
       );
+      (0, $1sMsk$nodefs).rmSync(tmpfile);
     } else {
       console.log('issue has key which does not exist as mutation, deleting');
       const issueKey = issue.split('	')[0];
@@ -291,16 +297,15 @@ const $0f7d40ef8b7f97ed$export$f79202d882741b4a = async (mutations) => {
     );
     // Todo: limit to max number of issues
     // todo: update existing issue if needed
+    const body = (0, $8b8575e17d0f864f$export$b443de428723626)(mutation);
+    const tmpfile = '.tmp-issue-body';
+    (0, $1sMsk$nodefs).writeFileSync(tmpfile, body);
     const issueCreated = $0f7d40ef8b7f97ed$var$CREATE_ISSUES
       ? await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-          `gh issue create --title "Mutation survived in ${
-            mutation.fileName
-          } (${mutation.id})" --body "${(0,
-          $8b8575e17d0f864f$export$b443de428723626)(
-            mutation,
-          )}" --assignee gvdp`,
+          `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
         )
       : `Dummy issue ${mutation.id}`;
+    (0, $1sMsk$nodefs).rmSync(tmpfile);
     mutations[mutation.id] = {
       ...mutation,
       issueCreated: issueCreated,
