@@ -2,10 +2,7 @@
 
 import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
 import { saveMutationState, getMutationState } from './state/state.js';
-import {
-  closeObsoleteIssues,
-  createIssuesForSurvivingMutations,
-} from './issues/issues.js';
+import { updateIssuesForMutations } from './issues/issues.js';
 import { getCodeFromFile, getSourceFiles } from './util/files.js';
 
 const mergeMutations = (existingMutations, newMutations) => ({
@@ -106,12 +103,9 @@ const runEntireProcess = async () => {
     }
   }
 
-  const mutationsAfterIssueCreation = await createIssuesForSurvivingMutations(
-    mutations,
-  );
+  const mutationsWithCorrectIssues = await updateIssuesForMutations(mutations);
 
-  await closeObsoleteIssues(mutationsAfterIssueCreation);
-  saveMutationState(mutationsAfterIssueCreation);
+  saveMutationState(mutationsWithCorrectIssues);
 };
 
 (async () => {
