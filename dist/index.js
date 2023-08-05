@@ -832,7 +832,7 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
         ([e, { nodeType: t, stringToReplace: r }]) =>
           s.currentNode.type === t && s.nodeText.includes(r),
       );
-      if ((console.log('found mutationType', e), e)) {
+      if (e) {
         const t = {
             type: e[0],
             text: s.nodeText,
@@ -843,12 +843,7 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
       }
       if (!s.gotoFirstChild() && !s.gotoNextSibling()) {
         do {
-          s.gotoParent(),
-            s.currentNode.nextSibling &&
-              console.debug(
-                'has siblings ?',
-                Boolean(s.currentNode.nextSibling),
-              );
+          s.gotoParent();
         } while (
           i++ < $9ed1a9793ead15f8$var$MAX_ITERATIONS &&
           !s.currentNode.nextSibling &&

@@ -90,7 +90,7 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
         cursor.currentNode.type === nodeType &&
         cursor.nodeText.includes(stringToReplace),
     );
-    console.log('found mutationType', mutationType);
+    // Console.log('found mutationType', mutationType);
     if (mutationType) {
       const mutationInfo = {
         type: mutationType[0],
@@ -113,20 +113,10 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
     // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
     if (cursor.gotoFirstChild()) continue;
     if (cursor.gotoNextSibling()) continue;
-    do {
+    do
       // Console.debug("walking to parent");
       cursor.gotoParent();
-      // Console.debug(
-      //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-      //   cursor.nodeText,
-      //   " \n ----- \n "
-      // );
-      if (cursor.currentNode.nextSibling)
-        console.debug(
-          'has siblings ?',
-          Boolean(cursor.currentNode.nextSibling),
-        );
-    } while (
+    while (
       count++ < $659aafbdb98efb68$var$MAX_ITERATIONS &&
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
