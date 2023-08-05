@@ -24,7 +24,6 @@ const $e4ec2580e58eaf4c$export$9087f1a05b437404 = async (script) =>
 
 const $659aafbdb98efb68$var$parser = new (0, $1sMsk$treesitter)();
 $659aafbdb98efb68$var$parser.setLanguage((0, $1sMsk$treesitterjavascript));
-const $659aafbdb98efb68$var$MAX_ITERATIONS = 1000;
 const $659aafbdb98efb68$var$parsersForFileExtension = {
   js: (0, $1sMsk$treesitterjavascript),
   ts: (0, $1sMsk$treesittertypescript).typescript,
@@ -117,16 +116,12 @@ const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
       // Console.debug("walking to parent");
       cursor.gotoParent();
     while (
-      count++ < $659aafbdb98efb68$var$MAX_ITERATIONS &&
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
     );
     cursor.gotoNextSibling();
-    // Todo: check how many nodes there are in any file s
-  } while (
-    count++ < $659aafbdb98efb68$var$MAX_ITERATIONS &&
-    cursor.currentNode !== tree.rootNode
-  );
+    count++;
+  } while (cursor.currentNode !== tree.rootNode);
   console.debug('loop took', count, 'iterations found mutations', mutations);
   return mutations;
 };

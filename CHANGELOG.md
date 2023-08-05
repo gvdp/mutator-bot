@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.9.0](https://github.com/gvdp/mutator-bot/compare/v1.8.1...v1.9.0) (2023-08-05)
+
+### Features
+
+- remove max iteration limitation so entire files will be scanned ([d667225](https://github.com/gvdp/mutator-bot/commit/d667225f6d6d081d043902f8df0fd20cf1fdc5e8))
+
 ### [1.8.1](https://github.com/gvdp/mutator-bot/compare/v1.8.0...v1.8.1) (2023-08-05)
 
 ### Bug Fixes
