@@ -34,8 +34,6 @@ const closeObsoleteIssues = async (mutations) => {
     } else {
       console.log('issue has key which does not exist as mutation, deleting');
       await close(issueKey);
-
-      delete mutations[mutationKey].issueCreated;
     }
     // Todo: remove these from mutations json too?
   }
@@ -48,7 +46,8 @@ const closeIssuesWithKilledMutations = async (mutations) => {
   /* eslint-disable no-await-in-loop */
 
   for (const mutation of Object.values(mutations).filter(
-    ({ issueCreated, mutationSurvived }) => Boolean(issueCreated) && !mutationSurvived,
+    ({ issueCreated, mutationSurvived }) =>
+      Boolean(issueCreated) && !mutationSurvived,
   )) {
     console.log('mutation was killed, closing related issue', mutation);
     const issueKey = mutation.issueCreated
