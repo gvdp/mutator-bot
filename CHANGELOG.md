@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.8.0](https://github.com/gvdp/mutator-bot/compare/v1.7.5...v1.8.0) (2023-08-05)
+
+### Features
+
+- close issues for which the mutation is now killed ([f32db0f](https://github.com/gvdp/mutator-bot/commit/f32db0f4302d947f76c29055f007e7621cbd12a8))
+
+### Bug Fixes
+
+- remove log statement ([d6ac782](https://github.com/gvdp/mutator-bot/commit/d6ac782d7395fb1e9c52467099222678cffb5081))
+
 ### [1.7.5](https://github.com/gvdp/mutator-bot/compare/v1.7.4...v1.7.5) (2023-08-05)
 
 ### Bug Fixes

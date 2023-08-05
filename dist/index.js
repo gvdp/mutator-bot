@@ -818,7 +818,6 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
   },
   $9ed1a9793ead15f8$export$3de0d8a7e2a67195 = (e, t) => {
     console.log('identifyng mutations in', t),
-      console.debug(e),
       $9ed1a9793ead15f8$var$parser.setLanguage(
         $9ed1a9793ead15f8$var$getParserForFile(t),
       );
@@ -917,67 +916,87 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
       '"',
       "'",
     ),
-  $f01ac2257014783f$var$CREATE_ISSUES = 'true' === process.env.CREATE_ISSUES,
-  $f01ac2257014783f$export$9092d3cc2535bc46 = async (e) => {
-    const t = await $394c362111c05ced$export$9087f1a05b437404(
-      'gh issue list --state open',
-    );
-    console.log('existingIssues', t.split('\n'));
-    for (const r of t.split('\n')) {
-      const t = Object.keys(e).some((e) => r.includes(e));
-      if ((console.log(r, t), r))
-        if (t) {
-          const t = Object.keys(e).find((e) => r.includes(e)),
-            a = r.split('\t')[0];
-          console.log(`issue ${a} exists for mutation`, e[t]);
-          const s = $6be7fdedcc278f38$export$b443de428723626(e[t]);
-          console.log('updating issue with latest form of body', s);
-          const i = '.tmp-issue-body';
-          $parcel$interopDefault($7bVUU$nodefs).writeFileSync(i, s),
-            await $394c362111c05ced$export$9087f1a05b437404(
-              `gh issue edit ${a} --body-file ${i}`,
-            ),
-            $parcel$interopDefault($7bVUU$nodefs).rmSync(i);
-        } else {
-          console.log(
-            'issue has key which does not exist as mutation, deleting',
-          );
-          const e = r.split('\t')[0];
-          await $394c362111c05ced$export$9087f1a05b437404(
-            `gh issue close ${e}`,
-          );
-        }
-    }
+  $63f317cf941ae627$var$CREATE_ISSUES = 'true' === process.env.CREATE_ISSUES,
+  $63f317cf941ae627$export$8837f4fc672e936d = async () =>
+    (
+      await $394c362111c05ced$export$9087f1a05b437404(
+        'gh issue list --state open',
+      )
+    ).split('\n'),
+  $63f317cf941ae627$export$8360e631d277ea4d = async (e) => {
+    await $394c362111c05ced$export$9087f1a05b437404(`gh issue close ${e}`);
   },
-  $f01ac2257014783f$export$f79202d882741b4a = async (e) => {
+  $63f317cf941ae627$export$185802fd694ee1f5 = async (e) => {
+    const t = $6be7fdedcc278f38$export$b443de428723626(e),
+      r = '.tmp-issue-body';
+    $parcel$interopDefault($7bVUU$nodefs).writeFileSync(r, t);
+    const a = $63f317cf941ae627$var$CREATE_ISSUES
+      ? await $394c362111c05ced$export$9087f1a05b437404(
+          `gh issue create --title "Mutation survived in ${e.fileName} (${e.id})" --body-file "${r}" --assignee gvdp`,
+        )
+      : `Dummy issue ${e.id}`;
+    return (
+      $parcel$interopDefault($7bVUU$nodefs).rmSync(r), a.replaceAll('\n', '')
+    );
+  },
+  $63f317cf941ae627$export$722fbec263ad908a = async (e, t) => {
+    const r = $6be7fdedcc278f38$export$b443de428723626(e),
+      a = '.tmp-issue-body';
+    $parcel$interopDefault($7bVUU$nodefs).writeFileSync(a, r),
+      await $394c362111c05ced$export$9087f1a05b437404(
+        `gh issue edit ${t} --body-file ${a}`,
+      ),
+      $parcel$interopDefault($7bVUU$nodefs).rmSync(a);
+  },
+  $f01ac2257014783f$var$closeObsoleteIssues = async (e) => {
+    const t = await $63f317cf941ae627$export$8837f4fc672e936d();
+    console.log('existingIssues', t);
+    for (const r of t) {
+      const t = Object.keys(e).some((e) => r.includes(e));
+      if ((console.log(r, t), !r)) continue;
+      const a = r.split('\t')[0],
+        s = Object.keys(e).find((e) => r.includes(e));
+      t
+        ? (console.log(`issue ${a} exists for mutation`, e[s]),
+          console.log('updating issue with latest form of body'),
+          await $63f317cf941ae627$export$722fbec263ad908a(e[s], a))
+        : (console.log(
+            'issue has key which does not exist as mutation, deleting',
+          ),
+          await $63f317cf941ae627$export$8360e631d277ea4d(a),
+          delete e[s].issueCreated);
+    }
+    return e;
+  },
+  $f01ac2257014783f$var$closeIssuesWithKilledMutations = async (e) => {
+    for (const t of Object.values(e).filter(
+      ({ issueCreated: e, mutationSurvived: t }) => Boolean(e) && !t,
+    )) {
+      console.log('mutation was killed, closing related issue', t);
+      const e = t.issueCreated.replaceAll('\n', '').split('/').pop();
+      await $63f317cf941ae627$export$8360e631d277ea4d(e), delete t.issueCreated;
+    }
+    return e;
+  },
+  $f01ac2257014783f$export$771976587873f9a3 = async (e) => {
+    const t = await $f01ac2257014783f$var$createIssuesForSurvivingMutations(e),
+      r = await $f01ac2257014783f$var$closeObsoleteIssues(t);
+    return $f01ac2257014783f$var$closeIssuesWithKilledMutations(r);
+  },
+  $f01ac2257014783f$var$createIssuesForSurvivingMutations = async (e) => {
     console.log('processing mutation results, creating issues if needed');
     for (const t of Object.values(e).filter(({ mutationSurvived: e }) => e)) {
       if (t.issueCreated) {
         console.log('issue', t.issueCreated, 'already exists');
         continue;
       }
-      console.log(
-        'creating issue for',
-        t,
-        $6be7fdedcc278f38$export$b443de428723626(t),
-      );
-      const r = $6be7fdedcc278f38$export$b443de428723626(t),
-        a = '.tmp-issue-body';
-      $parcel$interopDefault($7bVUU$nodefs).writeFileSync(a, r);
-      const s = $f01ac2257014783f$var$CREATE_ISSUES
-        ? await $394c362111c05ced$export$9087f1a05b437404(
-            `gh issue create --title "Mutation survived in ${t.fileName} (${t.id})" --body-file "${a}" --assignee gvdp`,
-          )
-        : `Dummy issue ${t.id}`;
-      if (
-        ($parcel$interopDefault($7bVUU$nodefs).rmSync(a),
-        (e[t.id] = { ...t, issueCreated: s }),
-        s)
-      ) {
-        console.log('created issue', s);
+      console.log('creating issue for', t);
+      const r = await $63f317cf941ae627$export$185802fd694ee1f5(t);
+      if (((e[t.id] = { ...t, issueCreated: r }), r)) {
+        console.log('created issue', r);
         break;
       }
-      throw new Error('Creating github issue failed');
+      throw new Error('Creating issue failed');
     }
     return e;
   };
@@ -6512,9 +6531,8 @@ const $bdbee4c86e8098a8$var$sourceGlob =
         break;
       }
     }
-    const i = await $f01ac2257014783f$export$f79202d882741b4a(a);
-    await $f01ac2257014783f$export$9092d3cc2535bc46(i),
-      $46d527f233cbc10b$export$f441c743ab9c3137(i);
+    const i = await $f01ac2257014783f$export$771976587873f9a3(a);
+    $46d527f233cbc10b$export$f441c743ab9c3137(i);
   };
 (async () => {
   await $f897722ffed11529$var$runEntireProcess();

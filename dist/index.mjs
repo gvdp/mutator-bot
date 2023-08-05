@@ -68,7 +68,7 @@ const $659aafbdb98efb68$export$94d46e3680b411b6 = (mutation, sourceCode) => {
 };
 const $659aafbdb98efb68$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
   console.log('identifyng mutations in', fileName);
-  console.debug(sourceCode);
+  // Console.debug(sourceCode);
   $659aafbdb98efb68$var$parser.setLanguage(
     $659aafbdb98efb68$var$getParserForFile(fileName),
   );
@@ -203,6 +203,7 @@ const $a7742686e5f6217f$export$9c1a4d5435a29982 = () => {
 };
 
 // Todo: fix these imports so the .js is not needed
+// Todo: this will become an interface , could be issues in Github, Gitlab, anything ...
 
 // Todo: add the complete source file? Or at least some more context?
 // todo: correctly add code formatting
@@ -222,54 +223,111 @@ ${mutation.mutatedStatement}
 `.replaceAll(`"`, `'`);
 
 // Todo: replace env variables with envalid
-const $0f7d40ef8b7f97ed$var$CREATE_ISSUES =
+const $e11e70e82d1f9c85$var$CREATE_ISSUES =
   process.env.CREATE_ISSUES === 'true';
-const $0f7d40ef8b7f97ed$export$9092d3cc2535bc46 = async (mutations) => {
-  // Todo: or list all the issues, but reopen them if the mutation is still present / present again
-  const existingIssues = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+const $e11e70e82d1f9c85$export$8837f4fc672e936d = async () => {
+  const issueList = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
     'gh issue list --state open',
   );
-  console.log('existingIssues', existingIssues.split('\n'));
-  /* eslint-disable no-await-in-loop */ for (const issue of existingIssues.split(
-    '\n',
-  )) {
+  return issueList.split('\n');
+};
+const $e11e70e82d1f9c85$export$8360e631d277ea4d = async (issueKey) => {
+  await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+    `gh issue close ${issueKey}`,
+  );
+};
+const $e11e70e82d1f9c85$export$185802fd694ee1f5 = async (mutation) => {
+  const body = (0, $8b8575e17d0f864f$export$b443de428723626)(mutation);
+  const tmpfile = '.tmp-issue-body';
+  (0, $1sMsk$nodefs).writeFileSync(tmpfile, body);
+  const createdIsse = $e11e70e82d1f9c85$var$CREATE_ISSUES
+    ? await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+        `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
+      )
+    : `Dummy issue ${mutation.id}`;
+  (0, $1sMsk$nodefs).rmSync(tmpfile);
+  return createdIsse.replaceAll('\n', '');
+};
+const $e11e70e82d1f9c85$export$722fbec263ad908a = async (
+  mutation,
+  issueKey,
+) => {
+  const body = (0, $8b8575e17d0f864f$export$b443de428723626)(mutation);
+  // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+  const tmpfile = '.tmp-issue-body';
+  (0, $1sMsk$nodefs).writeFileSync(tmpfile, body);
+  await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
+    `gh issue edit ${issueKey} --body-file ${tmpfile}`,
+  );
+  (0, $1sMsk$nodefs).rmSync(tmpfile);
+};
+
+const $0f7d40ef8b7f97ed$var$closeObsoleteIssues = async (mutations) => {
+  const existingIssues = await (0, $e11e70e82d1f9c85$export$8837f4fc672e936d)();
+  console.log('existingIssues', existingIssues);
+  /* eslint-disable no-await-in-loop */ for (const issue of existingIssues) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
       (mutationKey) => issue.includes(mutationKey),
     );
     console.log(issue, mutationWithIssueKeyExists);
     if (!issue) continue;
+    const issueKey = issue.split('	')[0];
+    const mutationKey = Object.keys(mutations).find((mutationKey) =>
+      issue.includes(mutationKey),
+    );
     if (mutationWithIssueKeyExists) {
-      const mutationKey = Object.keys(mutations).find((mutationKey) =>
-        issue.includes(mutationKey),
-      );
-      const issueKey = issue.split('	')[0];
+      // Todo: this should be in a separate method, has nothing to do with obsolete issues
       console.log(
         `issue ${issueKey} exists for mutation`,
         mutations[mutationKey],
       );
-      const body = (0, $8b8575e17d0f864f$export$b443de428723626)(
+      console.log('updating issue with latest form of body');
+      await (0, $e11e70e82d1f9c85$export$722fbec263ad908a)(
         mutations[mutationKey],
+        issueKey,
       );
-      console.log('updating issue with latest form of body', body);
-      // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
-      const tmpfile = '.tmp-issue-body';
-      (0, $1sMsk$nodefs).writeFileSync(tmpfile, body);
-      await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-        `gh issue edit ${issueKey} --body-file ${tmpfile}`,
-      );
-      (0, $1sMsk$nodefs).rmSync(tmpfile);
     } else {
       console.log('issue has key which does not exist as mutation, deleting');
-      const issueKey = issue.split('	')[0];
-      await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-        `gh issue close ${issueKey}`,
-      );
+      await (0, $e11e70e82d1f9c85$export$8360e631d277ea4d)(issueKey);
+      delete mutations[mutationKey].issueCreated;
     }
     // Todo: remove these from mutations json too?
   }
-  /* eslint-enable no-await-in-loop */
+  /* eslint-enable no-await-in-loop */ return mutations;
 };
-const $0f7d40ef8b7f97ed$export$f79202d882741b4a = async (mutations) => {
+const $0f7d40ef8b7f97ed$var$closeIssuesWithKilledMutations = async (
+  mutations,
+) => {
+  /* eslint-disable no-await-in-loop */ for (const mutation of Object.values(
+    mutations,
+  ).filter(
+    ({ issueCreated: issueCreated, mutationSurvived: mutationSurvived }) =>
+      Boolean(issueCreated) && !mutationSurvived,
+  )) {
+    console.log('mutation was killed, closing related issue', mutation);
+    const issueKey = mutation.issueCreated
+      .replaceAll('\n', '')
+      .split('/')
+      .pop();
+    await (0, $e11e70e82d1f9c85$export$8360e631d277ea4d)(issueKey);
+    delete mutation.issueCreated;
+  }
+  /* eslint-enable no-await-in-loop */ return mutations;
+};
+const $0f7d40ef8b7f97ed$export$771976587873f9a3 = async (mutations) => {
+  const mutationsAfterIssueCreation =
+    await $0f7d40ef8b7f97ed$var$createIssuesForSurvivingMutations(mutations);
+  const mutationsWithoutObsoleteIssues =
+    await $0f7d40ef8b7f97ed$var$closeObsoleteIssues(
+      mutationsAfterIssueCreation,
+    );
+  return $0f7d40ef8b7f97ed$var$closeIssuesWithKilledMutations(
+    mutationsWithoutObsoleteIssues,
+  );
+};
+const $0f7d40ef8b7f97ed$var$createIssuesForSurvivingMutations = async (
+  mutations,
+) => {
   console.log('processing mutation results, creating issues if needed');
   /* eslint-disable no-await-in-loop */ // Todo: remove outdated issues if needed
   // todo: only create max number of issues, but more clever than just slicing
@@ -280,22 +338,11 @@ const $0f7d40ef8b7f97ed$export$f79202d882741b4a = async (mutations) => {
       console.log('issue', mutation.issueCreated, 'already exists');
       continue;
     }
-    console.log(
-      'creating issue for',
-      mutation,
-      (0, $8b8575e17d0f864f$export$b443de428723626)(mutation),
-    );
+    console.log('creating issue for', mutation);
     // Todo: limit to max number of issues
-    // todo: update existing issue if needed
-    const body = (0, $8b8575e17d0f864f$export$b443de428723626)(mutation);
-    const tmpfile = '.tmp-issue-body';
-    (0, $1sMsk$nodefs).writeFileSync(tmpfile, body);
-    const issueCreated = $0f7d40ef8b7f97ed$var$CREATE_ISSUES
-      ? await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
-          `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
-        )
-      : `Dummy issue ${mutation.id}`;
-    (0, $1sMsk$nodefs).rmSync(tmpfile);
+    const issueCreated = await (0, $e11e70e82d1f9c85$export$185802fd694ee1f5)(
+      mutation,
+    );
     mutations[mutation.id] = {
       ...mutation,
       issueCreated: issueCreated,
@@ -304,7 +351,7 @@ const $0f7d40ef8b7f97ed$export$f79202d882741b4a = async (mutations) => {
       // Todo: configure limit of how many issues to create
       console.log('created issue', issueCreated);
       break;
-    } else throw new Error('Creating github issue failed');
+    } else throw new Error('Creating issue failed');
   }
   /* eslint-enable no-await-in-loop */ return mutations;
 };
@@ -406,12 +453,9 @@ const $a9325d8260b8a7f9$var$runEntireProcess = async () => {
       break;
     }
   }
-  const mutationsAfterIssueCreation = await (0,
-  $0f7d40ef8b7f97ed$export$f79202d882741b4a)(mutations);
-  await (0, $0f7d40ef8b7f97ed$export$9092d3cc2535bc46)(
-    mutationsAfterIssueCreation,
-  );
-  (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutationsAfterIssueCreation);
+  const mutationsWithCorrectIssues = await (0,
+  $0f7d40ef8b7f97ed$export$771976587873f9a3)(mutations);
+  (0, $a7742686e5f6217f$export$f441c743ab9c3137)(mutationsWithCorrectIssues);
 };
 (async () => {
   await $a9325d8260b8a7f9$var$runEntireProcess();
