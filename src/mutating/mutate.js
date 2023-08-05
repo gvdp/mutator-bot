@@ -7,7 +7,6 @@ import { executeScript } from '../util/execute.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
-const MAX_ITERATIONS = 1000;
 
 const parsersForFileExtension = {
   js: JavaScript,
@@ -127,14 +126,13 @@ export const identifyMutations = (sourceCode, fileName) => {
       //   // );
       // }
     } while (
-      count++ < MAX_ITERATIONS &&
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
     );
 
     cursor.gotoNextSibling();
-    // Todo: check how many nodes there are in any file s
-  } while (count++ < MAX_ITERATIONS && cursor.currentNode !== tree.rootNode);
+    count++;
+  } while (cursor.currentNode !== tree.rootNode);
 
   console.debug('loop took', count, 'iterations found mutations', mutations);
   return mutations;
