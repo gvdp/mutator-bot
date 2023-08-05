@@ -55,7 +55,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
 
 export const identifyMutations = (sourceCode, fileName) => {
   console.log('identifyng mutations in', fileName);
-  console.debug(sourceCode);
+  // Console.debug(sourceCode);
 
   parser.setLanguage(getParserForFile(fileName));
 
