@@ -922,7 +922,9 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
       await $394c362111c05ced$export$9087f1a05b437404(
         'gh issue list --state open',
       )
-    ).split('\n'),
+    )
+      .split('\n')
+      .filter((e) => e.includes('Mutation survived')),
   $63f317cf941ae627$export$8360e631d277ea4d = async (e) => {
     await $394c362111c05ced$export$9087f1a05b437404(`gh issue close ${e}`);
   },
@@ -963,8 +965,7 @@ const $9ed1a9793ead15f8$var$MAX_ITERATIONS = 1e3,
         : (console.log(
             'issue has key which does not exist as mutation, deleting',
           ),
-          await $63f317cf941ae627$export$8360e631d277ea4d(a),
-          delete e[s].issueCreated);
+          await $63f317cf941ae627$export$8360e631d277ea4d(a));
     }
     return e;
   },

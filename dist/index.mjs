@@ -229,7 +229,10 @@ const $e11e70e82d1f9c85$export$8837f4fc672e936d = async () => {
   const issueList = await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
     'gh issue list --state open',
   );
-  return issueList.split('\n');
+  // Todo: return objects here instead of just strings
+  return issueList
+    .split('\n')
+    .filter((issue) => issue.includes('Mutation survived'));
 };
 const $e11e70e82d1f9c85$export$8360e631d277ea4d = async (issueKey) => {
   await (0, $e4ec2580e58eaf4c$export$9087f1a05b437404)(
@@ -289,7 +292,6 @@ const $0f7d40ef8b7f97ed$var$closeObsoleteIssues = async (mutations) => {
     } else {
       console.log('issue has key which does not exist as mutation, deleting');
       await (0, $e11e70e82d1f9c85$export$8360e631d277ea4d)(issueKey);
-      delete mutations[mutationKey].issueCreated;
     }
     // Todo: remove these from mutations json too?
   }
