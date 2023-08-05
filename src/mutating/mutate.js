@@ -78,7 +78,7 @@ export const identifyMutations = (sourceCode, fileName) => {
         cursor.nodeText.includes(stringToReplace),
     );
 
-    console.log('found mutationType', mutationType);
+    // Console.log('found mutationType', mutationType);
 
     if (mutationType) {
       const mutationInfo = {
@@ -120,12 +120,12 @@ export const identifyMutations = (sourceCode, fileName) => {
       //   " \n ----- \n "
       // );
 
-      if (cursor.currentNode.nextSibling) {
-        console.debug(
-          'has siblings ?',
-          Boolean(cursor.currentNode.nextSibling),
-        );
-      }
+      // if (cursor.currentNode.nextSibling) {
+      //   // console.debug(
+      //   //   'has siblings ?',
+      //   //   Boolean(cursor.currentNode.nextSibling),
+      //   // );
+      // }
     } while (
       count++ < MAX_ITERATIONS &&
       !cursor.currentNode.nextSibling &&
