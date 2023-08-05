@@ -8,7 +8,10 @@ const CREATE_ISSUES = process.env.CREATE_ISSUES === 'true';
 
 export const list = async () => {
   const issueList = await executeScript('gh issue list --state open');
-  return issueList.split('\n');
+  // Todo: return objects here instead of just strings
+  return issueList
+    .split('\n')
+    .filter((issue) => issue.includes('Mutation survived'));
 };
 
 export const close = async (issueKey) => {
