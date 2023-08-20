@@ -3,7 +3,7 @@ const isThree = (val) => {
 };
 
 const isFour = (val) => {
-  return val === 4;
+  return val !== 4;
 };
 
 const isFive = (val) => {

@@ -2,7 +2,7 @@
   "name": "@gvdp/mutator-bot",
   "version": "1.9.0",
   "description": "",
-  "source": "/src/index.js",
+  "source": "src/index.js",
   "bin": {
     "@gvdp/mutator-bot": "dist/index.mjs"
   },
@@ -81,6 +81,9 @@
       "indent": "off",
       "arrow-parens": "off",
       "object-curly-spacing": "off",
+      "unicorn/no-array-reduce": "off",
+      "no-warning-comments": "off",
+      "capitalized-comments": "off",
       "unicorn/prefer-top-level-await": "off",
       "operator-linebreak": "off",
       "quotes": "off"

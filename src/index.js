@@ -1,14 +1,10 @@
-#!/usr/bin/env node
-
-import { identifyMutations, runMutationForFile } from './mutating/mutate.js';
-import { saveMutationState, getMutationState } from './state/state.js';
 import { updateIssuesForMutations } from './issues/issues.js';
-import { getCodeFromFile, getSourceFiles } from './util/files.js';
+import { getMutationsForFiles, runMutationForFile } from './mutating/mutate.js';
+import { getMutationState, saveMutationState } from './state/state.js';
+import { getSourceFiles } from './util/files.js';
 
-const mergeMutations = (existingMutations, newMutations) => ({
-  ...newMutations,
-  ...existingMutations,
-});
+// todo: make configurable
+const MAX_ISSUES = 1;
 
 const runEntireProcess = async () => {
   console.log('starting mutation process');
@@ -19,34 +15,15 @@ const runEntireProcess = async () => {
     return;
   }
 
-  const existingMutationState = getMutationState();
-
-  // Todo: check if the open issues linked to these existingMutations are still open
-  let mutationsForCurrentSourceFiles = {};
-  for (const fileName of sourceFiles) {
-    const sourceCode = getCodeFromFile(fileName);
-
-    const mutationsForThisFile = identifyMutations(sourceCode, fileName).map(
-      (mut) => ({
-        ...mut,
-        fileName,
-        mutationTested: false,
-      }),
-    );
-    const mutationMap = Object.fromEntries(
-      mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
-    );
-    mutationsForCurrentSourceFiles = {
-      ...mutationsForCurrentSourceFiles,
-      ...mutationMap,
-    };
-  }
+  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);
 
   console.log('merging old and new mutations');
-  const mutations = mergeMutations(
-    existingMutationState,
-    mutationsForCurrentSourceFiles,
-  );
+  const existingMutationState = getMutationState();
+
+  const mutations = {
+    ...mutationsForCurrentSourceFiles,
+    ...existingMutationState,
+  };
   console.log('mutations after merge', mutations);
 
   const oldMutations = Object.keys(existingMutationState).filter(
@@ -69,39 +46,37 @@ const runEntireProcess = async () => {
     return;
   }
 
-  // Const mutationsWithResults = [];
-  for (const mutation of Object.values(mutations)) {
-    //  Todo: dont run mutation if its already present in mutations.json (unless of course a test changed ...)
+  const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
+    Boolean(issueCreated),
+  );
 
-    console.log('running mutation', mutation, mutation.mutationTested);
-    if (
-      mutation.mutationTested === false ||
-      mutation.mutationTested === undefined ||
-      (mutation.mutationTested === true && mutation.mutationSurvived === true)
-    ) {
+  for (const mutation of existingIssues) {
+    /* eslint-disable no-await-in-loop */
+    const mutationResult = await runMutationForFile(mutation);
+    mutations[`${mutationResult.id}`] = mutationResult;
+    /* eslint-enable no-await-in-loop */
+  }
+
+  saveMutationState(mutations);
+
+  if (existingIssues.length < MAX_ISSUES) {
+    // todo: this should run in a separate process, on a schedule, so it wont overload CI when there are many
+    for (const mutation of Object.values(mutations).filter(
+      ({ mutationTested }) => !mutationTested,
+    )) {
       /* eslint-disable no-await-in-loop */
       const mutationResult = await runMutationForFile(mutation);
       mutations[`${mutationResult.id}`] = mutationResult;
       /* eslint-enable no-await-in-loop */
-    }
 
-    saveMutationState(mutations);
-    // Console.log(
-    //   'issuesCreated',
-    //   Object.values(mutationsWithResults).map(
-    //     ({ issueCreated }) => issueCreated,
-    //   ),
-    // );
-    if (
-      Object.values(mutations).some(({ mutationSurvived }) =>
-        Boolean(mutationSurvived),
-      )
-    ) {
-      // Todo: limiting the issue creation elsewhere so maybe this break is unnecessary, will prevent the entire run from taking too long though
-      console.log('found a surviving mutation, exiting');
-      break;
+      if (mutationResult.mutationSurvived) {
+        console.log('found a surviving mutation, exiting');
+        break;
+      }
     }
   }
+
+  saveMutationState(mutations);
 
   const mutationsWithCorrectIssues = await updateIssuesForMutations(mutations);
 

@@ -4,6 +4,7 @@ import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import TreeSitterTypescript from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute.js';
+import { getCodeFromFile } from '../util/files.js';
 
 const parser = new Parser();
 parser.setLanguage(JavaScript);
@@ -171,20 +172,11 @@ export const runMutationForFile = async (mutation) => {
 
   if (testSucceeded) {
     console.log('test succeeded, added surviving mutation');
-    // Todo: use a hash here instead of the index
     return { ...mutation, mutationSurvived: true };
   }
 
   console.log('some test failed, mutation was killed');
 
-  // If (mutation.issueCreated) {
-  //   // Todo: this should happen separate from this method
-  //   const issueKey = mutation.issueCreated
-  //     .split('issues/')[1]
-  //     .replaceAll(/\n/g, '');
-  //   console.log('mutation was killed now, closing issue', issueKey);
-  //   await executeScript(`gh issue close ${issueKey}`);
-  // }
   return { ...mutation, mutationSurvived: false };
 };
 
@@ -195,3 +187,22 @@ const mutationTypes = {
     replacement: '!==',
   },
 };
+
+export const getMutationsForFiles = (sourceFiles) =>
+  sourceFiles.reduce((mutations, fileName) => {
+    const sourceCode = getCodeFromFile(fileName);
+    const mutationsForThisFile = identifyMutations(sourceCode, fileName).map(
+      (mut) => ({
+        ...mut,
+        fileName,
+        mutationTested: false,
+      }),
+    );
+    const mutationMap = Object.fromEntries(
+      mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
+    );
+    return {
+      ...mutations,
+      ...mutationMap,
+    };
+  }, {});
