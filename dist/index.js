@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 var $7bVUU$util = require('util'),
   $7bVUU$nodefs = require('node:fs'),
   $7bVUU$nodechild_process = require('node:child_process'),

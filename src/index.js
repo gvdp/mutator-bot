@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { updateIssuesForMutations } from './issues/issues.js';
 import { getMutationsForFiles, runMutationForFile } from './mutating/mutate.js';
 import { getMutationState, saveMutationState } from './state/state.js';
