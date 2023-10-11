@@ -11,8 +11,8 @@ dependencies:
     specifier: 0.19.0
     version: 0.19.0
   tree-sitter-typescript:
-    specifier: ^0.20.1
-    version: 0.20.1
+    specifier: 0.20.3
+    version: 0.20.3
 
 devDependencies:
   '@babel/core':
@@ -7419,8 +7419,8 @@ packages:
       nan: 2.17.0
     dev: false
 
-  /tree-sitter-typescript@0.20.1:
-    resolution: {integrity: sha512-wqpnhdVYX26ATNXeZtprib4+mF2GlYQB1cjRPibYGxDRiugx5OfjWwLE4qPPxEGdp2ZLSmZVesGUjLWzfKo6rA==}
+  /tree-sitter-typescript@0.20.3:
+    resolution: {integrity: sha512-5+RZ9G3/VOxxSzyniVc5dfNhfan1eOxQvUdTgXhpsGIYlmSW3HwIuPEJ7r65FWH2WnJWirOu11Pm0usmkx2JOg==}
     requiresBuild: true
     dependencies:
       nan: 2.17.0
