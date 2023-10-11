@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.9.3](https://github.com/gvdp/mutator-bot/compare/v1.9.2...v1.9.3) (2023-10-11)
+
+### Bug Fixes
+
+- add shebang to index file ([c5f32f5](https://github.com/gvdp/mutator-bot/commit/c5f32f5858235b75226cab1131f1007b56fd2849))
+
 ### [1.9.2](https://github.com/gvdp/mutator-bot/compare/v1.9.1...v1.9.2) (2023-10-11)
 
 ### Bug Fixes

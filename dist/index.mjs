@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import $1sMsk$nodefs from 'node:fs';
 import { exec as $1sMsk$exec } from 'node:child_process';
 import $1sMsk$nodecrypto from 'node:crypto';
