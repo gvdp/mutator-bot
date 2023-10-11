@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.9.4](https://github.com/gvdp/mutator-bot/compare/v1.9.3...v1.9.4) (2023-10-11)
+
+### Bug Fixes
+
+- update node version ([25eb3bf](https://github.com/gvdp/mutator-bot/commit/25eb3bf81ccc825bf2e5e3d12490619a895c1b85))
+
 ### [1.9.3](https://github.com/gvdp/mutator-bot/compare/v1.9.2...v1.9.3) (2023-10-11)
 
 ### Bug Fixes
