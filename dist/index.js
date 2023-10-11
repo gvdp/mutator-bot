@@ -44,13 +44,13 @@ null == parcelRequire &&
     $parcel$inits[e] = t;
   }),
   ($parcel$global.parcelRequire33ce = parcelRequire)),
-  parcelRequire.register('cT3hc', function (module, exports) {
+  parcelRequire.register('j5ndy', function (module, exports) {
     let binding;
     try {
-      binding = $961d29b5401815fa$import$4f0fdacf875e27d2;
+      binding = $de507e7a34be48d3$import$ec48ffe56a7f0be;
     } catch (e) {
       try {
-        binding = $961d29b5401815fa$import$1f8abaf1fa6a0767;
+        binding = $de507e7a34be48d3$import$21b02283f5e34e08;
       } catch (t) {
         throw e;
       }
@@ -309,12 +309,7 @@ null == parcelRequire &&
         return (e.tree = this.tree), e;
       }
     }
-    const {
-        parse: parse,
-        parseTextBuffer: parseTextBuffer,
-        parseTextBufferSync: parseTextBufferSync,
-        setLanguage: setLanguage,
-      } = Parser.prototype,
+    const { parse: parse, setLanguage: setLanguage } = Parser.prototype,
       languageSymbol = Symbol('parser.language');
     (Parser.prototype.setLanguage = function (e) {
       return (
@@ -343,52 +338,6 @@ null == parcelRequire &&
           n &&
             ((n.input = i), (n.getText = s), (n.language = this.getLanguage())),
           n
-        );
-      }),
-      (Parser.prototype.parseTextBuffer = function (
-        e,
-        t,
-        { syncTimeoutMicros: r, includedRanges: a } = {},
-      ) {
-        let s, i;
-        const n = new Promise((e) => {
-            i = e;
-          }),
-          d = e.getSnapshot();
-        return (
-          parseTextBuffer.call(
-            this,
-            (t) => {
-              (s = t),
-                d.destroy(),
-                s &&
-                  ((s.input = e),
-                  (s.getText = getTextFromTextBuffer),
-                  (s.language = this.getLanguage())),
-                i(s);
-            },
-            d,
-            t,
-            a,
-            r,
-          ),
-          s || n
-        );
-      }),
-      (Parser.prototype.parseTextBufferSync = function (
-        e,
-        t,
-        { includedRanges: r } = {},
-      ) {
-        const a = e.getSnapshot(),
-          s = parseTextBufferSync.call(this, a, t, r);
-        return (
-          s &&
-            ((s.input = e),
-            (s.getText = getTextFromTextBuffer),
-            (s.language = this.getLanguage())),
-          a.destroy(),
-          s
         );
       });
     const {
@@ -436,9 +385,6 @@ null == parcelRequire &&
         a += r(e + a.length);
       }
       return a.substr(0, s);
-    }
-    function getTextFromTextBuffer({ startPosition: e, endPosition: t }) {
-      return this.input.getTextInRange({ start: e, end: t });
     }
     (Query.prototype._init = function () {
       const e = this._getPredicates(),
@@ -724,9 +670,9 @@ null == parcelRequire &&
       (module.exports.SyntaxNode = SyntaxNode),
       (module.exports.TreeCursor = TreeCursor);
   }),
-  parcelRequire.register('9Mj8t', function (e, t) {
+  parcelRequire.register('nheQR', function (e, t) {
     e.exports = JSON.parse(
-      '[{"type":"declaration","named":true,"subtypes":[{"type":"class_declaration","named":true},{"type":"function_declaration","named":true},{"type":"generator_function_declaration","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]},{"type":"expression","named":true,"subtypes":[{"type":"assignment_expression","named":true},{"type":"augmented_assignment_expression","named":true},{"type":"await_expression","named":true},{"type":"binary_expression","named":true},{"type":"jsx_element","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"new_expression","named":true},{"type":"primary_expression","named":true},{"type":"ternary_expression","named":true},{"type":"unary_expression","named":true},{"type":"update_expression","named":true},{"type":"yield_expression","named":true}]},{"type":"pattern","named":true,"subtypes":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true},{"type":"rest_pattern","named":true}]},{"type":"primary_expression","named":true,"subtypes":[{"type":"array","named":true},{"type":"arrow_function","named":true},{"type":"call_expression","named":true},{"type":"class","named":true},{"type":"false","named":true},{"type":"function","named":true},{"type":"generator_function","named":true},{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"meta_property","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"object","named":true},{"type":"parenthesized_expression","named":true},{"type":"regex","named":true},{"type":"string","named":true},{"type":"subscript_expression","named":true},{"type":"super","named":true},{"type":"template_string","named":true},{"type":"this","named":true},{"type":"true","named":true},{"type":"undefined","named":true}]},{"type":"statement","named":true,"subtypes":[{"type":"break_statement","named":true},{"type":"continue_statement","named":true},{"type":"debugger_statement","named":true},{"type":"declaration","named":true},{"type":"do_statement","named":true},{"type":"empty_statement","named":true},{"type":"export_statement","named":true},{"type":"expression_statement","named":true},{"type":"for_in_statement","named":true},{"type":"for_statement","named":true},{"type":"if_statement","named":true},{"type":"import_statement","named":true},{"type":"labeled_statement","named":true},{"type":"return_statement","named":true},{"type":"statement_block","named":true},{"type":"switch_statement","named":true},{"type":"throw_statement","named":true},{"type":"try_statement","named":true},{"type":"while_statement","named":true},{"type":"with_statement","named":true}]},{"type":"arguments","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"arrow_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":false,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"augmented_assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"await_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"binary_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!=","named":false},{"type":"!==","named":false},{"type":"%","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"/","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>>","named":false},{"type":"??","named":false},{"type":"^","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"|","named":false},{"type":"||","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"break_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"call_expression","named":true,"fields":{"arguments":{"multiple":false,"required":true,"types":[{"type":"arguments","named":true},{"type":"template_string","named":true}]},"function":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"catch_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}}},{"type":"class","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_body","named":true,"fields":{"member":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"public_field_definition","named":true}]}}},{"type":"class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_heritage","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"computed_property_name","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"continue_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"debugger_statement","named":true,"fields":{}},{"type":"decorator","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true}]}},{"type":"do_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"else_clause","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"empty_statement","named":true,"fields":{}},{"type":"export_clause","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"export_specifier","named":true}]}},{"type":"export_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}}},{"type":"export_statement","named":true,"fields":{"declaration":{"multiple":false,"required":false,"types":[{"type":"declaration","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"export_clause","named":true}]}},{"type":"expression_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"finally_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"for_in_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"for_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true}]},"increment":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"initializer":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]}}},{"type":"formal_parameters","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"if_statement","named":true,"fields":{"alternative":{"multiple":false,"required":false,"types":[{"type":"else_clause","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}}},{"type":"import","named":true,"fields":{}},{"type":"import_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"named_imports","named":true},{"type":"namespace_import","named":true}]}},{"type":"import_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}}},{"type":"import_statement","named":true,"fields":{"source":{"multiple":false,"required":true,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"import_clause","named":true}]}},{"type":"jsx_attribute","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_namespace_name","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},{"type":"jsx_closing_element","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"jsx_element","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_closing_element","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_opening_element","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true},{"type":"spread_element","named":true}]}},{"type":"jsx_fragment","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_fragment","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_namespace_name","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"jsx_opening_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"jsx_self_closing_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"nested_identifier","named":true}]}}},{"type":"labeled_statement","named":true,"fields":{"label":{"multiple":false,"required":true,"types":[{"type":"statement_identifier","named":true}]}},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"lexical_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"member_expression","named":true,"fields":{"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"property":{"multiple":false,"required":true,"types":[{"type":"property_identifier","named":true}]}}},{"type":"meta_property","named":true,"fields":{}},{"type":"method_definition","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"named_imports","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"import_specifier","named":true}]}},{"type":"namespace_import","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"nested_identifier","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"nested_identifier","named":true}]}},{"type":"new_expression","named":true,"fields":{"arguments":{"multiple":false,"required":false,"types":[{"type":"arguments","named":true}]},"constructor":{"multiple":false,"required":true,"types":[{"type":"primary_expression","named":true}]}}},{"type":"object","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"pair","named":true},{"type":"shorthand_property_identifier","named":true},{"type":"spread_element","named":true}]}},{"type":"object_assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"object_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"object_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"object_assignment_pattern","named":true},{"type":"pair_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]}},{"type":"pair","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"pair_pattern","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]}}},{"type":"parenthesized_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"program","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"hash_bang_line","named":true},{"type":"statement","named":true}]}},{"type":"public_field_definition","named":true,"fields":{"property":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"regex","named":true,"fields":{"flags":{"multiple":false,"required":false,"types":[{"type":"regex_flags","named":true}]},"pattern":{"multiple":false,"required":true,"types":[{"type":"regex_pattern","named":true}]}}},{"type":"rest_pattern","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}},{"type":"return_statement","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"sequence_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"spread_element","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"statement_block","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true}]}},{"type":"subscript_expression","named":true,"fields":{"index":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"switch_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"switch_case","named":true},{"type":"switch_default","named":true}]}},{"type":"switch_case","named":true,"fields":{"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"switch_default","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"switch_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"switch_body","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"template_string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"template_substitution","named":true}]}},{"type":"template_substitution","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"ternary_expression","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"throw_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"try_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"finalizer":{"multiple":false,"required":false,"types":[{"type":"finally_clause","named":true}]},"handler":{"multiple":false,"required":false,"types":[{"type":"catch_clause","named":true}]}}},{"type":"unary_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"delete","named":false},{"type":"typeof","named":false},{"type":"void","named":false},{"type":"~","named":false}]}}},{"type":"update_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"++","named":false},{"type":"--","named":false}]}}},{"type":"variable_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"variable_declarator","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"while_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"with_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"yield_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"!","named":false},{"type":"!=","named":false},{"type":"!==","named":false},{"type":"\\"","named":false},{"type":"${","named":false},{"type":"%","named":false},{"type":"%=","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"\'","named":false},{"type":"(","named":false},{"type":")","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+","named":false},{"type":"++","named":false},{"type":"+=","named":false},{"type":",","named":false},{"type":"-","named":false},{"type":"--","named":false},{"type":"-=","named":false},{"type":".","named":false},{"type":"...","named":false},{"type":"/","named":false},{"type":"/=","named":false},{"type":":","named":false},{"type":";","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<<=","named":false},{"type":"<=","named":false},{"type":"=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":"=>","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>=","named":false},{"type":">>>","named":false},{"type":">>>=","named":false},{"type":"?","named":false},{"type":"?.","named":false},{"type":"??","named":false},{"type":"??=","named":false},{"type":"@","named":false},{"type":"[","named":false},{"type":"]","named":false},{"type":"^","named":false},{"type":"^=","named":false},{"type":"`","named":false},{"type":"as","named":false},{"type":"async","named":false},{"type":"await","named":false},{"type":"break","named":false},{"type":"case","named":false},{"type":"catch","named":false},{"type":"class","named":false},{"type":"comment","named":true},{"type":"const","named":false},{"type":"continue","named":false},{"type":"debugger","named":false},{"type":"default","named":false},{"type":"delete","named":false},{"type":"do","named":false},{"type":"else","named":false},{"type":"escape_sequence","named":true},{"type":"export","named":false},{"type":"extends","named":false},{"type":"false","named":true},{"type":"finally","named":false},{"type":"for","named":false},{"type":"from","named":false},{"type":"function","named":false},{"type":"get","named":false},{"type":"hash_bang_line","named":true},{"type":"identifier","named":true},{"type":"if","named":false},{"type":"import","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"jsx_text","named":true},{"type":"let","named":false},{"type":"new","named":false},{"type":"null","named":true},{"type":"number","named":true},{"type":"of","named":false},{"type":"property_identifier","named":true},{"type":"regex_flags","named":true},{"type":"regex_pattern","named":true},{"type":"return","named":false},{"type":"set","named":false},{"type":"shorthand_property_identifier","named":true},{"type":"shorthand_property_identifier_pattern","named":true},{"type":"statement_identifier","named":true},{"type":"static","named":false},{"type":"super","named":true},{"type":"switch","named":false},{"type":"target","named":false},{"type":"this","named":true},{"type":"throw","named":false},{"type":"true","named":true},{"type":"try","named":false},{"type":"typeof","named":false},{"type":"undefined","named":true},{"type":"var","named":false},{"type":"void","named":false},{"type":"while","named":false},{"type":"with","named":false},{"type":"yield","named":false},{"type":"{","named":false},{"type":"|","named":false},{"type":"|=","named":false},{"type":"||","named":false},{"type":"||=","named":false},{"type":"}","named":false},{"type":"~","named":false}]',
+      '[{"type":"declaration","named":true,"subtypes":[{"type":"class_declaration","named":true},{"type":"function_declaration","named":true},{"type":"generator_function_declaration","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]},{"type":"expression","named":true,"subtypes":[{"type":"assignment_expression","named":true},{"type":"augmented_assignment_expression","named":true},{"type":"await_expression","named":true},{"type":"binary_expression","named":true},{"type":"glimmer_template","named":true},{"type":"jsx_element","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"new_expression","named":true},{"type":"primary_expression","named":true},{"type":"ternary_expression","named":true},{"type":"unary_expression","named":true},{"type":"update_expression","named":true},{"type":"yield_expression","named":true}]},{"type":"pattern","named":true,"subtypes":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},{"type":"primary_expression","named":true,"subtypes":[{"type":"array","named":true},{"type":"arrow_function","named":true},{"type":"call_expression","named":true},{"type":"class","named":true},{"type":"false","named":true},{"type":"function","named":true},{"type":"generator_function","named":true},{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"meta_property","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"object","named":true},{"type":"parenthesized_expression","named":true},{"type":"regex","named":true},{"type":"string","named":true},{"type":"subscript_expression","named":true},{"type":"super","named":true},{"type":"template_string","named":true},{"type":"this","named":true},{"type":"true","named":true},{"type":"undefined","named":true}]},{"type":"statement","named":true,"subtypes":[{"type":"break_statement","named":true},{"type":"continue_statement","named":true},{"type":"debugger_statement","named":true},{"type":"declaration","named":true},{"type":"do_statement","named":true},{"type":"empty_statement","named":true},{"type":"export_statement","named":true},{"type":"expression_statement","named":true},{"type":"for_in_statement","named":true},{"type":"for_statement","named":true},{"type":"if_statement","named":true},{"type":"import_statement","named":true},{"type":"labeled_statement","named":true},{"type":"return_statement","named":true},{"type":"statement_block","named":true},{"type":"switch_statement","named":true},{"type":"throw_statement","named":true},{"type":"try_statement","named":true},{"type":"while_statement","named":true},{"type":"with_statement","named":true}]},{"type":"arguments","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"arrow_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":false,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"augmented_assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"%=","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+=","named":false},{"type":"-=","named":false},{"type":"/=","named":false},{"type":"<<=","named":false},{"type":">>=","named":false},{"type":">>>=","named":false},{"type":"??=","named":false},{"type":"^=","named":false},{"type":"|=","named":false},{"type":"||=","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"await_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"binary_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"private_property_identifier","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!=","named":false},{"type":"!==","named":false},{"type":"%","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"/","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>>","named":false},{"type":"??","named":false},{"type":"^","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"|","named":false},{"type":"||","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"break_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"call_expression","named":true,"fields":{"arguments":{"multiple":false,"required":true,"types":[{"type":"arguments","named":true},{"type":"template_string","named":true}]},"function":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]}}},{"type":"catch_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}}},{"type":"class","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_body","named":true,"fields":{"member":{"multiple":true,"required":false,"types":[{"type":"class_static_block","named":true},{"type":"field_definition","named":true},{"type":"method_definition","named":true}]},"template":{"multiple":true,"required":false,"types":[{"type":"glimmer_template","named":true}]}}},{"type":"class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_heritage","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"class_static_block","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"computed_property_name","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"continue_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"debugger_statement","named":true,"fields":{}},{"type":"decorator","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true}]}},{"type":"do_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"else_clause","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"empty_statement","named":true,"fields":{}},{"type":"export_clause","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"export_specifier","named":true}]}},{"type":"export_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"export_statement","named":true,"fields":{"declaration":{"multiple":false,"required":false,"types":[{"type":"declaration","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"export_clause","named":true},{"type":"namespace_export","named":true}]}},{"type":"expression_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"field_definition","named":true,"fields":{"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"property":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"finally_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"for_in_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"kind":{"multiple":false,"required":false,"types":[{"type":"const","named":false},{"type":"let","named":false},{"type":"var","named":false}]},"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"in","named":false},{"type":"of","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"for_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true}]},"increment":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"initializer":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]}}},{"type":"formal_parameters","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"glimmer_closing_tag","named":true,"fields":{}},{"type":"glimmer_opening_tag","named":true,"fields":{}},{"type":"glimmer_template","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_closing_tag","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_opening_tag","named":true}]}}},{"type":"if_statement","named":true,"fields":{"alternative":{"multiple":false,"required":false,"types":[{"type":"else_clause","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}}},{"type":"import","named":true,"fields":{}},{"type":"import_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"named_imports","named":true},{"type":"namespace_import","named":true}]}},{"type":"import_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"import_statement","named":true,"fields":{"source":{"multiple":false,"required":true,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"import_clause","named":true}]}},{"type":"jsx_attribute","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_namespace_name","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},{"type":"jsx_closing_element","named":true,"fields":{"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_element","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_closing_element","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_opening_element","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true},{"type":"spread_element","named":true}]}},{"type":"jsx_namespace_name","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"jsx_opening_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_self_closing_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_text","named":true,"fields":{}},{"type":"labeled_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"label":{"multiple":false,"required":true,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"lexical_declaration","named":true,"fields":{"kind":{"multiple":false,"required":true,"types":[{"type":"const","named":false},{"type":"let","named":false}]}},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"member_expression","named":true,"fields":{"object":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]},"property":{"multiple":false,"required":false,"types":[{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"property_identifier","named":true}]}},{"type":"meta_property","named":true,"fields":{}},{"type":"method_definition","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"named_imports","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"import_specifier","named":true}]}},{"type":"namespace_export","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}},{"type":"namespace_import","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"new_expression","named":true,"fields":{"arguments":{"multiple":false,"required":false,"types":[{"type":"arguments","named":true}]},"constructor":{"multiple":false,"required":true,"types":[{"type":"new_expression","named":true},{"type":"primary_expression","named":true}]}}},{"type":"object","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"pair","named":true},{"type":"shorthand_property_identifier","named":true},{"type":"spread_element","named":true}]}},{"type":"object_assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"object_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"object_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"object_assignment_pattern","named":true},{"type":"pair_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]}},{"type":"pair","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"pair_pattern","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}}},{"type":"parenthesized_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"program","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"hash_bang_line","named":true},{"type":"statement","named":true}]}},{"type":"regex","named":true,"fields":{"flags":{"multiple":false,"required":false,"types":[{"type":"regex_flags","named":true}]},"pattern":{"multiple":false,"required":true,"types":[{"type":"regex_pattern","named":true}]}}},{"type":"rest_pattern","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]}},{"type":"return_statement","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"sequence_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"spread_element","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"statement_block","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"string_fragment","named":true}]}},{"type":"subscript_expression","named":true,"fields":{"index":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]}}},{"type":"switch_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"switch_case","named":true},{"type":"switch_default","named":true}]}},{"type":"switch_case","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"switch_default","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}}},{"type":"switch_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"switch_body","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"template_string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"template_substitution","named":true}]}},{"type":"template_substitution","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"ternary_expression","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"throw_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"try_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"finalizer":{"multiple":false,"required":false,"types":[{"type":"finally_clause","named":true}]},"handler":{"multiple":false,"required":false,"types":[{"type":"catch_clause","named":true}]}}},{"type":"unary_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"delete","named":false},{"type":"typeof","named":false},{"type":"void","named":false},{"type":"~","named":false}]}}},{"type":"update_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"++","named":false},{"type":"--","named":false}]}}},{"type":"variable_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"variable_declarator","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"while_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"with_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"yield_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"!","named":false},{"type":"!=","named":false},{"type":"!==","named":false},{"type":"\\"","named":false},{"type":"${","named":false},{"type":"%","named":false},{"type":"%=","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"\'","named":false},{"type":"(","named":false},{"type":")","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+","named":false},{"type":"++","named":false},{"type":"+=","named":false},{"type":",","named":false},{"type":"-","named":false},{"type":"--","named":false},{"type":"-=","named":false},{"type":".","named":false},{"type":"...","named":false},{"type":"/","named":false},{"type":"/=","named":false},{"type":"/>","named":false},{"type":":","named":false},{"type":";","named":false},{"type":"<","named":false},{"type":"</","named":false},{"type":"</template>","named":false},{"type":"<<","named":false},{"type":"<<=","named":false},{"type":"<=","named":false},{"type":"<template>","named":false},{"type":"=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":"=>","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>=","named":false},{"type":">>>","named":false},{"type":">>>=","named":false},{"type":"?","named":false},{"type":"??","named":false},{"type":"??=","named":false},{"type":"@","named":false},{"type":"[","named":false},{"type":"]","named":false},{"type":"^","named":false},{"type":"^=","named":false},{"type":"`","named":false},{"type":"as","named":false},{"type":"async","named":false},{"type":"await","named":false},{"type":"break","named":false},{"type":"case","named":false},{"type":"catch","named":false},{"type":"class","named":false},{"type":"comment","named":true},{"type":"const","named":false},{"type":"continue","named":false},{"type":"debugger","named":false},{"type":"default","named":false},{"type":"delete","named":false},{"type":"do","named":false},{"type":"else","named":false},{"type":"escape_sequence","named":true},{"type":"export","named":false},{"type":"extends","named":false},{"type":"false","named":true},{"type":"finally","named":false},{"type":"for","named":false},{"type":"from","named":false},{"type":"function","named":false},{"type":"get","named":false},{"type":"hash_bang_line","named":true},{"type":"identifier","named":true},{"type":"if","named":false},{"type":"import","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"let","named":false},{"type":"new","named":false},{"type":"null","named":true},{"type":"number","named":true},{"type":"of","named":false},{"type":"optional_chain","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"regex_flags","named":true},{"type":"regex_pattern","named":true},{"type":"return","named":false},{"type":"set","named":false},{"type":"shorthand_property_identifier","named":true},{"type":"shorthand_property_identifier_pattern","named":true},{"type":"statement_identifier","named":true},{"type":"static","named":false},{"type":"static get","named":false},{"type":"string_fragment","named":true},{"type":"super","named":true},{"type":"switch","named":false},{"type":"target","named":false},{"type":"this","named":true},{"type":"throw","named":false},{"type":"true","named":true},{"type":"try","named":false},{"type":"typeof","named":false},{"type":"undefined","named":true},{"type":"var","named":false},{"type":"void","named":false},{"type":"while","named":false},{"type":"with","named":false},{"type":"yield","named":false},{"type":"{","named":false},{"type":"|","named":false},{"type":"|=","named":false},{"type":"||","named":false},{"type":"||=","named":false},{"type":"}","named":false},{"type":"~","named":false}]',
     );
   }),
   parcelRequire.register('7cpIH', function (e, t) {
@@ -838,21 +784,21 @@ const $394c362111c05ced$export$9087f1a05b437404 = async (e) =>
     }
     return e;
   };
-var $cT3hc = parcelRequire('cT3hc'),
-  $0d55d9cfb7ed619d$exports = {};
+var $j5ndy = parcelRequire('j5ndy'),
+  $97b24d026326cc02$exports = {};
 try {
-  $0d55d9cfb7ed619d$exports = $0d55d9cfb7ed619d$import$5d9471d1aad5e0ff;
+  $97b24d026326cc02$exports = $97b24d026326cc02$import$46964f7cf0d3fdc;
 } catch (e) {
   if ('MODULE_NOT_FOUND' !== e.code) throw e;
   try {
-    $0d55d9cfb7ed619d$exports = $0d55d9cfb7ed619d$import$af8b7da1c9112b10;
+    $97b24d026326cc02$exports = $97b24d026326cc02$import$a3631d7eed7145ff;
   } catch (t) {
     if ('MODULE_NOT_FOUND' !== t.code) throw t;
     throw e;
   }
 }
 try {
-  $0d55d9cfb7ed619d$exports.nodeTypeInfo = parcelRequire('9Mj8t');
+  $97b24d026326cc02$exports.nodeTypeInfo = parcelRequire('nheQR');
 } catch (e) {}
 var $b8859f0703d79476$exports = {};
 try {
@@ -2262,15 +2208,15 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   #q;
   #w;
   #S;
-  #T;
   #N;
+  #T;
   #D;
   #O;
   #R;
   #F;
   #I;
   #C;
-  #M;
+  #k;
   #A;
   static unsafeExposeInternals(e) {
     return {
@@ -2283,13 +2229,13 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       next: e.#w,
       prev: e.#S,
       get head() {
-        return e.#T;
-      },
-      get tail() {
         return e.#N;
       },
+      get tail() {
+        return e.#T;
+      },
       free: e.#D,
-      isBackgroundFetch: (t) => e.#k(t),
+      isBackgroundFetch: (t) => e.#M(t),
       backgroundFetch: (t, r, a, s) => e.#L(t, r, a, s),
       moveToTail: (t) => e.#U(t),
       indexes: (t) => e.#P(t),
@@ -2363,14 +2309,14 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       throw new TypeError('fetchMethod must be a function if specified');
     if (
       ((this.#b = c),
-      (this.#M = !!c),
+      (this.#k = !!c),
       (this.#x = new Map()),
       (this.#E = new Array(t).fill(void 0)),
       (this.#q = new Array(t).fill(void 0)),
       (this.#w = new g(t)),
       (this.#S = new g(t)),
-      (this.#T = 0),
       (this.#N = 0),
+      (this.#T = 0),
       (this.#D = $49199a572bc720bc$var$Stack.create(t)),
       (this.#v = 0),
       (this.#g = 0),
@@ -2489,7 +2435,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         (this.#g -= e[t]), (e[t] = 0);
       }),
       (this.#K = (e, t, r, a) => {
-        if (this.#k(t)) return 0;
+        if (this.#M(t)) return 0;
         if (!$49199a572bc720bc$var$isPosInt(r)) {
           if (!a)
             throw new TypeError(
@@ -2525,8 +2471,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   *#P({ allowStale: e = this.allowStale } = {}) {
     if (this.#v)
       for (
-        let t = this.#N;
-        this.#Q(t) && ((!e && this.#j(t)) || (yield t), t !== this.#T);
+        let t = this.#T;
+        this.#Q(t) && ((!e && this.#j(t)) || (yield t), t !== this.#N);
 
       )
         t = this.#S[t];
@@ -2534,8 +2480,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   *#B({ allowStale: e = this.allowStale } = {}) {
     if (this.#v)
       for (
-        let t = this.#T;
-        this.#Q(t) && ((!e && this.#j(t)) || (yield t), t !== this.#N);
+        let t = this.#N;
+        this.#Q(t) && ((!e && this.#j(t)) || (yield t), t !== this.#T);
 
       )
         t = this.#w[t];
@@ -2547,36 +2493,36 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     for (const e of this.#P())
       void 0 === this.#q[e] ||
         void 0 === this.#E[e] ||
-        this.#k(this.#q[e]) ||
+        this.#M(this.#q[e]) ||
         (yield [this.#E[e], this.#q[e]]);
   }
   *rentries() {
     for (const e of this.#B())
       void 0 === this.#q[e] ||
         void 0 === this.#E[e] ||
-        this.#k(this.#q[e]) ||
+        this.#M(this.#q[e]) ||
         (yield [this.#E[e], this.#q[e]]);
   }
   *keys() {
     for (const e of this.#P()) {
       const t = this.#E[e];
-      void 0 === t || this.#k(this.#q[e]) || (yield t);
+      void 0 === t || this.#M(this.#q[e]) || (yield t);
     }
   }
   *rkeys() {
     for (const e of this.#B()) {
       const t = this.#E[e];
-      void 0 === t || this.#k(this.#q[e]) || (yield t);
+      void 0 === t || this.#M(this.#q[e]) || (yield t);
     }
   }
   *values() {
     for (const e of this.#P()) {
-      void 0 === this.#q[e] || this.#k(this.#q[e]) || (yield this.#q[e]);
+      void 0 === this.#q[e] || this.#M(this.#q[e]) || (yield this.#q[e]);
     }
   }
   *rvalues() {
     for (const e of this.#B()) {
-      void 0 === this.#q[e] || this.#k(this.#q[e]) || (yield this.#q[e]);
+      void 0 === this.#q[e] || this.#M(this.#q[e]) || (yield this.#q[e]);
     }
   }
   [Symbol.iterator]() {
@@ -2585,7 +2531,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   find(e, t = {}) {
     for (const r of this.#P()) {
       const a = this.#q[r],
-        s = this.#k(a) ? a.__staleWhileFetching : a;
+        s = this.#M(a) ? a.__staleWhileFetching : a;
       if (void 0 !== s && e(s, this.#E[r], this))
         return this.get(this.#E[r], t);
     }
@@ -2593,14 +2539,14 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   forEach(e, t = this) {
     for (const r of this.#P()) {
       const a = this.#q[r],
-        s = this.#k(a) ? a.__staleWhileFetching : a;
+        s = this.#M(a) ? a.__staleWhileFetching : a;
       void 0 !== s && e.call(t, s, this.#E[r], this);
     }
   }
   rforEach(e, t = this) {
     for (const r of this.#B()) {
       const a = this.#q[r],
-        s = this.#k(a) ? a.__staleWhileFetching : a;
+        s = this.#M(a) ? a.__staleWhileFetching : a;
       void 0 !== s && e.call(t, s, this.#E[r], this);
     }
   }
@@ -2615,7 +2561,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     for (const t of this.#P({ allowStale: !0 })) {
       const r = this.#E[t],
         a = this.#q[t],
-        s = this.#k(a) ? a.__staleWhileFetching : a;
+        s = this.#M(a) ? a.__staleWhileFetching : a;
       if (void 0 === s || void 0 === r) continue;
       const i = { value: s };
       if (this.#I && this.#F) {
@@ -2658,7 +2604,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     if (void 0 === u)
       (u =
         0 === this.#v
-          ? this.#N
+          ? this.#T
           : 0 !== this.#D.length
           ? this.#D.pop()
           : this.#v === this.#c
@@ -2667,9 +2613,9 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         (this.#E[u] = e),
         (this.#q[u] = t),
         this.#x.set(e, u),
-        (this.#w[this.#N] = u),
-        (this.#S[u] = this.#N),
-        (this.#N = u),
+        (this.#w[this.#T] = u),
+        (this.#S[u] = this.#T),
+        (this.#T = u),
         this.#v++,
         this.#J(u, l, d),
         d && (d.set = 'add'),
@@ -2679,7 +2625,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       const r = this.#q[u];
       if (t !== r) {
         if (
-          (this.#M && this.#k(r)
+          (this.#k && this.#M(r)
             ? r.__abortController.abort(new Error('replaced'))
             : i ||
               (this.#C && this.#$?.(r, e, 'set'),
@@ -2690,7 +2636,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
           d)
         ) {
           d.set = 'replace';
-          const e = r && this.#k(r) ? r.__staleWhileFetching : r;
+          const e = r && this.#M(r) ? r.__staleWhileFetching : r;
           void 0 !== e && (d.oldValue = e);
         }
       } else d && (d.set = 'update');
@@ -2709,8 +2655,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   pop() {
     try {
       for (; this.#v; ) {
-        const e = this.#q[this.#T];
-        if ((this.#Z(!0), this.#k(e))) {
+        const e = this.#q[this.#N];
+        if ((this.#Z(!0), this.#M(e))) {
           if (e.__staleWhileFetching) return e.__staleWhileFetching;
         } else if (void 0 !== e) return e;
       }
@@ -2723,11 +2669,11 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     }
   }
   #Z(e) {
-    const t = this.#T,
+    const t = this.#N,
       r = this.#E[t],
       a = this.#q[t];
     return (
-      this.#M && this.#k(a)
+      this.#k && this.#M(a)
         ? a.__abortController.abort(new Error('evicted'))
         : (this.#C || this.#A) &&
           (this.#C && this.#$?.(a, r, 'evict'),
@@ -2735,8 +2681,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       this.#V(t),
       e && ((this.#E[t] = void 0), (this.#q[t] = void 0), this.#D.push(t)),
       1 === this.#v
-        ? ((this.#T = this.#N = 0), (this.#D.length = 0))
-        : (this.#T = this.#w[t]),
+        ? ((this.#N = this.#T = 0), (this.#D.length = 0))
+        : (this.#N = this.#w[t]),
       this.#x.delete(r),
       this.#v--,
       t
@@ -2747,7 +2693,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       s = this.#x.get(e);
     if (void 0 !== s) {
       const e = this.#q[s];
-      if (this.#k(e) && void 0 === e.__staleWhileFetching) return !1;
+      if (this.#M(e) && void 0 === e.__staleWhileFetching) return !1;
       if (!this.#j(s))
         return r && this.#Y(s), a && ((a.has = 'hit'), this.#H(a, s)), !0;
       a && ((a.has = 'stale'), this.#H(a, s));
@@ -2759,12 +2705,12 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       a = this.#x.get(e);
     if (void 0 !== a && (r || !this.#j(a))) {
       const e = this.#q[a];
-      return this.#k(e) ? e.__staleWhileFetching : e;
+      return this.#M(e) ? e.__staleWhileFetching : e;
     }
   }
   #L(e, t, r, a) {
     const s = void 0 === t ? void 0 : this.#q[t];
-    if (this.#k(s)) return s;
+    if (this.#M(s)) return s;
     const i = new $49199a572bc720bc$var$AC(),
       { signal: n } = r;
     n?.addEventListener('abort', () => i.abort(n.reason), { signal: i.signal });
@@ -2843,8 +2789,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       o
     );
   }
-  #k(e) {
-    if (!this.#M) return !1;
+  #M(e) {
+    if (!this.#k) return !1;
     const t = e;
     return (
       !!t &&
@@ -2872,7 +2818,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       status: h,
       signal: $,
     } = t;
-    if (!this.#M)
+    if (!this.#k)
       return (
         h && (h.fetch = 'get'),
         this.get(e, {
@@ -2906,7 +2852,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     }
     {
       const t = this.#q[b];
-      if (this.#k(t)) {
+      if (this.#M(t)) {
         const e = r && void 0 !== t.__staleWhileFetching;
         return (
           h && ((h.fetch = 'inflight'), e && (h.returnedStale = !0)),
@@ -2942,7 +2888,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       n = this.#x.get(e);
     if (void 0 !== n) {
       const t = this.#q[n],
-        d = this.#k(t);
+        d = this.#M(t);
       return (
         i && this.#H(i, n),
         this.#j(n)
@@ -2966,10 +2912,10 @@ class $49199a572bc720bc$export$182500e6725aad9a {
     (this.#S[t] = e), (this.#w[e] = t);
   }
   #U(e) {
-    e !== this.#N &&
-      (e === this.#T ? (this.#T = this.#w[e]) : this.#X(this.#S[e], this.#w[e]),
-      this.#X(this.#N, e),
-      (this.#N = e));
+    e !== this.#T &&
+      (e === this.#N ? (this.#N = this.#w[e]) : this.#X(this.#S[e], this.#w[e]),
+      this.#X(this.#T, e),
+      (this.#T = e));
   }
   delete(e) {
     let t = !1;
@@ -2980,7 +2926,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
         else {
           this.#V(r);
           const t = this.#q[r];
-          this.#k(t)
+          this.#M(t)
             ? t.__abortController.abort(new Error('deleted'))
             : (this.#C || this.#A) &&
               (this.#C && this.#$?.(t, e, 'delete'),
@@ -2988,10 +2934,10 @@ class $49199a572bc720bc$export$182500e6725aad9a {
             this.#x.delete(e),
             (this.#E[r] = void 0),
             (this.#q[r] = void 0),
-            r === this.#N
-              ? (this.#N = this.#S[r])
-              : r === this.#T
-              ? (this.#T = this.#w[r])
+            r === this.#T
+              ? (this.#T = this.#S[r])
+              : r === this.#N
+              ? (this.#N = this.#w[r])
               : ((this.#w[this.#S[r]] = this.#w[r]),
                 (this.#S[this.#w[r]] = this.#S[r])),
             this.#v--,
@@ -3008,7 +2954,7 @@ class $49199a572bc720bc$export$182500e6725aad9a {
   clear() {
     for (const e of this.#B({ allowStale: !0 })) {
       const t = this.#q[e];
-      if (this.#k(t)) t.__abortController.abort(new Error('deleted'));
+      if (this.#M(t)) t.__abortController.abort(new Error('deleted'));
       else {
         const r = this.#E[e];
         this.#C && this.#$?.(t, r, 'delete'),
@@ -3021,8 +2967,8 @@ class $49199a572bc720bc$export$182500e6725aad9a {
       this.#E.fill(void 0),
       this.#I && this.#F && (this.#I.fill(0), this.#F.fill(0)),
       this.#R && this.#R.fill(0),
-      (this.#T = 0),
       (this.#N = 0),
+      (this.#T = 0),
       (this.#D.length = 0),
       (this.#g = 0),
       (this.#v = 0),
@@ -3851,7 +3797,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
   #qe;
   #we;
   #Se;
-  #Te;
+  #Ne;
   constructor(e, t = $78d92f95d7fda476$var$UNKNOWN, r, a, s, i, n) {
     (this.name = e),
       (this.#_e = s
@@ -3884,9 +3830,9 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     if (!e) return this;
     const t = this.getRootString(e),
       r = e.substring(t.length).split(this.splitSep);
-    return t ? this.getRoot(t).#Ne(r) : this.#Ne(r);
+    return t ? this.getRoot(t).#Te(r) : this.#Te(r);
   }
-  #Ne(e) {
+  #Te(e) {
     let t = this;
     for (const r of e) t = t.child(r);
     return t;
@@ -4006,7 +3952,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     return this.#Se;
   }
   realpathCached() {
-    return this.#Te;
+    return this.#Ne;
   }
   readdirCached() {
     const e = this.children();
@@ -4085,7 +4031,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       (this.#qe = e | $78d92f95d7fda476$var$ENOTDIR),
       this.#Fe();
   }
-  #Me(e = '') {
+  #ke(e = '') {
     'ENOTDIR' === e || 'EPERM' === e
       ? this.#Ce()
       : 'ENOENT' === e
@@ -4106,7 +4052,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
       (this.#qe = t),
       'ENOTDIR' === e && this.parent && this.parent.#Ce();
   }
-  #ke(e, t) {
+  #Me(e, t) {
     return this.#Le(e, t) || this.#Ue(e, t);
   }
   #Ue(e, t) {
@@ -4231,9 +4177,9 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     this.#ze = !0;
     const a = this.fullpath();
     this.#ee.readdir(a, { withFileTypes: !0 }, (e, t) => {
-      if (e) this.#Me(e.code), (r.provisional = 0);
+      if (e) this.#ke(e.code), (r.provisional = 0);
       else {
-        for (const e of t) this.#ke(e, r);
+        for (const e of t) this.#Me(e, r);
         this.#Oe(r);
       }
       this.#Ge(r.slice(0, r.provisional));
@@ -4253,10 +4199,10 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
         for (const r of await this.#ee.promises.readdir(t, {
           withFileTypes: !0,
         }))
-          this.#ke(r, e);
+          this.#Me(r, e);
         this.#Oe(e);
       } catch (t) {
-        this.#Me(t.code), (e.provisional = 0);
+        this.#ke(t.code), (e.provisional = 0);
       }
       (this.#We = void 0), r();
     }
@@ -4269,10 +4215,10 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     const t = this.fullpath();
     try {
       for (const r of this.#ee.readdirSync(t, { withFileTypes: !0 }))
-        this.#ke(r, e);
+        this.#Me(r, e);
       this.#Oe(e);
     } catch (t) {
-      this.#Me(t.code), (e.provisional = 0);
+      this.#ke(t.code), (e.provisional = 0);
     }
     return e.slice(0, e.provisional);
   }
@@ -4295,7 +4241,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     );
   }
   async realpath() {
-    if (this.#Te) return this.#Te;
+    if (this.#Ne) return this.#Ne;
     if (
       !(
         ($78d92f95d7fda476$var$ENOREALPATH |
@@ -4306,13 +4252,13 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     )
       try {
         const e = await this.#ee.promises.realpath(this.fullpath());
-        return (this.#Te = this.resolve(e));
+        return (this.#Ne = this.resolve(e));
       } catch (e) {
         this.#Ie();
       }
   }
   realpathSync() {
-    if (this.#Te) return this.#Te;
+    if (this.#Ne) return this.#Ne;
     if (
       !(
         ($78d92f95d7fda476$var$ENOREALPATH |
@@ -4323,7 +4269,7 @@ class $78d92f95d7fda476$export$c621ee89e184566e {
     )
       try {
         const e = this.#ee.realpathSync(this.fullpath());
-        return (this.#Te = this.resolve(e));
+        return (this.#Ne = this.resolve(e));
       } catch (e) {
         this.#Ie();
       }
@@ -6354,12 +6300,12 @@ const $bdbee4c86e8098a8$var$sourceGlob =
   },
   $bdbee4c86e8098a8$export$5f54b0fc788e33ee = (e) =>
     $parcel$interopDefault($7bVUU$nodefs).readFileSync(e, 'utf8'),
-  $9ed1a9793ead15f8$var$parser = new ($parcel$interopDefault($cT3hc))();
+  $9ed1a9793ead15f8$var$parser = new ($parcel$interopDefault($j5ndy))();
 $9ed1a9793ead15f8$var$parser.setLanguage(
-  $parcel$interopDefault($0d55d9cfb7ed619d$exports),
+  $parcel$interopDefault($97b24d026326cc02$exports),
 );
 const $9ed1a9793ead15f8$var$parsersForFileExtension = {
-    js: $parcel$interopDefault($0d55d9cfb7ed619d$exports),
+    js: $parcel$interopDefault($97b24d026326cc02$exports),
     ts: $parcel$interopDefault($b8859f0703d79476$exports).typescript,
   },
   $9ed1a9793ead15f8$var$getParserForFile = (e) => {
