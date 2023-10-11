@@ -88,5 +88,8 @@
       "operator-linebreak": "off",
       "quotes": "off"
     }
+  },
+  "volta": {
+    "node": "18.18.1"
   }
 }
