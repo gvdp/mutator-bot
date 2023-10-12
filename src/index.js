@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
 import { updateIssuesForMutations } from './issues/issues.js';
 import { getMutationsForFiles, runMutationForFile } from './mutating/mutate.js';
 import { getMutationState, saveMutationState } from './state/state.js';
@@ -8,7 +10,7 @@ import { getSourceFiles } from './util/files.js';
 // todo: make configurable
 const MAX_ISSUES = 1;
 
-const runEntireProcess = async () => {
+const runMutationFinding = async () => {
   console.log('starting mutation process');
   const sourceFiles = await getSourceFiles();
 
@@ -42,12 +44,10 @@ const runEntireProcess = async () => {
   saveMutationState(mutations);
 
   console.log('mutations found', mutations);
+  return mutations;
+};
 
-  if (!Object.values(mutations)) {
-    console.log('no mutations, exiting');
-    return;
-  }
-
+const runMutationsAndCreateIssues = async (mutations) => {
   const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
     Boolean(issueCreated),
   );
@@ -62,7 +62,6 @@ const runEntireProcess = async () => {
   saveMutationState(mutations);
 
   if (existingIssues.length < MAX_ISSUES) {
-    // todo: this should run in a separate process, on a schedule, so it wont overload CI when there are many
     for (const mutation of Object.values(mutations).filter(
       ({ mutationTested }) => !mutationTested,
     )) {
@@ -85,6 +84,41 @@ const runEntireProcess = async () => {
   saveMutationState(mutationsWithCorrectIssues);
 };
 
-(async () => {
-  await runEntireProcess();
-})();
+const runEntireProcess = async () => {
+  const mutations = await runMutationFinding();
+
+  if (!Object.values(mutations)) {
+    console.log('no mutations, exiting');
+    return;
+  }
+
+  await runMutationsAndCreateIssues(mutations);
+};
+
+yargs(hideBin(process.argv))
+  .command(
+    'find-mutations',
+    'find mutations and save in state',
+    () => {},
+    () => {
+      runMutationFinding();
+    },
+  )
+  .command(
+    'run-mutations',
+    'run test for every mutation and create issues',
+    () => {},
+    () => {
+      const mutations = getMutationState();
+      runMutationsAndCreateIssues(mutations);
+    },
+  )
+  .command(
+    'all',
+    'do both at once',
+    () => {},
+    () => {
+      runEntireProcess();
+    },
+  )
+  .parse();

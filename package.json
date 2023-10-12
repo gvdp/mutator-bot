@@ -10,7 +10,9 @@
     "dist"
   ],
   "scripts": {
-    "start": "nodemon src/index.js",
+    "start": "nodemon src/index.js all",
+    "start:find": "nodemon src/index.js find-mutations",
+    "start:run": "nodemon src/index.js run-mutations",
     "mutate": "node src/index.js",
     "mutate:build": "node dist/index.mjs",
     "build": "rm -rf dist && parcel build",
@@ -46,7 +48,8 @@
     "glob": "9.3.4",
     "tree-sitter": "0.20.5",
     "tree-sitter-javascript": "0.20.1",
-    "tree-sitter-typescript": "0.20.3"
+    "tree-sitter-typescript": "0.20.3",
+    "yargs": "^17.7.2"
   },
   "devDependencies": {
     "@babel/core": "7.22.5",
@@ -77,12 +80,13 @@
         "error",
         "always"
       ],
+      "n/file-extension-in-import": "off",
       "prettier/prettier": "off",
       "indent": "off",
       "arrow-parens": "off",
       "object-curly-spacing": "off",
       "unicorn/no-array-reduce": "off",
-      "no-warning-comments": "off",
+      "no-warning-commen¬ts": "off",
       "capitalized-comments": "off",
       "unicorn/prefer-top-level-await": "off",
       "operator-linebreak": "off",
