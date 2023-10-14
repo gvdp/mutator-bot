@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.10.0](https://github.com/gvdp/mutator-bot/compare/v1.9.4...v1.10.0) (2023-10-14)
+
+### Features
+
+- add command line util and split running and identifying tests ([6a2af71](https://github.com/gvdp/mutator-bot/commit/6a2af711f4539a3089656a68943aa1f9a704d0c0))
+
+### Bug Fixes
+
+- just build it as commonjs ([75d2ebe](https://github.com/gvdp/mutator-bot/commit/75d2ebe78de8ae0d362c08c7c1aa55b1ccefd9da))
+
 ### [1.9.4](https://github.com/gvdp/mutator-bot/compare/v1.9.3...v1.9.4) (2023-10-11)
 
 ### Bug Fixes
