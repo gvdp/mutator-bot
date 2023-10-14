@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.10.1](https://github.com/gvdp/mutator-bot/compare/v1.10.0...v1.10.1) (2023-10-14)
+
+### Bug Fixes
+
+- correct bin path for commonjs ([9b3d853](https://github.com/gvdp/mutator-bot/commit/9b3d853358cff577c7f0111911d2b1035cbc7736))
+
 ## [1.10.0](https://github.com/gvdp/mutator-bot/compare/v1.9.4...v1.10.0) (2023-10-14)
 
 ### Features
