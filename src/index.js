@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 
-import yargs from 'yargs';
-import { hideBin } from 'yargs/helpers';
 import { updateIssuesForMutations } from './issues/issues.js';
 import { getMutationsForFiles, runMutationForFile } from './mutating/mutate.js';
 import { getMutationState, saveMutationState } from './state/state.js';
 import { getSourceFiles } from './util/files.js';
+import { argv } from './args.js';
+// import yargs from 'yargs';
+// const argv = yargs(process.argv.slice(2));
+
 
 // todo: make configurable
 const MAX_ISSUES = 1;
@@ -95,7 +97,7 @@ const runEntireProcess = async () => {
   await runMutationsAndCreateIssues(mutations);
 };
 
-yargs(hideBin(process.argv))
+argv
   .command(
     'find-mutations',
     'find mutations and save in state',
