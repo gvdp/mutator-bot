@@ -12,9 +12,10 @@
   "scripts": {
     "start": "nodemon src/index.js all",
     "start:find": "nodemon src/index.js find-mutations",
-    "start:run": "nodemon src/index.js run-mutations",
+    "start:run": "nodemon --exec babel-node src/index.js run-mutations",
     "mutate": "node src/index.js",
-    "mutate:build": "node dist/index.mjs all",
+    "mutate:build": "node dist/index.mjs find-mutations",
+    "run-mutations:build": "node dist/index.mjs run-mutations",
     "build": "rm -rf dist && parcel build",
     "lint": "xo src",
     "format": "prettier --write .",
@@ -53,6 +54,7 @@
   },
   "devDependencies": {
     "@babel/core": "7.22.5",
+    "@babel/node": "^7.22.19",
     "@babel/preset-env": "7.22.5",
     "babel-jest": "29.5.0",
     "husky": "8.0.3",

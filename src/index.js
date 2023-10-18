@@ -8,7 +8,6 @@ import { argv } from './args.js';
 // import yargs from 'yargs';
 // const argv = yargs(process.argv.slice(2));
 
-
 // todo: make configurable
 const MAX_ISSUES = 1;
 
@@ -55,6 +54,7 @@ const runMutationsAndCreateIssues = async (mutations) => {
   );
 
   for (const mutation of existingIssues) {
+    // todo: run this in a separate step or a different schedule?
     /* eslint-disable no-await-in-loop */
     const mutationResult = await runMutationForFile(mutation);
     mutations[`${mutationResult.id}`] = mutationResult;

@@ -23,3 +23,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - run: npx json-diff mutations.json expected-mutations.json
         name: Check mutation json output
+      - run: pnpm run-mutations:build
+        env:
+          GH_TOKEN: ${{ github.token }}
