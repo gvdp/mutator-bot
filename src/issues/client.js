@@ -15,7 +15,9 @@ export const list = async () => {
 };
 
 export const close = async (issueKey) => {
-  await executeScript(`gh issue close ${issueKey}`);
+  if (CREATE_ISSUES) {
+    await executeScript(`gh issue close ${issueKey}`);
+  }
 };
 
 export const create = async (mutation) => {
@@ -35,13 +37,15 @@ export const create = async (mutation) => {
 };
 
 export const update = async (mutation, issueKey) => {
-  const body = getIssueBody(mutation);
-  // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+  if (CREATE_ISSUES) {
+    const body = getIssueBody(mutation);
+    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
 
-  const tmpfile = '.tmp-issue-body';
-  fs.writeFileSync(tmpfile, body);
+    const tmpfile = '.tmp-issue-body';
+    fs.writeFileSync(tmpfile, body);
 
-  await executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
+    await executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
 
-  fs.rmSync(tmpfile);
+    fs.rmSync(tmpfile);
+  }
 };
