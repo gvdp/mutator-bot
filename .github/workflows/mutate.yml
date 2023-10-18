@@ -8,7 +8,7 @@ on:
     branches: ['main']
 
 jobs:
-  mutate:
+  mutate-test-folder:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,16 +22,27 @@ jobs:
         env:
           MUTATION_FILE: test-mutations.json
           GH_TOKEN: ${{ github.token }}
-      - run: pnpm mutate:build
-        env:
-          FILE_GLOB: '**/src/**.js'
-          # MUTATION_FILE: test-mutations.json
-          GH_TOKEN: ${{ github.token }}
       - run: npx json-diff test-mutations.json expected-mutations.json
         name: Check mutation json output
       - run: pnpm run-mutations:build
         env:
           MUTATION_FILE: test-mutations.json
+          GH_TOKEN: ${{ github.token }}
+
+  mutate-src-code:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      # # todo: this is probably not necessary, should be possible to just run node dist/index.mjs without any dependencies or manager
+      # - uses: pnpm/action-setup@v2
+      #   with:
+      #     run_install: true
+      #     version: latest
+      - run: pnpm mutate:build
+        env:
+          FILE_GLOB: '**/src/**.js'
+          # MUTATION_FILE: test-mutations.json
           GH_TOKEN: ${{ github.token }}
       - run: pnpm run-mutations:build
         env:
