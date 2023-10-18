@@ -49,7 +49,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
     originalStatement,
     mutatedStatement,
   );
-  console.log('mutated source code', mutatedStatement);
+  // console.log('mutated source code', mutatedStatement);
   return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
