@@ -5739,15 +5739,14 @@ ${r.join('\n')}`
 // Todo: this will become an interface , could be issues in Github, Gitlab, anything ...
 const $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
     new Promise((s) => {
-      (0, $lAS8A$nodechild_process.exec)(r, (r, i, a) => {
-        if (r) {
-          console.log(`error: ${r.message}`, a), s(!1);
-          return;
-        }
-        console.debug(`stdout: ${i}`),
-          console.log('script executed succesfully'),
-          s(i);
-      });
+      console.log('execute', r),
+        (0, $lAS8A$nodechild_process.exec)(r, (r, i, a) => {
+          if (r) {
+            console.log(`error: ${r.message}`, a), s(!1);
+            return;
+          } // console.debug(`stdout: ${stdout}`);
+          console.log('script executed succesfully'), s(i);
+        });
     }),
   $fc6ee8671cb7f178$export$b443de428723626 = (r) =>
     `Mutation location: "${r.fileName}:${r.index}"
@@ -12341,11 +12340,8 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
     let u = $40b3014b023950ef$var$mutationTypes[r.type],
       l = a.nodeText,
       p = a.nodeText.replace(u.stringToReplace, u.replacement),
-      d = s.replace(l, p);
-    return (
-      console.log('mutated source code', p),
-      { mutatedStatement: p, mutatedSourceCode: d, originalStatement: l }
-    );
+      d = s.replace(l, p); // console.log('mutated source code', mutatedStatement);
+    return { mutatedStatement: p, mutatedSourceCode: d, originalStatement: l };
   },
   $40b3014b023950ef$export$3de0d8a7e2a67195 = (r, s) => {
     console.log('identifyng mutations in', s), // Console.debug(sourceCode);

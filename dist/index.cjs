@@ -17,13 +17,14 @@ function $parcel$interopDefault(a) {
 
 const $3934d3142b5b4a8a$export$9087f1a05b437404 = async (script) =>
   new Promise((resolve) => {
+    console.log('execute', script);
     (0, $1VQao$nodechild_process.exec)(script, (error, stdout, stderr) => {
       if (error) {
         console.log(`error: ${error.message}`, stderr);
         resolve(false);
         return;
       }
-      console.debug(`stdout: ${stdout}`);
+      // console.debug(`stdout: ${stdout}`);
       console.log('script executed succesfully');
       resolve(stdout);
     });
@@ -237,7 +238,7 @@ const $915d127f439c2950$export$94d46e3680b411b6 = (mutation, sourceCode) => {
     originalStatement,
     mutatedStatement,
   );
-  console.log('mutated source code', mutatedStatement);
+  // console.log('mutated source code', mutatedStatement);
   return {
     mutatedStatement: mutatedStatement,
     mutatedSourceCode: mutatedSourceCode,
