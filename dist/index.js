@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 var $lAS8A$util = require('util'),
-  $lAS8A$url = require('url'),
   $lAS8A$path = require('path'),
+  $lAS8A$assert = require('assert'),
   $lAS8A$fs = require('fs'),
+  $lAS8A$nodefs = require('node:fs'),
+  $lAS8A$nodechild_process = require('node:child_process'),
+  $lAS8A$nodecrypto = require('node:crypto'),
+  $lAS8A$url = require('url'),
   $lAS8A$fspromises = require('fs/promises'),
   $lAS8A$events = require('events'),
   $lAS8A$stream = require('stream'),
   $lAS8A$string_decoder = require('string_decoder'),
-  $lAS8A$assert = require('assert'),
-  $lAS8A$nodefs = require('node:fs'),
-  $lAS8A$nodechild_process = require('node:child_process'),
-  $lAS8A$nodecrypto = require('node:crypto'),
   $lAS8A$nodepath = require('node:path');
+function $parcel$interopDefault(r) {
+  return r && r.__esModule ? r.default : r;
+}
 function $parcel$defineInteropFlag(r) {
   Object.defineProperty(r, '__esModule', { value: !0, configurable: !0 });
 }
@@ -22,9 +25,6 @@ function $parcel$export(r, s, i, a) {
     enumerable: !0,
     configurable: !0,
   });
-}
-function $parcel$interopDefault(r) {
-  return r && r.__esModule ? r.default : r;
 }
 var $parcel$global = globalThis,
   $parcel$modules = {},
@@ -691,43 +691,10 @@ parcelRegister('7ZglJ', function (module, exports) {
     (module.exports.SyntaxNode = SyntaxNode),
     (module.exports.TreeCursor = TreeCursor);
 }),
-  parcelRegister('9i2hY', function (r, s) {
-    try {
-      r.exports = $6c37920ac612d144$import$94967be42bd1940a;
-    } catch (s) {
-      if ('MODULE_NOT_FOUND' !== s.code) throw s;
-      try {
-        r.exports = $6c37920ac612d144$import$4a13f97f882ae4c7;
-      } catch (r) {
-        if ('MODULE_NOT_FOUND' !== r.code) throw r;
-        throw s;
-      }
-    }
-    try {
-      r.exports.nodeTypeInfo = parcelRequire('lJ98e');
-    } catch (r) {}
-  }),
   parcelRegister('lJ98e', function (r, s) {
     r.exports = JSON.parse(
       '[{"type":"declaration","named":true,"subtypes":[{"type":"class_declaration","named":true},{"type":"function_declaration","named":true},{"type":"generator_function_declaration","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]},{"type":"expression","named":true,"subtypes":[{"type":"assignment_expression","named":true},{"type":"augmented_assignment_expression","named":true},{"type":"await_expression","named":true},{"type":"binary_expression","named":true},{"type":"glimmer_template","named":true},{"type":"jsx_element","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"new_expression","named":true},{"type":"primary_expression","named":true},{"type":"ternary_expression","named":true},{"type":"unary_expression","named":true},{"type":"update_expression","named":true},{"type":"yield_expression","named":true}]},{"type":"pattern","named":true,"subtypes":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},{"type":"primary_expression","named":true,"subtypes":[{"type":"array","named":true},{"type":"arrow_function","named":true},{"type":"call_expression","named":true},{"type":"class","named":true},{"type":"false","named":true},{"type":"function","named":true},{"type":"generator_function","named":true},{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"meta_property","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"object","named":true},{"type":"parenthesized_expression","named":true},{"type":"regex","named":true},{"type":"string","named":true},{"type":"subscript_expression","named":true},{"type":"super","named":true},{"type":"template_string","named":true},{"type":"this","named":true},{"type":"true","named":true},{"type":"undefined","named":true}]},{"type":"statement","named":true,"subtypes":[{"type":"break_statement","named":true},{"type":"continue_statement","named":true},{"type":"debugger_statement","named":true},{"type":"declaration","named":true},{"type":"do_statement","named":true},{"type":"empty_statement","named":true},{"type":"export_statement","named":true},{"type":"expression_statement","named":true},{"type":"for_in_statement","named":true},{"type":"for_statement","named":true},{"type":"if_statement","named":true},{"type":"import_statement","named":true},{"type":"labeled_statement","named":true},{"type":"return_statement","named":true},{"type":"statement_block","named":true},{"type":"switch_statement","named":true},{"type":"throw_statement","named":true},{"type":"try_statement","named":true},{"type":"while_statement","named":true},{"type":"with_statement","named":true}]},{"type":"arguments","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"arrow_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":false,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"augmented_assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"%=","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+=","named":false},{"type":"-=","named":false},{"type":"/=","named":false},{"type":"<<=","named":false},{"type":">>=","named":false},{"type":">>>=","named":false},{"type":"??=","named":false},{"type":"^=","named":false},{"type":"|=","named":false},{"type":"||=","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"await_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"binary_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"private_property_identifier","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!=","named":false},{"type":"!==","named":false},{"type":"%","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"/","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>>","named":false},{"type":"??","named":false},{"type":"^","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"|","named":false},{"type":"||","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"break_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"call_expression","named":true,"fields":{"arguments":{"multiple":false,"required":true,"types":[{"type":"arguments","named":true},{"type":"template_string","named":true}]},"function":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]}}},{"type":"catch_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}}},{"type":"class","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_body","named":true,"fields":{"member":{"multiple":true,"required":false,"types":[{"type":"class_static_block","named":true},{"type":"field_definition","named":true},{"type":"method_definition","named":true}]},"template":{"multiple":true,"required":false,"types":[{"type":"glimmer_template","named":true}]}}},{"type":"class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_heritage","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"class_static_block","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"computed_property_name","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"continue_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"debugger_statement","named":true,"fields":{}},{"type":"decorator","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true}]}},{"type":"do_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"else_clause","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"empty_statement","named":true,"fields":{}},{"type":"export_clause","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"export_specifier","named":true}]}},{"type":"export_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"export_statement","named":true,"fields":{"declaration":{"multiple":false,"required":false,"types":[{"type":"declaration","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"export_clause","named":true},{"type":"namespace_export","named":true}]}},{"type":"expression_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"field_definition","named":true,"fields":{"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"property":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"finally_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"for_in_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"kind":{"multiple":false,"required":false,"types":[{"type":"const","named":false},{"type":"let","named":false},{"type":"var","named":false}]},"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"in","named":false},{"type":"of","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"for_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true}]},"increment":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"initializer":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]}}},{"type":"formal_parameters","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"glimmer_closing_tag","named":true,"fields":{}},{"type":"glimmer_opening_tag","named":true,"fields":{}},{"type":"glimmer_template","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_closing_tag","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_opening_tag","named":true}]}}},{"type":"if_statement","named":true,"fields":{"alternative":{"multiple":false,"required":false,"types":[{"type":"else_clause","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}}},{"type":"import","named":true,"fields":{}},{"type":"import_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"named_imports","named":true},{"type":"namespace_import","named":true}]}},{"type":"import_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"import_statement","named":true,"fields":{"source":{"multiple":false,"required":true,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"import_clause","named":true}]}},{"type":"jsx_attribute","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_namespace_name","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},{"type":"jsx_closing_element","named":true,"fields":{"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_element","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_closing_element","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_opening_element","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true},{"type":"spread_element","named":true}]}},{"type":"jsx_namespace_name","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"jsx_opening_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_self_closing_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_text","named":true,"fields":{}},{"type":"labeled_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"label":{"multiple":false,"required":true,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"lexical_declaration","named":true,"fields":{"kind":{"multiple":false,"required":true,"types":[{"type":"const","named":false},{"type":"let","named":false}]}},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"member_expression","named":true,"fields":{"object":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]},"property":{"multiple":false,"required":false,"types":[{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"property_identifier","named":true}]}},{"type":"meta_property","named":true,"fields":{}},{"type":"method_definition","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"named_imports","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"import_specifier","named":true}]}},{"type":"namespace_export","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}},{"type":"namespace_import","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"new_expression","named":true,"fields":{"arguments":{"multiple":false,"required":false,"types":[{"type":"arguments","named":true}]},"constructor":{"multiple":false,"required":true,"types":[{"type":"new_expression","named":true},{"type":"primary_expression","named":true}]}}},{"type":"object","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"pair","named":true},{"type":"shorthand_property_identifier","named":true},{"type":"spread_element","named":true}]}},{"type":"object_assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"object_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"object_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"object_assignment_pattern","named":true},{"type":"pair_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]}},{"type":"pair","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"pair_pattern","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}}},{"type":"parenthesized_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"program","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"hash_bang_line","named":true},{"type":"statement","named":true}]}},{"type":"regex","named":true,"fields":{"flags":{"multiple":false,"required":false,"types":[{"type":"regex_flags","named":true}]},"pattern":{"multiple":false,"required":true,"types":[{"type":"regex_pattern","named":true}]}}},{"type":"rest_pattern","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]}},{"type":"return_statement","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"sequence_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"spread_element","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"statement_block","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"string_fragment","named":true}]}},{"type":"subscript_expression","named":true,"fields":{"index":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]}}},{"type":"switch_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"switch_case","named":true},{"type":"switch_default","named":true}]}},{"type":"switch_case","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"switch_default","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}}},{"type":"switch_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"switch_body","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"template_string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"template_substitution","named":true}]}},{"type":"template_substitution","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"ternary_expression","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"throw_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"try_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"finalizer":{"multiple":false,"required":false,"types":[{"type":"finally_clause","named":true}]},"handler":{"multiple":false,"required":false,"types":[{"type":"catch_clause","named":true}]}}},{"type":"unary_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"delete","named":false},{"type":"typeof","named":false},{"type":"void","named":false},{"type":"~","named":false}]}}},{"type":"update_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"++","named":false},{"type":"--","named":false}]}}},{"type":"variable_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"variable_declarator","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"while_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"with_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"yield_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"!","named":false},{"type":"!=","named":false},{"type":"!==","named":false},{"type":"\\"","named":false},{"type":"${","named":false},{"type":"%","named":false},{"type":"%=","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"\'","named":false},{"type":"(","named":false},{"type":")","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+","named":false},{"type":"++","named":false},{"type":"+=","named":false},{"type":",","named":false},{"type":"-","named":false},{"type":"--","named":false},{"type":"-=","named":false},{"type":".","named":false},{"type":"...","named":false},{"type":"/","named":false},{"type":"/=","named":false},{"type":"/>","named":false},{"type":":","named":false},{"type":";","named":false},{"type":"<","named":false},{"type":"</","named":false},{"type":"</template>","named":false},{"type":"<<","named":false},{"type":"<<=","named":false},{"type":"<=","named":false},{"type":"<template>","named":false},{"type":"=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":"=>","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>=","named":false},{"type":">>>","named":false},{"type":">>>=","named":false},{"type":"?","named":false},{"type":"??","named":false},{"type":"??=","named":false},{"type":"@","named":false},{"type":"[","named":false},{"type":"]","named":false},{"type":"^","named":false},{"type":"^=","named":false},{"type":"`","named":false},{"type":"as","named":false},{"type":"async","named":false},{"type":"await","named":false},{"type":"break","named":false},{"type":"case","named":false},{"type":"catch","named":false},{"type":"class","named":false},{"type":"comment","named":true},{"type":"const","named":false},{"type":"continue","named":false},{"type":"debugger","named":false},{"type":"default","named":false},{"type":"delete","named":false},{"type":"do","named":false},{"type":"else","named":false},{"type":"escape_sequence","named":true},{"type":"export","named":false},{"type":"extends","named":false},{"type":"false","named":true},{"type":"finally","named":false},{"type":"for","named":false},{"type":"from","named":false},{"type":"function","named":false},{"type":"get","named":false},{"type":"hash_bang_line","named":true},{"type":"identifier","named":true},{"type":"if","named":false},{"type":"import","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"let","named":false},{"type":"new","named":false},{"type":"null","named":true},{"type":"number","named":true},{"type":"of","named":false},{"type":"optional_chain","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"regex_flags","named":true},{"type":"regex_pattern","named":true},{"type":"return","named":false},{"type":"set","named":false},{"type":"shorthand_property_identifier","named":true},{"type":"shorthand_property_identifier_pattern","named":true},{"type":"statement_identifier","named":true},{"type":"static","named":false},{"type":"static get","named":false},{"type":"string_fragment","named":true},{"type":"super","named":true},{"type":"switch","named":false},{"type":"target","named":false},{"type":"this","named":true},{"type":"throw","named":false},{"type":"true","named":true},{"type":"try","named":false},{"type":"typeof","named":false},{"type":"undefined","named":true},{"type":"var","named":false},{"type":"void","named":false},{"type":"while","named":false},{"type":"with","named":false},{"type":"yield","named":false},{"type":"{","named":false},{"type":"|","named":false},{"type":"|=","named":false},{"type":"||","named":false},{"type":"||=","named":false},{"type":"}","named":false},{"type":"~","named":false}]',
     );
-  }),
-  parcelRegister('2KbOe', function (r, s) {
-    try {
-      r.exports = $1ff909ba7d7c401e$import$97a5678ac35ee7f;
-    } catch (s) {
-      if ('MODULE_NOT_FOUND' !== s.code) throw s;
-      try {
-        r.exports = $1ff909ba7d7c401e$import$ac842e76896a3a20;
-      } catch (r) {
-        if ('MODULE_NOT_FOUND' !== r.code) throw r;
-        throw s;
-      }
-    }
-    try {
-      (r.exports.typescript.nodeTypeInfo = parcelRequire('6oIfz')),
-        (r.exports.tsx.nodeTypeInfo = parcelRequire('aQMjn'));
-    } catch (r) {}
   }),
   parcelRegister('6oIfz', function (r, s) {
     r.exports = JSON.parse(
@@ -738,6070 +705,6 @@ parcelRegister('7ZglJ', function (module, exports) {
     r.exports = JSON.parse(
       '[{"type":"_primary_type","named":true,"subtypes":[{"type":"array_type","named":true},{"type":"conditional_type","named":true},{"type":"existential_type","named":true},{"type":"flow_maybe_type","named":true},{"type":"generic_type","named":true},{"type":"index_type_query","named":true},{"type":"intersection_type","named":true},{"type":"literal_type","named":true},{"type":"lookup_type","named":true},{"type":"nested_type_identifier","named":true},{"type":"object_type","named":true},{"type":"parenthesized_type","named":true},{"type":"predefined_type","named":true},{"type":"template_literal_type","named":true},{"type":"this_type","named":true},{"type":"tuple_type","named":true},{"type":"type_identifier","named":true},{"type":"type_query","named":true},{"type":"union_type","named":true}]},{"type":"declaration","named":true,"subtypes":[{"type":"abstract_class_declaration","named":true},{"type":"ambient_declaration","named":true},{"type":"class_declaration","named":true},{"type":"enum_declaration","named":true},{"type":"function_declaration","named":true},{"type":"function_signature","named":true},{"type":"generator_function_declaration","named":true},{"type":"import_alias","named":true},{"type":"interface_declaration","named":true},{"type":"internal_module","named":true},{"type":"lexical_declaration","named":true},{"type":"module","named":true},{"type":"type_alias_declaration","named":true},{"type":"variable_declaration","named":true}]},{"type":"expression","named":true,"subtypes":[{"type":"as_expression","named":true},{"type":"assignment_expression","named":true},{"type":"augmented_assignment_expression","named":true},{"type":"await_expression","named":true},{"type":"binary_expression","named":true},{"type":"glimmer_template","named":true},{"type":"instantiation_expression","named":true},{"type":"internal_module","named":true},{"type":"jsx_element","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"new_expression","named":true},{"type":"primary_expression","named":true},{"type":"satisfies_expression","named":true},{"type":"ternary_expression","named":true},{"type":"unary_expression","named":true},{"type":"update_expression","named":true},{"type":"yield_expression","named":true}]},{"type":"pattern","named":true,"subtypes":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"non_null_expression","named":true},{"type":"object_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},{"type":"primary_expression","named":true,"subtypes":[{"type":"array","named":true},{"type":"arrow_function","named":true},{"type":"call_expression","named":true},{"type":"class","named":true},{"type":"false","named":true},{"type":"function","named":true},{"type":"generator_function","named":true},{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"meta_property","named":true},{"type":"non_null_expression","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"object","named":true},{"type":"parenthesized_expression","named":true},{"type":"regex","named":true},{"type":"string","named":true},{"type":"subscript_expression","named":true},{"type":"super","named":true},{"type":"template_string","named":true},{"type":"this","named":true},{"type":"true","named":true},{"type":"undefined","named":true}]},{"type":"statement","named":true,"subtypes":[{"type":"break_statement","named":true},{"type":"continue_statement","named":true},{"type":"debugger_statement","named":true},{"type":"declaration","named":true},{"type":"do_statement","named":true},{"type":"empty_statement","named":true},{"type":"export_statement","named":true},{"type":"expression_statement","named":true},{"type":"for_in_statement","named":true},{"type":"for_statement","named":true},{"type":"if_statement","named":true},{"type":"import_statement","named":true},{"type":"labeled_statement","named":true},{"type":"return_statement","named":true},{"type":"statement_block","named":true},{"type":"switch_statement","named":true},{"type":"throw_statement","named":true},{"type":"try_statement","named":true},{"type":"while_statement","named":true},{"type":"with_statement","named":true}]},{"type":"abstract_class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"type_identifier","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"abstract_method_signature","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"accessibility_modifier","named":true}]}},{"type":"accessibility_modifier","named":true,"fields":{}},{"type":"ambient_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"declaration","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"property_identifier","named":true},{"type":"readonly_type","named":true},{"type":"statement_block","named":true}]}},{"type":"arguments","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"array_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true}]}},{"type":"arrow_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":false,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"as_expression","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"expression","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"asserts","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"this","named":true},{"type":"type_predicate","named":true}]}},{"type":"asserts_annotation","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"asserts","named":true}]}},{"type":"assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"non_null_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"augmented_assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"non_null_expression","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"%=","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+=","named":false},{"type":"-=","named":false},{"type":"/=","named":false},{"type":"<<=","named":false},{"type":">>=","named":false},{"type":">>>=","named":false},{"type":"??=","named":false},{"type":"^=","named":false},{"type":"|=","named":false},{"type":"||=","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"await_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"binary_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!=","named":false},{"type":"!==","named":false},{"type":"%","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"/","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>>","named":false},{"type":"??","named":false},{"type":"^","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"|","named":false},{"type":"||","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"break_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"call_expression","named":true,"fields":{"arguments":{"multiple":false,"required":true,"types":[{"type":"arguments","named":true},{"type":"template_string","named":true}]},"function":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"type_arguments":{"multiple":false,"required":false,"types":[{"type":"type_arguments","named":true}]}}},{"type":"call_signature","named":true,"fields":{"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"catch_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]}}},{"type":"class","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"type_identifier","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"abstract_method_signature","named":true},{"type":"class_static_block","named":true},{"type":"decorator","named":true},{"type":"index_signature","named":true},{"type":"method_definition","named":true},{"type":"method_signature","named":true},{"type":"public_field_definition","named":true}]}},{"type":"class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"type_identifier","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_heritage","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"extends_clause","named":true},{"type":"implements_clause","named":true}]}},{"type":"class_static_block","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"computed_property_name","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"conditional_type","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]},"left":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}}},{"type":"constraint","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"construct_signature","named":true,"fields":{"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"constructor_type","named":true,"fields":{"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"type":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"continue_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"debugger_statement","named":true,"fields":{}},{"type":"decorator","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true}]}},{"type":"default_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"do_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"else_clause","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"empty_statement","named":true,"fields":{}},{"type":"enum_assignment","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"enum_body","named":true,"fields":{"name":{"multiple":true,"required":false,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"enum_assignment","named":true}]}},{"type":"enum_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"enum_body","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}}},{"type":"existential_type","named":true,"fields":{}},{"type":"export_clause","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"export_specifier","named":true}]}},{"type":"export_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"export_statement","named":true,"fields":{"declaration":{"multiple":false,"required":false,"types":[{"type":"declaration","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"export_clause","named":true},{"type":"expression","named":true},{"type":"identifier","named":true},{"type":"namespace_export","named":true}]}},{"type":"expression_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"extends_clause","named":true,"fields":{"type_arguments":{"multiple":true,"required":false,"types":[{"type":"type_arguments","named":true}]},"value":{"multiple":true,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"extends_type_clause","named":true,"fields":{"type":{"multiple":true,"required":true,"types":[{"type":"generic_type","named":true},{"type":"nested_type_identifier","named":true},{"type":"type_identifier","named":true}]}}},{"type":"finally_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"flow_maybe_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true}]}},{"type":"for_in_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"kind":{"multiple":false,"required":false,"types":[{"type":"const","named":false},{"type":"let","named":false},{"type":"var","named":false}]},"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"non_null_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"in","named":false},{"type":"of","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"for_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true}]},"increment":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"initializer":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]}}},{"type":"formal_parameters","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"optional_parameter","named":true},{"type":"required_parameter","named":true}]}},{"type":"function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"function_signature","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"function_type","named":true,"fields":{"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"asserts","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true},{"type":"type_predicate","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"generator_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"generator_function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}}},{"type":"generic_type","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"nested_type_identifier","named":true},{"type":"type_identifier","named":true}]},"type_arguments":{"multiple":false,"required":true,"types":[{"type":"type_arguments","named":true}]}}},{"type":"glimmer_closing_tag","named":true,"fields":{}},{"type":"glimmer_opening_tag","named":true,"fields":{}},{"type":"glimmer_template","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_closing_tag","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_opening_tag","named":true}]}}},{"type":"identifier","named":true,"fields":{}},{"type":"if_statement","named":true,"fields":{"alternative":{"multiple":false,"required":false,"types":[{"type":"else_clause","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}}},{"type":"implements_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"import","named":true,"fields":{}},{"type":"import_alias","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"nested_identifier","named":true}]}},{"type":"import_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"named_imports","named":true},{"type":"namespace_import","named":true}]}},{"type":"import_require_clause","named":true,"fields":{"source":{"multiple":false,"required":true,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"import_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"import_statement","named":true,"fields":{"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"import_clause","named":true},{"type":"import_require_clause","named":true}]}},{"type":"index_signature","named":true,"fields":{"index_type":{"multiple":false,"required":false,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"sign":{"multiple":false,"required":false,"types":[{"type":"-","named":false}]},"type":{"multiple":false,"required":true,"types":[{"type":"omitting_type_annotation","named":true},{"type":"opting_type_annotation","named":true},{"type":"type_annotation","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"mapped_type_clause","named":true}]}},{"type":"index_type_query","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true}]}},{"type":"infer_type","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"instantiation_expression","named":true,"fields":{"function":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"subscript_expression","named":true}]},"type_arguments":{"multiple":false,"required":true,"types":[{"type":"type_arguments","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"interface_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"object_type","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"type_identifier","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"extends_type_clause","named":true}]}},{"type":"internal_module","named":true,"fields":{"body":{"multiple":false,"required":false,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"nested_identifier","named":true},{"type":"string","named":true}]}}},{"type":"intersection_type","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"jsx_attribute","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_namespace_name","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},{"type":"jsx_closing_element","named":true,"fields":{"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_element","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_closing_element","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_opening_element","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true},{"type":"spread_element","named":true}]}},{"type":"jsx_namespace_name","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"jsx_opening_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]},"type_arguments":{"multiple":false,"required":false,"types":[{"type":"type_arguments","named":true}]}}},{"type":"jsx_self_closing_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]},"type_arguments":{"multiple":false,"required":false,"types":[{"type":"type_arguments","named":true}]}}},{"type":"jsx_text","named":true,"fields":{}},{"type":"labeled_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"label":{"multiple":false,"required":true,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"lexical_declaration","named":true,"fields":{"kind":{"multiple":false,"required":true,"types":[{"type":"const","named":false},{"type":"let","named":false}]}},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"literal_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"false","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"string","named":true},{"type":"true","named":true},{"type":"unary_expression","named":true},{"type":"undefined","named":true}]}},{"type":"lookup_type","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"mapped_type_clause","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"type_identifier","named":true}]},"type":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}}},{"type":"member_expression","named":true,"fields":{"object":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]},"property":{"multiple":false,"required":false,"types":[{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"property_identifier","named":true}]}},{"type":"meta_property","named":true,"fields":{}},{"type":"method_definition","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"accessibility_modifier","named":true},{"type":"override_modifier","named":true}]}},{"type":"method_signature","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]},"return_type":{"multiple":false,"required":false,"types":[{"type":"asserts_annotation","named":true},{"type":"type_annotation","named":true},{"type":"type_predicate_annotation","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"accessibility_modifier","named":true},{"type":"override_modifier","named":true}]}},{"type":"module","named":true,"fields":{"body":{"multiple":false,"required":false,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"nested_identifier","named":true},{"type":"string","named":true}]}}},{"type":"named_imports","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"import_specifier","named":true}]}},{"type":"namespace_export","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}},{"type":"namespace_import","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"nested_identifier","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"property_identifier","named":true}]}},{"type":"nested_type_identifier","named":true,"fields":{"module":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"nested_identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"type_identifier","named":true}]}}},{"type":"new_expression","named":true,"fields":{"arguments":{"multiple":false,"required":false,"types":[{"type":"arguments","named":true}]},"constructor":{"multiple":false,"required":true,"types":[{"type":"primary_expression","named":true}]},"type_arguments":{"multiple":false,"required":false,"types":[{"type":"type_arguments","named":true}]}}},{"type":"non_null_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"object","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"pair","named":true},{"type":"shorthand_property_identifier","named":true},{"type":"spread_element","named":true}]}},{"type":"object_assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"object_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"object_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"object_assignment_pattern","named":true},{"type":"pair_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]}},{"type":"object_type","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"call_signature","named":true},{"type":"construct_signature","named":true},{"type":"export_statement","named":true},{"type":"index_signature","named":true},{"type":"method_signature","named":true},{"type":"property_signature","named":true}]}},{"type":"omitting_type_annotation","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"opting_type_annotation","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"optional_chain","named":true,"fields":{}},{"type":"optional_parameter","named":true,"fields":{"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"pattern":{"multiple":false,"required":false,"types":[{"type":"pattern","named":true},{"type":"this","named":true}]},"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"accessibility_modifier","named":true},{"type":"override_modifier","named":true}]}},{"type":"optional_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"override_modifier","named":true,"fields":{}},{"type":"pair","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"pair_pattern","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}}},{"type":"parenthesized_expression","named":true,"fields":{"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]}},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"parenthesized_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"predefined_type","named":true,"fields":{}},{"type":"program","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"hash_bang_line","named":true},{"type":"statement","named":true}]}},{"type":"property_signature","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"accessibility_modifier","named":true},{"type":"override_modifier","named":true}]}},{"type":"public_field_definition","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"accessibility_modifier","named":true},{"type":"override_modifier","named":true}]}},{"type":"readonly_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"regex","named":true,"fields":{"flags":{"multiple":false,"required":false,"types":[{"type":"regex_flags","named":true}]},"pattern":{"multiple":false,"required":true,"types":[{"type":"regex_pattern","named":true}]}}},{"type":"required_parameter","named":true,"fields":{"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"rest_pattern","named":true}]},"pattern":{"multiple":false,"required":false,"types":[{"type":"pattern","named":true},{"type":"this","named":true}]},"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"accessibility_modifier","named":true},{"type":"override_modifier","named":true}]}},{"type":"rest_pattern","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"non_null_expression","named":true},{"type":"object_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]}},{"type":"rest_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"return_statement","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"satisfies_expression","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"expression","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"sequence_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"spread_element","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"statement_block","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"string_fragment","named":true}]}},{"type":"subscript_expression","named":true,"fields":{"index":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"number","named":true},{"type":"predefined_type","named":true},{"type":"sequence_expression","named":true},{"type":"string","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]}}},{"type":"switch_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"switch_case","named":true},{"type":"switch_default","named":true}]}},{"type":"switch_case","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"switch_default","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}}},{"type":"switch_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"switch_body","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"template_literal_type","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"template_type","named":true}]}},{"type":"template_string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"template_substitution","named":true}]}},{"type":"template_substitution","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"template_type","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"infer_type","named":true}]}},{"type":"ternary_expression","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"throw_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"try_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"finalizer":{"multiple":false,"required":false,"types":[{"type":"finally_clause","named":true}]},"handler":{"multiple":false,"required":false,"types":[{"type":"catch_clause","named":true}]}}},{"type":"tuple_type","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"optional_parameter","named":true},{"type":"optional_type","named":true},{"type":"readonly_type","named":true},{"type":"required_parameter","named":true},{"type":"rest_type","named":true}]}},{"type":"type_alias_declaration","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"type_identifier","named":true}]},"type_parameters":{"multiple":false,"required":false,"types":[{"type":"type_parameters","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}}},{"type":"type_annotation","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"type_arguments","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"type_parameter","named":true,"fields":{"constraint":{"multiple":false,"required":false,"types":[{"type":"constraint","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"type_identifier","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"default_type","named":true}]}}},{"type":"type_parameters","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"type_parameter","named":true}]}},{"type":"type_predicate","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"this","named":true}]},"type":{"multiple":false,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}}},{"type":"type_predicate_annotation","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"type_predicate","named":true}]}},{"type":"type_query","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"instantiation_expression","named":true},{"type":"member_expression","named":true},{"type":"subscript_expression","named":true}]}},{"type":"unary_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"number","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"delete","named":false},{"type":"typeof","named":false},{"type":"void","named":false},{"type":"~","named":false}]}}},{"type":"union_type","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"_primary_type","named":true},{"type":"constructor_type","named":true},{"type":"function_type","named":true},{"type":"infer_type","named":true},{"type":"readonly_type","named":true}]}},{"type":"update_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"++","named":false},{"type":"--","named":false}]}}},{"type":"variable_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"variable_declarator","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"type":{"multiple":false,"required":false,"types":[{"type":"type_annotation","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"while_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"with_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"yield_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"!","named":false},{"type":"!=","named":false},{"type":"!==","named":false},{"type":"\\"","named":false},{"type":"${","named":false},{"type":"%","named":false},{"type":"%=","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"\'","named":false},{"type":"(","named":false},{"type":")","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+","named":false},{"type":"++","named":false},{"type":"+=","named":false},{"type":",","named":false},{"type":"-","named":false},{"type":"--","named":false},{"type":"-=","named":false},{"type":"-?:","named":false},{"type":".","named":false},{"type":"...","named":false},{"type":"/","named":false},{"type":"/=","named":false},{"type":"/>","named":false},{"type":":","named":false},{"type":";","named":false},{"type":"<","named":false},{"type":"</","named":false},{"type":"</template>","named":false},{"type":"<<","named":false},{"type":"<<=","named":false},{"type":"<=","named":false},{"type":"<template>","named":false},{"type":"=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":"=>","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>=","named":false},{"type":">>>","named":false},{"type":">>>=","named":false},{"type":"?","named":false},{"type":"?.","named":false},{"type":"?:","named":false},{"type":"??","named":false},{"type":"??=","named":false},{"type":"@","named":false},{"type":"[","named":false},{"type":"]","named":false},{"type":"^","named":false},{"type":"^=","named":false},{"type":"`","named":false},{"type":"abstract","named":false},{"type":"any","named":false},{"type":"as","named":false},{"type":"asserts","named":false},{"type":"async","named":false},{"type":"await","named":false},{"type":"boolean","named":false},{"type":"break","named":false},{"type":"case","named":false},{"type":"catch","named":false},{"type":"class","named":false},{"type":"comment","named":true},{"type":"const","named":false},{"type":"continue","named":false},{"type":"debugger","named":false},{"type":"declare","named":false},{"type":"default","named":false},{"type":"delete","named":false},{"type":"do","named":false},{"type":"else","named":false},{"type":"enum","named":false},{"type":"escape_sequence","named":true},{"type":"export","named":false},{"type":"extends","named":false},{"type":"false","named":true},{"type":"finally","named":false},{"type":"for","named":false},{"type":"from","named":false},{"type":"function","named":false},{"type":"get","named":false},{"type":"global","named":false},{"type":"hash_bang_line","named":true},{"type":"if","named":false},{"type":"implements","named":false},{"type":"import","named":false},{"type":"in","named":false},{"type":"infer","named":false},{"type":"instanceof","named":false},{"type":"interface","named":false},{"type":"is","named":false},{"type":"keyof","named":false},{"type":"let","named":false},{"type":"module","named":false},{"type":"namespace","named":false},{"type":"never","named":false},{"type":"new","named":false},{"type":"null","named":true},{"type":"number","named":true},{"type":"number","named":false},{"type":"object","named":false},{"type":"of","named":false},{"type":"override","named":false},{"type":"private","named":false},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"protected","named":false},{"type":"public","named":false},{"type":"readonly","named":false},{"type":"regex_flags","named":true},{"type":"regex_pattern","named":true},{"type":"require","named":false},{"type":"return","named":false},{"type":"satisfies","named":false},{"type":"set","named":false},{"type":"shorthand_property_identifier","named":true},{"type":"shorthand_property_identifier_pattern","named":true},{"type":"statement_identifier","named":true},{"type":"static","named":false},{"type":"string","named":false},{"type":"string_fragment","named":true},{"type":"super","named":true},{"type":"switch","named":false},{"type":"symbol","named":false},{"type":"target","named":false},{"type":"this","named":true},{"type":"this_type","named":true},{"type":"throw","named":false},{"type":"true","named":true},{"type":"try","named":false},{"type":"type","named":false},{"type":"type_identifier","named":true},{"type":"typeof","named":false},{"type":"undefined","named":true},{"type":"unique symbol","named":false},{"type":"unknown","named":false},{"type":"var","named":false},{"type":"void","named":false},{"type":"while","named":false},{"type":"with","named":false},{"type":"yield","named":false},{"type":"{","named":false},{"type":"{|","named":false},{"type":"|","named":false},{"type":"|=","named":false},{"type":"||","named":false},{"type":"||=","named":false},{"type":"|}","named":false},{"type":"}","named":false},{"type":"~","named":false}]',
     );
-  }),
-  parcelRegister('g44Zf', function (r, s) {
-    $parcel$defineInteropFlag(r.exports),
-      $parcel$export(r.exports, 'globStreamSync', () => p),
-      $parcel$export(r.exports, 'globStream', () => d),
-      $parcel$export(r.exports, 'globSync', () => o),
-      $parcel$export(r.exports, 'glob', () => m),
-      $parcel$export(r.exports, 'globIterateSync', () => y),
-      $parcel$export(r.exports, 'globIterate', () => h),
-      $parcel$export(r.exports, 'streamSync', () => f),
-      $parcel$export(r.exports, 'stream', () => c),
-      $parcel$export(r.exports, 'iterateSync', () => g),
-      $parcel$export(r.exports, 'iterate', () => D),
-      $parcel$export(r.exports, 'sync', () => b),
-      $parcel$export(r.exports, 'default', () => x),
-      $parcel$export(r.exports, 'escape', () => parcelRequire('jG3fG').escape),
-      $parcel$export(
-        r.exports,
-        'unescape',
-        () => parcelRequire('8PhVi').unescape,
-      ),
-      $parcel$export(r.exports, 'Glob', () => parcelRequire('1hM2D').Glob),
-      $parcel$export(
-        r.exports,
-        'hasMagic',
-        () => parcelRequire('2p3nd').hasMagic,
-      ),
-      parcelRequire('cNdxP');
-    var i = parcelRequire('jG3fG'),
-      a = parcelRequire('8PhVi'),
-      u = parcelRequire('1hM2D'),
-      l = parcelRequire('2p3nd');
-    function p(r, s = {}) {
-      return new (0, u.Glob)(r, s).streamSync();
-    }
-    function d(r, s = {}) {
-      return new (0, u.Glob)(r, s).stream();
-    }
-    function o(r, s = {}) {
-      return new (0, u.Glob)(r, s).walkSync();
-    }
-    async function m(r, s = {}) {
-      return new (0, u.Glob)(r, s).walk();
-    }
-    function y(r, s = {}) {
-      return new (0, u.Glob)(r, s).iterateSync();
-    }
-    function h(r, s = {}) {
-      return new (0, u.Glob)(r, s).iterate();
-    }
-    let f = p,
-      c = Object.assign(d, { sync: p }),
-      g = y,
-      D = Object.assign(h, { sync: y }),
-      b = Object.assign(o, { stream: p, iterate: y });
-    var /* c8 ignore stop */ x = Object.assign(m, {
-        glob: m,
-        globSync: o,
-        sync: b,
-        globStream: d,
-        stream: c,
-        globStreamSync: p,
-        streamSync: f,
-        globIterate: h,
-        iterate: D,
-        globIterateSync: y,
-        iterateSync: g,
-        Glob: u.Glob,
-        hasMagic: l.hasMagic,
-        escape: i.escape,
-        unescape: a.unescape,
-      });
-  }),
-  parcelRegister('cNdxP', function (r, s) {
-    $parcel$export(r.exports, 'Minimatch', () => Y),
-      $parcel$export(r.exports, 'GLOBSTAR', () => P),
-      $parcel$export(r.exports, 'escape', () => parcelRequire('jG3fG').escape),
-      $parcel$export(
-        r.exports,
-        'unescape',
-        () => parcelRequire('8PhVi').unescape,
-      );
-    var i = parcelRequire('e9Euv'),
-      a = parcelRequire('fMu5f'),
-      u = parcelRequire('fS8vu'),
-      l = parcelRequire('jG3fG'),
-      p = parcelRequire('8PhVi');
-    let d = (
-        r,
-        s,
-        i = {}, // shortcut: comments match nothing.
-      ) => (
-        (0, a.assertValidPattern)(s),
-        (!!i.nocomment || '#' !== s.charAt(0)) && new Y(s, i).match(r)
-      ),
-      o = /^\*+([^+@!?\*\[\(]*)$/,
-      m = (r) => (s) => !s.startsWith('.') && s.endsWith(r),
-      y = (r) => (s) => s.endsWith(r),
-      h = (r) => (
-        (r = r.toLowerCase()),
-        (s) => !s.startsWith('.') && s.toLowerCase().endsWith(r)
-      ),
-      f = (r) => ((r = r.toLowerCase()), (s) => s.toLowerCase().endsWith(r)),
-      c = /^\*+\.\*+$/,
-      g = (r) => !r.startsWith('.') && r.includes('.'),
-      D = (r) => '.' !== r && '..' !== r && r.includes('.'),
-      b = /^\.\*+$/,
-      x = (r) => '.' !== r && '..' !== r && r.startsWith('.'),
-      w = /^\*+$/,
-      v = (r) => 0 !== r.length && !r.startsWith('.'),
-      q = (r) => 0 !== r.length && '.' !== r && '..' !== r,
-      C = /^\?+([^+@!?\*\[\(]*)?$/,
-      F = ([r, s = '']) => {
-        let i = A([r]);
-        return s
-          ? ((s = s.toLowerCase()), (r) => i(r) && r.toLowerCase().endsWith(s))
-          : i;
-      },
-      E = ([r, s = '']) => {
-        let i = O([r]);
-        return s
-          ? ((s = s.toLowerCase()), (r) => i(r) && r.toLowerCase().endsWith(s))
-          : i;
-      },
-      S = ([r, s = '']) => {
-        let i = O([r]);
-        return s ? (r) => i(r) && r.endsWith(s) : i;
-      },
-      k = ([r, s = '']) => {
-        let i = A([r]);
-        return s ? (r) => i(r) && r.endsWith(s) : i;
-      },
-      A = ([r]) => {
-        let s = r.length;
-        return (r) => r.length === s && !r.startsWith('.');
-      },
-      O = ([r]) => {
-        let s = r.length;
-        return (r) => r.length === s && '.' !== r && '..' !== r;
-      },
-      j =
-        'object' == typeof process && process
-          ? ('object' == typeof process.env &&
-              process.env &&
-              process.env.__MINIMATCH_TESTING_PLATFORM__) ||
-            process.platform
-          : 'posix',
-      M = { win32: { sep: '\\' }, posix: { sep: '/' } },
-      B = 'win32' === j ? M.win32.sep : M.posix.sep;
-    d.sep = B;
-    let P = Symbol('globstar **');
-    d.GLOBSTAR = P; // any single thing other than /
-    // don't need to escape / when using new RegExp()
-    let L = '[^/]',
-      N = L + '*?',
-      T = '(?:(?!(?:\\/|^)(?:\\.{1,2})($|\\/)).)*?',
-      z = '(?:(?!(?:\\/|^)\\.).)*?',
-      $ =
-        (r, s = {}) =>
-        (i) =>
-          d(i, r, s);
-    d.filter = $;
-    let I = (r, s = {}) => Object.assign({}, r, s),
-      R = (r) => {
-        if (!r || 'object' != typeof r || !Object.keys(r).length) return d;
-        let s = d,
-          i = (i, a, u = {}) => s(i, a, I(r, u));
-        return Object.assign(i, {
-          Minimatch: class extends s.Minimatch {
-            constructor(s, i = {}) {
-              super(s, I(r, i));
-            }
-            static defaults(i) {
-              return s.defaults(I(r, i)).Minimatch;
-            }
-          },
-          AST: class extends s.AST {
-            /* c8 ignore start */ constructor(s, i, a = {}) {
-              super(s, i, I(r, a));
-            }
-            /* c8 ignore stop */ static fromGlob(i, a = {}) {
-              return s.AST.fromGlob(i, I(r, a));
-            }
-          },
-          unescape: (i, a = {}) => s.unescape(i, I(r, a)),
-          escape: (i, a = {}) => s.escape(i, I(r, a)),
-          filter: (i, a = {}) => s.filter(i, I(r, a)),
-          defaults: (i) => s.defaults(I(r, i)),
-          makeRe: (i, a = {}) => s.makeRe(i, I(r, a)),
-          braceExpand: (i, a = {}) => s.braceExpand(i, I(r, a)),
-          match: (i, a, u = {}) => s.match(i, a, I(r, u)),
-          sep: s.sep,
-          GLOBSTAR: P,
-        });
-      };
-    d.defaults = R;
-    let W = (
-      r,
-      s = {}, // Thanks to Yeting Li <https://github.com/yetingli> for
-    ) =>
-      // improving this regexp to avoid a ReDOS vulnerability.
-      ((0, a.assertValidPattern)(r), s.nobrace || !/\{(?:(?!\{).)*\}/.test(r))
-        ? [r]
-        : /*@__PURE__*/ $parcel$interopDefault(i)(r);
-    d.braceExpand = W;
-    let G = (r, s = {}) => new Y(r, s).makeRe();
-    d.makeRe = G;
-    let U = (r, s, i = {}) => {
-      let a = new Y(s, i);
-      return (
-        (r = r.filter((r) => a.match(r))),
-        a.options.nonull && !r.length && r.push(s),
-        r
-      );
-    };
-    d.match = U; // replace stuff like \* with *
-    let H = /[?*]|[+@!]\(.*?\)|\[|\]/,
-      V = (r) => r.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-    class Y {
-      options;
-      set;
-      pattern;
-      windowsPathsNoEscape;
-      nonegate;
-      negate;
-      comment;
-      empty;
-      preserveMultipleSlashes;
-      partial;
-      globSet;
-      globParts;
-      nocase;
-      isWindows;
-      platform;
-      windowsNoMagicRoot;
-      regexp;
-      constructor(r, s = {}) {
-        (0, a.assertValidPattern)(r),
-          (s = s || {}),
-          (this.options = s),
-          (this.pattern = r),
-          (this.platform = s.platform || j),
-          (this.isWindows = 'win32' === this.platform),
-          (this.windowsPathsNoEscape =
-            !!s.windowsPathsNoEscape || !1 === s.allowWindowsEscape),
-          this.windowsPathsNoEscape &&
-            (this.pattern = this.pattern.replace(/\\/g, '/')),
-          (this.preserveMultipleSlashes = !!s.preserveMultipleSlashes),
-          (this.regexp = null),
-          (this.negate = !1),
-          (this.nonegate = !!s.nonegate),
-          (this.comment = !1),
-          (this.empty = !1),
-          (this.partial = !!s.partial),
-          (this.nocase = !!this.options.nocase),
-          (this.windowsNoMagicRoot =
-            void 0 !== s.windowsNoMagicRoot
-              ? s.windowsNoMagicRoot
-              : !!(this.isWindows && this.nocase)),
-          (this.globSet = []),
-          (this.globParts = []),
-          (this.set = []), // make the set of regexps etc.
-          this.make();
-      }
-      hasMagic() {
-        if (this.options.magicalBraces && this.set.length > 1) return !0;
-        for (let r of this.set)
-          for (let s of r) if ('string' != typeof s) return !0;
-        return !1;
-      }
-      debug(...r) {}
-      make() {
-        let r = this.pattern,
-          s = this.options; // empty patterns and comments match nothing.
-        if (!s.nocomment && '#' === r.charAt(0)) {
-          this.comment = !0;
-          return;
-        }
-        if (!r) {
-          this.empty = !0;
-          return;
-        } // step 1: figure out negation, etc.
-        this.parseNegate(), // step 2: expand braces
-          (this.globSet = [...new Set(this.braceExpand())]),
-          s.debug && (this.debug = (...r) => console.error(...r)),
-          this.debug(this.pattern, this.globSet); // step 3: now we have a set, so turn each one into a series of
-        // path-portion matching patterns.
-        // These will be regexps, except in the case of "**", which is
-        // set to the GLOBSTAR object for globstar behavior,
-        // and will not contain any / characters
-        //
-        // First, we preprocess to make the glob pattern sets a bit simpler
-        // and deduped.  There are some perf-killing patterns that can cause
-        // problems with a glob walk, but we can simplify them down a bit.
-        let i = this.globSet.map((r) => this.slashSplit(r));
-        (this.globParts = this.preprocess(i)),
-          this.debug(this.pattern, this.globParts); // glob --> regexps
-        let a = this.globParts.map((r, s, i) => {
-          if (this.isWindows && this.windowsNoMagicRoot) {
-            // check if it's a drive or unc path.
-            let s =
-                '' === r[0] &&
-                '' === r[1] &&
-                ('?' === r[2] || !H.test(r[2])) &&
-                !H.test(r[3]),
-              i = /^[a-z]:/i.test(r[0]);
-            if (s)
-              return [
-                ...r.slice(0, 4),
-                ...r.slice(4).map((r) => this.parse(r)),
-              ];
-            if (i) return [r[0], ...r.slice(1).map((r) => this.parse(r))];
-          }
-          return r.map((r) => this.parse(r));
-        }); // do not treat the ? in UNC paths as magic
-        if (
-          (this.debug(this.pattern, a), // filter out everything that didn't compile properly.
-          (this.set = a.filter((r) => -1 === r.indexOf(!1))),
-          this.isWindows)
-        )
-          for (let r = 0; r < this.set.length; r++) {
-            let s = this.set[r];
-            '' === s[0] &&
-              '' === s[1] &&
-              '?' === this.globParts[r][2] &&
-              'string' == typeof s[3] &&
-              /^[a-z]:$/i.test(s[3]) &&
-              (s[2] = '?');
-          }
-        this.debug(this.pattern, this.set);
-      } // various transforms to equivalent pattern sets that are
-      // faster to process in a filesystem walk.  The goal is to
-      // eliminate what we can, and push all ** patterns as far
-      // to the right as possible, even if it increases the number
-      // of patterns that we have to process.
-      preprocess(r) {
-        // if we're not in globstar mode, then turn all ** into *
-        if (this.options.noglobstar)
-          for (let s = 0; s < r.length; s++)
-            for (let i = 0; i < r[s].length; i++)
-              '**' === r[s][i] && (r[s][i] = '*');
-        let { optimizationLevel: s = 1 } = this.options;
-        return (
-          s >= 2 // aggressive optimization for the purpose of fs walking
-            ? ((r = this.firstPhasePreProcess(r)),
-              (r = this.secondPhasePreProcess(r)))
-            : (r =
-                s >= 1
-                  ? this.levelOneOptimize(r)
-                  : this.adjascentGlobstarOptimize(r)),
-          r
-        );
-      } // just get rid of adjascent ** portions
-      adjascentGlobstarOptimize(r) {
-        return r.map((r) => {
-          let s = -1;
-          for (; -1 !== (s = r.indexOf('**', s + 1)); ) {
-            let i = s;
-            for (; '**' === r[i + 1]; ) i++;
-            i !== s && r.splice(s, i - s);
-          }
-          return r;
-        });
-      } // get rid of adjascent ** and resolve .. portions
-      levelOneOptimize(r) {
-        return r.map((r) =>
-          0 ===
-          (r = r.reduce((r, s) => {
-            let i = r[r.length - 1];
-            return (
-              ('**' === s && '**' === i) ||
-                ('..' === s && i && '..' !== i && '.' !== i && '**' !== i
-                  ? r.pop()
-                  : r.push(s)),
-              r
-            );
-          }, [])).length
-            ? ['']
-            : r,
-        );
-      }
-      levelTwoFileOptimize(r) {
-        Array.isArray(r) || (r = this.slashSplit(r));
-        let s = !1;
-        do {
-          // <pre>/<e>/<rest> -> <pre>/<rest>
-          if (((s = !1), !this.preserveMultipleSlashes)) {
-            for (let i = 1; i < r.length - 1; i++) {
-              let a = r[i]; // don't squeeze out UNC patterns
-              (1 !== i || '' !== a || '' !== r[0]) &&
-                ('.' === a || '' === a) &&
-                ((s = !0), r.splice(i, 1), i--);
-            }
-            '.' === r[0] &&
-              2 === r.length &&
-              ('.' === r[1] || '' === r[1]) &&
-              ((s = !0), r.pop());
-          } // <pre>/<p>/../<rest> -> <pre>/<rest>
-          let i = 0;
-          for (; -1 !== (i = r.indexOf('..', i + 1)); ) {
-            let a = r[i - 1];
-            a &&
-              '.' !== a &&
-              '..' !== a &&
-              '**' !== a &&
-              ((s = !0), r.splice(i - 1, 2), (i -= 2));
-          }
-        } while (s);
-        return 0 === r.length ? [''] : r;
-      } // First phase: single-pattern processing
-      // <pre> is 1 or more portions
-      // <rest> is 1 or more portions
-      // <p> is any portion other than ., .., '', or **
-      // <e> is . or ''
-      //
-      // **/.. is *brutal* for filesystem walking performance, because
-      // it effectively resets the recursive walk each time it occurs,
-      // and ** cannot be reduced out by a .. pattern part like a regexp
-      // or most strings (other than .., ., and '') can be.
-      //
-      // <pre>/**/../<p>/<p>/<rest> -> {<pre>/../<p>/<p>/<rest>,<pre>/**/<p>/<p>/<rest>}
-      // <pre>/<e>/<rest> -> <pre>/<rest>
-      // <pre>/<p>/../<rest> -> <pre>/<rest>
-      // **/**/<rest> -> **/<rest>
-      //
-      // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
-      // this WOULD be allowed if ** did follow symlinks, or * didn't
-      firstPhasePreProcess(r) {
-        let s = !1;
-        do
-          // <pre>/**/../<p>/<p>/<rest> -> {<pre>/../<p>/<p>/<rest>,<pre>/**/<p>/<p>/<rest>}
-          for (let i of ((s = !1), r)) {
-            let a = -1;
-            for (; -1 !== (a = i.indexOf('**', a + 1)); ) {
-              let u = a;
-              for (; '**' === i[u + 1]; ) u++;
-              u > a && i.splice(a + 1, u - a);
-              let l = i[a + 1],
-                p = i[a + 2],
-                d = i[a + 3];
-              if (
-                '..' !== l ||
-                !p ||
-                '.' === p ||
-                '..' === p ||
-                !d ||
-                '.' === d ||
-                '..' === d
-              )
-                continue;
-              (s = !0), // edit parts in place, and push the new one
-                i.splice(a, 1);
-              let o = i.slice(0);
-              (o[a] = '**'), r.push(o), a--;
-            } // <pre>/<e>/<rest> -> <pre>/<rest>
-            if (!this.preserveMultipleSlashes) {
-              for (let r = 1; r < i.length - 1; r++) {
-                let a = i[r]; // don't squeeze out UNC patterns
-                (1 !== r || '' !== a || '' !== i[0]) &&
-                  ('.' === a || '' === a) &&
-                  ((s = !0), i.splice(r, 1), r--);
-              }
-              '.' === i[0] &&
-                2 === i.length &&
-                ('.' === i[1] || '' === i[1]) &&
-                ((s = !0), i.pop());
-            } // <pre>/<p>/../<rest> -> <pre>/<rest>
-            let u = 0;
-            for (; -1 !== (u = i.indexOf('..', u + 1)); ) {
-              let r = i[u - 1];
-              if (r && '.' !== r && '..' !== r && '**' !== r) {
-                s = !0;
-                let r = 1 === u && '**' === i[u + 1],
-                  a = r ? ['.'] : [];
-                i.splice(u - 1, 2, ...a),
-                  0 === i.length && i.push(''),
-                  (u -= 2);
-              }
-            }
-          }
-        while (s);
-        return r;
-      } // second phase: multi-pattern dedupes
-      // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
-      // {<pre>/<rest>,<pre>/<rest>} -> <pre>/<rest>
-      // {<pre>/**/<rest>,<pre>/<rest>} -> <pre>/**/<rest>
-      //
-      // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
-      // ^-- not valid because ** doens't follow symlinks
-      secondPhasePreProcess(r) {
-        for (let s = 0; s < r.length - 1; s++)
-          for (let i = s + 1; i < r.length; i++) {
-            let a = this.partsMatch(r[s], r[i], !this.preserveMultipleSlashes);
-            a && ((r[s] = a), (r[i] = []));
-          }
-        return r.filter((r) => r.length);
-      }
-      partsMatch(r, s, i = !1) {
-        let a = 0,
-          u = 0,
-          l = [],
-          p = '';
-        for (; a < r.length && u < s.length; )
-          if (r[a] === s[u]) l.push('b' === p ? s[u] : r[a]), a++, u++;
-          else if (i && '**' === r[a] && s[u] === r[a + 1]) l.push(r[a]), a++;
-          else if (i && '**' === s[u] && r[a] === s[u + 1]) l.push(s[u]), u++;
-          else if (
-            '*' === r[a] &&
-            s[u] &&
-            (this.options.dot || !s[u].startsWith('.')) &&
-            '**' !== s[u]
-          ) {
-            if ('b' === p) return !1;
-            (p = 'a'), l.push(r[a]), a++, u++;
-          } else {
-            if (
-              '*' !== s[u] ||
-              !r[a] ||
-              (!this.options.dot && r[a].startsWith('.')) ||
-              '**' === r[a] ||
-              'a' === p
-            )
-              return !1;
-            (p = 'b'), l.push(s[u]), a++, u++;
-          } // if we fall out of the loop, it means they two are identical
-        // as long as their lengths match
-        return r.length === s.length && l;
-      }
-      parseNegate() {
-        if (this.nonegate) return;
-        let r = this.pattern,
-          s = !1,
-          i = 0;
-        for (let a = 0; a < r.length && '!' === r.charAt(a); a++) (s = !s), i++;
-        i && (this.pattern = r.slice(i)), (this.negate = s);
-      } // set partial to true to test if, for example,
-      // "/a/b" matches the start of "/*/b/*/d"
-      // Partial means, if you run out of file before you run
-      // out of pattern, then that's fine, as long as all
-      // the parts match.
-      matchOne(r, s, i = !1) {
-        let a = this.options; // a UNC pattern like //?/c:/* can match a path like c:/x
-        // and vice versa
-        if (this.isWindows) {
-          let i =
-              '' === r[0] &&
-              '' === r[1] &&
-              '?' === r[2] &&
-              'string' == typeof r[3] &&
-              /^[a-z]:$/i.test(r[3]),
-            a =
-              '' === s[0] &&
-              '' === s[1] &&
-              '?' === s[2] &&
-              'string' == typeof s[3] &&
-              /^[a-z]:$/i.test(s[3]);
-          if (i && a) {
-            let i = r[3],
-              a = s[3];
-            i.toLowerCase() === a.toLowerCase() && (r[3] = a);
-          } else if (a && 'string' == typeof r[0]) {
-            let i = s[3],
-              a = r[0];
-            i.toLowerCase() === a.toLowerCase() &&
-              ((s[3] = a), (s = s.slice(3)));
-          } else if (i && 'string' == typeof s[0]) {
-            let i = r[3];
-            i.toLowerCase() === s[0].toLowerCase() &&
-              ((s[0] = i), (r = r.slice(3)));
-          }
-        } // resolve and reduce . and .. portions in the file as well.
-        // dont' need to do the second phase, because it's only one string[]
-        let { optimizationLevel: u = 1 } = this.options;
-        u >= 2 && (r = this.levelTwoFileOptimize(r)),
-          this.debug('matchOne', this, { file: r, pattern: s }),
-          this.debug('matchOne', r.length, s.length);
-        for (
-          var l = 0, p = 0, d = r.length, o = s.length;
-          l < d && p < o;
-          l++, p++
-        ) {
-          let u;
-          this.debug('matchOne loop');
-          var m = s[p],
-            y = r[l]; // should be impossible.
-          // some invalid regexp stuff in the set.
-          /* c8 ignore start */ if ((this.debug(s, m, y), !1 === m)) return !1;
-          /* c8 ignore stop */ if (m === P) {
-            this.debug('GLOBSTAR', [s, m, y]); // "**"
-            // a/**/b/**/c would match the following:
-            // a/b/x/y/z/c
-            // a/x/y/z/b/c
-            // a/b/x/b/x/c
-            // a/b/c
-            // To do this, take the rest of the pattern after
-            // the **, and see if it would match the file remainder.
-            // If so, return success.
-            // If not, the ** "swallows" a segment, and try again.
-            // This is recursively awful.
-            //
-            // a/**/b/**/c matching a/b/x/y/z/c
-            // - a matches a
-            // - doublestar
-            //   - matchOne(b/x/y/z/c, b/**/c)
-            //     - b matches b
-            //     - doublestar
-            //       - matchOne(x/y/z/c, c) -> no
-            //       - matchOne(y/z/c, c) -> no
-            //       - matchOne(z/c, c) -> no
-            //       - matchOne(c, c) yes, hit
-            var h = l,
-              f = p + 1;
-            if (f === o) {
-              // a ** at the end will just swallow the rest.
-              // We have found a match.
-              // however, it will not swallow /.x, unless
-              // options.dot is set.
-              // . and .. are *never* matched by **, for explosively
-              // exponential reasons.
-              for (this.debug('** at the end'); l < d; l++)
-                if (
-                  '.' === r[l] ||
-                  '..' === r[l] ||
-                  (!a.dot && '.' === r[l].charAt(0))
-                )
-                  return !1;
-              return !0;
-            } // ok, let's see if we can swallow whatever we can.
-            for (; h < d; ) {
-              var c = r[h]; // XXX remove this slice.  Just pass the start index.
-              if (
-                (this.debug('\nglobstar while', r, h, s, f, c),
-                this.matchOne(r.slice(h), s.slice(f), i))
-              )
-                // found a match.
-                return this.debug('globstar found match!', h, d, c), !0; // can't swallow "." or ".." ever.
-              // can only swallow ".foo" when explicitly asked.
-              if ('.' === c || '..' === c || (!a.dot && '.' === c.charAt(0))) {
-                this.debug('dot detected!', r, h, s, f);
-                break;
-              } // ** swallows a segment, and continue.
-              this.debug('globstar swallow a segment, and continue'), h++;
-            } // no match was found.
-            // However, in partial mode, we can't say this is necessarily over.
-            /* c8 ignore start */ if (
-              i && // ran out of file
-              (this.debug('\n>>> no match, partial?', r, h, s, f), h === d)
-            )
-              return !0;
-            /* c8 ignore stop */ return !1;
-          }
-          if (
-            ('string' == typeof m
-              ? ((u = y === m), this.debug('string match', m, y, u))
-              : ((u = m.test(y)), this.debug('pattern match', m, y, u)),
-            !u)
-          )
-            return !1;
-        } // Note: ending in / means that we'll get a final ""
-        // at the end of the pattern.  This can only match a
-        // corresponding "" at the end of the file.
-        // If the file ends in /, then it can only match a
-        // a pattern that ends in /, unless the pattern just
-        // doesn't have any more for it. But, a/b/ should *not*
-        // match "a/b/*", even though "" matches against the
-        // [^/]*? pattern, except in partial mode, where it might
-        // simply not be reached yet.
-        // However, a/b/ should still satisfy a/*
-        // now either we fell off the end of the pattern, or we're done.
-        if (l === d && p === o)
-          // an exact hit!
-          return !0;
-        if (l === d)
-          // this is ok if we're doing the match as part of
-          // a glob fs traversal.
-          return i;
-        if (p === o)
-          // this is only acceptable if we're on the very last
-          // empty segment of a file with a trailing slash.
-          // a/* should match a/b/
-          return l === d - 1 && '' === r[l];
-        throw Error('wtf?'); /* c8 ignore stop */
-      }
-      braceExpand() {
-        return W(this.pattern, this.options);
-      }
-      parse(r) {
-        let s;
-        (0, a.assertValidPattern)(r);
-        let i = this.options; // shortcuts
-        if ('**' === r) return P;
-        if ('' === r) return '';
-        let l = null;
-        (s = r.match(w))
-          ? (l = i.dot ? q : v)
-          : (s = r.match(o))
-          ? (l = (i.nocase ? (i.dot ? f : h) : i.dot ? y : m)(s[1]))
-          : (s = r.match(C))
-          ? (l = (i.nocase ? (i.dot ? E : F) : i.dot ? S : k)(s))
-          : (s = r.match(c))
-          ? (l = i.dot ? D : g)
-          : (s = r.match(b)) && (l = x);
-        let p = (0, u.AST).fromGlob(r, this.options).toMMPattern();
-        return l ? Object.assign(p, { test: l }) : p;
-      }
-      makeRe() {
-        if (this.regexp || !1 === this.regexp) return this.regexp; // at this point, this.set is a 2d array of partial
-        // pattern strings, or "**".
-        //
-        // It's better to use .match().  This function shouldn't
-        // be used, really, but it's pretty convenient sometimes,
-        // when you just want to work with a regex.
-        let r = this.set;
-        if (!r.length) return (this.regexp = !1), this.regexp;
-        let s = this.options,
-          i = s.noglobstar ? N : s.dot ? T : z,
-          a = new Set(s.nocase ? ['i'] : []),
-          u = r
-            .map((r) => {
-              let s = r.map((r) => {
-                if (r instanceof RegExp)
-                  for (let s of r.flags.split('')) a.add(s);
-                return 'string' == typeof r ? V(r) : r === P ? P : r._src;
-              });
-              return (
-                s.forEach((r, a) => {
-                  let u = s[a + 1],
-                    l = s[a - 1];
-                  r === P &&
-                    l !== P &&
-                    (void 0 === l
-                      ? void 0 !== u && u !== P
-                        ? (s[a + 1] = '(?:\\/|' + i + '\\/)?' + u)
-                        : (s[a] = i)
-                      : void 0 === u
-                      ? (s[a - 1] = l + '(?:\\/|' + i + ')?')
-                      : u !== P &&
-                        ((s[a - 1] = l + '(?:\\/|\\/' + i + '\\/)' + u),
-                        (s[a + 1] = P)));
-                }),
-                s.filter((r) => r !== P).join('/')
-              );
-            })
-            .join('|'),
-          [l, p] = r.length > 1 ? ['(?:', ')'] : ['', '']; // must match entire pattern
-        // ending in a * or ** will make it less strict.
-        (u = '^' + l + u + p + '$'), this.negate && (u = '^(?!' + u + ').+$');
-        try {
-          this.regexp = new RegExp(u, [...a].join('')); /* c8 ignore start */
-        } catch (r) {
-          // should be impossible
-          this.regexp = !1;
-        }
-        /* c8 ignore stop */ return this.regexp;
-      }
-      slashSplit(r) {
-        return (
-          // if p starts with // on windows, we preserve that
-          // so that UNC paths aren't broken.  Otherwise, any number of
-          // / characters are coalesced into one, unless
-          // preserveMultipleSlashes is set to true.
-          this.preserveMultipleSlashes
-            ? r.split('/')
-            : this.isWindows && /^\/\/[^\/]+/.test(r)
-            ? ['', ...r.split(/\/+/)]
-            : r.split(/\/+/)
-        );
-      }
-      match(r, s = this.partial) {
-        // short-circuit in the case of busted things.
-        // comments, etc.
-        if ((this.debug('match', r, this.pattern), this.comment)) return !1;
-        if (this.empty) return '' === r;
-        if ('/' === r && s) return !0;
-        let i = this.options;
-        this.isWindows && (r = r.split('\\').join('/')); // treat the test path as a set of pathparts.
-        let a = this.slashSplit(r);
-        this.debug(this.pattern, 'split', a); // just ONE of the pattern sets in this.set needs to match
-        // in order for it to be valid.  If negating, then just one
-        // match means that we have failed.
-        // Either way, return on the first hit.
-        let u = this.set;
-        this.debug(this.pattern, 'set', u); // Find the basename of the path by looking for the last non-empty segment
-        let l = a[a.length - 1];
-        if (!l) for (let r = a.length - 2; !l && r >= 0; r--) l = a[r];
-        for (let r = 0; r < u.length; r++) {
-          let p = u[r],
-            d = a;
-          i.matchBase && 1 === p.length && (d = [l]);
-          let o = this.matchOne(d, p, s);
-          if (o) {
-            if (i.flipNegate) return !0;
-            return !this.negate;
-          }
-        }
-        return (
-          // didn't get any hits.  this is success if it's a negative
-          // pattern, failure otherwise.
-          !i.flipNegate && this.negate
-        );
-      }
-      static defaults(r) {
-        return d.defaults(r).Minimatch;
-      }
-    }
-    /* c8 ignore stop */ (d.AST = u.AST),
-      (d.Minimatch = Y),
-      (d.escape = l.escape),
-      (d.unescape = p.unescape);
-  }),
-  parcelRegister('e9Euv', function (r, s) {
-    var i = parcelRequire('2titl');
-    r.exports = f;
-    var a = '\x00SLASH' + Math.random() + '\x00',
-      u = '\x00OPEN' + Math.random() + '\x00',
-      l = '\x00CLOSE' + Math.random() + '\x00',
-      p = '\x00COMMA' + Math.random() + '\x00',
-      d = '\x00PERIOD' + Math.random() + '\x00';
-    function o(r) {
-      return parseInt(r, 10) == r ? parseInt(r, 10) : r.charCodeAt(0);
-    }
-    function m(r) {
-      return r
-        .split('\\\\')
-        .join(a)
-        .split('\\{')
-        .join(u)
-        .split('\\}')
-        .join(l)
-        .split('\\,')
-        .join(p)
-        .split('\\.')
-        .join(d);
-    }
-    function y(r) {
-      return r
-        .split(a)
-        .join('\\')
-        .split(u)
-        .join('{')
-        .split(l)
-        .join('}')
-        .split(p)
-        .join(',')
-        .split(d)
-        .join('.');
-    } // Basically just str.split(","), but handling cases
-    // where we have nested braced sections, which should be
-    // treated as individual members, like {a,{b,c},d}
-    function h(r) {
-      if (!r) return [''];
-      var s = [],
-        a = i('{', '}', r);
-      if (!a) return r.split(',');
-      var u = a.pre,
-        l = a.body,
-        p = a.post,
-        d = u.split(',');
-      d[d.length - 1] += '{' + l + '}';
-      var o = h(p);
-      return (
-        p.length && ((d[d.length - 1] += o.shift()), d.push.apply(d, o)),
-        s.push.apply(s, d),
-        s
-      );
-    }
-    function f(r) {
-      return r
-        ? ('{}' === r.substr(0, 2) && (r = '\\{\\}' + r.substr(2)),
-          x(m(r), !0).map(y))
-        : [];
-    }
-    function c(r) {
-      return '{' + r + '}';
-    }
-    function g(r) {
-      return /^-?0\d/.test(r);
-    }
-    function D(r, s) {
-      return r <= s;
-    }
-    function b(r, s) {
-      return r >= s;
-    }
-    function x(r, s) {
-      var a = [],
-        u = i('{', '}', r);
-      if (!u) return [r]; // no need to expand pre, since it is guaranteed to be free of brace-sets
-      var p = u.pre,
-        d = u.post.length ? x(u.post, !1) : [''];
-      if (/\$$/.test(u.pre))
-        for (var m = 0; m < d.length; m++) {
-          var y = p + '{' + u.body + '}' + d[m];
-          a.push(y);
-        }
-      else {
-        var f = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(u.body),
-          w = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(u.body),
-          v = f || w,
-          q = u.body.indexOf(',') >= 0;
-        if (!v && !q)
-          return (
-            // {a},b}
-            u.post.match(/,.*\}/)
-              ? x((r = u.pre + '{' + u.body + l + u.post))
-              : [r]
-          );
-        if (v) C = u.body.split(/\.\./);
-        else if (
-          1 === (C = h(u.body)).length &&
-          1 === // x{{a,b}}y ==> x{a}y x{b}y
-            (C = x(C[0], !1).map(c)).length
-        )
-          return d.map(function (r) {
-            return u.pre + C[0] + r;
-          });
-        if (v) {
-          var C,
-            F,
-            E,
-            S = o(C[0]),
-            k = o(C[1]),
-            A = Math.max(C[0].length, C[1].length),
-            O = 3 == C.length ? Math.abs(o(C[2])) : 1,
-            j = D;
-          k < S && ((O *= -1), (j = b));
-          var M = C.some(g);
-          F = [];
-          for (var B = S; j(B, k); B += O) {
-            if (w) '\\' === (E = String.fromCharCode(B)) && (E = '');
-            else if (((E = String(B)), M)) {
-              var P = A - E.length;
-              if (P > 0) {
-                var L = Array(P + 1).join('0');
-                E = B < 0 ? '-' + L + E.slice(1) : L + E;
-              }
-            }
-            F.push(E);
-          }
-        } else {
-          F = [];
-          for (var N = 0; N < C.length; N++) F.push.apply(F, x(C[N], !1));
-        }
-        for (var N = 0; N < F.length; N++)
-          for (var m = 0; m < d.length; m++) {
-            var y = p + F[N] + d[m];
-            (!s || v || y) && a.push(y);
-          }
-      }
-      return a;
-    }
-  }),
-  parcelRegister('2titl', function (r, s) {
-    function i(r, s, i) {
-      r instanceof RegExp && (r = a(r, i)),
-        s instanceof RegExp && (s = a(s, i));
-      var l = u(r, s, i);
-      return (
-        l && {
-          start: l[0],
-          end: l[1],
-          pre: i.slice(0, l[0]),
-          body: i.slice(l[0] + r.length, l[1]),
-          post: i.slice(l[1] + s.length),
-        }
-      );
-    }
-    function a(r, s) {
-      var i = s.match(r);
-      return i ? i[0] : null;
-    }
-    function u(r, s, i) {
-      var a,
-        u,
-        l,
-        p,
-        d,
-        o = i.indexOf(r),
-        m = i.indexOf(s, o + 1),
-        y = o;
-      if (o >= 0 && m > 0) {
-        if (r === s) return [o, m];
-        for (a = [], l = i.length; y >= 0 && !d; )
-          y == o
-            ? (a.push(y), (o = i.indexOf(r, y + 1)))
-            : 1 == a.length
-            ? (d = [a.pop(), m])
-            : ((u = a.pop()) < l && ((l = u), (p = m)),
-              (m = i.indexOf(s, y + 1))),
-            (y = o < m && o >= 0 ? o : m);
-        a.length && (d = [l, p]);
-      }
-      return d;
-    }
-    (r.exports = i), (i.range = u);
-  }),
-  parcelRegister('fMu5f', function (r, s) {
-    $parcel$export(r.exports, 'assertValidPattern', () => a);
-    let i = 65536,
-      a = (r) => {
-        if ('string' != typeof r) throw TypeError('invalid pattern');
-        if (r.length > i) throw TypeError('pattern is too long');
-      };
-  }),
-  parcelRegister('fS8vu', function (r, s) {
-    $parcel$export(r.exports, 'AST', () => D); // parse a single path portion
-    var i = parcelRequire('fAECV'),
-      a = parcelRequire('8PhVi');
-    let u = new Set(['!', '?', '+', '*', '@']),
-      l = (r) => u.has(r),
-      p = '(?!\\.\\.?(?:$|/))',
-      d = '(?!\\.)',
-      o = new Set(['[', '.']),
-      m = new Set(['..', '.']),
-      y = new Set('().*{}+?[]^$\\!'),
-      h = (r) => r.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&'),
-      f = '[^/]',
-      c = f + '*?',
-      g = f + '+?';
-    class D {
-      type;
-      #e;
-      #t;
-      #r = !1;
-      #s = [];
-      #i;
-      #n;
-      #a;
-      #u = !1;
-      #l;
-      #p; // set to true if it's an extglob with no children
-      // (which really means one child of '')
-      #d = !1;
-      constructor(r, s, i = {}) {
-        (this.type = r),
-          r && (this.#t = !0),
-          (this.#i = s),
-          (this.#e = this.#i ? this.#i.#e : this),
-          (this.#l = this.#e === this ? i : this.#e.#l),
-          (this.#a = this.#e === this ? [] : this.#e.#a),
-          '!' !== r || this.#e.#u || this.#a.push(this),
-          (this.#n = this.#i ? this.#i.#s.length : 0);
-      }
-      get hasMagic() {
-        /* c8 ignore start */ if (void 0 !== this.#t) return this.#t;
-        /* c8 ignore stop */ for (let r of this.#s)
-          if ('string' != typeof r && (r.type || r.hasMagic))
-            return (this.#t = !0); // note: will be undefined until we generate the regexp src and find out
-        return this.#t;
-      } // reconstructs the pattern
-      toString() {
-        return void 0 !== this.#p
-          ? this.#p
-          : this.type
-          ? (this.#p =
-              this.type + '(' + this.#s.map((r) => String(r)).join('|') + ')')
-          : (this.#p = this.#s.map((r) => String(r)).join(''));
-      }
-      #o() {
-        let r;
-        /* c8 ignore start */ if (this !== this.#e)
-          throw Error('should only call on root');
-        if (this.#u) return this;
-        for (
-          /* c8 ignore stop */ // call toString() once to fill this out
-          this.toString(), this.#u = !0;
-          (r = this.#a.pop());
-
-        ) {
-          if ('!' !== r.type) continue; // walk up the tree, appending everthing that comes AFTER parentIndex
-          let s = r,
-            i = s.#i;
-          for (; i; ) {
-            for (let a = s.#n + 1; !i.type && a < i.#s.length; a++)
-              for (let s of r.#s) {
-                /* c8 ignore start */ if ('string' == typeof s)
-                  throw Error('string part in extglob AST??');
-                /* c8 ignore stop */ s.copyIn(i.#s[a]);
-              }
-            i = (s = i).#i;
-          }
-        }
-        return this;
-      }
-      push(...r) {
-        for (let s of r)
-          if ('' !== s) {
-            /* c8 ignore start */ if (
-              'string' != typeof s &&
-              !(s instanceof D && s.#i === this)
-            )
-              throw Error('invalid part: ' + s);
-            /* c8 ignore stop */ this.#s.push(s);
-          }
-      }
-      toJSON() {
-        let r =
-          null === this.type
-            ? this.#s
-                .slice()
-                .map((r) => ('string' == typeof r ? r : r.toJSON()))
-            : [this.type, ...this.#s.map((r) => r.toJSON())];
-        return (
-          this.isStart() && !this.type && r.unshift([]),
-          this.isEnd() &&
-            (this === this.#e || (this.#e.#u && this.#i?.type === '!')) &&
-            r.push({}),
-          r
-        );
-      }
-      isStart() {
-        if (this.#e === this) return !0; // if (this.type) return !!this.#parent?.isStart()
-        if (!this.#i?.isStart()) return !1;
-        if (0 === this.#n) return !0; // if everything AHEAD of this is a negation, then it's still the "start"
-        let r = this.#i;
-        for (let s = 0; s < this.#n; s++) {
-          let i = r.#s[s];
-          if (!(i instanceof D && '!' === i.type)) return !1;
-        }
-        return !0;
-      }
-      isEnd() {
-        if (this.#e === this || this.#i?.type === '!') return !0;
-        if (!this.#i?.isEnd()) return !1;
-        if (!this.type) return this.#i?.isEnd(); // if not root, it'll always have a parent
-        /* c8 ignore start */ let r = this.#i ? this.#i.#s.length : 0;
-        /* c8 ignore stop */ return this.#n === r - 1;
-      }
-      copyIn(r) {
-        'string' == typeof r ? this.push(r) : this.push(r.clone(this));
-      }
-      clone(r) {
-        let s = new D(this.type, r);
-        for (let r of this.#s) s.copyIn(r);
-        return s;
-      }
-      static #m(r, s, i, a) {
-        let u = !1,
-          p = !1,
-          d = -1,
-          o = !1;
-        if (null === s.type) {
-          // outside of a extglob, append until we find a start
-          let m = i,
-            y = '';
-          for (; m < r.length; ) {
-            let i = r.charAt(m++); // still accumulate escapes at this point, but we do ignore
-            // starts that are escaped
-            if (u || '\\' === i) {
-              (u = !u), (y += i);
-              continue;
-            }
-            if (p) {
-              m === d + 1
-                ? ('^' === i || '!' === i) && (o = !0)
-                : ']' !== i || (m === d + 2 && o) || (p = !1),
-                (y += i);
-              continue;
-            }
-            if ('[' === i) {
-              (p = !0), (d = m), (o = !1), (y += i);
-              continue;
-            }
-            if (!a.noext && l(i) && '(' === r.charAt(m)) {
-              s.push(y), (y = '');
-              let u = new D(i, s);
-              (m = D.#m(r, u, m, a)), s.push(u);
-              continue;
-            }
-            y += i;
-          }
-          return s.push(y), m;
-        } // some kind of extglob, pos is at the (
-        // find the next | or )
-        let m = i + 1,
-          y = new D(null, s),
-          h = [],
-          f = '';
-        for (; m < r.length; ) {
-          let i = r.charAt(m++); // still accumulate escapes at this point, but we do ignore
-          // starts that are escaped
-          if (u || '\\' === i) {
-            (u = !u), (f += i);
-            continue;
-          }
-          if (p) {
-            m === d + 1
-              ? ('^' === i || '!' === i) && (o = !0)
-              : ']' !== i || (m === d + 2 && o) || (p = !1),
-              (f += i);
-            continue;
-          }
-          if ('[' === i) {
-            (p = !0), (d = m), (o = !1), (f += i);
-            continue;
-          }
-          if (l(i) && '(' === r.charAt(m)) {
-            y.push(f), (f = '');
-            let s = new D(i, y);
-            y.push(s), (m = D.#m(r, s, m, a));
-            continue;
-          }
-          if ('|' === i) {
-            y.push(f), (f = ''), h.push(y), (y = new D(null, s));
-            continue;
-          }
-          if (')' === i)
-            return (
-              '' === f && 0 === s.#s.length && (s.#d = !0),
-              y.push(f),
-              (f = ''),
-              s.push(...h, y),
-              m
-            );
-          f += i;
-        }
-        return (
-          // unfinished extglob
-          // if we got here, it was a malformed extglob! not an extglob, but
-          // maybe something else in there.
-          (s.type = null), (s.#t = void 0), (s.#s = [r.substring(i - 1)]), m
-        );
-      }
-      static fromGlob(r, s = {}) {
-        let i = new D(null, void 0, s);
-        return D.#m(r, i, 0, s), i;
-      } // returns the regular expression if there's magic, or the unescaped
-      // string if not.
-      toMMPattern() {
-        // should only be called on root
-        /* c8 ignore start */ if (this !== this.#e)
-          return this.#e.toMMPattern();
-        /* c8 ignore stop */ let r = this.toString(),
-          [s, i, a, u] = this.toRegExpSource(),
-          l =
-            a ||
-            this.#t ||
-            (this.#l.nocase &&
-              !this.#l.nocaseMagicOnly &&
-              r.toUpperCase() !== r.toLowerCase());
-        if (!l) return i;
-        let p = (this.#l.nocase ? 'i' : '') + (u ? 'u' : '');
-        return Object.assign(RegExp(`^${s}$`, p), { _src: s, _glob: r });
-      } // returns the string match, the regexp source, whether there's magic
-      // in the regexp (so a regular expression is required) and whether or
-      // not the uflag is needed for the regular expression (for posix classes)
-      // TODO: instead of injecting the start/end at this point, just return
-      // the BODY of the regexp, along with the start/end portions suitable
-      // for binding the start/end in either a joined full-path makeRe context
-      // (where we bind to (^|/), or a standalone matchPart context (where
-      // we bind to ^, and not /).  Otherwise slashes get duped!
-      //
-      // In part-matching mode, the start is:
-      // - if not isStart: nothing
-      // - if traversal possible, but not allowed: ^(?!\.\.?$)
-      // - if dots allowed or not possible: ^
-      // - if dots possible and not allowed: ^(?!\.)
-      // end is:
-      // - if not isEnd(): nothing
-      // - else: $
-      //
-      // In full-path matching mode, we put the slash at the START of the
-      // pattern, so start is:
-      // - if first pattern: same as part-matching mode
-      // - if not isStart(): nothing
-      // - if traversal possible, but not allowed: /(?!\.\.?(?:$|/))
-      // - if dots allowed or not possible: /
-      // - if dots possible and not allowed: /(?!\.)
-      // end is:
-      // - if last pattern, same as part-matching mode
-      // - else nothing
-      //
-      // Always put the (?:$|/) on negated tails, though, because that has to be
-      // there to bind the end of the negated pattern portion, and it's easier to
-      // just stick it in now rather than try to inject it later in the middle of
-      // the pattern.
-      //
-      // We can just always return the same end, and leave it up to the caller
-      // to know whether it's going to be used joined or in parts.
-      // And, if the start is adjusted slightly, can do the same there:
-      // - if not isStart: nothing
-      // - if traversal possible, but not allowed: (?:/|^)(?!\.\.?$)
-      // - if dots allowed or not possible: (?:/|^)
-      // - if dots possible and not allowed: (?:/|^)(?!\.)
-      //
-      // But it's better to have a simpler binding without a conditional, for
-      // performance, so probably better to return both start options.
-      //
-      // Then the caller just ignores the end if it's not the first pattern,
-      // and the start always gets applied.
-      //
-      // But that's always going to be $ if it's the ending pattern, or nothing,
-      // so the caller can just attach $ at the end of the pattern when building.
-      //
-      // So the todo is:
-      // - better detect what kind of start is needed
-      // - return both flavors of starting pattern
-      // - attach $ at the end of the pattern when creating the actual RegExp
-      //
-      // Ah, but wait, no, that all only applies to the root when the first pattern
-      // is not an extglob. If the first pattern IS an extglob, then we need all
-      // that dot prevention biz to live in the extglob portions, because eg
-      // +(*|.x*) can match .xy but not .yx.
-      //
-      // So, return the two flavors if it's #root and the first child is not an
-      // AST, otherwise leave it to the child AST to handle it, and there,
-      // use the (?:^|/) style of start binding.
-      //
-      // Even simplified further:
-      // - Since the start for a join is eg /(?!\.) and the start for a part
-      // is ^(?!\.), we can just prepend (?!\.) to the pattern (either root
-      // or start or whatever) and prepend ^ or / at the Regexp construction.
-      toRegExpSource() {
-        if ((this.#e === this && this.#o(), !this.type)) {
-          let r = this.isStart() && this.isEnd(),
-            s = this.#s
-              .map((s) => {
-                let [i, a, u, l] =
-                  'string' == typeof s
-                    ? D.#y(s, this.#t, r)
-                    : s.toRegExpSource();
-                return (this.#t = this.#t || u), (this.#r = this.#r || l), i;
-              })
-              .join(''),
-            i = '';
-          if (this.isStart() && 'string' == typeof this.#s[0]) {
-            // this is the string that will match the start of the pattern,
-            // so we need to protect against dots and such.
-            // '.' and '..' cannot match unless the pattern is that exactly,
-            // even if it starts with . or dot:true is set.
-            let r = 1 === this.#s.length && m.has(this.#s[0]);
-            if (!r) {
-              let r = o,
-                a =
-                  (this.#l.dot && r.has(s.charAt(0))) || // the pattern starts with \., and then [ or .
-                  (s.startsWith('\\.') && r.has(s.charAt(2))) || // the pattern starts with \.\., and then [ or .
-                  (s.startsWith('\\.\\.') && r.has(s.charAt(4))),
-                u = !this.#l.dot && r.has(s.charAt(0));
-              i = a ? p : u ? d : '';
-            }
-          } // append the "end of path portion" pattern to negation tails
-          let u = '';
-          this.isEnd() &&
-            this.#e.#u &&
-            this.#i?.type === '!' &&
-            (u = '(?:$|\\/)');
-          let l = i + s + u;
-          return [l, (0, a.unescape)(s), (this.#t = !!this.#t), this.#r];
-        } // some kind of extglob
-        let r = '!' === this.type ? '(?:(?!(?:' : '(?:',
-          s = this.#s
-            .map((r) => {
-              // extglob ASTs should only contain parent ASTs
-              /* c8 ignore start */ if ('string' == typeof r)
-                throw Error(
-                  'string type in extglob ast??',
-                ); /* c8 ignore stop */ // can ignore hasMagic, because extglobs are already always magic
-              let [s, i, a, u] = r.toRegExpSource();
-              return (this.#r = this.#r || u), s;
-            })
-            .filter((r) => !(this.isStart() && this.isEnd()) || !!r)
-            .join('|');
-        if (this.isStart() && this.isEnd() && !s && '!' !== this.type) {
-          // invalid extglob, has to at least be *something* present, if it's
-          // the entire path portion.
-          let r = this.toString();
-          return (
-            (this.#s = [r]),
-            (this.type = null),
-            (this.#t = void 0),
-            [r, (0, a.unescape)(this.toString()), !1, !1]
-          );
-        } // an empty !() is exactly equivalent to a starNoEmpty
-        let i = '';
-        if ('!' === this.type && this.#d)
-          i = (this.isStart() && !this.#l.dot ? d : '') + g;
-        else {
-          let a =
-            '!' === this.type
-              ? '))' + (this.isStart() && !this.#l.dot ? d : '') + c + ')'
-              : '@' === this.type
-              ? ')'
-              : `)${this.type}`;
-          i = r + s + a;
-        }
-        return [i, (0, a.unescape)(s), (this.#t = !!this.#t), this.#r];
-      }
-      static #y(r, s, u = !1) {
-        let l = !1,
-          p = '',
-          d = !1;
-        for (let a = 0; a < r.length; a++) {
-          let o = r.charAt(a);
-          if (l) {
-            (l = !1), (p += (y.has(o) ? '\\' : '') + o);
-            continue;
-          }
-          if ('\\' === o) {
-            a === r.length - 1 ? (p += '\\\\') : (l = !0);
-            continue;
-          }
-          if ('[' === o) {
-            let [u, l, o, m] = (0, i.parseClass)(r, a);
-            if (o) {
-              (p += u), (d = d || l), (a += o - 1), (s = s || m);
-              continue;
-            }
-          }
-          if ('*' === o) {
-            u && '*' === r ? (p += g) : (p += c), (s = !0);
-            continue;
-          }
-          if ('?' === o) {
-            (p += f), (s = !0);
-            continue;
-          }
-          p += h(o);
-        }
-        return [p, (0, a.unescape)(r), !!s, d];
-      }
-    }
-  }),
-  parcelRegister('fAECV', function (r, s) {
-    $parcel$export(r.exports, 'parseClass', () => p); // translate the various posix character classes into unicode properties
-    // this works across all unicode locales
-    // { <posix class>: [<translation>, /u flag required, negated]
-    let i = {
-        '[:alnum:]': ['\\p{L}\\p{Nl}\\p{Nd}', !0],
-        '[:alpha:]': ['\\p{L}\\p{Nl}', !0],
-        '[:ascii:]': ['\\x00-\\x7f', !1],
-        '[:blank:]': ['\\p{Zs}\\t', !0],
-        '[:cntrl:]': ['\\p{Cc}', !0],
-        '[:digit:]': ['\\p{Nd}', !0],
-        '[:graph:]': ['\\p{Z}\\p{C}', !0, !0],
-        '[:lower:]': ['\\p{Ll}', !0],
-        '[:print:]': ['\\p{C}', !0],
-        '[:punct:]': ['\\p{P}', !0],
-        '[:space:]': ['\\p{Z}\\t\\r\\n\\v\\f', !0],
-        '[:upper:]': ['\\p{Lu}', !0],
-        '[:word:]': ['\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}', !0],
-        '[:xdigit:]': ['A-Fa-f0-9', !1],
-      },
-      a = (r) => r.replace(/[[\]\\-]/g, '\\$&'),
-      u = (r) => r.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&'),
-      l = (r) => r.join(''),
-      p = (r, s) => {
-        let p = s;
-        /* c8 ignore start */ if ('[' !== r.charAt(p))
-          throw Error('not in a brace expression');
-        /* c8 ignore stop */ let d = [],
-          o = [],
-          m = p + 1,
-          y = !1,
-          h = !1,
-          f = !1,
-          c = !1,
-          g = p,
-          D = '';
-        e: for (; m < r.length; ) {
-          let s = r.charAt(m);
-          if (('!' === s || '^' === s) && m === p + 1) {
-            (c = !0), m++;
-            continue;
-          }
-          if (']' === s && y && !f) {
-            g = m + 1;
-            break;
-          }
-          if (((y = !0), '\\' === s && !f)) {
-            (f = !0), m++;
-            continue;
-          }
-          if ('[' === s && !f) {
-            // either a posix class, a collation equivalent, or just a [
-            for (let [s, [a, u, l]] of Object.entries(i))
-              if (r.startsWith(s, m)) {
-                // invalid, [a-[] is fine, but not [a-[:alpha]]
-                if (D) return ['$.', !1, r.length - p, !0];
-                (m += s.length), l ? o.push(a) : d.push(a), (h = h || u);
-                continue e;
-              }
-          }
-          if (
-            // now it's just a normal character, effectively
-            ((f = !1), D)
-          ) {
-            s > D ? d.push(a(D) + '-' + a(s)) : s === D && d.push(a(s)),
-              (D = ''),
-              m++;
-            continue;
-          } // now might be the start of a range.
-          // can be either c-d or c-] or c<more...>] or c] at this point
-          if (r.startsWith('-]', m + 1)) {
-            d.push(a(s + '-')), (m += 2);
-            continue;
-          }
-          if (r.startsWith('-', m + 1)) {
-            (D = s), (m += 2);
-            continue;
-          } // not the start of a range, just a single character
-          d.push(a(s)), m++;
-        }
-        if (g < m)
-          // but might still be valid as a literal match.
-          return ['', !1, 0, !1]; // if we got no ranges and no negates, then we have a range that
-        // cannot possibly match anything, and that poisons the whole glob
-        if (!d.length && !o.length) return ['$.', !1, r.length - p, !0]; // if we got one positive range, and it's a single character, then that's
-        // not actually a magic pattern, it's just that one literal character.
-        // we should not treat that as "magic", we should just return the literal
-        // character. [_] is a perfectly valid way to escape glob magic chars.
-        if (0 === o.length && 1 === d.length && /^\\?.$/.test(d[0]) && !c) {
-          let r = 2 === d[0].length ? d[0].slice(-1) : d[0];
-          return [u(r), !1, g - p, !1];
-        }
-        let b = '[' + (c ? '^' : '') + l(d) + ']',
-          x = '[' + (c ? '' : '^') + l(o) + ']',
-          w = d.length && o.length ? '(' + b + '|' + x + ')' : d.length ? b : x;
-        return [w, h, g - p, !0];
-      };
-  }),
-  parcelRegister('8PhVi', function (r, s) {
-    $parcel$export(r.exports, 'unescape', () => i);
-    /**
-     * Un-escape a string that has been escaped with {@link escape}.
-     *
-     * If the {@link windowsPathsNoEscape} option is used, then square-brace
-     * escapes are removed, but not backslash escapes.  For example, it will turn
-     * the string `'[*]'` into `*`, but it will not turn `'\\*'` into `'*'`,
-     * becuase `\` is a path separator in `windowsPathsNoEscape` mode.
-     *
-     * When `windowsPathsNoEscape` is not set, then both brace escapes and
-     * backslash escapes are removed.
-     *
-     * Slashes (and backslashes in `windowsPathsNoEscape` mode) cannot be escaped
-     * or unescaped.
-     */ let i = (r, { windowsPathsNoEscape: s = !1 } = {}) =>
-      s
-        ? r.replace(/\[([^\/\\])\]/g, '$1')
-        : r
-            .replace(/((?!\\).|^)\[([^\/\\])\]/g, '$1$2')
-            .replace(/\\([^\/])/g, '$1');
-  }),
-  parcelRegister('jG3fG', function (r, s) {
-    $parcel$export(r.exports, 'escape', () => i);
-    /**
-     * Escape all magic characters in a glob pattern.
-     *
-     * If the {@link windowsPathsNoEscape | GlobOptions.windowsPathsNoEscape}
-     * option is used, then characters are escaped by wrapping in `[]`, because
-     * a magic character wrapped in a character class can only be satisfied by
-     * that exact character.  In this mode, `\` is _not_ escaped, because it is
-     * not interpreted as a magic character, but instead as a path separator.
-     */ let i = (r, { windowsPathsNoEscape: s = !1 } = {}) =>
-      s ? r.replace(/[?*()[\]]/g, '[$&]') : r.replace(/[?*()[\]\\]/g, '\\$&');
-  }),
-  parcelRegister('1hM2D', function (r, s) {
-    $parcel$export(r.exports, 'Glob', () => d);
-    var i = parcelRequire('cNdxP'),
-      a = parcelRequire('c9Opm'),
-      u = parcelRequire('hGSbI'),
-      l = parcelRequire('ewUaJ'); // if no process global, just call it linux.
-    // so we default to case-sensitive, / separators
-    let p =
-      'object' == typeof process &&
-      process &&
-      'string' == typeof process.platform
-        ? process.platform
-        : 'linux';
-    class d {
-      absolute;
-      cwd;
-      root;
-      dot;
-      dotRelative;
-      follow;
-      ignore;
-      magicalBraces;
-      mark;
-      matchBase;
-      maxDepth;
-      nobrace;
-      nocase;
-      nodir;
-      noext;
-      noglobstar;
-      pattern;
-      platform;
-      realpath;
-      scurry;
-      stat;
-      signal;
-      windowsPathsNoEscape;
-      withFileTypes;
-      /**
-       * The options provided to the constructor.
-       */ opts;
-      /**
-       * An array of parsed immutable {@link Pattern} objects.
-       */ patterns;
-      /**
-       * All options are stored as properties on the `Glob` object.
-       *
-       * See {@link GlobOptions} for full options descriptions.
-       *
-       * Note that a previous `Glob` object can be passed as the
-       * `GlobOptions` to another `Glob` instantiation to re-use settings
-       * and caches with a new pattern.
-       *
-       * Traversal functions can be called multiple times to run the walk
-       * again.
-       */ constructor(r, s) {
-        if (
-          ((this.withFileTypes = !!s.withFileTypes),
-          (this.signal = s.signal),
-          (this.follow = !!s.follow),
-          (this.dot = !!s.dot),
-          (this.dotRelative = !!s.dotRelative),
-          (this.nodir = !!s.nodir),
-          (this.mark = !!s.mark),
-          s.cwd
-            ? (s.cwd instanceof URL || s.cwd.startsWith('file://')) &&
-              (s.cwd = (0, $lAS8A$url.fileURLToPath)(s.cwd))
-            : (this.cwd = ''),
-          (this.cwd = s.cwd || ''),
-          (this.root = s.root),
-          (this.magicalBraces = !!s.magicalBraces),
-          (this.nobrace = !!s.nobrace),
-          (this.noext = !!s.noext),
-          (this.realpath = !!s.realpath),
-          (this.absolute = s.absolute),
-          (this.noglobstar = !!s.noglobstar),
-          (this.matchBase = !!s.matchBase),
-          (this.maxDepth = 'number' == typeof s.maxDepth ? s.maxDepth : 1 / 0),
-          (this.stat = !!s.stat),
-          (this.ignore = s.ignore),
-          this.withFileTypes && void 0 !== this.absolute)
-        )
-          throw Error('cannot set absolute and withFileTypes:true');
-        if (
-          ('string' == typeof r && (r = [r]),
-          (this.windowsPathsNoEscape =
-            !!s.windowsPathsNoEscape || !1 === s.allowWindowsEscape),
-          this.windowsPathsNoEscape &&
-            (r = r.map((r) => r.replace(/\\/g, '/'))),
-          this.matchBase)
-        ) {
-          if (s.noglobstar) throw TypeError('base matching requires globstar');
-          r = r.map((r) => (r.includes('/') ? r : `./**/${r}`));
-        }
-        if (
-          ((this.pattern = r),
-          (this.platform = s.platform || p),
-          (this.opts = { ...s, platform: this.platform }),
-          s.scurry)
-        ) {
-          if (
-            ((this.scurry = s.scurry),
-            void 0 !== s.nocase && s.nocase !== s.scurry.nocase)
-          )
-            throw Error('nocase option contradicts provided scurry option');
-        } else {
-          let r =
-            'win32' === s.platform
-              ? a.PathScurryWin32
-              : 'darwin' === s.platform
-              ? a.PathScurryDarwin
-              : s.platform
-              ? a.PathScurryPosix
-              : a.PathScurry;
-          this.scurry = new r(this.cwd, { nocase: s.nocase, fs: s.fs });
-        }
-        this.nocase = this.scurry.nocase;
-        let l = {
-            // default nocase based on platform
-            ...s,
-            dot: this.dot,
-            matchBase: this.matchBase,
-            nobrace: this.nobrace,
-            nocase: this.nocase,
-            nocaseMagicOnly: !0,
-            nocomment: !0,
-            noext: this.noext,
-            nonegate: !0,
-            optimizationLevel: 2,
-            platform: this.platform,
-            windowsPathsNoEscape: this.windowsPathsNoEscape,
-          },
-          d = this.pattern.map((r) => new i.Minimatch(r, l)),
-          [o, m] = d.reduce(
-            (r, s) => (r[0].push(...s.set), r[1].push(...s.globParts), r),
-            [[], []],
-          );
-        this.patterns = o.map(
-          (r, s) => new u.Pattern(r, m[s], 0, this.platform),
-        );
-      }
-      async walk() {
-        // Walkers always return array of Path objects, so we just have to
-        // coerce them into the right shape.  It will have already called
-        // realpath() if the option was set to do so, so we know that's cached.
-        // start out knowing the cwd, at least
-        return [
-          ...(await new (0, l.GlobWalker)(this.patterns, this.scurry.cwd, {
-            ...this.opts,
-            maxDepth:
-              this.maxDepth !== 1 / 0
-                ? this.maxDepth + this.scurry.cwd.depth()
-                : 1 / 0,
-            platform: this.platform,
-            nocase: this.nocase,
-          }).walk()),
-        ];
-      }
-      walkSync() {
-        return [
-          ...new (0, l.GlobWalker)(this.patterns, this.scurry.cwd, {
-            ...this.opts,
-            maxDepth:
-              this.maxDepth !== 1 / 0
-                ? this.maxDepth + this.scurry.cwd.depth()
-                : 1 / 0,
-            platform: this.platform,
-            nocase: this.nocase,
-          }).walkSync(),
-        ];
-      }
-      stream() {
-        return new (0, l.GlobStream)(this.patterns, this.scurry.cwd, {
-          ...this.opts,
-          maxDepth:
-            this.maxDepth !== 1 / 0
-              ? this.maxDepth + this.scurry.cwd.depth()
-              : 1 / 0,
-          platform: this.platform,
-          nocase: this.nocase,
-        }).stream();
-      }
-      streamSync() {
-        return new (0, l.GlobStream)(this.patterns, this.scurry.cwd, {
-          ...this.opts,
-          maxDepth:
-            this.maxDepth !== 1 / 0
-              ? this.maxDepth + this.scurry.cwd.depth()
-              : 1 / 0,
-          platform: this.platform,
-          nocase: this.nocase,
-        }).streamSync();
-      }
-      /**
-       * Default sync iteration function. Returns a Generator that
-       * iterates over the results.
-       */ iterateSync() {
-        return this.streamSync()[Symbol.iterator]();
-      }
-      [Symbol.iterator]() {
-        return this.iterateSync();
-      }
-      /**
-       * Default async iteration function. Returns an AsyncGenerator that
-       * iterates over the results.
-       */ iterate() {
-        return this.stream()[Symbol.asyncIterator]();
-      }
-      [Symbol.asyncIterator]() {
-        return this.iterate();
-      }
-    }
-  }),
-  parcelRegister('c9Opm', function (r, s) {
-    $parcel$export(r.exports, 'PathScurryWin32', () => W),
-      $parcel$export(r.exports, 'PathScurryPosix', () => G),
-      $parcel$export(r.exports, 'PathScurryDarwin', () => U),
-      $parcel$export(r.exports, 'PathScurry', () => H);
-    var i = parcelRequire('100BT'),
-      a = parcelRequire('76sCP');
-    let u = $lAS8A$fs.realpathSync.native,
-      l = {
-        lstatSync: $lAS8A$fs.lstatSync,
-        readdir: $lAS8A$fs.readdir,
-        readdirSync: $lAS8A$fs.readdirSync,
-        readlinkSync: $lAS8A$fs.readlinkSync,
-        realpathSync: u,
-        promises: {
-          lstat: $lAS8A$fspromises.lstat,
-          readdir: $lAS8A$fspromises.readdir,
-          readlink: $lAS8A$fspromises.readlink,
-          realpath: $lAS8A$fspromises.realpath,
-        },
-      },
-      p = (r) =>
-        r && r !== l && r !== $lAS8A$fs
-          ? { ...l, ...r, promises: { ...l.promises, ...(r.promises || {}) } }
-          : l,
-      d = /^\\\\\?\\([a-z]:)\\?$/i,
-      o = (r) => r.replace(/\//g, '\\').replace(d, '$1\\'),
-      m = /[\\\/]/,
-      y = 0,
-      h = 1,
-      f = 2,
-      c = 4,
-      g = 6,
-      D = 8,
-      b = 10,
-      x = 12,
-      w = 15,
-      v = ~w,
-      q = 16,
-      C = 32,
-      F = 64,
-      E = 128,
-      S = 256,
-      k = 512,
-      A = F | E | k,
-      O = 1023,
-      j = (r) =>
-        r.isFile()
-          ? D
-          : r.isDirectory()
-          ? c
-          : r.isSymbolicLink()
-          ? b
-          : r.isCharacterDevice()
-          ? f
-          : r.isBlockDevice()
-          ? g
-          : r.isSocket()
-          ? x
-          : r.isFIFO()
-          ? h
-          : y,
-      M = new Map(),
-      B = (r) => {
-        let s = M.get(r);
-        if (s) return s;
-        let i = r.normalize('NFKD');
-        return M.set(r, i), i;
-      },
-      P = new Map(),
-      L = (r) => {
-        let s = P.get(r);
-        if (s) return s;
-        let i = B(r.toLowerCase());
-        return P.set(r, i), i;
-      };
-    class N extends i.LRUCache {
-      constructor() {
-        super({ max: 256 });
-      }
-    }
-    class T extends i.LRUCache {
-      constructor(r = 16384) {
-        super({
-          maxSize: r, // parent + children
-          sizeCalculation: (r) => r.length + 1,
-        });
-      }
-    }
-    class z {
-      /**
-       * the basename of this path
-       *
-       * **Important**: *always* test the path name against any test string
-       * usingthe {@link isNamed} method, and not by directly comparing this
-       * string. Otherwise, unicode path strings that the system sees as identical
-       * will not be properly treated as the same path, leading to incorrect
-       * behavior and possible security issues.
-       */ name;
-      /**
-       * the Path entry corresponding to the path root.
-       *
-       * @internal
-       */ root;
-      /**
-       * All roots found within the current PathScurry family
-       *
-       * @internal
-       */ roots;
-      /**
-       * a reference to the parent path, or undefined in the case of root entries
-       *
-       * @internal
-       */ parent;
-      /**
-       * boolean indicating whether paths are compared case-insensitively
-       * @internal
-       */ nocase; // potential default fs override
-      #h; // Stats fields
-      #f;
-      get dev() {
-        return this.#f;
-      }
-      #c;
-      get mode() {
-        return this.#c;
-      }
-      #g;
-      get nlink() {
-        return this.#g;
-      }
-      #_;
-      get uid() {
-        return this.#_;
-      }
-      #D;
-      get gid() {
-        return this.#D;
-      }
-      #b;
-      get rdev() {
-        return this.#b;
-      }
-      #x;
-      get blksize() {
-        return this.#x;
-      }
-      #w;
-      get ino() {
-        return this.#w;
-      }
-      #v;
-      get size() {
-        return this.#v;
-      }
-      #q;
-      get blocks() {
-        return this.#q;
-      }
-      #C;
-      get atimeMs() {
-        return this.#C;
-      }
-      #F;
-      get mtimeMs() {
-        return this.#F;
-      }
-      #E;
-      get ctimeMs() {
-        return this.#E;
-      }
-      #S;
-      get birthtimeMs() {
-        return this.#S;
-      }
-      #k;
-      get atime() {
-        return this.#k;
-      }
-      #A;
-      get mtime() {
-        return this.#A;
-      }
-      #O;
-      get ctime() {
-        return this.#O;
-      }
-      #j;
-      get birthtime() {
-        return this.#j;
-      }
-      #M;
-      #B;
-      #P;
-      #L;
-      #N;
-      #T;
-      #z;
-      #$;
-      #I;
-      #R;
-      /**
-       * Do not create new Path objects directly.  They should always be accessed
-       * via the PathScurry class or other methods on the Path class.
-       *
-       * @internal
-       */ constructor(r, s = y, i, a, u, l, d) {
-        (this.name = r),
-          (this.#M = u ? L(r) : B(r)),
-          (this.#z = s & O),
-          (this.nocase = u),
-          (this.roots = a),
-          (this.root = i || this),
-          (this.#$ = l),
-          (this.#P = d.fullpath),
-          (this.#N = d.relative),
-          (this.#T = d.relativePosix),
-          (this.parent = d.parent),
-          this.parent ? (this.#h = this.parent.#h) : (this.#h = p(d.fs));
-      }
-      /**
-       * Returns the depth of the Path object from its root.
-       *
-       * For example, a path at `/foo/bar` would have a depth of 2.
-       */ depth() {
-        return void 0 !== this.#B
-          ? this.#B
-          : this.parent
-          ? (this.#B = this.parent.depth() + 1)
-          : (this.#B = 0);
-      }
-      /**
-       * @internal
-       */ childrenCache() {
-        return this.#$;
-      }
-      /**
-       * Get the Path object referenced by the string path, resolved from this Path
-       */ resolve(r) {
-        if (!r) return this;
-        let s = this.getRootString(r),
-          i = r.substring(s.length),
-          a = i.split(this.splitSep),
-          u = s ? this.getRoot(s).#W(a) : this.#W(a);
-        return u;
-      }
-      #W(r) {
-        let s = this;
-        for (let i of r) s = s.child(i);
-        return s;
-      }
-      /**
-       * Returns the cached children Path objects, if still available.  If they
-       * have fallen out of the cache, then returns an empty array, and resets the
-       * READDIR_CALLED bit, so that future calls to readdir() will require an fs
-       * lookup.
-       *
-       * @internal
-       */ children() {
-        let r = this.#$.get(this);
-        if (r) return r;
-        let s = Object.assign([], { provisional: 0 });
-        return this.#$.set(this, s), (this.#z &= ~q), s;
-      }
-      /**
-       * Resolves a path portion and returns or creates the child Path.
-       *
-       * Returns `this` if pathPart is `''` or `'.'`, or `parent` if pathPart is
-       * `'..'`.
-       *
-       * This should not be called directly.  If `pathPart` contains any path
-       * separators, it will lead to unsafe undefined behavior.
-       *
-       * Use `Path.resolve()` instead.
-       *
-       * @internal
-       */ child(r, s) {
-        if ('' === r || '.' === r) return this;
-        if ('..' === r) return this.parent || this; // find the child
-        let i = this.children(),
-          a = this.nocase ? L(r) : B(r);
-        for (let r of i) if (r.#M === a) return r; // didn't find it, create provisional child, since it might not
-        // actually exist.  If we know the parent isn't a dir, then
-        // in fact it CAN'T exist.
-        let u = this.parent ? this.sep : '',
-          l = this.#P ? this.#P + u + r : void 0,
-          p = this.newChild(r, y, { ...s, parent: this, fullpath: l });
-        return (
-          this.canReaddir() || (p.#z |= E), // don't have to update provisional, because if we have real children,
-          // then provisional is set to children.length, otherwise a lower number
-          i.push(p),
-          p
-        );
-      }
-      /**
-       * The relative path from the cwd. If it does not share an ancestor with
-       * the cwd, then this ends up being equivalent to the fullpath()
-       */ relative() {
-        if (void 0 !== this.#N) return this.#N;
-        let r = this.name,
-          s = this.parent;
-        if (!s) return (this.#N = this.name);
-        let i = s.relative(),
-          a = i + (i && s.parent ? this.sep : '') + r;
-        return (this.#N = a);
-      }
-      /**
-       * The relative path from the cwd, using / as the path separator.
-       * If it does not share an ancestor with
-       * the cwd, then this ends up being equivalent to the fullpathPosix()
-       * On posix systems, this is identical to relative().
-       */ relativePosix() {
-        if ('/' === this.sep) return this.relative();
-        if (void 0 !== this.#T) return this.#T;
-        let r = this.name,
-          s = this.parent;
-        if (!s) return (this.#T = this.fullpathPosix());
-        let i = s.relativePosix(),
-          a = i + (i && s.parent ? '/' : '') + r;
-        return (this.#T = a);
-      }
-      /**
-       * The fully resolved path string for this Path entry
-       */ fullpath() {
-        if (void 0 !== this.#P) return this.#P;
-        let r = this.name,
-          s = this.parent;
-        if (!s) return (this.#P = this.name);
-        let i = s.fullpath(),
-          a = i + (s.parent ? this.sep : '') + r;
-        return (this.#P = a);
-      }
-      /**
-       * On platforms other than windows, this is identical to fullpath.
-       *
-       * On windows, this is overridden to return the forward-slash form of the
-       * full UNC path.
-       */ fullpathPosix() {
-        if (void 0 !== this.#L) return this.#L;
-        if ('/' === this.sep) return (this.#L = this.fullpath());
-        if (!this.parent) {
-          let r = this.fullpath().replace(/\\/g, '/');
-          return /^[a-z]:\//i.test(r) ? (this.#L = `//?/${r}`) : (this.#L = r);
-        }
-        let r = this.parent,
-          s = r.fullpathPosix(),
-          i = s + (s && r.parent ? '/' : '') + this.name;
-        return (this.#L = i);
-      }
-      /**
-       * Is the Path of an unknown type?
-       *
-       * Note that we might know *something* about it if there has been a previous
-       * filesystem operation, for example that it does not exist, or is not a
-       * link, or whether it has child entries.
-       */ isUnknown() {
-        return (this.#z & w) === y;
-      }
-      /**
-       * Is the Path a regular file?
-       */ isFile() {
-        return (this.#z & w) === D;
-      }
-      /**
-       * Is the Path a directory?
-       */ isDirectory() {
-        return (this.#z & w) === c;
-      }
-      /**
-       * Is the path a character device?
-       */ isCharacterDevice() {
-        return (this.#z & w) === f;
-      }
-      /**
-       * Is the path a block device?
-       */ isBlockDevice() {
-        return (this.#z & w) === g;
-      }
-      /**
-       * Is the path a FIFO pipe?
-       */ isFIFO() {
-        return (this.#z & w) === h;
-      }
-      /**
-       * Is the path a socket?
-       */ isSocket() {
-        return (this.#z & w) === x;
-      }
-      /**
-       * Is the path a symbolic link?
-       */ isSymbolicLink() {
-        return (this.#z & b) === b;
-      }
-      /**
-       * Return the entry if it has been subject of a successful lstat, or
-       * undefined otherwise.
-       *
-       * Does not read the filesystem, so an undefined result *could* simply
-       * mean that we haven't called lstat on it.
-       */ lstatCached() {
-        return this.#z & C ? this : void 0;
-      }
-      /**
-       * Return the cached link target if the entry has been the subject of a
-       * successful readlink, or undefined otherwise.
-       *
-       * Does not read the filesystem, so an undefined result *could* just mean we
-       * don't have any cached data. Only use it if you are very sure that a
-       * readlink() has been called at some point.
-       */ readlinkCached() {
-        return this.#I;
-      }
-      /**
-       * Returns the cached realpath target if the entry has been the subject
-       * of a successful realpath, or undefined otherwise.
-       *
-       * Does not read the filesystem, so an undefined result *could* just mean we
-       * don't have any cached data. Only use it if you are very sure that a
-       * realpath() has been called at some point.
-       */ realpathCached() {
-        return this.#R;
-      }
-      /**
-       * Returns the cached child Path entries array if the entry has been the
-       * subject of a successful readdir(), or [] otherwise.
-       *
-       * Does not read the filesystem, so an empty array *could* just mean we
-       * don't have any cached data. Only use it if you are very sure that a
-       * readdir() has been called recently enough to still be valid.
-       */ readdirCached() {
-        let r = this.children();
-        return r.slice(0, r.provisional);
-      }
-      /**
-       * Return true if it's worth trying to readlink.  Ie, we don't (yet) have
-       * any indication that readlink will definitely fail.
-       *
-       * Returns false if the path is known to not be a symlink, if a previous
-       * readlink failed, or if the entry does not exist.
-       */ canReadlink() {
-        if (this.#I) return !0;
-        if (!this.parent) return !1; // cases where it cannot possibly succeed
-        let r = this.#z & w;
-        return !((r !== y && r !== b) || this.#z & S || this.#z & E);
-      }
-      /**
-       * Return true if readdir has previously been successfully called on this
-       * path, indicating that cachedReaddir() is likely valid.
-       */ calledReaddir() {
-        return !!(this.#z & q);
-      }
-      /**
-       * Returns true if the path is known to not exist. That is, a previous lstat
-       * or readdir failed to verify its existence when that would have been
-       * expected, or a parent entry was marked either enoent or enotdir.
-       */ isENOENT() {
-        return !!(this.#z & E);
-      }
-      /**
-       * Return true if the path is a match for the given path name.  This handles
-       * case sensitivity and unicode normalization.
-       *
-       * Note: even on case-sensitive systems, it is **not** safe to test the
-       * equality of the `.name` property to determine whether a given pathname
-       * matches, due to unicode normalization mismatches.
-       *
-       * Always use this method instead of testing the `path.name` property
-       * directly.
-       */ isNamed(r) {
-        return this.nocase ? this.#M === L(r) : this.#M === B(r);
-      }
-      /**
-       * Return the Path object corresponding to the target of a symbolic link.
-       *
-       * If the Path is not a symbolic link, or if the readlink call fails for any
-       * reason, `undefined` is returned.
-       *
-       * Result is cached, and thus may be outdated if the filesystem is mutated.
-       */ async readlink() {
-        let r = this.#I;
-        if (r) return r;
-        if (this.canReadlink() && this.parent)
-          /* c8 ignore stop */ try {
-            let r = await this.#h.promises.readlink(this.fullpath()),
-              s = this.parent.resolve(r);
-            if (s) return (this.#I = s);
-          } catch (r) {
-            this.#G(r.code);
-            return;
-          }
-      }
-      /**
-       * Synchronous {@link PathBase.readlink}
-       */ readlinkSync() {
-        let r = this.#I;
-        if (r) return r;
-        if (this.canReadlink() && this.parent)
-          /* c8 ignore stop */ try {
-            let r = this.#h.readlinkSync(this.fullpath()),
-              s = this.parent.resolve(r);
-            if (s) return (this.#I = s);
-          } catch (r) {
-            this.#G(r.code);
-            return;
-          }
-      }
-      #U(r) {
-        // succeeded, mark readdir called bit
-        this.#z |= q; // mark all remaining provisional children as ENOENT
-        for (let s = r.provisional; s < r.length; s++) r[s].#H();
-      }
-      #H() {
-        // mark as UNKNOWN and ENOENT
-        this.#z & E || ((this.#z = (this.#z | E) & v), this.#V());
-      }
-      #V() {
-        // all children are provisional and do not exist
-        let r = this.children();
-        for (let s of ((r.provisional = 0), r)) s.#H();
-      }
-      #Y() {
-        (this.#z |= k), this.#K();
-      } // save the information when we know the entry is not a dir
-      #K() {
-        // entry is not a directory, so any children can't exist.
-        // this *should* be impossible, since any children created
-        // after it's been marked ENOTDIR should be marked ENOENT,
-        // so it won't even get to this point.
-        /* c8 ignore start */ if (this.#z & F) return;
-        /* c8 ignore stop */ let r = this.#z;
-        (r & w) === c && (r &= v), (this.#z = r | F), this.#V();
-      }
-      #Z(r = '') {
-        // markENOTDIR and markENOENT also set provisional=0
-        'ENOTDIR' === r || 'EPERM' === r
-          ? this.#K()
-          : 'ENOENT' === r
-          ? this.#H()
-          : (this.children().provisional = 0);
-      }
-      #J(r = '') {
-        // Windows just raises ENOENT in this case, disable for win CI
-        /* c8 ignore start */ if ('ENOTDIR' === r) {
-          // already know it has a parent by this point
-          let r = this.parent;
-          r.#K();
-        } else 'ENOENT' === r && /* c8 ignore stop */ this.#H();
-      }
-      #G(r = '') {
-        let s = this.#z;
-        (s |= S),
-          'ENOENT' === r && (s |= E),
-          ('EINVAL' === r || 'UNKNOWN' === r) && // all IFMT bits.
-            (s &= v),
-          (this.#z = s),
-          'ENOTDIR' === r &&
-            this.parent &&
-            this.parent.#K(); /* c8 ignore stop */
-      }
-      #Q(r, s) {
-        return this.#X(r, s) || this.#ee(r, s);
-      }
-      #ee(r, s) {
-        // alloc new entry at head, so it's never provisional
-        let i = j(r),
-          a = this.newChild(r.name, i, { parent: this }),
-          u = a.#z & w;
-        return (
-          u !== c && u !== b && u !== y && (a.#z |= F),
-          s.unshift(a),
-          s.provisional++,
-          a
-        );
-      }
-      #X(r, s) {
-        for (let i = s.provisional; i < s.length; i++) {
-          let a = s[i],
-            u = this.nocase ? L(r.name) : B(r.name);
-          if (u === a.#M) return this.#et(r, a, i, s);
-        }
-      }
-      #et(r, s, i, a) {
-        let u = s.name;
-        return (
-          // retain any other flags, but set ifmt from dirent
-          (s.#z = (s.#z & v) | j(r)),
-          u !== r.name && (s.name = r.name),
-          i !== a.provisional &&
-            (i === a.length - 1 ? a.pop() : a.splice(i, 1), a.unshift(s)),
-          a.provisional++,
-          s
-        );
-      }
-      /**
-       * Call lstat() on this Path, and update all known information that can be
-       * determined.
-       *
-       * Note that unlike `fs.lstat()`, the returned value does not contain some
-       * information, such as `mode`, `dev`, `nlink`, and `ino`.  If that
-       * information is required, you will need to call `fs.lstat` yourself.
-       *
-       * If the Path refers to a nonexistent file, or if the lstat call fails for
-       * any reason, `undefined` is returned.  Otherwise the updated Path object is
-       * returned.
-       *
-       * Results are cached, and thus may be out of date if the filesystem is
-       * mutated.
-       */ async lstat() {
-        if ((this.#z & E) == 0)
-          try {
-            return (
-              this.#er(await this.#h.promises.lstat(this.fullpath())), this
-            );
-          } catch (r) {
-            this.#J(r.code);
-          }
-      }
-      /**
-       * synchronous {@link PathBase.lstat}
-       */ lstatSync() {
-        if ((this.#z & E) == 0)
-          try {
-            return this.#er(this.#h.lstatSync(this.fullpath())), this;
-          } catch (r) {
-            this.#J(r.code);
-          }
-      }
-      #er(r) {
-        let {
-          atime: s,
-          atimeMs: i,
-          birthtime: a,
-          birthtimeMs: u,
-          blksize: l,
-          blocks: p,
-          ctime: d,
-          ctimeMs: o,
-          dev: m,
-          gid: h,
-          ino: f,
-          mode: g,
-          mtime: D,
-          mtimeMs: x,
-          nlink: w,
-          rdev: q,
-          size: E,
-          uid: S,
-        } = r;
-        (this.#k = s),
-          (this.#C = i),
-          (this.#j = a),
-          (this.#S = u),
-          (this.#x = l),
-          (this.#q = p),
-          (this.#O = d),
-          (this.#E = o),
-          (this.#f = m),
-          (this.#D = h),
-          (this.#w = f),
-          (this.#c = g),
-          (this.#A = D),
-          (this.#F = x),
-          (this.#g = w),
-          (this.#b = q),
-          (this.#v = E),
-          (this.#_ = S);
-        let k = j(r); // retain any other flags, but set the ifmt
-        (this.#z = (this.#z & v) | k | C),
-          k !== y && k !== c && k !== b && (this.#z |= F);
-      }
-      #es = [];
-      #ei = !1;
-      #en(r) {
-        this.#ei = !1;
-        let s = this.#es.slice();
-        (this.#es.length = 0), s.forEach((s) => s(null, r));
-      }
-      /**
-       * Standard node-style callback interface to get list of directory entries.
-       *
-       * If the Path cannot or does not contain any children, then an empty array
-       * is returned.
-       *
-       * Results are cached, and thus may be out of date if the filesystem is
-       * mutated.
-       *
-       * @param cb The callback called with (er, entries).  Note that the `er`
-       * param is somewhat extraneous, as all readdir() errors are handled and
-       * simply result in an empty set of entries being returned.
-       * @param allowZalgo Boolean indicating that immediately known results should
-       * *not* be deferred with `queueMicrotask`. Defaults to `false`. Release
-       * zalgo at your peril, the dark pony lord is devious and unforgiving.
-       */ readdirCB(r, s = !1) {
-        if (!this.canReaddir()) {
-          s ? r(null, []) : queueMicrotask(() => r(null, []));
-          return;
-        }
-        let i = this.children();
-        if (this.calledReaddir()) {
-          let a = i.slice(0, i.provisional);
-          s ? r(null, a) : queueMicrotask(() => r(null, a));
-          return;
-        }
-        if (
-          // don't have to worry about zalgo at this point.
-          (this.#es.push(r), this.#ei)
-        )
-          return;
-        this.#ei = !0; // else read the directory, fill up children
-        // de-provisionalize any provisional children.
-        let a = this.fullpath();
-        this.#h.readdir(a, { withFileTypes: !0 }, (r, s) => {
-          if (r) this.#Z(r.code), (i.provisional = 0);
-          else {
-            // if we didn't get an error, we always get entries.
-            //@ts-ignore
-            for (let r of s) this.#Q(r, i);
-            this.#U(i);
-          }
-          this.#en(i.slice(0, i.provisional));
-        });
-      }
-      #ea;
-      /**
-       * Return an array of known child entries.
-       *
-       * If the Path cannot or does not contain any children, then an empty array
-       * is returned.
-       *
-       * Results are cached, and thus may be out of date if the filesystem is
-       * mutated.
-       */ async readdir() {
-        if (!this.canReaddir()) return [];
-        let r = this.children();
-        if (this.calledReaddir()) return r.slice(0, r.provisional); // else read the directory, fill up children
-        // de-provisionalize any provisional children.
-        let s = this.fullpath();
-        if (this.#ea) await this.#ea;
-        else {
-          /* c8 ignore start */ let i = () => {};
-          /* c8 ignore stop */ this.#ea = new Promise((r) => (i = r));
-          try {
-            for (let i of await this.#h.promises.readdir(s, {
-              withFileTypes: !0,
-            }))
-              this.#Q(i, r);
-            this.#U(r);
-          } catch (s) {
-            this.#Z(s.code), (r.provisional = 0);
-          }
-          (this.#ea = void 0), i();
-        }
-        return r.slice(0, r.provisional);
-      }
-      /**
-       * synchronous {@link PathBase.readdir}
-       */ readdirSync() {
-        if (!this.canReaddir()) return [];
-        let r = this.children();
-        if (this.calledReaddir()) return r.slice(0, r.provisional); // else read the directory, fill up children
-        // de-provisionalize any provisional children.
-        let s = this.fullpath();
-        try {
-          for (let i of this.#h.readdirSync(s, { withFileTypes: !0 }))
-            this.#Q(i, r);
-          this.#U(r);
-        } catch (s) {
-          this.#Z(s.code), (r.provisional = 0);
-        }
-        return r.slice(0, r.provisional);
-      }
-      canReaddir() {
-        if (this.#z & A) return !1;
-        let r = w & this.#z;
-        return r === y || r === c || r === b;
-      }
-      shouldWalk(r, s) {
-        return (
-          (this.#z & c) === c &&
-          !(this.#z & A) &&
-          !r.has(this) &&
-          (!s || s(this))
-        );
-      }
-      /**
-       * Return the Path object corresponding to path as resolved
-       * by realpath(3).
-       *
-       * If the realpath call fails for any reason, `undefined` is returned.
-       *
-       * Result is cached, and thus may be outdated if the filesystem is mutated.
-       * On success, returns a Path object.
-       */ async realpath() {
-        if (this.#R) return this.#R;
-        if (!((k | S | E) & this.#z))
-          try {
-            let r = await this.#h.promises.realpath(this.fullpath());
-            return (this.#R = this.resolve(r));
-          } catch (r) {
-            this.#Y();
-          }
-      }
-      /**
-       * Synchronous {@link realpath}
-       */ realpathSync() {
-        if (this.#R) return this.#R;
-        if (!((k | S | E) & this.#z))
-          try {
-            let r = this.#h.realpathSync(this.fullpath());
-            return (this.#R = this.resolve(r));
-          } catch (r) {
-            this.#Y();
-          }
-      }
-    }
-    class $ extends z {
-      /**
-       * Separator for generating path strings.
-       */ sep = '\\';
-      /**
-       * Separator for parsing path strings.
-       */ splitSep = m;
-      /**
-       * Do not create new Path objects directly.  They should always be accessed
-       * via the PathScurry class or other methods on the Path class.
-       *
-       * @internal
-       */ constructor(r, s = y, i, a, u, l, p) {
-        super(r, s, i, a, u, l, p);
-      }
-      /**
-       * @internal
-       */ newChild(r, s = y, i = {}) {
-        return new $(
-          r,
-          s,
-          this.root,
-          this.roots,
-          this.nocase,
-          this.childrenCache(),
-          i,
-        );
-      }
-      /**
-       * @internal
-       */ getRootString(r) {
-        return (0, $lAS8A$path.win32).parse(r).root;
-      }
-      /**
-       * @internal
-       */ getRoot(r) {
-        if ((r = o(r.toUpperCase())) === this.root.name) return this.root; // ok, not that one, check if it matches another we know about
-        for (let [s, i] of Object.entries(this.roots))
-          if (this.sameRoot(r, s)) return (this.roots[r] = i); // otherwise, have to create a new one.
-        return (this.roots[r] = new W(r, this).root);
-      }
-      /**
-       * @internal
-       */ sameRoot(r, s = this.root.name) {
-        return (
-          // windows can (rarely) have case-sensitive filesystem, but
-          // UNC and drive letters are always case-insensitive, and canonically
-          // represented uppercase.
-          (r = r.toUpperCase().replace(/\//g, '\\').replace(d, '$1\\')) === s
-        );
-      }
-    }
-    class I extends z {
-      /**
-       * separator for parsing path strings
-       */ splitSep = '/';
-      /**
-       * separator for generating path strings
-       */ sep = '/';
-      /**
-       * Do not create new Path objects directly.  They should always be accessed
-       * via the PathScurry class or other methods on the Path class.
-       *
-       * @internal
-       */ constructor(r, s = y, i, a, u, l, p) {
-        super(r, s, i, a, u, l, p);
-      }
-      /**
-       * @internal
-       */ getRootString(r) {
-        return r.startsWith('/') ? '/' : '';
-      }
-      /**
-       * @internal
-       */ getRoot(r) {
-        return this.root;
-      }
-      /**
-       * @internal
-       */ newChild(r, s = y, i = {}) {
-        return new I(
-          r,
-          s,
-          this.root,
-          this.roots,
-          this.nocase,
-          this.childrenCache(),
-          i,
-        );
-      }
-    }
-    class R {
-      /**
-       * The root Path entry for the current working directory of this Scurry
-       */ root;
-      /**
-       * The string path for the root of this Scurry's current working directory
-       */ rootPath;
-      /**
-       * A collection of all roots encountered, referenced by rootPath
-       */ roots;
-      /**
-       * The Path entry corresponding to this PathScurry's current working directory.
-       */ cwd;
-      #eu;
-      #el;
-      #$;
-      /**
-       * Perform path comparisons case-insensitively.
-       *
-       * Defaults true on Darwin and Windows systems, false elsewhere.
-       */ nocase;
-      #h;
-      /**
-       * This class should not be instantiated directly.
-       *
-       * Use PathScurryWin32, PathScurryDarwin, PathScurryPosix, or PathScurry
-       *
-       * @internal
-       */ constructor(
-        r = process.cwd(),
-        s,
-        i,
-        { nocase: a, childrenCacheSize: u = 16384, fs: d = l } = {},
-      ) {
-        (this.#h = p(d)),
-          (r instanceof URL || r.startsWith('file://')) &&
-            (r = (0, $lAS8A$url.fileURLToPath)(r)); // resolve and split root, and then add to the store.
-        // this is the only time we call path.resolve()
-        let o = s.resolve(r);
-        (this.roots = Object.create(null)),
-          (this.rootPath = this.parseRootPath(o)),
-          (this.#eu = new N()),
-          (this.#el = new N()),
-          (this.#$ = new T(u));
-        let m = o.substring(this.rootPath.length).split(i);
-        /* c8 ignore start */ if (
-          (1 !== m.length || m[0] || m.pop(), void 0 === a)
-        )
-          throw TypeError('must provide nocase setting to PathScurryBase ctor');
-        /* c8 ignore stop */ (this.nocase = a),
-          (this.root = this.newRoot(this.#h)),
-          (this.roots[this.rootPath] = this.root);
-        let y = this.root,
-          h = m.length - 1,
-          f = s.sep,
-          c = this.rootPath,
-          g = !1;
-        for (let r of m) {
-          let s = h--;
-          (y = y.child(r, {
-            relative: Array(s).fill('..').join(f),
-            relativePosix: Array(s).fill('..').join('/'),
-            fullpath: (c += (g ? '' : f) + r),
-          })),
-            (g = !0);
-        }
-        this.cwd = y;
-      }
-      /**
-       * Get the depth of a provided path, string, or the cwd
-       */ depth(r = this.cwd) {
-        return 'string' == typeof r && (r = this.cwd.resolve(r)), r.depth();
-      }
-      /**
-       * Return the cache of child entries.  Exposed so subclasses can create
-       * child Path objects in a platform-specific way.
-       *
-       * @internal
-       */ childrenCache() {
-        return this.#$;
-      }
-      /**
-       * Resolve one or more path strings to a resolved string
-       *
-       * Same interface as require('path').resolve.
-       *
-       * Much faster than path.resolve() when called multiple times for the same
-       * path, because the resolved Path objects are cached.  Much slower
-       * otherwise.
-       */ resolve(...r) {
-        // first figure out the minimum number of paths we have to test
-        // we always start at cwd, but any absolutes will bump the start
-        let s = '';
-        for (let i = r.length - 1; i >= 0; i--) {
-          let a = r[i];
-          if (a && '.' !== a && ((s = s ? `${a}/${s}` : a), this.isAbsolute(a)))
-            break;
-        }
-        let i = this.#eu.get(s);
-        if (void 0 !== i) return i;
-        let a = this.cwd.resolve(s).fullpath();
-        return this.#eu.set(s, a), a;
-      }
-      /**
-       * Resolve one or more path strings to a resolved string, returning
-       * the posix path.  Identical to .resolve() on posix systems, but on
-       * windows will return a forward-slash separated UNC path.
-       *
-       * Same interface as require('path').resolve.
-       *
-       * Much faster than path.resolve() when called multiple times for the same
-       * path, because the resolved Path objects are cached.  Much slower
-       * otherwise.
-       */ resolvePosix(...r) {
-        // first figure out the minimum number of paths we have to test
-        // we always start at cwd, but any absolutes will bump the start
-        let s = '';
-        for (let i = r.length - 1; i >= 0; i--) {
-          let a = r[i];
-          if (a && '.' !== a && ((s = s ? `${a}/${s}` : a), this.isAbsolute(a)))
-            break;
-        }
-        let i = this.#el.get(s);
-        if (void 0 !== i) return i;
-        let a = this.cwd.resolve(s).fullpathPosix();
-        return this.#el.set(s, a), a;
-      }
-      /**
-       * find the relative path from the cwd to the supplied path string or entry
-       */ relative(r = this.cwd) {
-        return 'string' == typeof r && (r = this.cwd.resolve(r)), r.relative();
-      }
-      /**
-       * find the relative path from the cwd to the supplied path string or
-       * entry, using / as the path delimiter, even on Windows.
-       */ relativePosix(r = this.cwd) {
-        return (
-          'string' == typeof r && (r = this.cwd.resolve(r)), r.relativePosix()
-        );
-      }
-      /**
-       * Return the basename for the provided string or Path object
-       */ basename(r = this.cwd) {
-        return 'string' == typeof r && (r = this.cwd.resolve(r)), r.name;
-      }
-      /**
-       * Return the dirname for the provided string or Path object
-       */ dirname(r = this.cwd) {
-        return (
-          'string' == typeof r && (r = this.cwd.resolve(r)),
-          (r.parent || r).fullpath()
-        );
-      }
-      async readdir(r = this.cwd, s = { withFileTypes: !0 }) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r), (r = this.cwd));
-        let { withFileTypes: i } = s;
-        if (!r.canReaddir()) return [];
-        {
-          let s = await r.readdir();
-          return i ? s : s.map((r) => r.name);
-        }
-      }
-      readdirSync(r = this.cwd, s = { withFileTypes: !0 }) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r), (r = this.cwd));
-        let { withFileTypes: i = !0 } = s;
-        return r.canReaddir()
-          ? i
-            ? r.readdirSync()
-            : r.readdirSync().map((r) => r.name)
-          : [];
-      }
-      /**
-       * Call lstat() on the string or Path object, and update all known
-       * information that can be determined.
-       *
-       * Note that unlike `fs.lstat()`, the returned value does not contain some
-       * information, such as `mode`, `dev`, `nlink`, and `ino`.  If that
-       * information is required, you will need to call `fs.lstat` yourself.
-       *
-       * If the Path refers to a nonexistent file, or if the lstat call fails for
-       * any reason, `undefined` is returned.  Otherwise the updated Path object is
-       * returned.
-       *
-       * Results are cached, and thus may be out of date if the filesystem is
-       * mutated.
-       */ async lstat(r = this.cwd) {
-        return 'string' == typeof r && (r = this.cwd.resolve(r)), r.lstat();
-      }
-      /**
-       * synchronous {@link PathScurryBase.lstat}
-       */ lstatSync(r = this.cwd) {
-        return 'string' == typeof r && (r = this.cwd.resolve(r)), r.lstatSync();
-      }
-      async readlink(
-        r = this.cwd,
-        { withFileTypes: s } = { withFileTypes: !1 },
-      ) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r.withFileTypes), (r = this.cwd));
-        let i = await r.readlink();
-        return s ? i : i?.fullpath();
-      }
-      readlinkSync(r = this.cwd, { withFileTypes: s } = { withFileTypes: !1 }) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r.withFileTypes), (r = this.cwd));
-        let i = r.readlinkSync();
-        return s ? i : i?.fullpath();
-      }
-      async realpath(
-        r = this.cwd,
-        { withFileTypes: s } = { withFileTypes: !1 },
-      ) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r.withFileTypes), (r = this.cwd));
-        let i = await r.realpath();
-        return s ? i : i?.fullpath();
-      }
-      realpathSync(r = this.cwd, { withFileTypes: s } = { withFileTypes: !1 }) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r.withFileTypes), (r = this.cwd));
-        let i = r.realpathSync();
-        return s ? i : i?.fullpath();
-      }
-      async walk(r = this.cwd, s = {}) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r), (r = this.cwd));
-        let {
-            withFileTypes: i = !0,
-            follow: a = !1,
-            filter: u,
-            walkFilter: l,
-          } = s,
-          p = [];
-        (!u || u(r)) && p.push(i ? r : r.fullpath());
-        let d = new Set(),
-          o = (r, s) => {
-            d.add(r),
-              r.readdirCB((r, m) => {
-                /* c8 ignore start */ if (r) return s(r);
-                /* c8 ignore stop */ let y = m.length;
-                if (!y) return s();
-                let h = () => {
-                  0 == --y && s();
-                };
-                for (let r of m)
-                  (!u || u(r)) && p.push(i ? r : r.fullpath()),
-                    a && r.isSymbolicLink()
-                      ? r
-                          .realpath()
-                          .then((r) => (r?.isUnknown() ? r.lstat() : r))
-                          .then((r) => (r?.shouldWalk(d, l) ? o(r, h) : h()))
-                      : r.shouldWalk(d, l)
-                      ? o(r, h)
-                      : h();
-              }, !0);
-          },
-          m = r;
-        return new Promise((r, s) => {
-          o(m, (i) => {
-            /* c8 ignore start */ if (i) return s(i);
-            /* c8 ignore stop */ r(p);
-          });
-        });
-      }
-      walkSync(r = this.cwd, s = {}) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r), (r = this.cwd));
-        let {
-            withFileTypes: i = !0,
-            follow: a = !1,
-            filter: u,
-            walkFilter: l,
-          } = s,
-          p = [];
-        (!u || u(r)) && p.push(i ? r : r.fullpath());
-        let d = new Set([r]);
-        for (let r of d) {
-          let s = r.readdirSync();
-          for (let r of s) {
-            (!u || u(r)) && p.push(i ? r : r.fullpath());
-            let s = r;
-            if (r.isSymbolicLink()) {
-              if (!(a && (s = r.realpathSync()))) continue;
-              s.isUnknown() && s.lstatSync();
-            }
-            s.shouldWalk(d, l) && d.add(s);
-          }
-        }
-        return p;
-      }
-      /**
-       * Support for `for await`
-       *
-       * Alias for {@link PathScurryBase.iterate}
-       *
-       * Note: As of Node 19, this is very slow, compared to other methods of
-       * walking.  Consider using {@link PathScurryBase.stream} if memory overhead
-       * and backpressure are concerns, or {@link PathScurryBase.walk} if not.
-       */ [Symbol.asyncIterator]() {
-        return this.iterate();
-      }
-      iterate(r = this.cwd, s = {}) {
-        return (
-          'string' == typeof r
-            ? (r = this.cwd.resolve(r))
-            : r instanceof z || ((s = r), (r = this.cwd)),
-          this.stream(r, s)[Symbol.asyncIterator]()
-        );
-      }
-      /**
-       * Iterating over a PathScurry performs a synchronous walk.
-       *
-       * Alias for {@link PathScurryBase.iterateSync}
-       */ [Symbol.iterator]() {
-        return this.iterateSync();
-      }
-      *iterateSync(r = this.cwd, s = {}) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r), (r = this.cwd));
-        let {
-          withFileTypes: i = !0,
-          follow: a = !1,
-          filter: u,
-          walkFilter: l,
-        } = s;
-        (!u || u(r)) && (yield i ? r : r.fullpath());
-        let p = new Set([r]);
-        for (let r of p) {
-          let s = r.readdirSync();
-          for (let r of s) {
-            (!u || u(r)) && (yield i ? r : r.fullpath());
-            let s = r;
-            if (r.isSymbolicLink()) {
-              if (!(a && (s = r.realpathSync()))) continue;
-              s.isUnknown() && s.lstatSync();
-            }
-            s.shouldWalk(p, l) && p.add(s);
-          }
-        }
-      }
-      stream(r = this.cwd, s = {}) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r), (r = this.cwd));
-        let {
-            withFileTypes: i = !0,
-            follow: u = !1,
-            filter: l,
-            walkFilter: p,
-          } = s,
-          d = new a.Minipass({ objectMode: !0 });
-        (!l || l(r)) && d.write(i ? r : r.fullpath());
-        let o = new Set(),
-          m = [r],
-          y = 0,
-          h = () => {
-            let r = !1;
-            for (; !r; ) {
-              let s = m.shift();
-              if (!s) {
-                0 === y && d.end();
-                return;
-              }
-              y++, o.add(s);
-              let a = (s, c, g = !1) => {
-                  /* c8 ignore start */ if (s) return d.emit('error', s);
-                  /* c8 ignore stop */ if (u && !g) {
-                    let r = [];
-                    for (let s of c)
-                      s.isSymbolicLink() &&
-                        r.push(
-                          s
-                            .realpath()
-                            .then((r) => (r?.isUnknown() ? r.lstat() : r)),
-                        );
-                    if (r.length) {
-                      Promise.all(r).then(() => a(null, c, !0));
-                      return;
-                    }
-                  }
-                  for (let s of c)
-                    s &&
-                      (!l || l(s)) &&
-                      !d.write(i ? s : s.fullpath()) &&
-                      (r = !0);
-                  for (let r of (y--, c)) {
-                    let s = r.realpathCached() || r;
-                    s.shouldWalk(o, p) && m.push(s);
-                  }
-                  r && !d.flowing ? d.once('drain', h) : f || h();
-                },
-                f = !0;
-              s.readdirCB(a, !0), (f = !1);
-            }
-          };
-        return h(), d;
-      }
-      streamSync(r = this.cwd, s = {}) {
-        'string' == typeof r
-          ? (r = this.cwd.resolve(r))
-          : r instanceof z || ((s = r), (r = this.cwd));
-        let {
-            withFileTypes: i = !0,
-            follow: u = !1,
-            filter: l,
-            walkFilter: p,
-          } = s,
-          d = new a.Minipass({ objectMode: !0 }),
-          o = new Set();
-        (!l || l(r)) && d.write(i ? r : r.fullpath());
-        let m = [r],
-          y = 0,
-          h = () => {
-            let r = !1;
-            for (; !r; ) {
-              let s = m.shift();
-              if (!s) {
-                0 === y && d.end();
-                return;
-              }
-              y++, o.add(s);
-              let a = s.readdirSync();
-              for (let s of a)
-                (!l || l(s)) && !d.write(i ? s : s.fullpath()) && (r = !0);
-              for (let r of (y--, a)) {
-                let s = r;
-                if (r.isSymbolicLink()) {
-                  if (!(u && (s = r.realpathSync()))) continue;
-                  s.isUnknown() && s.lstatSync();
-                }
-                s.shouldWalk(o, p) && m.push(s);
-              }
-            }
-            r && !d.flowing && d.once('drain', h);
-          };
-        return h(), d;
-      }
-    }
-    class W extends R {
-      /**
-       * separator for generating path strings
-       */ sep = '\\';
-      constructor(r = process.cwd(), s = {}) {
-        let { nocase: i = !0 } = s;
-        super(r, $lAS8A$path.win32, '\\', { ...s, nocase: i }),
-          (this.nocase = i);
-        for (let r = this.cwd; r; r = r.parent) r.nocase = this.nocase;
-      }
-      /**
-       * @internal
-       */ parseRootPath(r) {
-        // if the path starts with a single separator, it's not a UNC, and we'll
-        // just get separator as the root, and driveFromUNC will return \
-        // In that case, mount \ on the root from the cwd.
-        return (0, $lAS8A$path.win32).parse(r).root.toUpperCase();
-      }
-      /**
-       * @internal
-       */ newRoot(r) {
-        return new $(
-          this.rootPath,
-          c,
-          void 0,
-          this.roots,
-          this.nocase,
-          this.childrenCache(),
-          { fs: r },
-        );
-      }
-      /**
-       * Return true if the provided path string is an absolute path
-       */ isAbsolute(r) {
-        return (
-          r.startsWith('/') || r.startsWith('\\') || /^[a-z]:(\/|\\)/i.test(r)
-        );
-      }
-    }
-    class G extends R {
-      /**
-       * separator for generating path strings
-       */ sep = '/';
-      constructor(r = process.cwd(), s = {}) {
-        let { nocase: i = !1 } = s;
-        super(r, $lAS8A$path.posix, '/', { ...s, nocase: i }),
-          (this.nocase = i);
-      }
-      /**
-       * @internal
-       */ parseRootPath(r) {
-        return '/';
-      }
-      /**
-       * @internal
-       */ newRoot(r) {
-        return new I(
-          this.rootPath,
-          c,
-          void 0,
-          this.roots,
-          this.nocase,
-          this.childrenCache(),
-          { fs: r },
-        );
-      }
-      /**
-       * Return true if the provided path string is an absolute path
-       */ isAbsolute(r) {
-        return r.startsWith('/');
-      }
-    }
-    class U extends G {
-      constructor(r = process.cwd(), s = {}) {
-        let { nocase: i = !0 } = s;
-        super(r, { ...s, nocase: i });
-      }
-    }
-    process.platform;
-    let H =
-      'win32' === process.platform ? W : 'darwin' === process.platform ? U : G;
-  }),
-  parcelRegister('100BT', function (r, s) {
-    $parcel$export(r.exports, 'LRUCache', () => c);
-    /**
-     * @module LRUCache
-     */ let i =
-        'object' == typeof performance &&
-        performance &&
-        'function' == typeof performance.now
-          ? performance
-          : Date,
-      a = new Set(),
-      u = 'object' == typeof process && process ? process : {},
-      l = (r, s, i, a) => {
-        'function' == typeof u.emitWarning
-          ? u.emitWarning(r, s, i, a)
-          : console.error(`[${i}] ${s}: ${r}`);
-      },
-      p = globalThis.AbortController,
-      d = globalThis.AbortSignal;
-    /* c8 ignore start */ if (void 0 === p) {
-      //@ts-ignore
-      (d = class {
-        onabort;
-        _onabort = [];
-        reason;
-        aborted = !1;
-        addEventListener(r, s) {
-          this._onabort.push(s);
-        }
-      }), //@ts-ignore
-        (p = class {
-          constructor() {
-            s();
-          }
-          signal = new d();
-          abort(r) {
-            if (!this.signal.aborted) {
-              //@ts-ignore
-              for (let s of ((this.signal.reason = //@ts-ignore
-                r), //@ts-ignore
-              (this.signal.aborted = !0),
-              this.signal._onabort))
-                s(r);
-              this.signal.onabort?.(r);
-            }
-          }
-        });
-      let r = u.env?.LRU_CACHE_IGNORE_AC_WARNING !== '1',
-        s = () => {
-          r &&
-            ((r = !1),
-            l(
-              'AbortController is not defined. If using lru-cache in node 14, load an AbortController polyfill from the `node-abort-controller` package. A minimal polyfill is provided for use by LRUCache.fetch(), but it should not be relied upon in other contexts (eg, passing it to other APIs that use AbortController/AbortSignal might have undesirable effects). You may disable this with LRU_CACHE_IGNORE_AC_WARNING=1 in the env.',
-              'NO_ABORT_CONTROLLER',
-              'ENOTSUP',
-              s,
-            ));
-        };
-    }
-    /* c8 ignore stop */ let o = (r) => !a.has(r);
-    Symbol('type');
-    let m = (r) => r && r === Math.floor(r) && r > 0 && isFinite(r),
-      y = (r) =>
-        m(r)
-          ? r <= 256
-            ? Uint8Array
-            : r <= 65536
-            ? Uint16Array
-            : r <= 4294967296
-            ? Uint32Array
-            : r <= Number.MAX_SAFE_INTEGER
-            ? h
-            : null
-          : null;
-    /* c8 ignore stop */ class h extends Array {
-      constructor(r) {
-        super(r), this.fill(0);
-      }
-    }
-    class f {
-      heap;
-      length; // private constructor
-      static #ep = !1;
-      static create(r) {
-        let s = y(r);
-        if (!s) return [];
-        f.#ep = !0;
-        let i = new f(r, s);
-        return (f.#ep = !1), i;
-      }
-      constructor(r, s) {
-        /* c8 ignore start */ if (!f.#ep)
-          throw TypeError('instantiate Stack using Stack.create(n)');
-        /* c8 ignore stop */ (this.heap = new s(r)), (this.length = 0);
-      }
-      push(r) {
-        this.heap[this.length++] = r;
-      }
-      pop() {
-        return this.heap[--this.length];
-      }
-    }
-    class c {
-      // properties coming in from the options of these, only max and maxSize
-      // really *need* to be protected. The rest can be modified, as they just
-      // set defaults for various methods.
-      #ed;
-      #eo;
-      #em;
-      #ey;
-      #eh;
-      /**
-       * {@link LRUCache.OptionsBase.ttl}
-       */ ttl;
-      /**
-       * {@link LRUCache.OptionsBase.ttlResolution}
-       */ ttlResolution;
-      /**
-       * {@link LRUCache.OptionsBase.ttlAutopurge}
-       */ ttlAutopurge;
-      /**
-       * {@link LRUCache.OptionsBase.updateAgeOnGet}
-       */ updateAgeOnGet;
-      /**
-       * {@link LRUCache.OptionsBase.updateAgeOnHas}
-       */ updateAgeOnHas;
-      /**
-       * {@link LRUCache.OptionsBase.allowStale}
-       */ allowStale;
-      /**
-       * {@link LRUCache.OptionsBase.noDisposeOnSet}
-       */ noDisposeOnSet;
-      /**
-       * {@link LRUCache.OptionsBase.noUpdateTTL}
-       */ noUpdateTTL;
-      /**
-       * {@link LRUCache.OptionsBase.maxEntrySize}
-       */ maxEntrySize;
-      /**
-       * {@link LRUCache.OptionsBase.sizeCalculation}
-       */ sizeCalculation;
-      /**
-       * {@link LRUCache.OptionsBase.noDeleteOnFetchRejection}
-       */ noDeleteOnFetchRejection;
-      /**
-       * {@link LRUCache.OptionsBase.noDeleteOnStaleGet}
-       */ noDeleteOnStaleGet;
-      /**
-       * {@link LRUCache.OptionsBase.allowStaleOnFetchAbort}
-       */ allowStaleOnFetchAbort;
-      /**
-       * {@link LRUCache.OptionsBase.allowStaleOnFetchRejection}
-       */ allowStaleOnFetchRejection;
-      /**
-       * {@link LRUCache.OptionsBase.ignoreFetchAbort}
-       */ ignoreFetchAbort; // computed properties
-      #v;
-      #ef;
-      #ec;
-      #eg;
-      #e_;
-      #eD;
-      #eb;
-      #ex;
-      #ew;
-      #ev;
-      #eq;
-      #eC;
-      #eF;
-      #eE;
-      #eS;
-      #ek;
-      #eA;
-      /**
-       * Do not call this method unless you need to inspect the
-       * inner workings of the cache.  If anything returned by this
-       * object is modified in any way, strange breakage may occur.
-       *
-       * These fields are private for a reason!
-       *
-       * @internal
-       */ static unsafeExposeInternals(r) {
-        return {
-          // properties
-          starts: r.#eF,
-          ttls: r.#eE,
-          sizes: r.#eC,
-          keyMap: r.#ec,
-          keyList: r.#eg,
-          valList: r.#e_,
-          next: r.#eD,
-          prev: r.#eb,
-          get head() {
-            return r.#ex;
-          },
-          get tail() {
-            return r.#ew;
-          },
-          free: r.#ev, // methods
-          isBackgroundFetch: (s) => r.#eO(s),
-          backgroundFetch: (s, i, a, u) => r.#ej(s, i, a, u),
-          moveToTail: (s) => r.#eM(s),
-          indexes: (s) => r.#eB(s),
-          rindexes: (s) => r.#eP(s),
-          isStale: (s) => r.#eL(s),
-        };
-      } // Protected read-only members
-      /**
-       * {@link LRUCache.OptionsBase.max} (read-only)
-       */ get max() {
-        return this.#ed;
-      }
-      /**
-       * {@link LRUCache.OptionsBase.maxSize} (read-only)
-       */ get maxSize() {
-        return this.#eo;
-      }
-      /**
-       * The total computed size of items in the cache (read-only)
-       */ get calculatedSize() {
-        return this.#ef;
-      }
-      /**
-       * The number of items stored in the cache (read-only)
-       */ get size() {
-        return this.#v;
-      }
-      /**
-       * {@link LRUCache.OptionsBase.fetchMethod} (read-only)
-       */ get fetchMethod() {
-        return this.#eh;
-      }
-      /**
-       * {@link LRUCache.OptionsBase.dispose} (read-only)
-       */ get dispose() {
-        return this.#em;
-      }
-      /**
-       * {@link LRUCache.OptionsBase.disposeAfter} (read-only)
-       */ get disposeAfter() {
-        return this.#ey;
-      }
-      constructor(r) {
-        let {
-          max: s = 0,
-          ttl: i,
-          ttlResolution: u = 1,
-          ttlAutopurge: p,
-          updateAgeOnGet: d,
-          updateAgeOnHas: h,
-          allowStale: g,
-          dispose: D,
-          disposeAfter: b,
-          noDisposeOnSet: x,
-          noUpdateTTL: w,
-          maxSize: v = 0,
-          maxEntrySize: q = 0,
-          sizeCalculation: C,
-          fetchMethod: F,
-          noDeleteOnFetchRejection: E,
-          noDeleteOnStaleGet: S,
-          allowStaleOnFetchRejection: k,
-          allowStaleOnFetchAbort: A,
-          ignoreFetchAbort: O,
-        } = r;
-        if (0 !== s && !m(s))
-          throw TypeError('max option must be a nonnegative integer');
-        let j = s ? y(s) : Array;
-        if (!j) throw Error('invalid max value: ' + s);
-        if (
-          ((this.#ed = s),
-          (this.#eo = v),
-          (this.maxEntrySize = q || this.#eo),
-          (this.sizeCalculation = C),
-          this.sizeCalculation)
-        ) {
-          if (!this.#eo && !this.maxEntrySize)
-            throw TypeError(
-              'cannot set sizeCalculation without setting maxSize or maxEntrySize',
-            );
-          if ('function' != typeof this.sizeCalculation)
-            throw TypeError('sizeCalculation set to non-function');
-        }
-        if (void 0 !== F && 'function' != typeof F)
-          throw TypeError('fetchMethod must be a function if specified'); // NB: maxEntrySize is set to maxSize if it's set
-        if (
-          ((this.#eh = F),
-          (this.#ek = !!F),
-          (this.#ec = new Map()),
-          (this.#eg = Array(s).fill(void 0)),
-          (this.#e_ = Array(s).fill(void 0)),
-          (this.#eD = new j(s)),
-          (this.#eb = new j(s)),
-          (this.#ex = 0),
-          (this.#ew = 0),
-          (this.#ev = f.create(s)),
-          (this.#v = 0),
-          (this.#ef = 0),
-          'function' == typeof D && (this.#em = D),
-          'function' == typeof b
-            ? ((this.#ey = b), (this.#eq = []))
-            : ((this.#ey = void 0), (this.#eq = void 0)),
-          (this.#eS = !!this.#em),
-          (this.#eA = !!this.#ey),
-          (this.noDisposeOnSet = !!x),
-          (this.noUpdateTTL = !!w),
-          (this.noDeleteOnFetchRejection = !!E),
-          (this.allowStaleOnFetchRejection = !!k),
-          (this.allowStaleOnFetchAbort = !!A),
-          (this.ignoreFetchAbort = !!O),
-          0 !== this.maxEntrySize)
-        ) {
-          if (0 !== this.#eo && !m(this.#eo))
-            throw TypeError('maxSize must be a positive integer if specified');
-          if (!m(this.maxEntrySize))
-            throw TypeError(
-              'maxEntrySize must be a positive integer if specified',
-            );
-          this.#eN();
-        }
-        if (
-          ((this.allowStale = !!g),
-          (this.noDeleteOnStaleGet = !!S),
-          (this.updateAgeOnGet = !!d),
-          (this.updateAgeOnHas = !!h),
-          (this.ttlResolution = m(u) || 0 === u ? u : 1),
-          (this.ttlAutopurge = !!p),
-          (this.ttl = i || 0),
-          this.ttl)
-        ) {
-          if (!m(this.ttl))
-            throw TypeError('ttl must be a positive integer if specified');
-          this.#eT();
-        } // do not allow completely unbounded caches
-        if (0 === this.#ed && 0 === this.ttl && 0 === this.#eo)
-          throw TypeError('At least one of max, maxSize, or ttl is required');
-        if (!this.ttlAutopurge && !this.#ed && !this.#eo) {
-          let r = 'LRU_CACHE_UNBOUNDED';
-          if (o(r)) {
-            a.add(r);
-            let s =
-              'TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.';
-            l(s, 'UnboundedCacheWarning', r, c);
-          }
-        }
-      }
-      /**
-       * Return the remaining TTL time for a given entry key
-       */ getRemainingTTL(r) {
-        return this.#ec.has(r) ? 1 / 0 : 0;
-      }
-      #eT() {
-        let r = new h(this.#ed),
-          s = new h(this.#ed);
-        (this.#eE = r),
-          (this.#eF = s),
-          (this.#ez = (a, u, l = i.now()) => {
-            if (
-              ((s[a] = 0 !== u ? l : 0),
-              (r[a] = u),
-              0 !== u && this.ttlAutopurge)
-            ) {
-              let r = setTimeout(() => {
-                this.#eL(a) && this.delete(this.#eg[a]);
-              }, u + 1); // unref() not supported on all platforms
-              /* c8 ignore start */ r.unref && r.unref(); /* c8 ignore stop */
-            }
-          }),
-          (this.#e$ = (a) => {
-            s[a] = 0 !== r[a] ? i.now() : 0;
-          }),
-          (this.#eI = (i, l) => {
-            if (r[l]) {
-              let p = r[l],
-                d = s[l];
-              (i.ttl = p),
-                (i.start = d),
-                (i.now = a || u()),
-                (i.remainingTTL = i.now + p - d);
-            }
-          }); // debounce calls to perf.now() to 1s so we're not hitting
-        // that costly call repeatedly.
-        let a = 0,
-          u = () => {
-            let r = i.now();
-            if (this.ttlResolution > 0) {
-              a = r;
-              let s = setTimeout(() => (a = 0), this.ttlResolution); // not available on all platforms
-              /* c8 ignore start */ s.unref && s.unref(); /* c8 ignore stop */
-            }
-            return r;
-          };
-        (this.getRemainingTTL = (i) => {
-          let l = this.#ec.get(i);
-          return void 0 === l
-            ? 0
-            : 0 === r[l] || 0 === s[l]
-            ? 1 / 0
-            : s[l] + r[l] - (a || u());
-        }),
-          (this.#eL = (i) =>
-            0 !== r[i] && 0 !== s[i] && (a || u()) - s[i] > r[i]);
-      } // conditionally set private methods related to TTL
-      #e$ = () => {};
-      #eI = () => {};
-      #ez = () => {};
-      /* c8 ignore stop */ #eL = () => !1;
-      #eN() {
-        let r = new h(this.#ed);
-        (this.#ef = 0),
-          (this.#eC = r),
-          (this.#eR = (s) => {
-            (this.#ef -= r[s]), (r[s] = 0);
-          }),
-          (this.#eW = (r, s, i, a) => {
-            // provisionally accept background fetches.
-            // actual value size will be checked when they return.
-            if (this.#eO(s)) return 0;
-            if (!m(i)) {
-              if (a) {
-                if ('function' != typeof a)
-                  throw TypeError('sizeCalculation must be a function');
-                if (!m((i = a(s, r))))
-                  throw TypeError(
-                    'sizeCalculation return invalid (expect positive integer)',
-                  );
-              } else
-                throw TypeError(
-                  'invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.',
-                );
-            }
-            return i;
-          }),
-          (this.#eG = (s, i, a) => {
-            if (((r[s] = i), this.#eo)) {
-              let i = this.#eo - r[s];
-              for (; this.#ef > i; ) this.#eU(!0);
-            }
-            (this.#ef += r[s]),
-              a && ((a.entrySize = i), (a.totalCalculatedSize = this.#ef));
-          });
-      }
-      #eR = (r) => {};
-      #eG = (r, s, i) => {};
-      #eW = (r, s, i, a) => {
-        if (i || a)
-          throw TypeError(
-            'cannot set size without setting maxSize or maxEntrySize on cache',
-          );
-        return 0;
-      };
-      *#eB({ allowStale: r = this.allowStale } = {}) {
-        if (this.#v)
-          for (
-            let s = this.#ew;
-            this.#eH(s) && ((r || !this.#eL(s)) && (yield s), s !== this.#ex);
-
-          )
-            s = this.#eb[s];
-      }
-      *#eP({ allowStale: r = this.allowStale } = {}) {
-        if (this.#v)
-          for (
-            let s = this.#ex;
-            this.#eH(s) && ((r || !this.#eL(s)) && (yield s), s !== this.#ew);
-
-          )
-            s = this.#eD[s];
-      }
-      #eH(r) {
-        return void 0 !== r && this.#ec.get(this.#eg[r]) === r;
-      }
-      /**
-       * Return a generator yielding `[key, value]` pairs,
-       * in order from most recently used to least recently used.
-       */ *entries() {
-        for (let r of this.#eB())
-          void 0 === this.#e_[r] ||
-            void 0 === this.#eg[r] ||
-            this.#eO(this.#e_[r]) ||
-            (yield [this.#eg[r], this.#e_[r]]);
-      }
-      /**
-       * Inverse order version of {@link LRUCache.entries}
-       *
-       * Return a generator yielding `[key, value]` pairs,
-       * in order from least recently used to most recently used.
-       */ *rentries() {
-        for (let r of this.#eP())
-          void 0 === this.#e_[r] ||
-            void 0 === this.#eg[r] ||
-            this.#eO(this.#e_[r]) ||
-            (yield [this.#eg[r], this.#e_[r]]);
-      }
-      /**
-       * Return a generator yielding the keys in the cache,
-       * in order from most recently used to least recently used.
-       */ *keys() {
-        for (let r of this.#eB()) {
-          let s = this.#eg[r];
-          void 0 === s || this.#eO(this.#e_[r]) || (yield s);
-        }
-      }
-      /**
-       * Inverse order version of {@link LRUCache.keys}
-       *
-       * Return a generator yielding the keys in the cache,
-       * in order from least recently used to most recently used.
-       */ *rkeys() {
-        for (let r of this.#eP()) {
-          let s = this.#eg[r];
-          void 0 === s || this.#eO(this.#e_[r]) || (yield s);
-        }
-      }
-      /**
-       * Return a generator yielding the values in the cache,
-       * in order from most recently used to least recently used.
-       */ *values() {
-        for (let r of this.#eB()) {
-          let s = this.#e_[r];
-          void 0 === s || this.#eO(this.#e_[r]) || (yield this.#e_[r]);
-        }
-      }
-      /**
-       * Inverse order version of {@link LRUCache.values}
-       *
-       * Return a generator yielding the values in the cache,
-       * in order from least recently used to most recently used.
-       */ *rvalues() {
-        for (let r of this.#eP()) {
-          let s = this.#e_[r];
-          void 0 === s || this.#eO(this.#e_[r]) || (yield this.#e_[r]);
-        }
-      }
-      /**
-       * Iterating over the cache itself yields the same results as
-       * {@link LRUCache.entries}
-       */ [Symbol.iterator]() {
-        return this.entries();
-      }
-      /**
-       * Find a value for which the supplied fn method returns a truthy value,
-       * similar to Array.find().  fn is called as fn(value, key, cache).
-       */ find(r, s = {}) {
-        for (let i of this.#eB()) {
-          let a = this.#e_[i],
-            u = this.#eO(a) ? a.__staleWhileFetching : a;
-          if (void 0 !== u && r(u, this.#eg[i], this))
-            return this.get(this.#eg[i], s);
-        }
-      }
-      /**
-       * Call the supplied function on each item in the cache, in order from
-       * most recently used to least recently used.  fn is called as
-       * fn(value, key, cache).  Does not update age or recenty of use.
-       * Does not iterate over stale values.
-       */ forEach(r, s = this) {
-        for (let i of this.#eB()) {
-          let a = this.#e_[i],
-            u = this.#eO(a) ? a.__staleWhileFetching : a;
-          void 0 !== u && r.call(s, u, this.#eg[i], this);
-        }
-      }
-      /**
-       * The same as {@link LRUCache.forEach} but items are iterated over in
-       * reverse order.  (ie, less recently used items are iterated over first.)
-       */ rforEach(r, s = this) {
-        for (let i of this.#eP()) {
-          let a = this.#e_[i],
-            u = this.#eO(a) ? a.__staleWhileFetching : a;
-          void 0 !== u && r.call(s, u, this.#eg[i], this);
-        }
-      }
-      /**
-       * Delete any stale entries. Returns true if anything was removed,
-       * false otherwise.
-       */ purgeStale() {
-        let r = !1;
-        for (let s of this.#eP({ allowStale: !0 }))
-          this.#eL(s) && (this.delete(this.#eg[s]), (r = !0));
-        return r;
-      }
-      /**
-       * Return an array of [key, {@link LRUCache.Entry}] tuples which can be
-       * passed to cache.load()
-       */ dump() {
-        let r = [];
-        for (let s of this.#eB({ allowStale: !0 })) {
-          let a = this.#eg[s],
-            u = this.#e_[s],
-            l = this.#eO(u) ? u.__staleWhileFetching : u;
-          if (void 0 === l || void 0 === a) continue;
-          let p = { value: l };
-          if (this.#eE && this.#eF) {
-            p.ttl = this.#eE[s]; // always dump the start relative to a portable timestamp
-            // it's ok for this to be a bit slow, it's a rare operation.
-            let r = i.now() - this.#eF[s];
-            p.start = Math.floor(Date.now() - r);
-          }
-          this.#eC && (p.size = this.#eC[s]), r.unshift([a, p]);
-        }
-        return r;
-      }
-      /**
-       * Reset the cache and load in the items in entries in the order listed.
-       * Note that the shape of the resulting cache may be different if the
-       * same options are not used in both caches.
-       */ load(r) {
-        for (let [s, a] of (this.clear(), r)) {
-          if (a.start) {
-            // entry.start is a portable timestamp, but we may be using
-            // node's performance.now(), so calculate the offset, so that
-            // we get the intended remaining TTL, no matter how long it's
-            // been on ice.
-            //
-            // it's ok for this to be a bit slow, it's a rare operation.
-            let r = Date.now() - a.start;
-            a.start = i.now() - r;
-          }
-          this.set(s, a.value, a);
-        }
-      }
-      /**
-       * Add a value to the cache.
-       *
-       * Note: if `undefined` is specified as a value, this is an alias for
-       * {@link LRUCache#delete}
-       */ set(r, s, i = {}) {
-        if (void 0 === s) return this.delete(r), this;
-        let {
-            ttl: a = this.ttl,
-            start: u,
-            noDisposeOnSet: l = this.noDisposeOnSet,
-            sizeCalculation: p = this.sizeCalculation,
-            status: d,
-          } = i,
-          { noUpdateTTL: o = this.noUpdateTTL } = i,
-          m = this.#eW(r, s, i.size || 0, p); // if the item doesn't fit, don't do anything
-        // NB: maxEntrySize set to maxSize by default
-        if (this.maxEntrySize && m > this.maxEntrySize)
-          return (
-            d && ((d.set = 'miss'), (d.maxEntrySizeExceeded = !0)), // have to delete, in case something is there already.
-            this.delete(r),
-            this
-          );
-        let y = 0 === this.#v ? void 0 : this.#ec.get(r);
-        if (void 0 === y)
-          // addition
-          (y =
-            0 === this.#v
-              ? this.#ew
-              : 0 !== this.#ev.length
-              ? this.#ev.pop()
-              : this.#v === this.#ed
-              ? this.#eU(!1)
-              : this.#v),
-            (this.#eg[y] = r),
-            (this.#e_[y] = s),
-            this.#ec.set(r, y),
-            (this.#eD[this.#ew] = y),
-            (this.#eb[y] = this.#ew),
-            (this.#ew = y),
-            this.#v++,
-            this.#eG(y, m, d),
-            d && (d.set = 'add'),
-            (o = !1);
-        else {
-          // update
-          this.#eM(y);
-          let i = this.#e_[y];
-          if (s !== i) {
-            if (
-              (this.#ek && this.#eO(i)
-                ? i.__abortController.abort(Error('replaced'))
-                : !l &&
-                  (this.#eS && this.#em?.(i, r, 'set'),
-                  this.#eA && this.#eq?.push([i, r, 'set'])),
-              this.#eR(y),
-              this.#eG(y, m, d),
-              (this.#e_[y] = s),
-              d)
-            ) {
-              d.set = 'replace';
-              let r = i && this.#eO(i) ? i.__staleWhileFetching : i;
-              void 0 !== r && (d.oldValue = r);
-            }
-          } else d && (d.set = 'update');
-        }
-        if (
-          (0 === a || this.#eE || this.#eT(),
-          this.#eE && (o || this.#ez(y, a, u), d && this.#eI(d, y)),
-          !l && this.#eA && this.#eq)
-        ) {
-          let r;
-          let s = this.#eq;
-          for (; (r = s?.shift()); ) this.#ey?.(...r);
-        }
-        return this;
-      }
-      /**
-       * Evict the least recently used item, returning its value or
-       * `undefined` if cache is empty.
-       */ pop() {
-        try {
-          for (; this.#v; ) {
-            let r = this.#e_[this.#ex];
-            if ((this.#eU(!0), this.#eO(r))) {
-              if (r.__staleWhileFetching) return r.__staleWhileFetching;
-            } else if (void 0 !== r) return r;
-          }
-        } finally {
-          if (this.#eA && this.#eq) {
-            let r;
-            let s = this.#eq;
-            for (; (r = s?.shift()); ) this.#ey?.(...r);
-          }
-        }
-      }
-      #eU(r) {
-        let s = this.#ex,
-          i = this.#eg[s],
-          a = this.#e_[s];
-        return (
-          this.#ek && this.#eO(a)
-            ? a.__abortController.abort(Error('evicted'))
-            : (this.#eS || this.#eA) &&
-              (this.#eS && this.#em?.(a, i, 'evict'),
-              this.#eA && this.#eq?.push([a, i, 'evict'])),
-          this.#eR(s),
-          r &&
-            ((this.#eg[s] = void 0), (this.#e_[s] = void 0), this.#ev.push(s)),
-          1 === this.#v
-            ? ((this.#ex = this.#ew = 0), (this.#ev.length = 0))
-            : (this.#ex = this.#eD[s]),
-          this.#ec.delete(i),
-          this.#v--,
-          s
-        );
-      }
-      /**
-       * Check if a key is in the cache, without updating the recency of use.
-       * Will return false if the item is stale, even though it is technically
-       * in the cache.
-       *
-       * Will not update item age unless
-       * {@link LRUCache.OptionsBase.updateAgeOnHas} is set.
-       */ has(r, s = {}) {
-        let { updateAgeOnHas: i = this.updateAgeOnHas, status: a } = s,
-          u = this.#ec.get(r);
-        if (void 0 !== u) {
-          let r = this.#e_[u];
-          if (this.#eO(r) && void 0 === r.__staleWhileFetching) return !1;
-          if (!this.#eL(u))
-            return i && this.#e$(u), a && ((a.has = 'hit'), this.#eI(a, u)), !0;
-          a && ((a.has = 'stale'), this.#eI(a, u));
-        } else a && (a.has = 'miss');
-        return !1;
-      }
-      /**
-       * Like {@link LRUCache#get} but doesn't update recency or delete stale
-       * items.
-       *
-       * Returns `undefined` if the item is stale, unless
-       * {@link LRUCache.OptionsBase.allowStale} is set.
-       */ peek(r, s = {}) {
-        let { allowStale: i = this.allowStale } = s,
-          a = this.#ec.get(r);
-        if (void 0 !== a && (i || !this.#eL(a))) {
-          let r = this.#e_[a]; // either stale and allowed, or forcing a refresh of non-stale value
-          return this.#eO(r) ? r.__staleWhileFetching : r;
-        }
-      }
-      #ej(r, s, i, a) {
-        let u = void 0 === s ? void 0 : this.#e_[s];
-        if (this.#eO(u)) return u;
-        let l = new p(),
-          { signal: d } = i; // when/if our AC signals, then stop listening to theirs.
-        d?.addEventListener('abort', () => l.abort(d.reason), {
-          signal: l.signal,
-        });
-        let o = { signal: l.signal, options: i, context: a },
-          m = (a, u = !1) => {
-            let { aborted: p } = l.signal,
-              d = i.ignoreFetchAbort && void 0 !== a;
-            if (
-              (i.status &&
-                (p && !u
-                  ? ((i.status.fetchAborted = !0),
-                    (i.status.fetchError = l.signal.reason),
-                    d && (i.status.fetchAbortIgnored = !0))
-                  : (i.status.fetchResolved = !0)),
-              p && !d && !u)
-            )
-              return h(l.signal.reason); // either we didn't abort, and are still here, or we did, and ignored
-            let m = c;
-            return (
-              this.#e_[s] === c &&
-                (void 0 === a
-                  ? m.__staleWhileFetching
-                    ? (this.#e_[s] = m.__staleWhileFetching)
-                    : this.delete(r)
-                  : (i.status && (i.status.fetchUpdated = !0),
-                    this.set(r, a, o.options))),
-              a
-            );
-          },
-          y = (r) => (
-            i.status &&
-              ((i.status.fetchRejected = !0), (i.status.fetchError = r)),
-            h(r)
-          ),
-          h = (a) => {
-            let { aborted: u } = l.signal,
-              p = u && i.allowStaleOnFetchAbort,
-              d = p || i.allowStaleOnFetchRejection,
-              o = d || i.noDeleteOnFetchRejection,
-              m = c;
-            if (this.#e_[s] === c) {
-              // if we allow stale on fetch rejections, then we need to ensure that
-              // the stale value is not removed from the cache when the fetch fails.
-              let i = !o || void 0 === m.__staleWhileFetching;
-              i
-                ? this.delete(r)
-                : p || // since we are done with the promise at this point.
-                  // leave it untouched if we're still waiting for an
-                  // aborted background fetch that hasn't yet returned.
-                  (this.#e_[s] = m.__staleWhileFetching);
-            }
-            if (d)
-              return (
-                i.status &&
-                  void 0 !== m.__staleWhileFetching &&
-                  (i.status.returnedStale = !0),
-                m.__staleWhileFetching
-              );
-            if (m.__returned === m) throw a;
-          },
-          f = (s, a) => {
-            let p = this.#eh?.(r, u, o);
-            p && p instanceof Promise && p.then((r) => s(r), a), // ignored, we go until we finish, regardless.
-              // defer check until we are actually aborting,
-              // so fetchMethod can override.
-              l.signal.addEventListener('abort', () => {
-                (!i.ignoreFetchAbort || i.allowStaleOnFetchAbort) &&
-                  (s(), i.allowStaleOnFetchAbort && (s = (r) => m(r, !0)));
-              });
-          };
-        i.status && (i.status.fetchDispatched = !0);
-        let c = new Promise(f).then(m, y),
-          g = Object.assign(c, {
-            __abortController: l,
-            __staleWhileFetching: u,
-            __returned: void 0,
-          });
-        return (
-          void 0 === s // internal, don't expose status.
-            ? (this.set(r, g, { ...o.options, status: void 0 }),
-              (s = this.#ec.get(r)))
-            : (this.#e_[s] = g),
-          g
-        );
-      }
-      #eO(r) {
-        if (!this.#ek) return !1;
-        let s = r;
-        return (
-          !!s &&
-          s instanceof Promise &&
-          s.hasOwnProperty('__staleWhileFetching') &&
-          s.__abortController instanceof p
-        );
-      }
-      async fetch(r, s = {}) {
-        let {
-          allowStale: i = this.allowStale,
-          updateAgeOnGet: a = this.updateAgeOnGet,
-          noDeleteOnStaleGet: u = this.noDeleteOnStaleGet,
-          ttl: l = this.ttl,
-          noDisposeOnSet: p = this.noDisposeOnSet,
-          size: d = 0,
-          sizeCalculation: o = this.sizeCalculation,
-          noUpdateTTL: m = this.noUpdateTTL,
-          noDeleteOnFetchRejection: y = this.noDeleteOnFetchRejection,
-          allowStaleOnFetchRejection: h = this.allowStaleOnFetchRejection,
-          ignoreFetchAbort: f = this.ignoreFetchAbort,
-          allowStaleOnFetchAbort: c = this.allowStaleOnFetchAbort,
-          context: g,
-          forceRefresh: D = !1,
-          status: b,
-          signal: x,
-        } = s;
-        if (!this.#ek)
-          return (
-            b && (b.fetch = 'get'),
-            this.get(r, {
-              allowStale: i,
-              updateAgeOnGet: a,
-              noDeleteOnStaleGet: u,
-              status: b,
-            })
-          );
-        let w = {
-            allowStale: i,
-            updateAgeOnGet: a,
-            noDeleteOnStaleGet: u,
-            ttl: l,
-            noDisposeOnSet: p,
-            size: d,
-            sizeCalculation: o,
-            noUpdateTTL: m,
-            noDeleteOnFetchRejection: y,
-            allowStaleOnFetchRejection: h,
-            allowStaleOnFetchAbort: c,
-            ignoreFetchAbort: f,
-            status: b,
-            signal: x,
-          },
-          v = this.#ec.get(r);
-        if (void 0 === v) {
-          b && (b.fetch = 'miss');
-          let s = this.#ej(r, v, w, g);
-          return (s.__returned = s);
-        }
-        {
-          // in cache, maybe already fetching
-          let s = this.#e_[v];
-          if (this.#eO(s)) {
-            let r = i && void 0 !== s.__staleWhileFetching;
-            return (
-              b && ((b.fetch = 'inflight'), r && (b.returnedStale = !0)),
-              r ? s.__staleWhileFetching : (s.__returned = s)
-            );
-          } // if we force a refresh, that means do NOT serve the cached value,
-          // unless we are already in the process of refreshing the cache.
-          let u = this.#eL(v);
-          if (!D && !u)
-            return (
-              b && (b.fetch = 'hit'),
-              this.#eM(v),
-              a && this.#e$(v),
-              b && this.#eI(b, v),
-              s
-            ); // ok, it is stale or a forced refresh, and not already fetching.
-          // refresh the cache.
-          let l = this.#ej(r, v, w, g),
-            p = void 0 !== l.__staleWhileFetching,
-            d = p && i;
-          return (
-            b &&
-              ((b.fetch = u ? 'stale' : 'refresh'),
-              d && u && (b.returnedStale = !0)),
-            d ? l.__staleWhileFetching : (l.__returned = l)
-          );
-        }
-      }
-      /**
-       * Return a value from the cache. Will update the recency of the cache
-       * entry found.
-       *
-       * If the key is not found, get() will return `undefined`.
-       */ get(r, s = {}) {
-        let {
-            allowStale: i = this.allowStale,
-            updateAgeOnGet: a = this.updateAgeOnGet,
-            noDeleteOnStaleGet: u = this.noDeleteOnStaleGet,
-            status: l,
-          } = s,
-          p = this.#ec.get(r);
-        if (void 0 !== p) {
-          let s = this.#e_[p],
-            d = this.#eO(s);
-          return (l && this.#eI(l, p), this.#eL(p)) // delete only if not an in-flight background fetch
-            ? (l && (l.get = 'stale'), d)
-              ? (l &&
-                  i &&
-                  void 0 !== s.__staleWhileFetching &&
-                  (l.returnedStale = !0),
-                i ? s.__staleWhileFetching : void 0)
-              : (u || this.delete(r),
-                l && i && (l.returnedStale = !0),
-                i ? s : void 0) // if we're currently fetching it, we don't actually have it yet
-            : // it's not stale, which means this isn't a staleWhileRefetching.
-            // If it's not stale, and fetching, AND has a __staleWhileFetching
-            // value, then that means the user fetched with {forceRefresh:true},
-            // so it's safe to return that value.
-            (l && (l.get = 'hit'), d)
-            ? s.__staleWhileFetching
-            : (this.#eM(p), a && this.#e$(p), s);
-        }
-        l && (l.get = 'miss');
-      }
-      #eV(r, s) {
-        (this.#eb[s] = r), (this.#eD[r] = s);
-      }
-      #eM(r) {
-        // if tail already, nothing to do
-        // if head, move head to next[index]
-        // else
-        //   move next[prev[index]] to next[index] (head has no prev)
-        //   move prev[next[index]] to prev[index]
-        // prev[index] = tail
-        // next[tail] = index
-        // tail = index
-        r !== this.#ew &&
-          (r === this.#ex
-            ? (this.#ex = this.#eD[r])
-            : this.#eV(this.#eb[r], this.#eD[r]),
-          this.#eV(this.#ew, r),
-          (this.#ew = r));
-      }
-      /**
-       * Deletes a key out of the cache.
-       * Returns true if the key was deleted, false otherwise.
-       */ delete(r) {
-        let s = !1;
-        if (0 !== this.#v) {
-          let i = this.#ec.get(r);
-          if (void 0 !== i) {
-            if (((s = !0), 1 === this.#v)) this.clear();
-            else {
-              this.#eR(i);
-              let s = this.#e_[i];
-              this.#eO(s)
-                ? s.__abortController.abort(Error('deleted'))
-                : (this.#eS || this.#eA) &&
-                  (this.#eS && this.#em?.(s, r, 'delete'),
-                  this.#eA && this.#eq?.push([s, r, 'delete'])),
-                this.#ec.delete(r),
-                (this.#eg[i] = void 0),
-                (this.#e_[i] = void 0),
-                i === this.#ew
-                  ? (this.#ew = this.#eb[i])
-                  : i === this.#ex
-                  ? (this.#ex = this.#eD[i])
-                  : ((this.#eD[this.#eb[i]] = this.#eD[i]),
-                    (this.#eb[this.#eD[i]] = this.#eb[i])),
-                this.#v--,
-                this.#ev.push(i);
-            }
-          }
-        }
-        if (this.#eA && this.#eq?.length) {
-          let r;
-          let s = this.#eq;
-          for (; (r = s?.shift()); ) this.#ey?.(...r);
-        }
-        return s;
-      }
-      /**
-       * Clear the cache entirely, throwing away all values.
-       */ clear() {
-        for (let r of this.#eP({ allowStale: !0 })) {
-          let s = this.#e_[r];
-          if (this.#eO(s)) s.__abortController.abort(Error('deleted'));
-          else {
-            let i = this.#eg[r];
-            this.#eS && this.#em?.(s, i, 'delete'),
-              this.#eA && this.#eq?.push([s, i, 'delete']);
-          }
-        }
-        if (
-          (this.#ec.clear(),
-          this.#e_.fill(void 0),
-          this.#eg.fill(void 0),
-          this.#eE && this.#eF && (this.#eE.fill(0), this.#eF.fill(0)),
-          this.#eC && this.#eC.fill(0),
-          (this.#ex = 0),
-          (this.#ew = 0),
-          (this.#ev.length = 0),
-          (this.#ef = 0),
-          (this.#v = 0),
-          this.#eA && this.#eq)
-        ) {
-          let r;
-          let s = this.#eq;
-          for (; (r = s?.shift()); ) this.#ey?.(...r);
-        }
-      }
-    }
-  }),
-  parcelRegister('76sCP', function (r, s) {
-    $parcel$export(r.exports, 'Minipass', () => H);
-    let i =
-        'object' == typeof process && process
-          ? process
-          : { stdout: null, stderr: null },
-      a = $parcel$interopDefault($lAS8A$string_decoder).StringDecoder,
-      u = Symbol('EOF'),
-      l = Symbol('maybeEmitEnd'),
-      p = Symbol('emittedEnd'),
-      d = Symbol('emittingEnd'),
-      o = Symbol('emittedError'),
-      m = Symbol('closed'),
-      y = Symbol('read'),
-      h = Symbol('flush'),
-      f = Symbol('flushChunk'),
-      c = Symbol('encoding'),
-      g = Symbol('decoder'),
-      D = Symbol('flowing'),
-      b = Symbol('paused'),
-      x = Symbol('resume'),
-      w = Symbol('buffer'),
-      v = Symbol('pipes'),
-      q = Symbol('bufferLength'),
-      C = Symbol('bufferPush'),
-      F = Symbol('bufferShift'),
-      E = Symbol('objectMode'),
-      S = Symbol('destroyed'),
-      k = Symbol('error'),
-      A = Symbol('emitData'),
-      O = Symbol('emitEnd'),
-      j = Symbol('emitEnd2'),
-      M = Symbol('async'),
-      B = Symbol('abort'),
-      P = Symbol('aborted'),
-      L = Symbol('signal'),
-      N = (r) => Promise.resolve().then(r),
-      T = '1' !== $parcel$global._MP_NO_ITERATOR_SYMBOLS_,
-      z =
-        (T && Symbol.asyncIterator) || Symbol('asyncIterator not implemented'),
-      $ = (T && Symbol.iterator) || Symbol('iterator not implemented'),
-      I = (r) => 'end' === r || 'finish' === r || 'prefinish' === r,
-      R = (r) =>
-        r instanceof ArrayBuffer ||
-        ('object' == typeof r &&
-          r.constructor &&
-          'ArrayBuffer' === r.constructor.name &&
-          r.byteLength >= 0),
-      W = (r) => !Buffer.isBuffer(r) && ArrayBuffer.isView(r);
-    class G {
-      constructor(r, s, i) {
-        (this.src = r),
-          (this.dest = s),
-          (this.opts = i),
-          (this.ondrain = () => r[x]()),
-          s.on('drain', this.ondrain);
-      }
-      unpipe() {
-        this.dest.removeListener('drain', this.ondrain);
-      } // istanbul ignore next - only here for the prototype
-      proxyErrors() {}
-      end() {
-        this.unpipe(), this.opts.end && this.dest.end();
-      }
-    }
-    class U extends G {
-      unpipe() {
-        this.src.removeListener('error', this.proxyErrors), super.unpipe();
-      }
-      constructor(r, s, i) {
-        super(r, s, i),
-          (this.proxyErrors = (r) => s.emit('error', r)),
-          r.on('error', this.proxyErrors);
-      }
-    }
-    class H extends $parcel$interopDefault($lAS8A$stream) {
-      constructor(r) {
-        super(),
-          (this[D] = !1), // whether we're explicitly paused
-          (this[b] = !1),
-          (this[v] = []),
-          (this[w] = []),
-          (this[E] = (r && r.objectMode) || !1),
-          this[E] ? (this[c] = null) : (this[c] = (r && r.encoding) || null),
-          'buffer' === this[c] && (this[c] = null),
-          (this[M] = (r && !!r.async) || !1),
-          (this[g] = this[c] ? new a(this[c]) : null),
-          (this[u] = !1),
-          (this[p] = !1),
-          (this[d] = !1),
-          (this[m] = !1),
-          (this[o] = null),
-          (this.writable = !0),
-          (this.readable = !0),
-          (this[q] = 0),
-          (this[S] = !1),
-          r &&
-            !0 === r.debugExposeBuffer &&
-            Object.defineProperty(this, 'buffer', { get: () => this[w] }),
-          r &&
-            !0 === r.debugExposePipes &&
-            Object.defineProperty(this, 'pipes', { get: () => this[v] }),
-          (this[L] = r && r.signal),
-          (this[P] = !1),
-          this[L] &&
-            (this[L].addEventListener('abort', () => this[B]()),
-            this[L].aborted && this[B]());
-      }
-      get bufferLength() {
-        return this[q];
-      }
-      get encoding() {
-        return this[c];
-      }
-      set encoding(r) {
-        if (this[E]) throw Error('cannot set encoding in objectMode');
-        if (
-          this[c] &&
-          r !== this[c] &&
-          ((this[g] && this[g].lastNeed) || this[q])
-        )
-          throw Error('cannot change encoding');
-        this[c] !== r &&
-          ((this[g] = r ? new a(r) : null),
-          this[w].length && (this[w] = this[w].map((r) => this[g].write(r)))),
-          (this[c] = r);
-      }
-      setEncoding(r) {
-        this.encoding = r;
-      }
-      get objectMode() {
-        return this[E];
-      }
-      set objectMode(r) {
-        this[E] = this[E] || !!r;
-      }
-      get async() {
-        return this[M];
-      }
-      set async(r) {
-        this[M] = this[M] || !!r;
-      } // drop everything and get out of the flow completely
-      [B]() {
-        (this[P] = !0),
-          this.emit('abort', this[L].reason),
-          this.destroy(this[L].reason);
-      }
-      get aborted() {
-        return this[P];
-      }
-      set aborted(r) {}
-      write(r, s, i) {
-        if (this[P]) return !1;
-        if (this[u]) throw Error('write after end');
-        if (this[S])
-          return (
-            this.emit(
-              'error',
-              Object.assign(
-                Error('Cannot call write after a stream was destroyed'),
-                { code: 'ERR_STREAM_DESTROYED' },
-              ),
-            ),
-            !0
-          );
-        'function' == typeof s && ((i = s), (s = 'utf8')), s || (s = 'utf8');
-        let a = this[M] ? N : (r) => r();
-        return (
-          (this[E] ||
-            Buffer.isBuffer(r) ||
-            (W(r)
-              ? (r = Buffer.from(r.buffer, r.byteOffset, r.byteLength))
-              : R(r)
-              ? (r = Buffer.from(r))
-              : 'string' == typeof r || (this.objectMode = !0)),
-          this[E])
-            ? (this.flowing && 0 !== this[q] && this[h](!0),
-              this.flowing ? this.emit('data', r) : this[C](r))
-            : r.length &&
-              ('string' == typeof r &&
-                (s !== this[c] || this[g].lastNeed) &&
-                (r = Buffer.from(r, s)),
-              Buffer.isBuffer(r) && this[c] && (r = this[g].write(r)),
-              this.flowing && 0 !== this[q] && this[h](!0),
-              this.flowing ? this.emit('data', r) : this[C](r)),
-          0 !== this[q] && this.emit('readable'),
-          i && a(i),
-          this.flowing
-        );
-      }
-      read(r) {
-        if (this[S]) return null;
-        if (0 === this[q] || 0 === r || r > this[q]) return this[l](), null;
-        this[E] && (r = null),
-          this[w].length > 1 &&
-            !this[E] &&
-            (this.encoding
-              ? (this[w] = [this[w].join('')])
-              : (this[w] = [Buffer.concat(this[w], this[q])]));
-        let s = this[y](r || null, this[w][0]);
-        return this[l](), s;
-      }
-      [y](r, s) {
-        return (
-          r === s.length || null === r
-            ? this[F]()
-            : ((this[w][0] = s.slice(r)), (s = s.slice(0, r)), (this[q] -= r)),
-          this.emit('data', s),
-          this[w].length || this[u] || this.emit('drain'),
-          s
-        );
-      }
-      end(r, s, i) {
-        return (
-          'function' == typeof r && ((i = r), (r = null)),
-          'function' == typeof s && ((i = s), (s = 'utf8')),
-          r && this.write(r, s),
-          i && this.once('end', i),
-          (this[u] = !0),
-          (this.writable = !1),
-          (this.flowing || !this[b]) && this[l](),
-          this
-        );
-      } // don't let the internal resume be overwritten
-      [x]() {
-        this[S] ||
-          ((this[b] = !1),
-          (this[D] = !0),
-          this.emit('resume'),
-          this[w].length
-            ? this[h]()
-            : this[u]
-            ? this[l]()
-            : this.emit('drain'));
-      }
-      resume() {
-        return this[x]();
-      }
-      pause() {
-        (this[D] = !1), (this[b] = !0);
-      }
-      get destroyed() {
-        return this[S];
-      }
-      get flowing() {
-        return this[D];
-      }
-      get paused() {
-        return this[b];
-      }
-      [C](r) {
-        this[E] ? (this[q] += 1) : (this[q] += r.length), this[w].push(r);
-      }
-      [F]() {
-        return (
-          this[E] ? (this[q] -= 1) : (this[q] -= this[w][0].length),
-          this[w].shift()
-        );
-      }
-      [h](r) {
-        do;
-        while (this[f](this[F]()) && this[w].length);
-        r || this[w].length || this[u] || this.emit('drain');
-      }
-      [f](r) {
-        return this.emit('data', r), this.flowing;
-      }
-      pipe(r, s) {
-        if (this[S]) return;
-        let a = this[p];
-        return (
-          (s = s || {}),
-          r === i.stdout || r === i.stderr
-            ? (s.end = !1)
-            : (s.end = !1 !== s.end),
-          (s.proxyErrors = !!s.proxyErrors),
-          a
-            ? s.end && r.end()
-            : (this[v].push(
-                s.proxyErrors ? new U(this, r, s) : new G(this, r, s),
-              ),
-              this[M] ? N(() => this[x]()) : this[x]()),
-          r
-        );
-      }
-      unpipe(r) {
-        let s = this[v].find((s) => s.dest === r);
-        s && (this[v].splice(this[v].indexOf(s), 1), s.unpipe());
-      }
-      addListener(r, s) {
-        return this.on(r, s);
-      }
-      on(r, s) {
-        let i = super.on(r, s);
-        return (
-          'data' !== r || this[v].length || this.flowing
-            ? 'readable' === r && 0 !== this[q]
-              ? super.emit('readable')
-              : I(r) && this[p]
-              ? (super.emit(r), this.removeAllListeners(r))
-              : 'error' === r &&
-                this[o] &&
-                (this[M]
-                  ? N(() => s.call(this, this[o]))
-                  : s.call(this, this[o]))
-            : this[x](),
-          i
-        );
-      }
-      get emittedEnd() {
-        return this[p];
-      }
-      [l]() {
-        this[d] ||
-          this[p] ||
-          this[S] ||
-          0 !== this[w].length ||
-          !this[u] ||
-          ((this[d] = !0),
-          this.emit('end'),
-          this.emit('prefinish'),
-          this.emit('finish'),
-          this[m] && this.emit('close'),
-          (this[d] = !1));
-      }
-      emit(r, s, ...i) {
-        // error and close are only events allowed after calling destroy()
-        if ('error' !== r && 'close' !== r && r !== S && this[S]) return;
-        if ('data' === r)
-          return (
-            (!!this[E] || !!s) && (this[M] ? N(() => this[A](s)) : this[A](s))
-          );
-        if ('end' === r) return this[O]();
-        if ('close' === r) {
-          // don't emit close before 'end' and 'finish'
-          if (((this[m] = !0), !this[p] && !this[S])) return;
-          let r = super.emit('close');
-          return this.removeAllListeners('close'), r;
-        }
-        if ('error' === r) {
-          (this[o] = s), super.emit(k, s);
-          let r =
-            (!this[L] || !!this.listeners('error').length) &&
-            super.emit('error', s);
-          return this[l](), r;
-        }
-        if ('resume' === r) {
-          let r = super.emit('resume');
-          return this[l](), r;
-        }
-        if ('finish' === r || 'prefinish' === r) {
-          let s = super.emit(r);
-          return this.removeAllListeners(r), s;
-        } // Some other unknown event
-        let a = super.emit(r, s, ...i);
-        return this[l](), a;
-      }
-      [A](r) {
-        for (let s of this[v]) !1 === s.dest.write(r) && this.pause();
-        let s = super.emit('data', r);
-        return this[l](), s;
-      }
-      [O]() {
-        this[p] ||
-          ((this[p] = !0),
-          (this.readable = !1),
-          this[M] ? N(() => this[j]()) : this[j]());
-      }
-      [j]() {
-        if (this[g]) {
-          let r = this[g].end();
-          if (r) {
-            for (let s of this[v]) s.dest.write(r);
-            super.emit('data', r);
-          }
-        }
-        for (let r of this[v]) r.end();
-        let r = super.emit('end');
-        return this.removeAllListeners('end'), r;
-      } // const all = await stream.collect()
-      collect() {
-        let r = [];
-        this[E] || (r.dataLength = 0); // set the promise first, in case an error is raised
-        // by triggering the flow here.
-        let s = this.promise();
-        return (
-          this.on('data', (s) => {
-            r.push(s), this[E] || (r.dataLength += s.length);
-          }),
-          s.then(() => r)
-        );
-      } // const data = await stream.concat()
-      concat() {
-        return this[E]
-          ? Promise.reject(Error('cannot concat in objectMode'))
-          : this.collect().then((r) =>
-              this[E]
-                ? Promise.reject(Error('cannot concat in objectMode'))
-                : this[c]
-                ? r.join('')
-                : Buffer.concat(r, r.dataLength),
-            );
-      } // stream.promise().then(() => done, er => emitted error)
-      promise() {
-        return new Promise((r, s) => {
-          this.on(S, () => s(Error('stream destroyed'))),
-            this.on('error', (r) => s(r)),
-            this.on('end', () => r());
-        });
-      } // for await (let chunk of stream)
-      [z]() {
-        let r = !1,
-          s = () => (this.pause(), (r = !0), Promise.resolve({ done: !0 })),
-          i = () => {
-            if (r) return s();
-            let i = this.read();
-            if (null !== i) return Promise.resolve({ done: !1, value: i });
-            if (this[u]) return s();
-            let a = null,
-              l = null,
-              p = (r) => {
-                this.removeListener('data', d),
-                  this.removeListener('end', o),
-                  this.removeListener(S, m),
-                  s(),
-                  l(r);
-              },
-              d = (r) => {
-                this.removeListener('error', p),
-                  this.removeListener('end', o),
-                  this.removeListener(S, m),
-                  this.pause(),
-                  a({ value: r, done: !!this[u] });
-              },
-              o = () => {
-                this.removeListener('error', p),
-                  this.removeListener('data', d),
-                  this.removeListener(S, m),
-                  s(),
-                  a({ done: !0 });
-              },
-              m = () => p(Error('stream destroyed'));
-            return new Promise((r, s) => {
-              (l = s),
-                (a = r),
-                this.once(S, m),
-                this.once('error', p),
-                this.once('end', o),
-                this.once('data', d);
-            });
-          };
-        return {
-          next: i,
-          throw: s,
-          return: s,
-          [z]() {
-            return this;
-          },
-        };
-      } // for (let chunk of stream)
-      [$]() {
-        let r = !1,
-          s = () => (
-            this.pause(),
-            this.removeListener(k, s),
-            this.removeListener(S, s),
-            this.removeListener('end', s),
-            (r = !0),
-            { done: !0 }
-          ),
-          i = () => {
-            if (r) return s();
-            let i = this.read();
-            return null === i ? s() : { value: i };
-          };
-        return (
-          this.once('end', s),
-          this.once(k, s),
-          this.once(S, s),
-          {
-            next: i,
-            throw: s,
-            return: s,
-            [$]() {
-              return this;
-            },
-          }
-        );
-      }
-      destroy(r) {
-        return (
-          this[S] ||
-            ((this[S] = !0), // throw away all buffered data, it's never coming out
-            (this[w].length = 0),
-            (this[q] = 0),
-            'function' != typeof this.close || this[m] || this.close()),
-          r ? this.emit('error', r) : this.emit(S),
-          this
-        );
-      }
-      static isStream(r) {
-        return (
-          !!r &&
-          (r instanceof H ||
-            r instanceof $parcel$interopDefault($lAS8A$stream) ||
-            (r instanceof $parcel$interopDefault($lAS8A$events) && // readable
-              ('function' == typeof r.pipe || // writable
-                ('function' == typeof r.write && 'function' == typeof r.end))))
-        );
-      }
-    }
-  }),
-  parcelRegister('hGSbI', function (r, s) {
-    $parcel$export(r.exports, 'Pattern', () => l); // this is just a very light wrapper around 2 arrays with an offset index
-    var i = parcelRequire('cNdxP');
-    let a = (r) => r.length >= 1,
-      u = (r) => r.length >= 1;
-    class l {
-      #eY;
-      #eK;
-      #eZ;
-      length;
-      #eJ;
-      #eQ;
-      #eX;
-      #e0;
-      #e1;
-      #e2;
-      #e3 = !0;
-      constructor(r, s, i, l) {
-        if (!a(r)) throw TypeError('empty pattern list');
-        if (!u(s)) throw TypeError('empty glob list');
-        if (s.length !== r.length)
-          throw TypeError('mismatched pattern list and glob list lengths');
-        if (((this.length = r.length), i < 0 || i >= this.length))
-          throw TypeError('index out of range'); // normalize root entries of absolute patterns on initial creation.
-        if (
-          ((this.#eY = r),
-          (this.#eK = s),
-          (this.#eZ = i),
-          (this.#eJ = l),
-          0 === this.#eZ)
-        ) {
-          // c: => ['c:/']
-          // C:/ => ['C:/']
-          // C:/x => ['C:/', 'x']
-          // //host/share => ['//host/share/']
-          // //host/share/ => ['//host/share/']
-          // //host/share/x => ['//host/share/', 'x']
-          // /etc => ['/', 'etc']
-          // / => ['/']
-          if (this.isUNC()) {
-            // '' / '' / 'host' / 'share'
-            let [r, s, i, a, ...u] = this.#eY,
-              [l, p, d, o, ...m] = this.#eK;
-            '' === u[0] && // ends in /
-              (u.shift(), m.shift());
-            let y = [r, s, i, a, ''].join('/'),
-              h = [l, p, d, o, ''].join('/');
-            (this.#eY = [y, ...u]),
-              (this.#eK = [h, ...m]),
-              (this.length = this.#eY.length);
-          } else if (this.isDrive() || this.isAbsolute()) {
-            let [r, ...s] = this.#eY,
-              [i, ...a] = this.#eK;
-            '' === s[0] && // ends in /
-              (s.shift(), a.shift());
-            let u = r + '/',
-              l = i + '/';
-            (this.#eY = [u, ...s]),
-              (this.#eK = [l, ...a]),
-              (this.length = this.#eY.length);
-          }
-        }
-      }
-      /**
-       * The first entry in the parsed list of patterns
-       */ pattern() {
-        return this.#eY[this.#eZ];
-      }
-      /**
-       * true of if pattern() returns a string
-       */ isString() {
-        return 'string' == typeof this.#eY[this.#eZ];
-      }
-      /**
-       * true of if pattern() returns GLOBSTAR
-       */ isGlobstar() {
-        return this.#eY[this.#eZ] === i.GLOBSTAR;
-      }
-      /**
-       * true if pattern() returns a regexp
-       */ isRegExp() {
-        return this.#eY[this.#eZ] instanceof RegExp;
-      }
-      /**
-       * The /-joined set of glob parts that make up this pattern
-       */ globString() {
-        return (this.#eX =
-          this.#eX ||
-          (0 === this.#eZ
-            ? this.isAbsolute()
-              ? this.#eK[0] + this.#eK.slice(1).join('/')
-              : this.#eK.join('/')
-            : this.#eK.slice(this.#eZ).join('/')));
-      }
-      /**
-       * true if there are more pattern parts after this one
-       */ hasMore() {
-        return this.length > this.#eZ + 1;
-      }
-      /**
-       * The rest of the pattern after this part, or null if this is the end
-       */ rest() {
-        return void 0 !== this.#eQ
-          ? this.#eQ
-          : this.hasMore()
-          ? ((this.#eQ = new l(this.#eY, this.#eK, this.#eZ + 1, this.#eJ)),
-            (this.#eQ.#e2 = this.#e2),
-            (this.#eQ.#e1 = this.#e1),
-            (this.#eQ.#e0 = this.#e0),
-            this.#eQ)
-          : (this.#eQ = null);
-      }
-      /**
-       * true if the pattern represents a //unc/path/ on windows
-       */ isUNC() {
-        let r = this.#eY;
-        return void 0 !== this.#e1
-          ? this.#e1
-          : (this.#e1 =
-              'win32' === this.#eJ &&
-              0 === this.#eZ &&
-              '' === r[0] &&
-              '' === r[1] &&
-              'string' == typeof r[2] &&
-              !!r[2] &&
-              'string' == typeof r[3] &&
-              !!r[3]);
-      } // pattern like C:/...
-      // split = ['C:', ...]
-      // XXX: would be nice to handle patterns like `c:*` to test the cwd
-      // in c: for *, but I don't know of a way to even figure out what that
-      // cwd is without actually chdir'ing into it?
-      /**
-       * True if the pattern starts with a drive letter on Windows
-       */ isDrive() {
-        let r = this.#eY;
-        return void 0 !== this.#e0
-          ? this.#e0
-          : (this.#e0 =
-              'win32' === this.#eJ &&
-              0 === this.#eZ &&
-              this.length > 1 &&
-              'string' == typeof r[0] &&
-              /^[a-z]:$/i.test(r[0]));
-      } // pattern = '/' or '/...' or '/x/...'
-      // split = ['', ''] or ['', ...] or ['', 'x', ...]
-      // Drive and UNC both considered absolute on windows
-      /**
-       * True if the pattern is rooted on an absolute path
-       */ isAbsolute() {
-        let r = this.#eY;
-        return void 0 !== this.#e2
-          ? this.#e2
-          : (this.#e2 =
-              ('' === r[0] && r.length > 1) || this.isDrive() || this.isUNC());
-      }
-      /**
-       * consume the root of the pattern, and return it
-       */ root() {
-        let r = this.#eY[0];
-        return 'string' == typeof r && this.isAbsolute() && 0 === this.#eZ
-          ? r
-          : '';
-      }
-      /**
-       * Check to see if the current globstar pattern is allowed to follow
-       * a symbolic link.
-       */ checkFollowGlobstar() {
-        return !(0 === this.#eZ || !this.isGlobstar() || !this.#e3);
-      }
-      /**
-       * Mark that the current globstar pattern is following a symbolic link
-       */ markFollowGlobstar() {
-        return (
-          !!(0 !== this.#eZ && this.isGlobstar()) &&
-          !!this.#e3 &&
-          ((this.#e3 = !1), !0)
-        );
-      }
-    }
-  }),
-  parcelRegister('ewUaJ', function (r, s) {
-    $parcel$export(r.exports, 'GlobWalker', () => d),
-      $parcel$export(r.exports, 'GlobStream', () => o);
-    /**
-     * Single-use utility classes to provide functionality to the {@link Glob}
-     * methods.
-     *
-     * @module
-     */ var i = parcelRequire('at1kE'),
-      a = parcelRequire('jmsUw'),
-      u = parcelRequire('cwxtV');
-    let l = (r, s) =>
-      'string' == typeof r
-        ? new a.Ignore([r], s)
-        : Array.isArray(r)
-        ? new a.Ignore(r, s)
-        : r;
-    class p {
-      path;
-      patterns;
-      opts;
-      seen = new Set();
-      paused = !1;
-      aborted = !1;
-      #e8 = [];
-      #e6;
-      #e7;
-      signal;
-      maxDepth;
-      constructor(r, s, i) {
-        (this.patterns = r),
-          (this.path = s),
-          (this.opts = i),
-          (this.#e7 = 'win32' === i.platform ? '\\' : '/'),
-          i.ignore && (this.#e6 = l(i.ignore, i)), // ignore, always set with maxDepth, but it's optional on the
-          // GlobOptions type
-          /* c8 ignore start */ (this.maxDepth = i.maxDepth || 1 / 0),
-          i.signal &&
-            ((this.signal = i.signal),
-            this.signal.addEventListener('abort', () => {
-              this.#e8.length = 0;
-            }));
-      }
-      #e9(r) {
-        return this.seen.has(r) || !!this.#e6?.ignored?.(r);
-      }
-      #e4(r) {
-        return !!this.#e6?.childrenIgnored?.(r);
-      } // backpressure mechanism
-      pause() {
-        this.paused = !0;
-      }
-      resume() {
-        let r;
-        /* c8 ignore start */ if (!this.signal?.aborted)
-          for (
-            /* c8 ignore stop */ this.paused = !1;
-            !this.paused && (r = this.#e8.shift());
-
-          )
-            r();
-      }
-      onResume(r) {
-        this.signal?.aborted ||
-          (this.paused ? /* c8 ignore stop */ this.#e8.push(r) : r());
-      } // do the requisite realpath/stat checking, and return the path
-      // to add or undefined to filter it out.
-      async matchCheck(r, s) {
-        let i;
-        if (s && this.opts.nodir) return;
-        if (this.opts.realpath) {
-          if (!(i = r.realpathCached() || (await r.realpath()))) return;
-          r = i;
-        }
-        let a = r.isUnknown() || this.opts.stat;
-        return this.matchCheckTest(a ? await r.lstat() : r, s);
-      }
-      matchCheckTest(r, s) {
-        return r &&
-          (this.maxDepth === 1 / 0 || r.depth() <= this.maxDepth) &&
-          (!s || r.canReaddir()) &&
-          (!this.opts.nodir || !r.isDirectory()) &&
-          !this.#e9(r)
-          ? r
-          : void 0;
-      }
-      matchCheckSync(r, s) {
-        let i;
-        if (s && this.opts.nodir) return;
-        if (this.opts.realpath) {
-          if (!(i = r.realpathCached() || r.realpathSync())) return;
-          r = i;
-        }
-        let a = r.isUnknown() || this.opts.stat;
-        return this.matchCheckTest(a ? r.lstatSync() : r, s);
-      }
-      matchFinish(r, s) {
-        if (this.#e9(r)) return;
-        let i = void 0 === this.opts.absolute ? s : this.opts.absolute;
-        this.seen.add(r);
-        let a = this.opts.mark && r.isDirectory() ? this.#e7 : ''; // ok, we have what we need!
-        if (this.opts.withFileTypes) this.matchEmit(r);
-        else if (i) this.matchEmit(r.fullpath() + a);
-        else {
-          let s = r.relative(),
-            i =
-              this.opts.dotRelative && !s.startsWith('..' + this.#e7)
-                ? '.' + this.#e7
-                : '';
-          this.matchEmit(!s && a ? '.' + a : i + s + a);
-        }
-      }
-      async match(r, s, i) {
-        let a = await this.matchCheck(r, i);
-        a && this.matchFinish(a, s);
-      }
-      matchSync(r, s, i) {
-        let a = this.matchCheckSync(r, i);
-        a && this.matchFinish(a, s);
-      }
-      walkCB(r, s, i) {
-        this.signal?.aborted && i(),
-          /* c8 ignore stop */ this.walkCB2(
-            r,
-            s,
-            new u.Processor(this.opts),
-            i,
-          );
-      }
-      walkCB2(r, s, i, a) {
-        if (this.#e4(r)) return a();
-        if ((this.signal?.aborted && a(), this.paused)) {
-          this.onResume(() => this.walkCB2(r, s, i, a));
-          return;
-        }
-        i.processPatterns(r, s); // done processing.  all of the above is sync, can be abstracted out.
-        // subwalks is a map of paths to the entry filters they need
-        // matches is a map of paths to [absolute, ifDir] tuples.
-        let u = 1,
-          l = () => {
-            0 == --u && a();
-          };
-        for (let [r, s, a] of i.matches.entries())
-          this.#e9(r) || (u++, this.match(r, s, a).then(() => l()));
-        for (let r of i.subwalkTargets()) {
-          if (this.maxDepth !== 1 / 0 && r.depth() >= this.maxDepth) continue;
-          u++;
-          let s = r.readdirCached();
-          r.calledReaddir()
-            ? this.walkCB3(r, s, i, l)
-            : r.readdirCB((s, a) => this.walkCB3(r, a, i, l), !0);
-        }
-        l();
-      }
-      walkCB3(r, s, i, a) {
-        i = i.filterEntries(r, s);
-        let u = 1,
-          l = () => {
-            0 == --u && a();
-          };
-        for (let [r, s, a] of i.matches.entries())
-          this.#e9(r) || (u++, this.match(r, s, a).then(() => l()));
-        for (let [r, s] of i.subwalks.entries())
-          u++, this.walkCB2(r, s, i.child(), l);
-        l();
-      }
-      walkCBSync(r, s, i) {
-        this.signal?.aborted && i(),
-          /* c8 ignore stop */ this.walkCB2Sync(
-            r,
-            s,
-            new u.Processor(this.opts),
-            i,
-          );
-      }
-      walkCB2Sync(r, s, i, a) {
-        if (this.#e4(r)) return a();
-        if ((this.signal?.aborted && a(), this.paused)) {
-          this.onResume(() => this.walkCB2Sync(r, s, i, a));
-          return;
-        }
-        i.processPatterns(r, s); // done processing.  all of the above is sync, can be abstracted out.
-        // subwalks is a map of paths to the entry filters they need
-        // matches is a map of paths to [absolute, ifDir] tuples.
-        let u = 1,
-          l = () => {
-            0 == --u && a();
-          };
-        for (let [r, s, a] of i.matches.entries())
-          this.#e9(r) || this.matchSync(r, s, a);
-        for (let r of i.subwalkTargets()) {
-          if (this.maxDepth !== 1 / 0 && r.depth() >= this.maxDepth) continue;
-          u++;
-          let s = r.readdirSync();
-          this.walkCB3Sync(r, s, i, l);
-        }
-        l();
-      }
-      walkCB3Sync(r, s, i, a) {
-        i = i.filterEntries(r, s);
-        let u = 1,
-          l = () => {
-            0 == --u && a();
-          };
-        for (let [r, s, a] of i.matches.entries())
-          this.#e9(r) || this.matchSync(r, s, a);
-        for (let [r, s] of i.subwalks.entries())
-          u++, this.walkCB2Sync(r, s, i.child(), l);
-        l();
-      }
-    }
-    class d extends p {
-      matches;
-      constructor(r, s, i) {
-        super(r, s, i), (this.matches = new Set());
-      }
-      matchEmit(r) {
-        this.matches.add(r);
-      }
-      async walk() {
-        if (this.signal?.aborted) throw this.signal.reason;
-        return (
-          this.path.isUnknown() && (await this.path.lstat()),
-          await new Promise((r, s) => {
-            this.walkCB(this.path, this.patterns, () => {
-              this.signal?.aborted ? s(this.signal.reason) : r(this.matches);
-            });
-          }),
-          this.matches
-        );
-      }
-      walkSync() {
-        if (this.signal?.aborted) throw this.signal.reason;
-        return (
-          this.path.isUnknown() && this.path.lstatSync(), // nothing for the callback to do, because this never pauses
-          this.walkCBSync(this.path, this.patterns, () => {
-            if (this.signal?.aborted) throw this.signal.reason;
-          }),
-          this.matches
-        );
-      }
-    }
-    class o extends p {
-      results;
-      constructor(r, s, a) {
-        super(r, s, a),
-          (this.results = new i.default({
-            signal: this.signal,
-            objectMode: !0,
-          })),
-          this.results.on('drain', () => this.resume()),
-          this.results.on('resume', () => this.resume());
-      }
-      matchEmit(r) {
-        this.results.write(r), this.results.flowing || this.pause();
-      }
-      stream() {
-        let r = this.path;
-        return (
-          r.isUnknown()
-            ? r.lstat().then(() => {
-                this.walkCB(r, this.patterns, () => this.results.end());
-              })
-            : this.walkCB(r, this.patterns, () => this.results.end()),
-          this.results
-        );
-      }
-      streamSync() {
-        return (
-          this.path.isUnknown() && this.path.lstatSync(),
-          this.walkCBSync(this.path, this.patterns, () => this.results.end()),
-          this.results
-        );
-      }
-    }
-  }),
-  parcelRegister('at1kE', function (r, s) {
-    $parcel$export(r.exports, 'default', () => V);
-    let i =
-        'object' == typeof process && process
-          ? process
-          : { stdout: null, stderr: null },
-      a = $parcel$interopDefault($lAS8A$string_decoder).StringDecoder,
-      u = Symbol('EOF'),
-      l = Symbol('maybeEmitEnd'),
-      p = Symbol('emittedEnd'),
-      d = Symbol('emittingEnd'),
-      o = Symbol('emittedError'),
-      m = Symbol('closed'),
-      y = Symbol('read'),
-      h = Symbol('flush'),
-      f = Symbol('flushChunk'),
-      c = Symbol('encoding'),
-      g = Symbol('decoder'),
-      D = Symbol('flowing'),
-      b = Symbol('paused'),
-      x = Symbol('resume'),
-      w = Symbol('buffer'),
-      v = Symbol('pipes'),
-      q = Symbol('bufferLength'),
-      C = Symbol('bufferPush'),
-      F = Symbol('bufferShift'),
-      E = Symbol('objectMode'),
-      S = Symbol('destroyed'),
-      k = Symbol('error'),
-      A = Symbol('emitData'),
-      O = Symbol('emitEnd'),
-      j = Symbol('emitEnd2'),
-      M = Symbol('async'),
-      B = Symbol('abort'),
-      P = Symbol('aborted'),
-      L = Symbol('signal'),
-      N = (r) => Promise.resolve().then(r),
-      T = '1' !== $parcel$global._MP_NO_ITERATOR_SYMBOLS_,
-      z =
-        (T && Symbol.asyncIterator) || Symbol('asyncIterator not implemented'),
-      $ = (T && Symbol.iterator) || Symbol('iterator not implemented'),
-      I = (r) => 'end' === r || 'finish' === r || 'prefinish' === r,
-      R = (r) =>
-        r instanceof ArrayBuffer ||
-        ('object' == typeof r &&
-          r.constructor &&
-          'ArrayBuffer' === r.constructor.name &&
-          r.byteLength >= 0),
-      W = (r) => !Buffer.isBuffer(r) && ArrayBuffer.isView(r);
-    class G {
-      constructor(r, s, i) {
-        (this.src = r),
-          (this.dest = s),
-          (this.opts = i),
-          (this.ondrain = () => r[x]()),
-          s.on('drain', this.ondrain);
-      }
-      unpipe() {
-        this.dest.removeListener('drain', this.ondrain);
-      } // istanbul ignore next - only here for the prototype
-      proxyErrors() {}
-      end() {
-        this.unpipe(), this.opts.end && this.dest.end();
-      }
-    }
-    class U extends G {
-      unpipe() {
-        this.src.removeListener('error', this.proxyErrors), super.unpipe();
-      }
-      constructor(r, s, i) {
-        super(r, s, i),
-          (this.proxyErrors = (r) => s.emit('error', r)),
-          r.on('error', this.proxyErrors);
-      }
-    }
-    class H extends $parcel$interopDefault($lAS8A$stream) {
-      constructor(r) {
-        super(),
-          (this[D] = !1), // whether we're explicitly paused
-          (this[b] = !1),
-          (this[v] = []),
-          (this[w] = []),
-          (this[E] = (r && r.objectMode) || !1),
-          this[E] ? (this[c] = null) : (this[c] = (r && r.encoding) || null),
-          'buffer' === this[c] && (this[c] = null),
-          (this[M] = (r && !!r.async) || !1),
-          (this[g] = this[c] ? new a(this[c]) : null),
-          (this[u] = !1),
-          (this[p] = !1),
-          (this[d] = !1),
-          (this[m] = !1),
-          (this[o] = null),
-          (this.writable = !0),
-          (this.readable = !0),
-          (this[q] = 0),
-          (this[S] = !1),
-          r &&
-            !0 === r.debugExposeBuffer &&
-            Object.defineProperty(this, 'buffer', { get: () => this[w] }),
-          r &&
-            !0 === r.debugExposePipes &&
-            Object.defineProperty(this, 'pipes', { get: () => this[v] }),
-          (this[L] = r && r.signal),
-          (this[P] = !1),
-          this[L] &&
-            (this[L].addEventListener('abort', () => this[B]()),
-            this[L].aborted && this[B]());
-      }
-      get bufferLength() {
-        return this[q];
-      }
-      get encoding() {
-        return this[c];
-      }
-      set encoding(r) {
-        if (this[E]) throw Error('cannot set encoding in objectMode');
-        if (
-          this[c] &&
-          r !== this[c] &&
-          ((this[g] && this[g].lastNeed) || this[q])
-        )
-          throw Error('cannot change encoding');
-        this[c] !== r &&
-          ((this[g] = r ? new a(r) : null),
-          this[w].length && (this[w] = this[w].map((r) => this[g].write(r)))),
-          (this[c] = r);
-      }
-      setEncoding(r) {
-        this.encoding = r;
-      }
-      get objectMode() {
-        return this[E];
-      }
-      set objectMode(r) {
-        this[E] = this[E] || !!r;
-      }
-      get async() {
-        return this[M];
-      }
-      set async(r) {
-        this[M] = this[M] || !!r;
-      } // drop everything and get out of the flow completely
-      [B]() {
-        (this[P] = !0),
-          this.emit('abort', this[L].reason),
-          this.destroy(this[L].reason);
-      }
-      get aborted() {
-        return this[P];
-      }
-      set aborted(r) {}
-      write(r, s, i) {
-        if (this[P]) return !1;
-        if (this[u]) throw Error('write after end');
-        if (this[S])
-          return (
-            this.emit(
-              'error',
-              Object.assign(
-                Error('Cannot call write after a stream was destroyed'),
-                { code: 'ERR_STREAM_DESTROYED' },
-              ),
-            ),
-            !0
-          );
-        'function' == typeof s && ((i = s), (s = 'utf8')), s || (s = 'utf8');
-        let a = this[M] ? N : (r) => r();
-        return (
-          (this[E] ||
-            Buffer.isBuffer(r) ||
-            (W(r)
-              ? (r = Buffer.from(r.buffer, r.byteOffset, r.byteLength))
-              : R(r)
-              ? (r = Buffer.from(r))
-              : 'string' == typeof r || (this.objectMode = !0)),
-          this[E])
-            ? (this.flowing && 0 !== this[q] && this[h](!0),
-              this.flowing ? this.emit('data', r) : this[C](r))
-            : r.length &&
-              ('string' == typeof r &&
-                (s !== this[c] || this[g].lastNeed) &&
-                (r = Buffer.from(r, s)),
-              Buffer.isBuffer(r) && this[c] && (r = this[g].write(r)),
-              this.flowing && 0 !== this[q] && this[h](!0),
-              this.flowing ? this.emit('data', r) : this[C](r)),
-          0 !== this[q] && this.emit('readable'),
-          i && a(i),
-          this.flowing
-        );
-      }
-      read(r) {
-        if (this[S]) return null;
-        if (0 === this[q] || 0 === r || r > this[q]) return this[l](), null;
-        this[E] && (r = null),
-          this[w].length > 1 &&
-            !this[E] &&
-            (this.encoding
-              ? (this[w] = [this[w].join('')])
-              : (this[w] = [Buffer.concat(this[w], this[q])]));
-        let s = this[y](r || null, this[w][0]);
-        return this[l](), s;
-      }
-      [y](r, s) {
-        return (
-          r === s.length || null === r
-            ? this[F]()
-            : ((this[w][0] = s.slice(r)), (s = s.slice(0, r)), (this[q] -= r)),
-          this.emit('data', s),
-          this[w].length || this[u] || this.emit('drain'),
-          s
-        );
-      }
-      end(r, s, i) {
-        return (
-          'function' == typeof r && ((i = r), (r = null)),
-          'function' == typeof s && ((i = s), (s = 'utf8')),
-          r && this.write(r, s),
-          i && this.once('end', i),
-          (this[u] = !0),
-          (this.writable = !1),
-          (this.flowing || !this[b]) && this[l](),
-          this
-        );
-      } // don't let the internal resume be overwritten
-      [x]() {
-        this[S] ||
-          ((this[b] = !1),
-          (this[D] = !0),
-          this.emit('resume'),
-          this[w].length
-            ? this[h]()
-            : this[u]
-            ? this[l]()
-            : this.emit('drain'));
-      }
-      resume() {
-        return this[x]();
-      }
-      pause() {
-        (this[D] = !1), (this[b] = !0);
-      }
-      get destroyed() {
-        return this[S];
-      }
-      get flowing() {
-        return this[D];
-      }
-      get paused() {
-        return this[b];
-      }
-      [C](r) {
-        this[E] ? (this[q] += 1) : (this[q] += r.length), this[w].push(r);
-      }
-      [F]() {
-        return (
-          this[E] ? (this[q] -= 1) : (this[q] -= this[w][0].length),
-          this[w].shift()
-        );
-      }
-      [h](r) {
-        do;
-        while (this[f](this[F]()) && this[w].length);
-        r || this[w].length || this[u] || this.emit('drain');
-      }
-      [f](r) {
-        return this.emit('data', r), this.flowing;
-      }
-      pipe(r, s) {
-        if (this[S]) return;
-        let a = this[p];
-        return (
-          (s = s || {}),
-          r === i.stdout || r === i.stderr
-            ? (s.end = !1)
-            : (s.end = !1 !== s.end),
-          (s.proxyErrors = !!s.proxyErrors),
-          a
-            ? s.end && r.end()
-            : (this[v].push(
-                s.proxyErrors ? new U(this, r, s) : new G(this, r, s),
-              ),
-              this[M] ? N(() => this[x]()) : this[x]()),
-          r
-        );
-      }
-      unpipe(r) {
-        let s = this[v].find((s) => s.dest === r);
-        s && (this[v].splice(this[v].indexOf(s), 1), s.unpipe());
-      }
-      addListener(r, s) {
-        return this.on(r, s);
-      }
-      on(r, s) {
-        let i = super.on(r, s);
-        return (
-          'data' !== r || this[v].length || this.flowing
-            ? 'readable' === r && 0 !== this[q]
-              ? super.emit('readable')
-              : I(r) && this[p]
-              ? (super.emit(r), this.removeAllListeners(r))
-              : 'error' === r &&
-                this[o] &&
-                (this[M]
-                  ? N(() => s.call(this, this[o]))
-                  : s.call(this, this[o]))
-            : this[x](),
-          i
-        );
-      }
-      get emittedEnd() {
-        return this[p];
-      }
-      [l]() {
-        this[d] ||
-          this[p] ||
-          this[S] ||
-          0 !== this[w].length ||
-          !this[u] ||
-          ((this[d] = !0),
-          this.emit('end'),
-          this.emit('prefinish'),
-          this.emit('finish'),
-          this[m] && this.emit('close'),
-          (this[d] = !1));
-      }
-      emit(r, s, ...i) {
-        // error and close are only events allowed after calling destroy()
-        if ('error' !== r && 'close' !== r && r !== S && this[S]) return;
-        if ('data' === r)
-          return (
-            (!!this[E] || !!s) && (this[M] ? N(() => this[A](s)) : this[A](s))
-          );
-        if ('end' === r) return this[O]();
-        if ('close' === r) {
-          // don't emit close before 'end' and 'finish'
-          if (((this[m] = !0), !this[p] && !this[S])) return;
-          let r = super.emit('close');
-          return this.removeAllListeners('close'), r;
-        }
-        if ('error' === r) {
-          (this[o] = s), super.emit(k, s);
-          let r =
-            (!this[L] || !!this.listeners('error').length) &&
-            super.emit('error', s);
-          return this[l](), r;
-        }
-        if ('resume' === r) {
-          let r = super.emit('resume');
-          return this[l](), r;
-        }
-        if ('finish' === r || 'prefinish' === r) {
-          let s = super.emit(r);
-          return this.removeAllListeners(r), s;
-        } // Some other unknown event
-        let a = super.emit(r, s, ...i);
-        return this[l](), a;
-      }
-      [A](r) {
-        for (let s of this[v]) !1 === s.dest.write(r) && this.pause();
-        let s = super.emit('data', r);
-        return this[l](), s;
-      }
-      [O]() {
-        this[p] ||
-          ((this[p] = !0),
-          (this.readable = !1),
-          this[M] ? N(() => this[j]()) : this[j]());
-      }
-      [j]() {
-        if (this[g]) {
-          let r = this[g].end();
-          if (r) {
-            for (let s of this[v]) s.dest.write(r);
-            super.emit('data', r);
-          }
-        }
-        for (let r of this[v]) r.end();
-        let r = super.emit('end');
-        return this.removeAllListeners('end'), r;
-      } // const all = await stream.collect()
-      collect() {
-        let r = [];
-        this[E] || (r.dataLength = 0); // set the promise first, in case an error is raised
-        // by triggering the flow here.
-        let s = this.promise();
-        return (
-          this.on('data', (s) => {
-            r.push(s), this[E] || (r.dataLength += s.length);
-          }),
-          s.then(() => r)
-        );
-      } // const data = await stream.concat()
-      concat() {
-        return this[E]
-          ? Promise.reject(Error('cannot concat in objectMode'))
-          : this.collect().then((r) =>
-              this[E]
-                ? Promise.reject(Error('cannot concat in objectMode'))
-                : this[c]
-                ? r.join('')
-                : Buffer.concat(r, r.dataLength),
-            );
-      } // stream.promise().then(() => done, er => emitted error)
-      promise() {
-        return new Promise((r, s) => {
-          this.on(S, () => s(Error('stream destroyed'))),
-            this.on('error', (r) => s(r)),
-            this.on('end', () => r());
-        });
-      } // for await (let chunk of stream)
-      [z]() {
-        let r = !1,
-          s = () => (this.pause(), (r = !0), Promise.resolve({ done: !0 })),
-          i = () => {
-            if (r) return s();
-            let i = this.read();
-            if (null !== i) return Promise.resolve({ done: !1, value: i });
-            if (this[u]) return s();
-            let a = null,
-              l = null,
-              p = (r) => {
-                this.removeListener('data', d),
-                  this.removeListener('end', o),
-                  this.removeListener(S, m),
-                  s(),
-                  l(r);
-              },
-              d = (r) => {
-                this.removeListener('error', p),
-                  this.removeListener('end', o),
-                  this.removeListener(S, m),
-                  this.pause(),
-                  a({ value: r, done: !!this[u] });
-              },
-              o = () => {
-                this.removeListener('error', p),
-                  this.removeListener('data', d),
-                  this.removeListener(S, m),
-                  s(),
-                  a({ done: !0 });
-              },
-              m = () => p(Error('stream destroyed'));
-            return new Promise((r, s) => {
-              (l = s),
-                (a = r),
-                this.once(S, m),
-                this.once('error', p),
-                this.once('end', o),
-                this.once('data', d);
-            });
-          };
-        return {
-          next: i,
-          throw: s,
-          return: s,
-          [z]() {
-            return this;
-          },
-        };
-      } // for (let chunk of stream)
-      [$]() {
-        let r = !1,
-          s = () => (
-            this.pause(),
-            this.removeListener(k, s),
-            this.removeListener(S, s),
-            this.removeListener('end', s),
-            (r = !0),
-            { done: !0 }
-          ),
-          i = () => {
-            if (r) return s();
-            let i = this.read();
-            return null === i ? s() : { value: i };
-          };
-        return (
-          this.once('end', s),
-          this.once(k, s),
-          this.once(S, s),
-          {
-            next: i,
-            throw: s,
-            return: s,
-            [$]() {
-              return this;
-            },
-          }
-        );
-      }
-      destroy(r) {
-        return (
-          this[S] ||
-            ((this[S] = !0), // throw away all buffered data, it's never coming out
-            (this[w].length = 0),
-            (this[q] = 0),
-            'function' != typeof this.close || this[m] || this.close()),
-          r ? this.emit('error', r) : this.emit(S),
-          this
-        );
-      }
-      static isStream(r) {
-        return (
-          !!r &&
-          (r instanceof H ||
-            r instanceof $parcel$interopDefault($lAS8A$stream) ||
-            (r instanceof $parcel$interopDefault($lAS8A$events) && // readable
-              ('function' == typeof r.pipe || // writable
-                ('function' == typeof r.write && 'function' == typeof r.end))))
-        );
-      }
-    }
-    var V = H;
-  }),
-  parcelRegister('jmsUw', function (r, s) {
-    $parcel$export(r.exports, 'Ignore', () => l); // give it a pattern, and it'll be able to tell you if
-    // a given path should be ignored.
-    // Ignoring a path ignores its children if the pattern ends in /**
-    // Ignores are always parsed in dot:true mode
-    var i = parcelRequire('cNdxP'),
-      a = parcelRequire('hGSbI');
-    let u =
-      'object' == typeof process &&
-      process &&
-      'string' == typeof process.platform
-        ? process.platform
-        : 'linux';
-    class l {
-      relative;
-      relativeChildren;
-      absolute;
-      absoluteChildren;
-      constructor(
-        r,
-        { nobrace: s, nocase: l, noext: p, noglobstar: d, platform: o = u },
-      ) {
-        (this.relative = []),
-          (this.absolute = []),
-          (this.relativeChildren = []),
-          (this.absoluteChildren = []);
-        let m = {
-          dot: !0,
-          nobrace: s,
-          nocase: l,
-          noext: p,
-          noglobstar: d,
-          optimizationLevel: 2,
-          platform: o,
-          nocomment: !0,
-          nonegate: !0,
-        }; // this is a little weird, but it gives us a clean set of optimized
-        // minimatch matchers, without getting tripped up if one of them
-        // ends in /** inside a brace section, and it's only inefficient at
-        // the start of the walk, not along it.
-        // It'd be nice if the Pattern class just had a .test() method, but
-        // handling globstars is a bit of a pita, and that code already lives
-        // in minimatch anyway.
-        // Another way would be if maybe Minimatch could take its set/globParts
-        // as an option, and then we could at least just use Pattern to test
-        // for absolute-ness.
-        // Yet another way, Minimatch could take an array of glob strings, and
-        // a cwd option, and do the right thing.
-        for (let s of r) {
-          let r = new i.Minimatch(s, m);
-          for (let s = 0; s < r.set.length; s++) {
-            let u = r.set[s],
-              l = r.globParts[s],
-              p = new a.Pattern(u, l, 0, o),
-              d = new i.Minimatch(p.globString(), m),
-              y = '**' === l[l.length - 1],
-              h = p.isAbsolute();
-            h ? this.absolute.push(d) : this.relative.push(d),
-              y &&
-                (h
-                  ? this.absoluteChildren.push(d)
-                  : this.relativeChildren.push(d));
-          }
-        }
-      }
-      ignored(r) {
-        let s = r.fullpath(),
-          i = `${s}/`,
-          a = r.relative() || '.',
-          u = `${a}/`;
-        for (let r of this.relative) if (r.match(a) || r.match(u)) return !0;
-        for (let r of this.absolute) if (r.match(s) || r.match(i)) return !0;
-        return !1;
-      }
-      childrenIgnored(r) {
-        let s = r.fullpath() + '/',
-          i = (r.relative() || '.') + '/';
-        for (let r of this.relativeChildren) if (r.match(i)) return !0;
-        for (let r of this.absoluteChildren) r.match(s);
-        return !1;
-      }
-    }
-  }),
-  parcelRegister('cwxtV', function (r, s) {
-    $parcel$export(r.exports, 'Processor', () => p); // synchronous utility for filtering entries and calculating subwalks
-    var i = parcelRequire('cNdxP');
-    class a {
-      store;
-      constructor(r = new Map()) {
-        this.store = r;
-      }
-      copy() {
-        return new a(new Map(this.store));
-      }
-      hasWalked(r, s) {
-        return this.store.get(r.fullpath())?.has(s.globString());
-      }
-      storeWalked(r, s) {
-        let i = r.fullpath(),
-          a = this.store.get(i);
-        a
-          ? a.add(s.globString())
-          : this.store.set(i, new Set([s.globString()]));
-      }
-    }
-    class u {
-      store = new Map();
-      add(r, s, i) {
-        let a = (s ? 2 : 0) | (i ? 1 : 0),
-          u = this.store.get(r);
-        this.store.set(r, void 0 === u ? a : a & u);
-      } // match, absolute, ifdir
-      entries() {
-        return [...this.store.entries()].map(([r, s]) => [
-          r,
-          !!(2 & s),
-          !!(1 & s),
-        ]);
-      }
-    }
-    class l {
-      store = new Map();
-      add(r, s) {
-        if (!r.canReaddir()) return;
-        let i = this.store.get(r);
-        i
-          ? i.find((r) => r.globString() === s.globString()) || i.push(s)
-          : this.store.set(r, [s]);
-      }
-      get(r) {
-        let s = this.store.get(r);
-        /* c8 ignore start */ if (!s)
-          throw Error('attempting to walk unknown path');
-        /* c8 ignore stop */ return s;
-      }
-      entries() {
-        return this.keys().map((r) => [r, this.store.get(r)]);
-      }
-      keys() {
-        return [...this.store.keys()].filter((r) => r.canReaddir());
-      }
-    }
-    class p {
-      hasWalkedCache;
-      matches = new u();
-      subwalks = new l();
-      patterns;
-      follow;
-      dot;
-      opts;
-      constructor(r, s) {
-        (this.opts = r),
-          (this.follow = !!r.follow),
-          (this.dot = !!r.dot),
-          (this.hasWalkedCache = s ? s.copy() : new a());
-      }
-      processPatterns(r, s) {
-        this.patterns = s;
-        let a = s.map((s) => [r, s]); // map of paths to the magic-starting subwalks they need to walk
-        // first item in patterns is the filter
-        for (let [r, s] of a) {
-          let a, u;
-          this.hasWalkedCache.storeWalked(r, s);
-          let l = s.root(),
-            p = s.isAbsolute() && !1 !== this.opts.absolute; // start absolute patterns at root
-          if (l) {
-            r = r.resolve(
-              '/' === l && void 0 !== this.opts.root ? this.opts.root : l,
-            );
-            let i = s.rest();
-            if (i) s = i;
-            else {
-              this.matches.add(r, !0, !1);
-              continue;
-            }
-          }
-          if (r.isENOENT()) continue;
-          let d = !1;
-          for (; 'string' == typeof (a = s.pattern()) && (u = s.rest()); ) {
-            let i = r.resolve(a); // we can be reasonably sure that .. is a readable dir
-            if (i.isUnknown() && '..' !== a) break;
-            (r = i), (s = u), (d = !0);
-          }
-          if (((a = s.pattern()), (u = s.rest()), d)) {
-            if (this.hasWalkedCache.hasWalked(r, s)) continue;
-            this.hasWalkedCache.storeWalked(r, s);
-          } // now we have either a final string for a known entry,
-          // more strings for an unknown entry,
-          // or a pattern starting with magic, mounted on t.
-          if ('string' == typeof a) {
-            // must be final entry
-            if (u) this.subwalks.add(r, s);
-            else {
-              let s = '..' === a || '' === a || '.' === a;
-              this.matches.add(r.resolve(a), p, s);
-            }
-            continue;
-          }
-          if (a === i.GLOBSTAR) {
-            // if no rest, match and subwalk pattern
-            // if rest, process rest and subwalk pattern
-            // if it's a symlink, but we didn't get here by way of a
-            // globstar match (meaning it's the first time THIS globstar
-            // has traversed a symlink), then we follow it. Otherwise, stop.
-            (!r.isSymbolicLink() || this.follow || s.checkFollowGlobstar()) &&
-              this.subwalks.add(r, s);
-            let i = u?.pattern(),
-              a = u?.rest();
-            if (u && (('' !== i && '.' !== i) || a)) {
-              if ('..' === i) {
-                // this would mean you're matching **/.. at the fs root,
-                // and no thanks, I'm not gonna test that specific case.
-                /* c8 ignore start */ let s = r.parent || r;
-                /* c8 ignore stop */ a
-                  ? this.hasWalkedCache.hasWalked(s, a) ||
-                    this.subwalks.add(s, a)
-                  : this.matches.add(s, p, !0);
-              }
-            } // but ending in ** will match files as well.
-            else this.matches.add(r, p, '' === i || '.' === i);
-          } else a instanceof RegExp && this.subwalks.add(r, s);
-        }
-        return this;
-      }
-      subwalkTargets() {
-        return this.subwalks.keys();
-      }
-      child() {
-        return new p(this.opts, this.hasWalkedCache);
-      } // return a new Processor containing the subwalks for each
-      // child entry, and a set of matches, and
-      // a hasWalkedCache that's a copy of this one
-      // then we're going to call
-      filterEntries(r, s) {
-        let a = this.subwalks.get(r),
-          u = this.child();
-        for (let r of s)
-          for (let s of a) {
-            let a = s.isAbsolute(),
-              l = s.pattern(),
-              p = s.rest();
-            l === i.GLOBSTAR
-              ? u.testGlobstar(r, s, p, a)
-              : l instanceof RegExp
-              ? u.testRegExp(r, l, p, a)
-              : u.testString(r, l, p, a);
-          }
-        return u;
-      }
-      testGlobstar(r, s, i, a) {
-        // if the NEXT thing matches this entry, then also add
-        // the rest.
-        if (
-          ((this.dot || !r.name.startsWith('.')) &&
-            (s.hasMore() || this.matches.add(r, a, !1),
-            r.canReaddir() &&
-              (this.follow || !r.isSymbolicLink()
-                ? this.subwalks.add(r, s)
-                : r.isSymbolicLink() &&
-                  (i && s.checkFollowGlobstar()
-                    ? this.subwalks.add(r, i)
-                    : s.markFollowGlobstar() && this.subwalks.add(r, s)))),
-          i)
-        ) {
-          let s = i.pattern();
-          if (
-            'string' == typeof s && // dots and empty were handled already
-            '..' !== s &&
-            '' !== s &&
-            '.' !== s
-          )
-            this.testString(r, s, i.rest(), a);
-          else if ('..' === s) {
-            /* c8 ignore start */ let s = r.parent || r;
-            /* c8 ignore stop */ this.subwalks.add(s, i);
-          } else s instanceof RegExp && this.testRegExp(r, s, i.rest(), a);
-        }
-      }
-      testRegExp(r, s, i, a) {
-        s.test(r.name) &&
-          (i ? this.subwalks.add(r, i) : this.matches.add(r, a, !1));
-      }
-      testString(r, s, i, a) {
-        // should never happen?
-        r.isNamed(s) &&
-          (i ? this.subwalks.add(r, i) : this.matches.add(r, a, !1));
-      }
-    }
-  }),
-  parcelRegister('2p3nd', function (r, s) {
-    $parcel$export(r.exports, 'hasMagic', () => a);
-    var i = parcelRequire('cNdxP');
-    let a = (r, s = {}) => {
-      for (let a of (Array.isArray(r) || (r = [r]), r))
-        if (new (0, i.Minimatch)(a, s).hasMagic()) return !0;
-      return !1;
-    };
   }),
   parcelRegister('4vrNm', function (r, s) {
     $parcel$defineInteropFlag(r.exports),
@@ -6985,7 +888,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         );
       return 'm' === i ? a : 'a' === i ? a.call(r) : a ? a.value : s.get(r);
     }
-    function F(r, s, i, a, u) {
+    function E(r, s, i, a, u) {
       if ('m' === a) throw TypeError('Private method is not writable');
       if ('a' === a && !u)
         throw TypeError('Private accessor was defined without a setter');
@@ -6995,7 +898,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         );
       return 'a' === a ? u.call(r, i) : u ? (u.value = i) : s.set(r, i), i;
     }
-    class E {
+    class F {
       constructor(r) {
         (this.globalMiddleware = []), (this.frozens = []), (this.yargs = r);
       }
@@ -7230,7 +1133,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       applyBuilderUpdateUsageAndParse(r, s, i, a, u, l, p, d) {
         let o = s.builder,
           m = i;
-        if (M(o)) {
+        if (B(o)) {
           i.getInternalMethods().getUsageInstance().freeze();
           let y = o(i.getInternalMethods().reset(a), d);
           if (c(y))
@@ -7450,7 +1353,7 @@ parcelRegister('7ZglJ', function (module, exports) {
             .usage(s, this.defaultCommand.description);
         }
         let s = this.defaultCommand.builder;
-        if (M(s)) return s(r, !0);
+        if (B(s)) return s(r, !0);
         j(s) ||
           Object.keys(s).forEach((i) => {
             r.option(i, s[i]);
@@ -7509,10 +1412,10 @@ parcelRegister('7ZglJ', function (module, exports) {
         'object' == typeof r && !!r.builder && 'function' == typeof r.handler
       );
     }
-    function M(r) {
+    function B(r) {
       return 'function' == typeof r;
     }
-    function B(r) {
+    function M(r) {
       'undefined' != typeof process &&
         [process.stdout, process.stderr].forEach((s) => {
           let i = s;
@@ -7522,10 +1425,10 @@ parcelRegister('7ZglJ', function (module, exports) {
             i._handle.setBlocking(r);
         });
     }
-    function P(r) {
+    function L(r) {
       return 'boolean' == typeof r;
     }
-    function L(r, s) {
+    function P(r, s) {
       let i;
       let u = s.y18n.__,
         l = {},
@@ -7549,7 +1452,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       l.fail = function (s, i) {
         let u = r.getInternalMethods().getLoggerInstance();
         if (!p.length) {
-          if ((r.getExitProcess() && B(!0), !y)) {
+          if ((r.getExitProcess() && M(!0), !y)) {
             (y = !0),
               m && (r.showHelp('error'), u.error()),
               (s || i) && u.error(s || i);
@@ -7562,7 +1465,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         }
         for (let r = p.length - 1; r >= 0; --r) {
           let a = p[r];
-          if (P(a)) {
+          if (L(a)) {
             if (i) throw i;
             if (s) throw Error(s);
           } else a(s, i, l);
@@ -7635,13 +1538,13 @@ parcelRegister('7ZglJ', function (module, exports) {
           u
         );
       }
-      function F(s) {
+      function E(s) {
         return (
           0 > r.getOptions().hiddenOptions.indexOf(s) ||
           r.parsed.argv[r.getOptions().showHiddenOpt]
         );
       }
-      function E(r, s) {
+      function F(r, s) {
         let i = `[${u('default:')} `;
         if (void 0 === r && !s) return null;
         if (s) i += s;
@@ -7688,7 +1591,7 @@ parcelRegister('7ZglJ', function (module, exports) {
             (x = (x = (x = (x = (x = x.concat(Object.keys(D))).concat(
               Object.keys(p),
             )).concat(Object.keys(d))).concat(Object.keys(y.default))).filter(
-              F,
+              E,
             )).reduce((r, s) => ('_' !== s && (r[s] = !0), r), {}),
           );
           let w = l.getWrap(),
@@ -7774,7 +1677,7 @@ parcelRegister('7ZglJ', function (module, exports) {
               .filter((r) => m[r].length > 0)
               .map((r) => ({
                 groupName: r,
-                normalizedKeys: m[r].filter(F).map((r) => {
+                normalizedKeys: m[r].filter(E).map((r) => {
                   if (S.includes(r)) return r;
                   for (let s, i = 0; void 0 !== (s = S[i]); i++)
                     if ((y.alias[s] || []).includes(r)) return s;
@@ -7853,7 +1756,7 @@ parcelRegister('7ZglJ', function (module, exports) {
                           y.choices[s],
                         )}]`
                       : null,
-                    E(y.default[s], y.defaultDescription[s]),
+                    F(y.default[s], y.defaultDescription[s]),
                   ]
                     .filter(Boolean)
                     .join(' ');
@@ -8025,7 +1928,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         for (let s = 0, i = r.length; s < i; ++s)
           if (u[r[s]] && u[r[s]].builder) {
             let i = u[r[s]].builder;
-            if (M(i)) {
+            if (B(i)) {
               this.indexAfterLastReset = s + 1;
               let r = this.yargs.getInternalMethods().reset();
               return i(r, !0), r.argv;
@@ -8244,8 +2147,8 @@ parcelRegister('7ZglJ', function (module, exports) {
     }
     let R = ['$0', '--', '_'],
       W = Symbol('copyDoubleDash'),
-      G = Symbol('copyDoubleDash'),
-      U = Symbol('deleteFromParserHintObject'),
+      U = Symbol('copyDoubleDash'),
+      G = Symbol('deleteFromParserHintObject'),
       H = Symbol('emitWarning'),
       V = Symbol('freeze'),
       Y = Symbol('getDollarZero'),
@@ -8283,10 +2186,10 @@ parcelRegister('7ZglJ', function (module, exports) {
       constructor(r = [], s, i, a) {
         (this.customScriptName = !1),
           (this.parsed = !1),
-          eM.set(this, void 0),
           eB.set(this, void 0),
-          eP.set(this, { commands: [], fullCommands: [] }),
-          eL.set(this, null),
+          eM.set(this, void 0),
+          eL.set(this, { commands: [], fullCommands: [] }),
+          eP.set(this, null),
           eN.set(this, null),
           eT.set(this, 'show-hidden'),
           ez.set(this, null),
@@ -8294,8 +2197,8 @@ parcelRegister('7ZglJ', function (module, exports) {
           eI.set(this, {}),
           eR.set(this, !0),
           eW.set(this, []),
-          eG.set(this, void 0),
-          eU.set(this, {}),
+          eU.set(this, void 0),
+          eG.set(this, {}),
           eH.set(this, !1),
           eV.set(this, null),
           eY.set(this, !0),
@@ -8318,27 +2221,27 @@ parcelRegister('7ZglJ', function (module, exports) {
           tr.set(this, {}),
           ts.set(this, null),
           ti.set(this, void 0),
-          F(this, e9, a, 'f'),
-          F(this, e6, r, 'f'),
-          F(this, eB, s, 'f'),
-          F(this, eQ, i, 'f'),
-          F(this, eG, new E(this), 'f'),
+          E(this, e9, a, 'f'),
+          E(this, e6, r, 'f'),
+          E(this, eM, s, 'f'),
+          E(this, eQ, i, 'f'),
+          E(this, eU, new F(this), 'f'),
           (this.$0 = this[Y]()),
           this[eb](),
-          F(this, eM, C(this, eM, 'f'), 'f'),
-          F(this, tt, C(this, tt, 'f'), 'f'),
-          F(this, ti, C(this, ti, 'f'), 'f'),
-          F(this, eJ, C(this, eJ, 'f'), 'f'),
+          E(this, eB, C(this, eB, 'f'), 'f'),
+          E(this, tt, C(this, tt, 'f'), 'f'),
+          E(this, ti, C(this, ti, 'f'), 'f'),
+          E(this, eJ, C(this, eJ, 'f'), 'f'),
           (C(this, eJ, 'f').showHiddenOpt = C(this, eT, 'f')),
-          F(this, eK, this[G](), 'f');
+          E(this, eK, this[U](), 'f');
       }
       addHelpOpt(r, s) {
         return (
           y('[string|boolean] [string]', [r, s], arguments.length),
           C(this, eV, 'f') &&
-            (this[U](C(this, eV, 'f')), F(this, eV, null, 'f')),
+            (this[G](C(this, eV, 'f')), E(this, eV, null, 'f')),
           (!1 === r && void 0 === s) ||
-            (F(this, eV, 'string' == typeof r ? r : 'help', 'f'),
+            (E(this, eV, 'string' == typeof r ? r : 'help', 'f'),
             this.boolean(C(this, eV, 'f')),
             this.describe(
               C(this, eV, 'f'),
@@ -8449,7 +2352,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         if (!s) throw new a('coerce callback must be provided');
         return (
           (C(this, eJ, 'f').key[r] = !0),
-          C(this, eG, 'f').addCoerceMiddleware((i, u) => {
+          C(this, eU, 'f').addCoerceMiddleware((i, u) => {
             let l;
             return Object.prototype.hasOwnProperty.call(i, r)
               ? k(
@@ -8497,7 +2400,7 @@ parcelRegister('7ZglJ', function (module, exports) {
               }))
             : ((r = p(
                 r,
-                C(this, eB, 'f'),
+                C(this, eM, 'f'),
                 this[K]()['deep-merge-config'] || !1,
                 C(this, e9, 'f'),
               )),
@@ -8515,10 +2418,10 @@ parcelRegister('7ZglJ', function (module, exports) {
             arguments.length,
           ),
           'function' == typeof s && ((i = s), (s = void 0)),
-          F(this, eN, r || C(this, eN, 'f') || 'completion', 'f'),
+          E(this, eN, r || C(this, eN, 'f') || 'completion', 'f'),
           s || !1 === s || (s = 'generate completion script'),
           this.command(C(this, eN, 'f'), s),
-          i && C(this, eL, 'f').registerFunction(i),
+          i && C(this, eP, 'f').registerFunction(i),
           this
         );
       }
@@ -8529,7 +2432,7 @@ parcelRegister('7ZglJ', function (module, exports) {
             [r, s, i, a, u, l],
             arguments.length,
           ),
-          C(this, eM, 'f').addHandler(r, s, i, a, u, l),
+          C(this, eB, 'f').addHandler(r, s, i, a, u, l),
           this
         );
       }
@@ -8540,7 +2443,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         y('<string> [object]', [r, s], arguments.length);
         let i = C(this, eQ, 'f') || C(this, e9, 'f').require;
         return (
-          C(this, eM, 'f').addDirectory(
+          C(this, eB, 'f').addDirectory(
             r,
             i,
             C(this, e9, 'f').getCallerFile(),
@@ -8640,7 +2543,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         );
       }
       detectLocale(r) {
-        return y('<boolean>', [r], arguments.length), F(this, e$, r, 'f'), this;
+        return y('<boolean>', [r], arguments.length), E(this, e$, r, 'f'), this;
       }
       env(r) {
         return (
@@ -8669,12 +2572,12 @@ parcelRegister('7ZglJ', function (module, exports) {
         );
       }
       exit(r, s) {
-        F(this, eH, !0, 'f'),
-          F(this, ez, s, 'f'),
+        E(this, eH, !0, 'f'),
+          E(this, ez, s, 'f'),
           C(this, eR, 'f') && C(this, e9, 'f').process.exit(r);
       }
       exitProcess(r = !0) {
-        return y('[boolean]', [r], arguments.length), F(this, eR, r, 'f'), this;
+        return y('[boolean]', [r], arguments.length), E(this, eR, r, 'f'), this;
       }
       fail(r) {
         if (
@@ -8693,9 +2596,9 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<array> [function]', [r, s], arguments.length),
           s
-            ? C(this, eL, 'f').getCompletion(r, s)
+            ? C(this, eP, 'f').getCompletion(r, s)
             : new Promise((s, i) => {
-                C(this, eL, 'f').getCompletion(r, (r, a) => {
+                C(this, eP, 'f').getCompletion(r, (r, a) => {
                   r ? i(r) : s(a);
                 });
               })
@@ -8717,15 +2620,15 @@ parcelRegister('7ZglJ', function (module, exports) {
         return C(this, eR, 'f');
       }
       getGroups() {
-        return Object.assign({}, C(this, eU, 'f'), C(this, e8, 'f'));
+        return Object.assign({}, C(this, eG, 'f'), C(this, e8, 'f'));
       }
       getHelp() {
-        if ((F(this, eH, !0, 'f'), !C(this, tt, 'f').hasCachedHelpMessage())) {
+        if ((E(this, eH, !0, 'f'), !C(this, tt, 'f').hasCachedHelpMessage())) {
           if (!this.parsed) {
             let r = this[ex](C(this, e6, 'f'), void 0, void 0, 0, !0);
             if (c(r)) return r.then(() => C(this, tt, 'f').help());
           }
-          let r = C(this, eM, 'f').runDefaultBuilderOn(this);
+          let r = C(this, eB, 'f').runDefaultBuilderOn(this);
           if (c(r)) return r.then(() => C(this, tt, 'f').help());
         }
         return Promise.resolve(C(this, tt, 'f').help());
@@ -8759,11 +2662,11 @@ parcelRegister('7ZglJ', function (module, exports) {
       }
       group(r, s) {
         y('<string|array> <string>', [r, s], arguments.length);
-        let i = C(this, e8, 'f')[s] || C(this, eU, 'f')[s];
+        let i = C(this, e8, 'f')[s] || C(this, eG, 'f')[s];
         C(this, e8, 'f')[s] && delete C(this, e8, 'f')[s];
         let a = {};
         return (
-          (C(this, eU, 'f')[s] = (i || [])
+          (C(this, eG, 'f')[s] = (i || [])
             .concat(r)
             .filter((r) => !a[r] && (a[r] = !0))),
           this
@@ -8788,11 +2691,11 @@ parcelRegister('7ZglJ', function (module, exports) {
           y('[string]', [r], arguments.length),
           void 0 === r
             ? (this[J](), C(this, e9, 'f').y18n.getLocale())
-            : (F(this, e$, !1, 'f'), C(this, e9, 'f').y18n.setLocale(r), this)
+            : (E(this, e$, !1, 'f'), C(this, e9, 'f').y18n.setLocale(r), this)
         );
       }
       middleware(r, s, i) {
-        return C(this, eG, 'f').addMiddleware(r, !!s, i);
+        return C(this, eU, 'f').addMiddleware(r, !!s, i);
       }
       nargs(r, s) {
         return (
@@ -8889,14 +2792,14 @@ parcelRegister('7ZglJ', function (module, exports) {
         ),
           this[V](),
           void 0 === r && (r = C(this, e6, 'f')),
-          'object' == typeof s && (F(this, e1, s, 'f'), (s = i)),
-          'function' == typeof s && (F(this, e0, s, 'f'), (s = !1)),
-          s || F(this, e6, r, 'f'),
-          C(this, e0, 'f') && F(this, eR, !1, 'f');
+          'object' == typeof s && (E(this, e1, s, 'f'), (s = i)),
+          'function' == typeof s && (E(this, e0, s, 'f'), (s = !1)),
+          s || E(this, e6, r, 'f'),
+          C(this, e0, 'f') && E(this, eR, !1, 'f');
         let a = this[ex](r, !!s),
           u = this.parsed;
         return (
-          C(this, eL, 'f').setParsed(this.parsed),
+          C(this, eP, 'f').setParsed(this.parsed),
           c(a)
             ? a
                 .then(
@@ -8946,18 +2849,18 @@ parcelRegister('7ZglJ', function (module, exports) {
         return u;
       }
       parserConfiguration(r) {
-        return y('<object>', [r], arguments.length), F(this, eX, r, 'f'), this;
+        return y('<object>', [r], arguments.length), E(this, eX, r, 'f'), this;
       }
       pkgConf(r, s) {
         y('<string> [string]', [r, s], arguments.length);
         let i = null,
-          a = this[ee](s || C(this, eB, 'f'));
+          a = this[ee](s || C(this, eM, 'f'));
         return (
           a[r] &&
             'object' == typeof a[r] &&
             ((i = p(
               a[r],
-              s || C(this, eB, 'f'),
+              s || C(this, eM, 'f'),
               this[K]()['deep-merge-config'] || !1,
               C(this, e9, 'f'),
             )),
@@ -8989,11 +2892,11 @@ parcelRegister('7ZglJ', function (module, exports) {
             !('type' === r && !['string', 'number', 'boolean'].includes(s)) &&
             i.includes(r),
         );
-        let a = C(this, eP, 'f').fullCommands[
-            C(this, eP, 'f').fullCommands.length - 1
+        let a = C(this, eL, 'f').fullCommands[
+            C(this, eL, 'f').fullCommands.length - 1
           ],
           u = a
-            ? C(this, eM, 'f').cmdToParseOptions(a)
+            ? C(this, eB, 'f').cmdToParseOptions(a)
             : { array: [], alias: {}, default: {}, demand: {} };
         return (
           b(u).forEach((i) => {
@@ -9007,7 +2910,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         );
       }
       recommendCommands(r = !0) {
-        return y('[boolean]', [r], arguments.length), F(this, e7, r, 'f'), this;
+        return y('[boolean]', [r], arguments.length), E(this, e7, r, 'f'), this;
       }
       required(r, s, i) {
         return this.demand(r, s, i);
@@ -9028,7 +2931,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           y('[string] [string]', [r, s], arguments.length),
           (r = r || this.$0),
           C(this, eK, 'f').log(
-            C(this, eL, 'f').generateCompletionScript(
+            C(this, eP, 'f').generateCompletionScript(
               r,
               s || C(this, eN, 'f') || 'completion',
             ),
@@ -9039,7 +2942,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       showHelp(r) {
         if (
           (y('[string|function]', [r], arguments.length),
-          F(this, eH, !0, 'f'),
+          E(this, eH, !0, 'f'),
           !C(this, tt, 'f').hasCachedHelpMessage())
         ) {
           if (!this.parsed) {
@@ -9052,7 +2955,7 @@ parcelRegister('7ZglJ', function (module, exports) {
                 this
               );
           }
-          let s = C(this, eM, 'f').runDefaultBuilderOn(this);
+          let s = C(this, eB, 'f').runDefaultBuilderOn(this);
           if (c(s))
             return (
               s.then(() => {
@@ -9090,21 +2993,21 @@ parcelRegister('7ZglJ', function (module, exports) {
       strict(r) {
         return (
           y('[boolean]', [r], arguments.length),
-          F(this, e4, !1 !== r, 'f'),
+          E(this, e4, !1 !== r, 'f'),
           this
         );
       }
       strictCommands(r) {
         return (
           y('[boolean]', [r], arguments.length),
-          F(this, e5, !1 !== r, 'f'),
+          E(this, e5, !1 !== r, 'f'),
           this
         );
       }
       strictOptions(r) {
         return (
           y('[boolean]', [r], arguments.length),
-          F(this, te, !1 !== r, 'f'),
+          E(this, te, !1 !== r, 'f'),
           this
         );
       }
@@ -9125,7 +3028,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       updateStrings(r) {
         return (
           y('<object>', [r], arguments.length),
-          F(this, e$, !1, 'f'),
+          E(this, e$, !1, 'f'),
           C(this, e9, 'f').y18n.updateLocale(r),
           this
         );
@@ -9148,16 +3051,16 @@ parcelRegister('7ZglJ', function (module, exports) {
         return C(this, tt, 'f').usage(r), this;
       }
       usageConfiguration(r) {
-        return y('<object>', [r], arguments.length), F(this, tr, r, 'f'), this;
+        return y('<object>', [r], arguments.length), E(this, tr, r, 'f'), this;
       }
       version(r, s, i) {
         let a = 'version';
         if (
           (y('[boolean|string] [string] [string]', [r, s, i], arguments.length),
           C(this, ts, 'f') &&
-            (this[U](C(this, ts, 'f')),
+            (this[G](C(this, ts, 'f')),
             C(this, tt, 'f').version(void 0),
-            F(this, ts, null, 'f')),
+            E(this, ts, null, 'f')),
           0 == arguments.length)
         )
           (i = this[Q]()), (r = a);
@@ -9166,7 +3069,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           (i = r), (r = a);
         } else 2 == arguments.length && ((i = s), (s = void 0));
         return (
-          F(this, ts, 'string' == typeof r ? r : a, 'f'),
+          E(this, ts, 'string' == typeof r ? r : a, 'f'),
           (s = s || C(this, tt, 'f').deferY18nLookup('Show version number')),
           C(this, tt, 'f').version(i || void 0),
           this.boolean(C(this, ts, 'f')),
@@ -9181,10 +3084,10 @@ parcelRegister('7ZglJ', function (module, exports) {
           this
         );
       }
-      [((eM = new WeakMap()),
-      (eB = new WeakMap()),
-      (eP = new WeakMap()),
+      [((eB = new WeakMap()),
+      (eM = new WeakMap()),
       (eL = new WeakMap()),
+      (eP = new WeakMap()),
       (eN = new WeakMap()),
       (eT = new WeakMap()),
       (ez = new WeakMap()),
@@ -9192,8 +3095,8 @@ parcelRegister('7ZglJ', function (module, exports) {
       (eI = new WeakMap()),
       (eR = new WeakMap()),
       (eW = new WeakMap()),
-      (eG = new WeakMap()),
       (eU = new WeakMap()),
+      (eG = new WeakMap()),
       (eH = new WeakMap()),
       (eV = new WeakMap()),
       (eY = new WeakMap()),
@@ -9224,25 +3127,25 @@ parcelRegister('7ZglJ', function (module, exports) {
         } catch (r) {}
         return r;
       }
-      [G]() {
+      [U]() {
         return {
           log: (...r) => {
             this[ec]() || console.log(...r),
-              F(this, eH, !0, 'f'),
+              E(this, eH, !0, 'f'),
               C(this, eZ, 'f').length &&
-                F(this, eZ, C(this, eZ, 'f') + '\n', 'f'),
-              F(this, eZ, C(this, eZ, 'f') + r.join(' '), 'f');
+                E(this, eZ, C(this, eZ, 'f') + '\n', 'f'),
+              E(this, eZ, C(this, eZ, 'f') + r.join(' '), 'f');
           },
           error: (...r) => {
             this[ec]() || console.error(...r),
-              F(this, eH, !0, 'f'),
+              E(this, eH, !0, 'f'),
               C(this, eZ, 'f').length &&
-                F(this, eZ, C(this, eZ, 'f') + '\n', 'f'),
-              F(this, eZ, C(this, eZ, 'f') + r.join(' '), 'f');
+                E(this, eZ, C(this, eZ, 'f') + '\n', 'f'),
+              E(this, eZ, C(this, eZ, 'f') + r.join(' '), 'f');
           },
         };
       }
-      [U](r) {
+      [G](r) {
         b(C(this, eJ, 'f')).forEach((s) => {
           if ('configObjects' === s) return;
           let i = C(this, eJ, 'f')[s];
@@ -9262,7 +3165,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           options: C(this, eJ, 'f'),
           configObjects: C(this, eJ, 'f').configObjects.slice(0),
           exitProcess: C(this, eR, 'f'),
-          groups: C(this, eU, 'f'),
+          groups: C(this, eG, 'f'),
           strict: C(this, e4, 'f'),
           strictCommands: C(this, e5, 'f'),
           strictOptions: C(this, te, 'f'),
@@ -9276,8 +3179,8 @@ parcelRegister('7ZglJ', function (module, exports) {
         }),
           C(this, tt, 'f').freeze(),
           C(this, ti, 'f').freeze(),
-          C(this, eM, 'f').freeze(),
-          C(this, eG, 'f').freeze();
+          C(this, eB, 'f').freeze(),
+          C(this, eU, 'f').freeze();
       }
       [Y]() {
         let r = '';
@@ -9290,7 +3193,7 @@ parcelRegister('7ZglJ', function (module, exports) {
               : C(this, e9, 'f').process.argv().slice(0, 1)
           )
             .map((r) => {
-              let s = this[eD](C(this, eB, 'f'), r);
+              let s = this[eD](C(this, eM, 'f'), r);
               return r.match(/^(\/|([a-zA-Z]:)?\\)/) && s.length < r.length
                 ? s
                 : r;
@@ -9407,72 +3310,72 @@ parcelRegister('7ZglJ', function (module, exports) {
           ({
             options: {
               set value(e) {
-                F(r, eJ, e, 'f');
+                E(r, eJ, e, 'f');
               },
             }.value,
             configObjects: f,
             exitProcess: {
               set value(t) {
-                F(s, eR, t, 'f');
+                E(s, eR, t, 'f');
               },
             }.value,
             groups: {
               set value(t) {
-                F(i, eU, t, 'f');
+                E(i, eG, t, 'f');
               },
             }.value,
             output: {
               set value(t) {
-                F(a, eZ, t, 'f');
+                E(a, eZ, t, 'f');
               },
             }.value,
             exitError: {
               set value(t) {
-                F(u, ez, t, 'f');
+                E(u, ez, t, 'f');
               },
             }.value,
             hasOutput: {
               set value(t) {
-                F(l, eH, t, 'f');
+                E(l, eH, t, 'f');
               },
             }.value,
             parsed: this.parsed,
             strict: {
               set value(t) {
-                F(p, e4, t, 'f');
+                E(p, e4, t, 'f');
               },
             }.value,
             strictCommands: {
               set value(t) {
-                F(d, e5, t, 'f');
+                E(d, e5, t, 'f');
               },
             }.value,
             strictOptions: {
               set value(t) {
-                F(o, te, t, 'f');
+                E(o, te, t, 'f');
               },
             }.value,
             completionCommand: {
               set value(t) {
-                F(m, eN, t, 'f');
+                E(m, eN, t, 'f');
               },
             }.value,
             parseFn: {
               set value(t) {
-                F(y, e0, t, 'f');
+                E(y, e0, t, 'f');
               },
             }.value,
             parseContext: {
               set value(t) {
-                F(h, e1, t, 'f');
+                E(h, e1, t, 'f');
               },
             }.value,
           } = c),
           (C(this, eJ, 'f').configObjects = f),
           C(this, tt, 'f').unfreeze(),
           C(this, ti, 'f').unfreeze(),
-          C(this, eM, 'f').unfreeze(),
-          C(this, eG, 'f').unfreeze();
+          C(this, eB, 'f').unfreeze(),
+          C(this, eU, 'f').unfreeze();
       }
       [el](r, s) {
         return k(s, (s) => (r(s), s));
@@ -9498,10 +3401,10 @@ parcelRegister('7ZglJ', function (module, exports) {
         };
       }
       [ep]() {
-        return C(this, eM, 'f');
+        return C(this, eB, 'f');
       }
       [ed]() {
-        return C(this, eP, 'f');
+        return C(this, eL, 'f');
       }
       [eo]() {
         return C(this, eH, 'f');
@@ -9532,12 +3435,12 @@ parcelRegister('7ZglJ', function (module, exports) {
             (this[K]()['parse-positional-numbers'] ||
               void 0 === this[K]()['parse-positional-numbers']) &&
               (r = this[X](r)),
-            a && (r = S(r, this, C(this, eG, 'f').getMiddleware(), !1))),
+            a && (r = S(r, this, C(this, eU, 'f').getMiddleware(), !1))),
           r
         );
       }
       [eb](r = {}) {
-        F(this, eJ, C(this, eJ, 'f') || {}, 'f');
+        E(this, eJ, C(this, eJ, 'f') || {}, 'f');
         let s = {};
         (s.local = C(this, eJ, 'f').local || []),
           (s.configObjects = C(this, eJ, 'f').configObjects || []);
@@ -9551,12 +3454,12 @@ parcelRegister('7ZglJ', function (module, exports) {
           }),
           Object.assign(
             C(this, e8, 'f'),
-            Object.keys(C(this, eU, 'f')).reduce((r, s) => {
-              let a = C(this, eU, 'f')[s].filter((r) => !(r in i));
+            Object.keys(C(this, eG, 'f')).reduce((r, s) => {
+              let a = C(this, eG, 'f')[s].filter((r) => !(r in i));
               return a.length > 0 && (r[s] = a), r;
             }, {}),
           ),
-          F(this, eU, {}, 'f'),
+          E(this, eG, {}, 'f'),
           [
             'array',
             'boolean',
@@ -9584,16 +3487,16 @@ parcelRegister('7ZglJ', function (module, exports) {
             s[r] = x(C(this, eJ, 'f')[r], (r) => !i[r]);
           }),
           (s.envPrefix = C(this, eJ, 'f').envPrefix),
-          F(this, eJ, s, 'f'),
-          F(
+          E(this, eJ, s, 'f'),
+          E(
             this,
             tt,
             C(this, tt, 'f')
               ? C(this, tt, 'f').reset(i)
-              : L(this, C(this, e9, 'f')),
+              : P(this, C(this, e9, 'f')),
             'f',
           ),
-          F(
+          E(
             this,
             ti,
             C(this, ti, 'f')
@@ -9938,35 +3841,35 @@ ${r.join('\n')}`
                 })(this, C(this, tt, 'f'), C(this, e9, 'f')),
             'f',
           ),
-          F(
+          E(
             this,
-            eM,
-            C(this, eM, 'f')
-              ? C(this, eM, 'f').reset()
+            eB,
+            C(this, eB, 'f')
+              ? C(this, eB, 'f').reset()
               : (function (r, s, i, a) {
                   return new O(r, s, i, a);
                 })(
                   C(this, tt, 'f'),
                   C(this, ti, 'f'),
-                  C(this, eG, 'f'),
+                  C(this, eU, 'f'),
                   C(this, e9, 'f'),
                 ),
             'f',
           ),
-          C(this, eL, 'f') ||
-            F(
+          C(this, eP, 'f') ||
+            E(
               this,
-              eL,
+              eP,
               (function (r, s, i, a) {
                 return new $(r, s, i, a);
-              })(this, C(this, tt, 'f'), C(this, eM, 'f'), C(this, e9, 'f')),
+              })(this, C(this, tt, 'f'), C(this, eB, 'f'), C(this, e9, 'f')),
               'f',
             ),
-          C(this, eG, 'f').reset(),
-          F(this, eN, null, 'f'),
-          F(this, eZ, '', 'f'),
-          F(this, ez, null, 'f'),
-          F(this, eH, !1, 'f'),
+          C(this, eU, 'f').reset(),
+          E(this, eN, null, 'f'),
+          E(this, eZ, '', 'f'),
+          E(this, ez, null, 'f'),
+          E(this, eH, !1, 'f'),
           (this.parsed = !1),
           this
         );
@@ -10010,9 +3913,9 @@ ${r.join('\n')}`
               .filter((r) => r.length > 1)
               .includes('' + h._[h._.length - 1]) &&
             (h._.pop(), (g = !0)),
-            F(this, eY, !1, 'f');
-          let m = C(this, eM, 'f').getCommands(),
-            b = C(this, eL, 'f').completionKey in h,
+            E(this, eY, !1, 'f');
+          let m = C(this, eB, 'f').getCommands(),
+            b = C(this, eP, 'f').completionKey in h,
             x = g || b || l;
           if (h._.length) {
             if (m.length) {
@@ -10022,7 +3925,7 @@ ${r.join('\n')}`
                   ((s = String(h._[a])),
                   m.includes(s) && s !== C(this, eN, 'f'))
                 ) {
-                  let r = C(this, eM, 'f').runCommand(
+                  let r = C(this, eB, 'f').runCommand(
                     s,
                     this,
                     y,
@@ -10037,7 +3940,7 @@ ${r.join('\n')}`
                   break;
                 }
               }
-              !C(this, eM, 'f').hasDefaultCommand() &&
+              !C(this, eB, 'f').hasDefaultCommand() &&
                 C(this, e7, 'f') &&
                 r &&
                 !x &&
@@ -10046,12 +3949,12 @@ ${r.join('\n')}`
             C(this, eN, 'f') &&
               h._.includes(C(this, eN, 'f')) &&
               !b &&
-              (C(this, eR, 'f') && B(!0),
+              (C(this, eR, 'f') && M(!0),
               this.showCompletionScript(),
               this.exit(0));
           }
-          if (C(this, eM, 'f').hasDefaultCommand() && !x) {
-            let r = C(this, eM, 'f').runCommand(
+          if (C(this, eB, 'f').hasDefaultCommand() && !x) {
+            let r = C(this, eB, 'f').runCommand(
               null,
               this,
               y,
@@ -10062,12 +3965,12 @@ ${r.join('\n')}`
             return this[e_](r, o, !!i, !1);
           }
           if (b) {
-            C(this, eR, 'f') && B(!0);
+            C(this, eR, 'f') && M(!0);
             let s = (r = [].concat(r)).slice(
-              r.indexOf(`--${C(this, eL, 'f').completionKey}`) + 1,
+              r.indexOf(`--${C(this, eP, 'f').completionKey}`) + 1,
             );
             return (
-              C(this, eL, 'f').getCompletion(s, (r, s) => {
+              C(this, eP, 'f').getCompletion(s, (r, s) => {
                 if (r) throw new a(r.message);
                 (s || []).forEach((r) => {
                   C(this, eK, 'f').log(r);
@@ -10080,12 +3983,12 @@ ${r.join('\n')}`
           if (
             (C(this, eH, 'f') ||
               (g
-                ? (C(this, eR, 'f') && B(!0),
+                ? (C(this, eR, 'f') && M(!0),
                   (d = !0),
                   this.showHelp('log'),
                   this.exit(0))
                 : D &&
-                  (C(this, eR, 'f') && B(!0),
+                  (C(this, eR, 'f') && M(!0),
                   (d = !0),
                   C(this, tt, 'f').showVersion('log'),
                   this.exit(0))),
@@ -10101,12 +4004,12 @@ ${r.join('\n')}`
             if (y.error) throw new a(y.error.message);
             if (!b) {
               let r = this[ew](f, {}, y.error);
-              i || (p = S(h, this, C(this, eG, 'f').getMiddleware(), !0)),
+              i || (p = S(h, this, C(this, eU, 'f').getMiddleware(), !0)),
                 (p = this[el](r, null != p ? p : h)),
                 c(p) &&
                   !i &&
                   (p = p.then(() =>
-                    S(h, this, C(this, eG, 'f').getMiddleware(), !1),
+                    S(h, this, C(this, eU, 'f').getMiddleware(), !1),
                   ));
             }
           }
@@ -10134,15 +4037,15 @@ ${r.join('\n')}`
         };
       }
       [ev]() {
-        F(this, eH, !0, 'f');
+        E(this, eH, !0, 'f');
       }
       [eq](r) {
         if ('string' == typeof r) C(this, eJ, 'f').key[r] = !0;
         else for (let s of r) C(this, eJ, 'f').key[s] = !0;
       }
     }
-    var eF = $lAS8A$fs.readFileSync,
-      eE = $lAS8A$util.inspect,
+    var eE = $lAS8A$fs.readFileSync,
+      eF = $lAS8A$util.inspect,
       eS = $lAS8A$path.resolve,
       ek = parcelRequire('dO3sI'),
       eA = parcelRequire('fSvkZ'),
@@ -10156,7 +4059,7 @@ ${r.join('\n')}`
         getEnv: (r) => process.env[r],
         getCallerFile: parcelRequire('6K3QD'),
         getProcessArgvBin: v,
-        inspect: eE,
+        inspect: eF,
         mainFilename: ((ta = void (tn = void 0)), process.cwd()),
         Parser: eA,
         path: $lAS8A$path,
@@ -10172,7 +4075,7 @@ ${r.join('\n')}`
           stdColumns:
             void 0 !== process.stdout.columns ? process.stdout.columns : null,
         },
-        readFileSync: eF,
+        readFileSync: eE,
         require: void 0,
         requireDirectory: parcelRequire('fAYck'),
         stringWidth: parcelRequire('e3oci'),
@@ -10193,10 +4096,10 @@ ${r.join('\n')}`
       throw Error(
         `yargs supports a minimum Node.js version of ${ej}. Read our version support policy: https://github.com/yargs/yargs#supported-nodejs-versions`,
       );
-    var eM,
-      eB,
-      eP,
+    var eB,
+      eM,
       eL,
+      eP,
       eN,
       eT,
       ez,
@@ -10204,8 +4107,8 @@ ${r.join('\n')}`
       eI,
       eR,
       eW,
-      eG,
       eU,
+      eG,
       eH,
       eV,
       eY,
@@ -10593,8 +4496,8 @@ ${r.join('\n')}`
           v = w ? '--' : '_',
           q = Object.create(null),
           C = Object.create(null),
-          F = p.__ || i.format,
-          E = {
+          E = p.__ || i.format,
+          F = {
             aliases: Object.create(null),
             arrays: Object.create(null),
             bools: Object.create(null),
@@ -10625,45 +4528,45 @@ ${r.join('\n')}`
                 })
                 .filter(Boolean)
                 .pop();
-            i && (E[i][s] = !0), (E.arrays[s] = !0), E.keys.push(s);
+            i && (F[i][s] = !0), (F.arrays[s] = !0), F.keys.push(s);
           }),
           []
             .concat(p.boolean || [])
             .filter(Boolean)
             .forEach(function (r) {
-              (E.bools[r] = !0), E.keys.push(r);
+              (F.bools[r] = !0), F.keys.push(r);
             }),
           []
             .concat(p.string || [])
             .filter(Boolean)
             .forEach(function (r) {
-              (E.strings[r] = !0), E.keys.push(r);
+              (F.strings[r] = !0), F.keys.push(r);
             }),
           []
             .concat(p.number || [])
             .filter(Boolean)
             .forEach(function (r) {
-              (E.numbers[r] = !0), E.keys.push(r);
+              (F.numbers[r] = !0), F.keys.push(r);
             }),
           []
             .concat(p.count || [])
             .filter(Boolean)
             .forEach(function (r) {
-              (E.counts[r] = !0), E.keys.push(r);
+              (F.counts[r] = !0), F.keys.push(r);
             }),
           []
             .concat(p.normalize || [])
             .filter(Boolean)
             .forEach(function (r) {
-              (E.normalize[r] = !0), E.keys.push(r);
+              (F.normalize[r] = !0), F.keys.push(r);
             }),
           'object' == typeof p.narg &&
             Object.entries(p.narg).forEach(([r, s]) => {
-              'number' == typeof s && ((E.nargs[r] = s), E.keys.push(r));
+              'number' == typeof s && ((F.nargs[r] = s), F.keys.push(r));
             }),
           'object' == typeof p.coerce &&
             Object.entries(p.coerce).forEach(([r, s]) => {
-              'function' == typeof s && ((E.coercions[r] = s), E.keys.push(r));
+              'function' == typeof s && ((F.coercions[r] = s), F.keys.push(r));
             }),
           void 0 !== p.config &&
             (Array.isArray(p.config) || 'string' == typeof p.config
@@ -10671,17 +4574,17 @@ ${r.join('\n')}`
                   .concat(p.config)
                   .filter(Boolean)
                   .forEach(function (r) {
-                    E.configs[r] = !0;
+                    F.configs[r] = !0;
                   })
               : 'object' == typeof p.config &&
                 Object.entries(p.config).forEach(([r, s]) => {
                   ('boolean' == typeof s || 'function' == typeof s) &&
-                    (E.configs[r] = s);
+                    (F.configs[r] = s);
                 })), // create a lookup table that takes into account all
           // combinations of aliases: {f: ['foo'], foo: ['f']}
-          Z(p.key, c, p.default, E.arrays), // apply default values to all aliases.
+          Z(p.key, c, p.default, F.arrays), // apply default values to all aliases.
           Object.keys(D).forEach(function (r) {
-            (E.aliases[r] || []).forEach(function (s) {
+            (F.aliases[r] || []).forEach(function (s) {
               D[s] = D[r];
             });
           });
@@ -10689,15 +4592,15 @@ ${r.join('\n')}`
         eu();
         let O = [],
           j = Object.assign(Object.create(null), { _: [] }),
-          M = {};
+          B = {};
         for (let r = 0; r < h.length; r++) {
           let s, i, a, u, l, p;
           let d = h[r],
             o = d.replace(/^-{3,}/, '---'); // any unknown option (except for end-of-options, "--")
-          if ('--' !== d && /^-/.test(d) && et(d)) B(d);
+          if ('--' !== d && /^-/.test(d) && et(d)) M(d);
           else if (o.match(/^---+(=|$)/)) {
             // options without key name are invalid.
-            B(d);
+            M(d);
             continue; // -- separated by =
           } else if (
             d.match(/^--.+=/) ||
@@ -10710,16 +4613,16 @@ ${r.join('\n')}`
               (u = d.match(/^--?([^=]+)=([\s\S]*)$/)) &&
               Array.isArray(u) &&
               u.length >= 3 &&
-              (J(u[1], E.arrays)
-                ? (r = L(r, u[1], h, u[2]))
-                : !1 !== J(u[1], E.nargs)
+              (J(u[1], F.arrays)
                 ? (r = P(r, u[1], h, u[2]))
+                : !1 !== J(u[1], F.nargs)
+                ? (r = L(r, u[1], h, u[2]))
                 : N(u[1], u[2], !0));
           else if (d.match(k) && g['boolean-negation'])
             null !== (u = d.match(k)) &&
               Array.isArray(u) &&
               u.length >= 2 &&
-              N((i = u[1]), !!J(i, E.arrays) && [!1]);
+              N((i = u[1]), !!J(i, F.arrays) && [!1]);
           else if (
             d.match(/^--.+/) ||
             (!g['short-option-groups'] && d.match(/^-[^-]+/))
@@ -10727,14 +4630,14 @@ ${r.join('\n')}`
             null !== (u = d.match(/^--?(.+)/)) &&
               Array.isArray(u) &&
               u.length >= 2 &&
-              (J((i = u[1]), E.arrays)
-                ? (r = L(r, i, h))
-                : !1 !== J(i, E.nargs) // should be truthy even if: flags.nargs[key] === 0
+              (J((i = u[1]), F.arrays)
                 ? (r = P(r, i, h))
+                : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
+                ? (r = L(r, i, h))
                 : void 0 !== (l = h[r + 1]) &&
                   (!l.match(/^-/) || l.match(S)) &&
-                  !J(i, E.bools) &&
-                  !J(i, E.counts)
+                  !J(i, F.bools) &&
+                  !J(i, F.counts)
                 ? (N(i, l), r++)
                 : /^(true|false)$/.test(l)
                 ? (N(i, l), r++)
@@ -10750,7 +4653,7 @@ ${r.join('\n')}`
                 Array.isArray(u) &&
                 u.length >= 2 &&
                 ((i = u[1]),
-                void 0 === l || l.match(/^-/) || J(i, E.bools) || J(i, E.counts)
+                void 0 === l || l.match(/^-/) || J(i, F.bools) || J(i, F.counts)
                   ? N(i, es(i))
                   : (N(i, l), r++));
           else if (d.match(/^-[^-]+/) && !d.match(S)) {
@@ -10758,10 +4661,10 @@ ${r.join('\n')}`
             for (let u = 0; u < a.length; u++) {
               if (((l = d.slice(u + 2)), a[u + 1] && '=' === a[u + 1])) {
                 (p = d.slice(u + 3)),
-                  J((i = a[u]), E.arrays)
-                    ? (r = L(r, i, h, p))
-                    : !1 !== J(i, E.nargs)
+                  J((i = a[u]), F.arrays)
                     ? (r = P(r, i, h, p))
+                    : !1 !== J(i, F.nargs)
+                    ? (r = L(r, i, h, p))
                     : N(i, p),
                   (s = !0);
                 break;
@@ -10773,7 +4676,7 @@ ${r.join('\n')}`
               if (
                 (/[A-Za-z]/.test(a[u]) &&
                   /^-?\d+(\.\d*)?(e-?\d+)?$/.test(l) &&
-                  !1 === J(l, E.bools)) ||
+                  !1 === J(l, F.bools)) ||
                 (a[u + 1] && a[u + 1].match(/\W/))
               ) {
                 N(a[u], l), (s = !0);
@@ -10784,14 +4687,14 @@ ${r.join('\n')}`
             (i = d.slice(-1)[0]),
               !s &&
                 '-' !== i &&
-                (J(i, E.arrays)
-                  ? (r = L(r, i, h))
-                  : !1 !== J(i, E.nargs) // should be truthy even if: flags.nargs[key] === 0
+                (J(i, F.arrays)
                   ? (r = P(r, i, h))
+                  : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
+                  ? (r = L(r, i, h))
                   : void 0 !== (l = h[r + 1]) &&
                     (!/^(-|--)[^-]/.test(l) || l.match(S)) &&
-                    !J(i, E.bools) &&
-                    !J(i, E.counts)
+                    !J(i, F.bools) &&
+                    !J(i, F.counts)
                   ? (N(i, l), r++)
                   : /^(true|false)$/.test(l)
                   ? (N(i, l), r++)
@@ -10799,7 +4702,7 @@ ${r.join('\n')}`
           } else if (
             d.match(/^-[0-9]$/) &&
             d.match(S) &&
-            J(d.slice(1), E.bools)
+            J(d.slice(1), F.bools)
           )
             N(
               // single-digit boolean alias, e.g: xargs -0
@@ -10812,30 +4715,30 @@ ${r.join('\n')}`
           } else if (g['halt-at-non-option']) {
             O = h.slice(r);
             break;
-          } else B(d);
+          } else M(d);
         } // Push argument into positional array, applying numeric coercion:
-        function B(r) {
+        function M(r) {
           let s = $('_', r);
           ('string' == typeof s || 'number' == typeof s) && j._.push(s);
         } // how many arguments should we consume, based
         // on the nargs option?
-        function P(r, s, i, a) {
+        function L(r, s, i, a) {
           let u;
-          let l = J(s, E.nargs);
+          let l = J(s, F.nargs);
           if (
             0 === // NaN has a special meaning for the array type, indicating that one or
             // more values are expected.
             (l = 'number' != typeof l || isNaN(l) ? 1 : l)
           )
             return (
-              ea(a) || (A = Error(F('Argument unexpected for: %s', s))),
+              ea(a) || (A = Error(E('Argument unexpected for: %s', s))),
               N(s, es(s)),
               r
             );
           let p = ea(a) ? 0 : 1;
           if (g['nargs-eats-options'])
             i.length - (r + 1) + p < l &&
-              (A = Error(F('Not enough arguments following: %s', s))),
+              (A = Error(E('Not enough arguments following: %s', s))),
               (p = l);
           else {
             // nargs will not consume flag arguments, e.g., -abc, --foo,
@@ -10847,7 +4750,7 @@ ${r.join('\n')}`
               u++
             )
               p++;
-            p < l && (A = Error(F('Not enough arguments following: %s', s)));
+            p < l && (A = Error(E('Not enough arguments following: %s', s)));
           }
           let d = Math.min(p, l);
           for (!ea(a) && d > 0 && (N(s, a), d--), u = r + 1; u < d + r + 1; u++)
@@ -10856,11 +4759,11 @@ ${r.join('\n')}`
         } // if an option is an array, eat all non-hyphenated arguments
         // following it... YUM!
         // e.g., --foo apple banana cat becomes ["apple", "banana", "cat"]
-        function L(r, s, i, a) {
+        function P(r, s, i, a) {
           let u = [],
             l = a || i[r + 1],
-            p = J(s, E.nargs);
-          if (J(s, E.bools) && !/^(true|false)$/.test(l)) u.push(!0);
+            p = J(s, F.nargs);
+          if (J(s, F.bools) && !/^(true|false)$/.test(l)) u.push(!0);
           else if (ea(l) || (ea(a) && /^-/.test(l) && !S.test(l) && !et(l))) {
             if (void 0 !== D[s]) {
               let r = D[s];
@@ -10882,7 +4785,7 @@ ${r.join('\n')}`
           return (
             'number' == typeof p &&
               ((p && u.length < p) || (isNaN(p) && 0 === u.length)) &&
-              (A = Error(F('Not enough arguments following: %s', s))),
+              (A = Error(E('Not enough arguments following: %s', s))),
             N(s, u),
             r
           );
@@ -10901,25 +4804,25 @@ ${r.join('\n')}`
             p = r.split('.'); // Set normalize getter and setter when key is in 'normalize' but isn't an array
           if (
             (K(j, p, u),
-            E.aliases[r] &&
-              E.aliases[r].forEach(function (r) {
+            F.aliases[r] &&
+              F.aliases[r].forEach(function (r) {
                 let s = r.split('.');
                 K(j, s, u);
               }),
             p.length > 1 &&
               g['dot-notation'] &&
-              (E.aliases[p[0]] || []).forEach(function (s) {
+              (F.aliases[p[0]] || []).forEach(function (s) {
                 let i = s.split('.'),
                   a = [].concat(p);
                 a.shift(),
                   (i = i.concat(a)),
-                  (E.aliases[r] || []).includes(i.join('.')) || K(j, i, u);
+                  (F.aliases[r] || []).includes(i.join('.')) || K(j, i, u);
               }),
-            J(r, E.normalize) && !J(r, E.arrays))
+            J(r, F.normalize) && !J(r, F.arrays))
           ) {
-            let a = [r].concat(E.aliases[r] || []);
+            let a = [r].concat(F.aliases[r] || []);
             a.forEach(function (r) {
-              Object.defineProperty(M, r, {
+              Object.defineProperty(B, r, {
                 enumerable: !0,
                 get: () => s,
                 set(r) {
@@ -10930,13 +4833,13 @@ ${r.join('\n')}`
           }
         }
         function T(r, s) {
-          (E.aliases[r] && E.aliases[r].length) ||
-            ((E.aliases[r] = [s]), (q[s] = !0)),
-            (E.aliases[s] && E.aliases[s].length) || T(s, r);
+          (F.aliases[r] && F.aliases[r].length) ||
+            ((F.aliases[r] = [s]), (q[s] = !0)),
+            (F.aliases[s] && F.aliases[s].length) || T(s, r);
         }
         function z(r, s, a) {
           a && (s = y(s)),
-            (J(r, E.bools) || J(r, E.counts)) &&
+            (J(r, F.bools) || J(r, F.counts)) &&
               'string' == typeof s &&
               (s = 'true' === s);
           let u = Array.isArray(s)
@@ -10945,9 +4848,9 @@ ${r.join('\n')}`
               })
             : $(r, s);
           return (
-            J(r, E.counts) && (ea(u) || 'boolean' == typeof u) && (u = o()),
-            J(r, E.normalize) &&
-              J(r, E.arrays) &&
+            J(r, F.counts) && (ea(u) || 'boolean' == typeof u) && (u = o()),
+            J(r, F.normalize) &&
+              J(r, F.arrays) &&
               (u = Array.isArray(s)
                 ? s.map((r) => i.normalize(r))
                 : i.normalize(s)),
@@ -10956,12 +4859,12 @@ ${r.join('\n')}`
         }
         function $(r, s) {
           if (!g['parse-positional-numbers'] && '_' === r) return s;
-          if (!J(r, E.strings) && !J(r, E.bools) && !Array.isArray(s)) {
+          if (!J(r, F.strings) && !J(r, F.bools) && !Array.isArray(s)) {
             let i =
               (0, l.looksLikeNumber)(s) &&
               g['parse-numbers'] &&
               Number.isSafeInteger(Math.floor(parseFloat(`${s}`)));
-            (i || (!ea(s) && J(r, E.numbers))) && (s = Number(s));
+            (i || (!ea(s) && J(r, F.numbers))) && (s = Number(s));
           }
           return s;
         } // set args from config.json file, this should be
@@ -10969,14 +4872,14 @@ ${r.join('\n')}`
         function I(r) {
           let s = Object.create(null); // expand defaults/aliases, in-case any happen to reference
           // the config.json file.
-          V(s, E.aliases, D),
-            Object.keys(E.configs).forEach(function (a) {
+          V(s, F.aliases, D),
+            Object.keys(F.configs).forEach(function (a) {
               let u = r[a] || s[a];
               if (u)
                 try {
                   let r = null,
                     s = i.resolve(i.cwd(), u),
-                    l = E.configs[a];
+                    l = F.configs[a];
                   if ('function' == typeof l) {
                     try {
                       r = l(s);
@@ -10994,7 +4897,7 @@ ${r.join('\n')}`
                   // made to load config without the --allow-read flag:
                   'PermissionDenied' === s.name
                     ? (A = s)
-                    : r[a] && (A = Error(F('Invalid JSON config file: %s', u)));
+                    : r[a] && (A = Error(E('Invalid JSON config file: %s', u)));
                 }
             });
         } // set args from config object.
@@ -11011,7 +4914,7 @@ ${r.join('\n')}`
             g['dot-notation']
               ? R(a, u)
               : (!Y(j, u.split('.')) ||
-                  (J(u, E.arrays) && g['combine-arrays'])) &&
+                  (J(u, F.arrays) && g['combine-arrays'])) &&
                 N(u, a);
           });
         } // set all config objects passed in opts
@@ -11021,7 +4924,7 @@ ${r.join('\n')}`
               R(r);
             });
         }
-        function G(r, s) {
+        function U(r, s) {
           if (void 0 === x) return;
           let a = 'string' == typeof x ? x : '',
             u = i.env();
@@ -11033,20 +4936,20 @@ ${r.join('\n')}`
                   0 === s && (r = r.substring(a.length)), (0, l.camelCase)(r)
                 );
               });
-              ((s && E.configs[p.join('.')]) || !s) &&
+              ((s && F.configs[p.join('.')]) || !s) &&
                 !Y(r, p) &&
                 N(p.join('.'), u[i]);
             }
           });
         }
-        function U(r) {
+        function G(r) {
           let s;
           let i = new Set();
           Object.keys(r).forEach(function (a) {
-            if (!i.has(a) && 'function' == typeof (s = J(a, E.coercions)))
+            if (!i.has(a) && 'function' == typeof (s = J(a, F.coercions)))
               try {
                 let u = $(a, s(r[a]));
-                [].concat(E.aliases[a] || [], a).forEach((s) => {
+                [].concat(F.aliases[a] || [], a).forEach((s) => {
                   i.add(s), (r[s] = u);
                 });
               } catch (r) {
@@ -11056,7 +4959,7 @@ ${r.join('\n')}`
         }
         function H(r) {
           return (
-            E.keys.forEach((s) => {
+            F.keys.forEach((s) => {
               // don't set placeholder keys for dot notation options 'foo.bar'.
               ~s.indexOf('.') || void 0 !== r[s] || (r[s] = void 0);
             }),
@@ -11097,14 +5000,14 @@ ${r.join('\n')}`
             }); // TODO(bcoe): in the next major version of yargs, switch to
           // Object.create(null) for dot notation:
           let u = m(s[s.length - 1]),
-            l = J(s.join('.'), E.arrays),
+            l = J(s.join('.'), F.arrays),
             p = Array.isArray(i),
             d = g['duplicate-arguments-array'];
           !d &&
-            J(u, E.nargs) &&
+            J(u, F.nargs) &&
             ((d = !0),
-            ((!ea(a[u]) && 1 === E.nargs[u]) ||
-              (Array.isArray(a[u]) && a[u].length === E.nargs[u])) &&
+            ((!ea(a[u]) && 1 === F.nargs[u]) ||
+              (Array.isArray(a[u]) && a[u].length === F.nargs[u])) &&
               (a[u] = void 0)),
             i === o()
               ? (a[u] = o(a[u]))
@@ -11118,7 +5021,7 @@ ${r.join('\n')}`
                 : (a[u] = i)
               : void 0 === a[u] && l
               ? (a[u] = p ? i : [i])
-              : d && !(void 0 === a[u] || J(u, E.counts) || J(u, E.bools))
+              : d && !(void 0 === a[u] || J(u, F.counts) || J(u, F.bools))
               ? (a[u] = [a[u], i])
               : (a[u] = i);
         } // extend the aliases list with inferred aliases.
@@ -11128,17 +5031,17 @@ ${r.join('\n')}`
               // short-circuit if we've already added a key
               // to the aliases array, for example it might
               // exist in both 'opts.default' and 'opts.key'.
-              E.aliases[r] ||
-                ((E.aliases[r] = [].concat(c[r] || [])), // For "--option-name", also set argv.optionName
-                E.aliases[r].concat(r).forEach(function (s) {
+              F.aliases[r] ||
+                ((F.aliases[r] = [].concat(c[r] || [])), // For "--option-name", also set argv.optionName
+                F.aliases[r].concat(r).forEach(function (s) {
                   if (/-/.test(s) && g['camel-case-expansion']) {
                     let i = (0, l.camelCase)(s);
                     i !== r &&
-                      -1 === E.aliases[r].indexOf(i) &&
-                      (E.aliases[r].push(i), (q[i] = !0));
+                      -1 === F.aliases[r].indexOf(i) &&
+                      (F.aliases[r].push(i), (q[i] = !0));
                   }
                 }), // For "--optionName", also set argv['option-name']
-                E.aliases[r].concat(r).forEach(function (s) {
+                F.aliases[r].concat(r).forEach(function (s) {
                   if (
                     s.length > 1 &&
                     /[A-Z]/.test(s) &&
@@ -11146,13 +5049,13 @@ ${r.join('\n')}`
                   ) {
                     let i = (0, l.decamelize)(s, '-');
                     i !== r &&
-                      -1 === E.aliases[r].indexOf(i) &&
-                      (E.aliases[r].push(i), (q[i] = !0));
+                      -1 === F.aliases[r].indexOf(i) &&
+                      (F.aliases[r].push(i), (q[i] = !0));
                   }
                 }),
-                E.aliases[r].forEach(function (s) {
-                  E.aliases[s] = [r].concat(
-                    E.aliases[r].filter(function (r) {
+                F.aliases[r].forEach(function (s) {
+                  F.aliases[s] = [r].concat(
+                    F.aliases[r].filter(function (r) {
                       return s !== r;
                     }),
                   );
@@ -11161,14 +5064,14 @@ ${r.join('\n')}`
           });
         }
         function J(r, s) {
-          let i = [].concat(E.aliases[r] || [], r),
+          let i = [].concat(F.aliases[r] || [], r),
             a = Object.keys(s),
             u = i.find((r) => a.includes(r));
           return !!u && s[u];
         }
         function Q(r) {
-          let s = Object.keys(E),
-            i = [].concat(s.map((r) => E[r]));
+          let s = Object.keys(F),
+            i = [].concat(s.map((r) => F[r]));
           return i.some(function (s) {
             return Array.isArray(s) ? s.includes(r) : s[r];
           });
@@ -11215,7 +5118,7 @@ ${r.join('\n')}`
         } // make a best effort to pick a default value
         // for an option based on name and type.
         function es(r) {
-          return !J(r, E.bools) && !J(r, E.counts) && `${r}` in D
+          return !J(r, F.bools) && !J(r, F.counts) && `${r}` in D
             ? D[r]
             : ei(en(r));
         } // return a default value, given the type of a flag.,
@@ -11231,13 +5134,13 @@ ${r.join('\n')}`
         function en(r) {
           let s = u.DefaultValuesForTypeKey.BOOLEAN;
           return (
-            J(r, E.strings)
+            J(r, F.strings)
               ? (s = u.DefaultValuesForTypeKey.STRING)
-              : J(r, E.numbers)
+              : J(r, F.numbers)
               ? (s = u.DefaultValuesForTypeKey.NUMBER)
-              : J(r, E.bools)
+              : J(r, F.bools)
               ? (s = u.DefaultValuesForTypeKey.BOOLEAN)
-              : J(r, E.arrays) && (s = u.DefaultValuesForTypeKey.ARRAY),
+              : J(r, F.arrays) && (s = u.DefaultValuesForTypeKey.ARRAY),
             s
           );
         }
@@ -11246,18 +5149,18 @@ ${r.join('\n')}`
         } // check user configuration settings for inconsistencies
         function eu() {
           // count keys should not be set as array/narg
-          Object.keys(E.counts).find((r) =>
-            J(r, E.arrays)
+          Object.keys(F.counts).find((r) =>
+            J(r, F.arrays)
               ? ((A = Error(
-                  F(
+                  E(
                     'Invalid configuration: %s, opts.count excludes opts.array.',
                     r,
                   ),
                 )),
                 !0)
-              : !!J(r, E.nargs) &&
+              : !!J(r, F.nargs) &&
                 ((A = Error(
-                  F(
+                  E(
                     'Invalid configuration: %s, opts.count excludes opts.narg.',
                     r,
                   ),
@@ -11272,14 +5175,14 @@ ${r.join('\n')}`
           // 3. value from config file
           // 4. value from config objects
           // 5. configured default value
-          G(j, !0),
-          G(j, !1),
+          U(j, !0),
+          U(j, !1),
           I(j),
           W(),
-          V(j, E.aliases, D, !0),
-          U(j),
+          V(j, F.aliases, D, !0),
+          G(j),
           g['set-placeholder-key'] && H(j), // for any counts either not in args or without an explicit default, set to 0
-          Object.keys(E.counts).forEach(function (r) {
+          Object.keys(F.counts).forEach(function (r) {
             Y(j, r.split('.')) || N(r, 0);
           }),
           w && O.length && (j[v] = []),
@@ -11306,8 +5209,8 @@ ${r.join('\n')}`
                 delete j[r];
             }),
           {
-            aliases: Object.assign({}, E.aliases),
-            argv: Object.assign(M, j),
+            aliases: Object.assign({}, F.aliases),
+            argv: Object.assign(B, j),
             configuration: g,
             defaulted: Object.assign({}, C),
             error: A,
@@ -11832,42 +5735,22 @@ ${r.join('\n')}`
       // https://mths.be/emoji
       return /\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62(?:\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67|\uDB40\uDC73\uDB40\uDC63\uDB40\uDC74|\uDB40\uDC77\uDB40\uDC6C\uDB40\uDC73)\uDB40\uDC7F|\uD83D\uDC68(?:\uD83C\uDFFC\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68\uD83C\uDFFB|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFF\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFE])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFE\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFD])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFD\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFC])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\u200D(?:\u2764\uFE0F\u200D(?:\uD83D\uDC8B\u200D)?\uD83D\uDC68|(?:\uD83D[\uDC68\uDC69])\u200D(?:\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67]))|\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67])|(?:\uD83D[\uDC68\uDC69])\u200D(?:\uD83D[\uDC66\uDC67])|[\u2695\u2696\u2708]\uFE0F|\uD83D[\uDC66\uDC67]|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|(?:\uD83C\uDFFB\u200D[\u2695\u2696\u2708]|\uD83C\uDFFF\u200D[\u2695\u2696\u2708]|\uD83C\uDFFE\u200D[\u2695\u2696\u2708]|\uD83C\uDFFD\u200D[\u2695\u2696\u2708]|\uD83C\uDFFC\u200D[\u2695\u2696\u2708])\uFE0F|\uD83C\uDFFB\u200D(?:\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C[\uDFFB-\uDFFF])|(?:\uD83E\uDDD1\uD83C\uDFFB\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFC\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)\uD83C\uDFFB|\uD83E\uDDD1(?:\uD83C\uDFFF\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1(?:\uD83C[\uDFFB-\uDFFF])|\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1)|(?:\uD83E\uDDD1\uD83C\uDFFE\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFF\u200D\uD83E\uDD1D\u200D(?:\uD83D[\uDC68\uDC69]))(?:\uD83C[\uDFFB-\uDFFE])|(?:\uD83E\uDDD1\uD83C\uDFFC\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFD\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)(?:\uD83C[\uDFFB\uDFFC])|\uD83D\uDC69(?:\uD83C\uDFFE\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFC\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFB\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFC-\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFD\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\u200D(?:\u2764\uFE0F\u200D(?:\uD83D\uDC8B\u200D(?:\uD83D[\uDC68\uDC69])|\uD83D[\uDC68\uDC69])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFF\u200D(?:\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD]))|\uD83D\uDC69\u200D\uD83D\uDC69\u200D(?:\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67]))|(?:\uD83E\uDDD1\uD83C\uDFFD\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFE\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)(?:\uD83C[\uDFFB-\uDFFD])|\uD83D\uDC69\u200D\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC69\u200D\uD83D\uDC69\u200D(?:\uD83D[\uDC66\uDC67])|(?:\uD83D\uDC41\uFE0F\u200D\uD83D\uDDE8|\uD83D\uDC69(?:\uD83C\uDFFF\u200D[\u2695\u2696\u2708]|\uD83C\uDFFE\u200D[\u2695\u2696\u2708]|\uD83C\uDFFC\u200D[\u2695\u2696\u2708]|\uD83C\uDFFB\u200D[\u2695\u2696\u2708]|\uD83C\uDFFD\u200D[\u2695\u2696\u2708]|\u200D[\u2695\u2696\u2708])|(?:(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)\uFE0F|\uD83D\uDC6F|\uD83E[\uDD3C\uDDDE\uDDDF])\u200D[\u2640\u2642]|(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)(?:\uD83C[\uDFFB-\uDFFF])\u200D[\u2640\u2642]|(?:\uD83C[\uDFC3\uDFC4\uDFCA]|\uD83D[\uDC6E\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4-\uDEB6]|\uD83E[\uDD26\uDD37-\uDD39\uDD3D\uDD3E\uDDB8\uDDB9\uDDCD-\uDDCF\uDDD6-\uDDDD])(?:(?:\uD83C[\uDFFB-\uDFFF])\u200D[\u2640\u2642]|\u200D[\u2640\u2642])|\uD83C\uDFF4\u200D\u2620)\uFE0F|\uD83D\uDC69\u200D\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67])|\uD83C\uDFF3\uFE0F\u200D\uD83C\uDF08|\uD83D\uDC15\u200D\uD83E\uDDBA|\uD83D\uDC69\u200D\uD83D\uDC66|\uD83D\uDC69\u200D\uD83D\uDC67|\uD83C\uDDFD\uD83C\uDDF0|\uD83C\uDDF4\uD83C\uDDF2|\uD83C\uDDF6\uD83C\uDDE6|[#\*0-9]\uFE0F\u20E3|\uD83C\uDDE7(?:\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEF\uDDF1-\uDDF4\uDDF6-\uDDF9\uDDFB\uDDFC\uDDFE\uDDFF])|\uD83C\uDDF9(?:\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDED\uDDEF-\uDDF4\uDDF7\uDDF9\uDDFB\uDDFC\uDDFF])|\uD83C\uDDEA(?:\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDED\uDDF7-\uDDFA])|\uD83E\uDDD1(?:\uD83C[\uDFFB-\uDFFF])|\uD83C\uDDF7(?:\uD83C[\uDDEA\uDDF4\uDDF8\uDDFA\uDDFC])|\uD83D\uDC69(?:\uD83C[\uDFFB-\uDFFF])|\uD83C\uDDF2(?:\uD83C[\uDDE6\uDDE8-\uDDED\uDDF0-\uDDFF])|\uD83C\uDDE6(?:\uD83C[\uDDE8-\uDDEC\uDDEE\uDDF1\uDDF2\uDDF4\uDDF6-\uDDFA\uDDFC\uDDFD\uDDFF])|\uD83C\uDDF0(?:\uD83C[\uDDEA\uDDEC-\uDDEE\uDDF2\uDDF3\uDDF5\uDDF7\uDDFC\uDDFE\uDDFF])|\uD83C\uDDED(?:\uD83C[\uDDF0\uDDF2\uDDF3\uDDF7\uDDF9\uDDFA])|\uD83C\uDDE9(?:\uD83C[\uDDEA\uDDEC\uDDEF\uDDF0\uDDF2\uDDF4\uDDFF])|\uD83C\uDDFE(?:\uD83C[\uDDEA\uDDF9])|\uD83C\uDDEC(?:\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEE\uDDF1-\uDDF3\uDDF5-\uDDFA\uDDFC\uDDFE])|\uD83C\uDDF8(?:\uD83C[\uDDE6-\uDDEA\uDDEC-\uDDF4\uDDF7-\uDDF9\uDDFB\uDDFD-\uDDFF])|\uD83C\uDDEB(?:\uD83C[\uDDEE-\uDDF0\uDDF2\uDDF4\uDDF7])|\uD83C\uDDF5(?:\uD83C[\uDDE6\uDDEA-\uDDED\uDDF0-\uDDF3\uDDF7-\uDDF9\uDDFC\uDDFE])|\uD83C\uDDFB(?:\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDEE\uDDF3\uDDFA])|\uD83C\uDDF3(?:\uD83C[\uDDE6\uDDE8\uDDEA-\uDDEC\uDDEE\uDDF1\uDDF4\uDDF5\uDDF7\uDDFA\uDDFF])|\uD83C\uDDE8(?:\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDEE\uDDF0-\uDDF5\uDDF7\uDDFA-\uDDFF])|\uD83C\uDDF1(?:\uD83C[\uDDE6-\uDDE8\uDDEE\uDDF0\uDDF7-\uDDFB\uDDFE])|\uD83C\uDDFF(?:\uD83C[\uDDE6\uDDF2\uDDFC])|\uD83C\uDDFC(?:\uD83C[\uDDEB\uDDF8])|\uD83C\uDDFA(?:\uD83C[\uDDE6\uDDEC\uDDF2\uDDF3\uDDF8\uDDFE\uDDFF])|\uD83C\uDDEE(?:\uD83C[\uDDE8-\uDDEA\uDDF1-\uDDF4\uDDF6-\uDDF9])|\uD83C\uDDEF(?:\uD83C[\uDDEA\uDDF2\uDDF4\uDDF5])|(?:\uD83C[\uDFC3\uDFC4\uDFCA]|\uD83D[\uDC6E\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4-\uDEB6]|\uD83E[\uDD26\uDD37-\uDD39\uDD3D\uDD3E\uDDB8\uDDB9\uDDCD-\uDDCF\uDDD6-\uDDDD])(?:\uD83C[\uDFFB-\uDFFF])|(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)(?:\uD83C[\uDFFB-\uDFFF])|(?:[\u261D\u270A-\u270D]|\uD83C[\uDF85\uDFC2\uDFC7]|\uD83D[\uDC42\uDC43\uDC46-\uDC50\uDC66\uDC67\uDC6B-\uDC6D\uDC70\uDC72\uDC74-\uDC76\uDC78\uDC7C\uDC83\uDC85\uDCAA\uDD74\uDD7A\uDD90\uDD95\uDD96\uDE4C\uDE4F\uDEC0\uDECC]|\uD83E[\uDD0F\uDD18-\uDD1C\uDD1E\uDD1F\uDD30-\uDD36\uDDB5\uDDB6\uDDBB\uDDD2-\uDDD5])(?:\uD83C[\uDFFB-\uDFFF])|(?:[\u231A\u231B\u23E9-\u23EC\u23F0\u23F3\u25FD\u25FE\u2614\u2615\u2648-\u2653\u267F\u2693\u26A1\u26AA\u26AB\u26BD\u26BE\u26C4\u26C5\u26CE\u26D4\u26EA\u26F2\u26F3\u26F5\u26FA\u26FD\u2705\u270A\u270B\u2728\u274C\u274E\u2753-\u2755\u2757\u2795-\u2797\u27B0\u27BF\u2B1B\u2B1C\u2B50\u2B55]|\uD83C[\uDC04\uDCCF\uDD8E\uDD91-\uDD9A\uDDE6-\uDDFF\uDE01\uDE1A\uDE2F\uDE32-\uDE36\uDE38-\uDE3A\uDE50\uDE51\uDF00-\uDF20\uDF2D-\uDF35\uDF37-\uDF7C\uDF7E-\uDF93\uDFA0-\uDFCA\uDFCF-\uDFD3\uDFE0-\uDFF0\uDFF4\uDFF8-\uDFFF]|\uD83D[\uDC00-\uDC3E\uDC40\uDC42-\uDCFC\uDCFF-\uDD3D\uDD4B-\uDD4E\uDD50-\uDD67\uDD7A\uDD95\uDD96\uDDA4\uDDFB-\uDE4F\uDE80-\uDEC5\uDECC\uDED0-\uDED2\uDED5\uDEEB\uDEEC\uDEF4-\uDEFA\uDFE0-\uDFEB]|\uD83E[\uDD0D-\uDD3A\uDD3C-\uDD45\uDD47-\uDD71\uDD73-\uDD76\uDD7A-\uDDA2\uDDA5-\uDDAA\uDDAE-\uDDCA\uDDCD-\uDDFF\uDE70-\uDE73\uDE78-\uDE7A\uDE80-\uDE82\uDE90-\uDE95])|(?:[#\*0-9\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u231A\u231B\u2328\u23CF\u23E9-\u23F3\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB-\u25FE\u2600-\u2604\u260E\u2611\u2614\u2615\u2618\u261D\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u2648-\u2653\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u267F\u2692-\u2697\u2699\u269B\u269C\u26A0\u26A1\u26AA\u26AB\u26B0\u26B1\u26BD\u26BE\u26C4\u26C5\u26C8\u26CE\u26CF\u26D1\u26D3\u26D4\u26E9\u26EA\u26F0-\u26F5\u26F7-\u26FA\u26FD\u2702\u2705\u2708-\u270D\u270F\u2712\u2714\u2716\u271D\u2721\u2728\u2733\u2734\u2744\u2747\u274C\u274E\u2753-\u2755\u2757\u2763\u2764\u2795-\u2797\u27A1\u27B0\u27BF\u2934\u2935\u2B05-\u2B07\u2B1B\u2B1C\u2B50\u2B55\u3030\u303D\u3297\u3299]|\uD83C[\uDC04\uDCCF\uDD70\uDD71\uDD7E\uDD7F\uDD8E\uDD91-\uDD9A\uDDE6-\uDDFF\uDE01\uDE02\uDE1A\uDE2F\uDE32-\uDE3A\uDE50\uDE51\uDF00-\uDF21\uDF24-\uDF93\uDF96\uDF97\uDF99-\uDF9B\uDF9E-\uDFF0\uDFF3-\uDFF5\uDFF7-\uDFFF]|\uD83D[\uDC00-\uDCFD\uDCFF-\uDD3D\uDD49-\uDD4E\uDD50-\uDD67\uDD6F\uDD70\uDD73-\uDD7A\uDD87\uDD8A-\uDD8D\uDD90\uDD95\uDD96\uDDA4\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA-\uDE4F\uDE80-\uDEC5\uDECB-\uDED2\uDED5\uDEE0-\uDEE5\uDEE9\uDEEB\uDEEC\uDEF0\uDEF3-\uDEFA\uDFE0-\uDFEB]|\uD83E[\uDD0D-\uDD3A\uDD3C-\uDD45\uDD47-\uDD71\uDD73-\uDD76\uDD7A-\uDDA2\uDDA5-\uDDAA\uDDAE-\uDDCA\uDDCD-\uDDFF\uDE70-\uDE73\uDE78-\uDE7A\uDE80-\uDE82\uDE90-\uDE95])\uFE0F|(?:[\u261D\u26F9\u270A-\u270D]|\uD83C[\uDF85\uDFC2-\uDFC4\uDFC7\uDFCA-\uDFCC]|\uD83D[\uDC42\uDC43\uDC46-\uDC50\uDC66-\uDC78\uDC7C\uDC81-\uDC83\uDC85-\uDC87\uDC8F\uDC91\uDCAA\uDD74\uDD75\uDD7A\uDD90\uDD95\uDD96\uDE45-\uDE47\uDE4B-\uDE4F\uDEA3\uDEB4-\uDEB6\uDEC0\uDECC]|\uD83E[\uDD0F\uDD18-\uDD1F\uDD26\uDD30-\uDD39\uDD3C-\uDD3E\uDDB5\uDDB6\uDDB8\uDDB9\uDDBB\uDDCD-\uDDCF\uDDD1-\uDDDD])/g;
     };
-  });
-var $3c760160715c7dbd$exports = {};
-Object.defineProperty($3c760160715c7dbd$exports, '__esModule', { value: !0 }),
-  ($3c760160715c7dbd$exports.updateIssuesForMutations = void 0);
-var $b4cdcea8ae887f2b$exports = {};
-Object.defineProperty($b4cdcea8ae887f2b$exports, '__esModule', { value: !0 }),
-  ($b4cdcea8ae887f2b$exports.update =
-    $b4cdcea8ae887f2b$exports.list =
-    $b4cdcea8ae887f2b$exports.create =
-    $b4cdcea8ae887f2b$exports.close =
-      void 0);
-var $b4cdcea8ae887f2b$var$_nodeFs =
-    $b4cdcea8ae887f2b$var$_interopRequireDefault($lAS8A$nodefs),
-  $843443657aee08fb$exports = {};
-Object.defineProperty($843443657aee08fb$exports, '__esModule', { value: !0 }),
-  ($843443657aee08fb$exports.executeScript = void 0);
-const $843443657aee08fb$var$executeScript = async (r) =>
-  new Promise((s) => {
-    (0, $lAS8A$nodechild_process.exec)(r, (r, i, a) => {
-      if (r) {
-        console.log(`error: ${r.message}`, a), s(!1);
-        return;
-      }
-      console.debug(`stdout: ${i}`),
-        console.log('script executed succesfully'),
-        s(i);
-    });
-  });
-$843443657aee08fb$exports.executeScript = $843443657aee08fb$var$executeScript;
-var $fc6ee8671cb7f178$exports = {};
-Object.defineProperty($fc6ee8671cb7f178$exports, '__esModule', { value: !0 }),
-  ($fc6ee8671cb7f178$exports.getIssueBody = void 0); // Todo: add the complete source file? Or at least some more context?
-// todo: correctly add code formatting
-// todo: add a link to the source code on gh / glab / whatever?
-const $fc6ee8671cb7f178$var$getIssueBody = (r) =>
-  `Mutation location: "${r.fileName}:${r.index}"
+  }); // Todo: fix these imports so the .js is not needed
+// Todo: this will become an interface , could be issues in Github, Gitlab, anything ...
+const $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
+    new Promise((s) => {
+      (0, $lAS8A$nodechild_process.exec)(r, (r, i, a) => {
+        if (r) {
+          console.log(`error: ${r.message}`, a), s(!1);
+          return;
+        }
+        console.debug(`stdout: ${i}`),
+          console.log('script executed succesfully'),
+          s(i);
+      });
+    }),
+  $fc6ee8671cb7f178$export$b443de428723626 = (r) =>
+    `Mutation location: "${r.fileName}:${r.index}"
 
 Original statement: 
 \`\`\`
@@ -11878,52 +5761,42 @@ Mutated code:
 \`\`\`
 ${r.mutatedStatement}
 \`\`\`
-`.replaceAll('"', "'");
-function $b4cdcea8ae887f2b$var$_interopRequireDefault(r) {
-  return r && r.__esModule ? r : { default: r };
-}
-$fc6ee8671cb7f178$exports.getIssueBody = $fc6ee8671cb7f178$var$getIssueBody; // Todo: this will become an interface , could be issues in Github, Gitlab, anything ...
-// Todo: replace env variables with envalid
-const $b4cdcea8ae887f2b$var$CREATE_ISSUES =
-    'true' === process.env.CREATE_ISSUES,
-  $b4cdcea8ae887f2b$var$list = async () => {
-    let r = await (0, $843443657aee08fb$exports.executeScript)(
+`.replaceAll('"', "'"),
+  $b4cdcea8ae887f2b$var$CREATE_ISSUES = 'true' === process.env.CREATE_ISSUES,
+  $b4cdcea8ae887f2b$export$8837f4fc672e936d = async () => {
+    let r = await $843443657aee08fb$export$9087f1a05b437404(
       'gh issue list --state open',
     ); // Todo: return objects here instead of just strings
     return r.split('\n').filter((r) => r.includes('Mutation survived'));
-  };
-$b4cdcea8ae887f2b$exports.list = $b4cdcea8ae887f2b$var$list;
-const $b4cdcea8ae887f2b$var$close = async (r) => {
-  await (0, $843443657aee08fb$exports.executeScript)(`gh issue close ${r}`);
-};
-$b4cdcea8ae887f2b$exports.close = $b4cdcea8ae887f2b$var$close;
-const $b4cdcea8ae887f2b$var$create = async (r) => {
-  console.log('creating issue for', r);
-  let s = (0, $fc6ee8671cb7f178$exports.getIssueBody)(r),
-    i = '.tmp-issue-body';
-  $b4cdcea8ae887f2b$var$_nodeFs.default.writeFileSync(i, s);
-  let a = $b4cdcea8ae887f2b$var$CREATE_ISSUES
-    ? await (0, $843443657aee08fb$exports.executeScript)(
-        `gh issue create --title "Mutation survived in ${r.fileName} (${r.id})" --body-file "${i}" --assignee gvdp`,
-      )
-    : `Dummy issue ${r.id}`;
-  return (
-    $b4cdcea8ae887f2b$var$_nodeFs.default.rmSync(i), a.replaceAll('\n', '')
-  );
-};
-$b4cdcea8ae887f2b$exports.create = $b4cdcea8ae887f2b$var$create;
-const $b4cdcea8ae887f2b$var$update = async (r, s) => {
-  let i = (0, $fc6ee8671cb7f178$exports.getIssueBody)(r),
-    a = '.tmp-issue-body';
-  $b4cdcea8ae887f2b$var$_nodeFs.default.writeFileSync(a, i),
-    await (0, $843443657aee08fb$exports.executeScript)(
-      `gh issue edit ${s} --body-file ${a}`,
-    ),
-    $b4cdcea8ae887f2b$var$_nodeFs.default.rmSync(a);
-};
-$b4cdcea8ae887f2b$exports.update = $b4cdcea8ae887f2b$var$update; // Todo: fix these imports so the .js is not needed
-const $3c760160715c7dbd$var$closeObsoleteIssues = async (r) => {
-    let s = await (0, $b4cdcea8ae887f2b$exports.list)();
+  },
+  $b4cdcea8ae887f2b$export$8360e631d277ea4d = async (r) => {
+    await $843443657aee08fb$export$9087f1a05b437404(`gh issue close ${r}`);
+  },
+  $b4cdcea8ae887f2b$export$185802fd694ee1f5 = async (r) => {
+    console.log('creating issue for', r);
+    let s = $fc6ee8671cb7f178$export$b443de428723626(r),
+      i = '.tmp-issue-body';
+    $parcel$interopDefault($lAS8A$nodefs).writeFileSync(i, s);
+    let a = $b4cdcea8ae887f2b$var$CREATE_ISSUES
+      ? await $843443657aee08fb$export$9087f1a05b437404(
+          `gh issue create --title "Mutation survived in ${r.fileName} (${r.id})" --body-file "${i}" --assignee gvdp`,
+        )
+      : `Dummy issue ${r.id}`;
+    return (
+      $parcel$interopDefault($lAS8A$nodefs).rmSync(i), a.replaceAll('\n', '')
+    );
+  },
+  $b4cdcea8ae887f2b$export$722fbec263ad908a = async (r, s) => {
+    let i = $fc6ee8671cb7f178$export$b443de428723626(r),
+      a = '.tmp-issue-body';
+    $parcel$interopDefault($lAS8A$nodefs).writeFileSync(a, i),
+      await $843443657aee08fb$export$9087f1a05b437404(
+        `gh issue edit ${s} --body-file ${a}`,
+      ),
+      $parcel$interopDefault($lAS8A$nodefs).rmSync(a);
+  },
+  $3c760160715c7dbd$var$closeObsoleteIssues = async (r) => {
+    let s = await $b4cdcea8ae887f2b$export$8837f4fc672e936d();
     /* eslint-disable no-await-in-loop */ for (let i of (console.log(
       'existingIssues',
       s,
@@ -11936,11 +5809,11 @@ const $3c760160715c7dbd$var$closeObsoleteIssues = async (r) => {
       s // Todo: this should be in a separate method, has nothing to do with obsolete issues
         ? (console.log(`issue ${a} exists for mutation`, r[u]),
           console.log('updating issue with latest form of body'),
-          await (0, $b4cdcea8ae887f2b$exports.update)(r[u], a))
+          await $b4cdcea8ae887f2b$export$722fbec263ad908a(r[u], a))
         : (console.log(
             'issue has key which does not exist as mutation, deleting',
           ),
-          await (0, $b4cdcea8ae887f2b$exports.close)(a)); // Todo: remove these from mutations json too?
+          await $b4cdcea8ae887f2b$export$8360e631d277ea4d(a)); // Todo: remove these from mutations json too?
     }
     /* eslint-enable no-await-in-loop */ return r;
   },
@@ -11950,94 +5823,6503 @@ const $3c760160715c7dbd$var$closeObsoleteIssues = async (r) => {
     )) {
       console.log('mutation was killed, closing related issue', s);
       let r = s.issueCreated.replaceAll('\n', '').split('/').pop();
-      await (0, $b4cdcea8ae887f2b$exports.close)(r), delete s.issueCreated;
+      await $b4cdcea8ae887f2b$export$8360e631d277ea4d(r), delete s.issueCreated;
     }
     /* eslint-enable no-await-in-loop */ return r;
   },
-  $3c760160715c7dbd$var$updateIssuesForMutations = async (r) => {
+  $3c760160715c7dbd$export$771976587873f9a3 = async (r) => {
     let s = await $3c760160715c7dbd$var$createIssuesForSurvivingMutations(r),
       i = await $3c760160715c7dbd$var$closeObsoleteIssues(s);
     return $3c760160715c7dbd$var$closeIssuesWithKilledMutations(i);
+  },
+  $3c760160715c7dbd$var$createIssuesForSurvivingMutations = async (r) => {
+    /* eslint-disable no-await-in-loop */ // Todo: remove outdated issues if needed
+    // todo: only create max number of issues, but more clever than just slicing
+    for (let s of (console.log(
+      'processing mutation results, creating issues if needed',
+    ),
+    Object.values(r).filter(({ mutationSurvived: r }) => r))) {
+      if (s.issueCreated) {
+        console.log('issue', s.issueCreated, 'already exists');
+        continue;
+      }
+      console.log('creating issue for', s); // Todo: limit to max number of issues
+      let i = await $b4cdcea8ae887f2b$export$185802fd694ee1f5(s);
+      if (((r[s.id] = { ...s, issueCreated: i }), i)) {
+        // Todo: configure limit of how many issues to create
+        console.log('created issue', i);
+        break;
+      }
+      throw Error('Creating issue failed');
+    }
+    /* eslint-enable no-await-in-loop */ return r;
   };
-$3c760160715c7dbd$exports.updateIssuesForMutations =
-  $3c760160715c7dbd$var$updateIssuesForMutations;
-const $3c760160715c7dbd$var$createIssuesForSurvivingMutations = async (r) => {
-  /* eslint-disable no-await-in-loop */ // Todo: remove outdated issues if needed
-  // todo: only create max number of issues, but more clever than just slicing
-  for (let s of (console.log(
-    'processing mutation results, creating issues if needed',
-  ),
-  Object.values(r).filter(({ mutationSurvived: r }) => r))) {
-    if (s.issueCreated) {
-      console.log('issue', s.issueCreated, 'already exists');
-      continue;
-    }
-    console.log('creating issue for', s); // Todo: limit to max number of issues
-    let i = await (0, $b4cdcea8ae887f2b$exports.create)(s);
-    if (((r[s.id] = { ...s, issueCreated: i }), i)) {
-      // Todo: configure limit of how many issues to create
-      console.log('created issue', i);
-      break;
-    }
-    throw Error('Creating issue failed');
+var $7ZglJ = parcelRequire('7ZglJ'),
+  $6c37920ac612d144$exports = {};
+try {
+  $6c37920ac612d144$exports = $6c37920ac612d144$import$94967be42bd1940a;
+} catch (error1) {
+  if ('MODULE_NOT_FOUND' !== error1.code) throw error1;
+  try {
+    $6c37920ac612d144$exports = $6c37920ac612d144$import$4a13f97f882ae4c7;
+  } catch (error2) {
+    if ('MODULE_NOT_FOUND' !== error2.code) throw error2;
+    throw error1;
   }
-  /* eslint-enable no-await-in-loop */ return r;
-};
-var $40b3014b023950ef$exports = {};
-Object.defineProperty($40b3014b023950ef$exports, '__esModule', { value: !0 }),
-  ($40b3014b023950ef$exports.runMutationForFile =
-    $40b3014b023950ef$exports.mutateSourceFile =
-    $40b3014b023950ef$exports.identifyMutations =
-    $40b3014b023950ef$exports.getMutationsForFiles =
-      void 0);
-var $40b3014b023950ef$var$_nodeCrypto =
-    $40b3014b023950ef$var$_interopRequireDefault($lAS8A$nodecrypto),
-  $40b3014b023950ef$var$_nodeFs =
-    $40b3014b023950ef$var$_interopRequireDefault($lAS8A$nodefs),
-  $40b3014b023950ef$var$_treeSitter =
-    $40b3014b023950ef$var$_interopRequireDefault(parcelRequire('7ZglJ')),
-  $40b3014b023950ef$var$_treeSitterJavascript =
-    $40b3014b023950ef$var$_interopRequireDefault(parcelRequire('9i2hY')),
-  $40b3014b023950ef$var$_treeSitterTypescript =
-    $40b3014b023950ef$var$_interopRequireDefault(parcelRequire('2KbOe')),
-  $4d0a9ab86b8e6f75$exports = {};
-Object.defineProperty($4d0a9ab86b8e6f75$exports, '__esModule', { value: !0 }),
-  ($4d0a9ab86b8e6f75$exports.getSourceFiles =
-    $4d0a9ab86b8e6f75$exports.getCodeFromFile =
-      void 0);
-var $4d0a9ab86b8e6f75$var$_nodeFs =
-    $4d0a9ab86b8e6f75$var$_interopRequireDefault($lAS8A$nodefs),
-  $4d0a9ab86b8e6f75$var$_glob = $4d0a9ab86b8e6f75$var$_interopRequireDefault(
-    parcelRequire('g44Zf'),
-  );
-function $4d0a9ab86b8e6f75$var$_interopRequireDefault(r) {
-  return r && r.__esModule ? r : { default: r };
 }
+try {
+  $6c37920ac612d144$exports.nodeTypeInfo = parcelRequire('lJ98e');
+} catch (_) {}
+var $1ff909ba7d7c401e$exports = {};
+try {
+  $1ff909ba7d7c401e$exports = $1ff909ba7d7c401e$import$97a5678ac35ee7f;
+} catch (error1) {
+  if ('MODULE_NOT_FOUND' !== error1.code) throw error1;
+  try {
+    $1ff909ba7d7c401e$exports = $1ff909ba7d7c401e$import$ac842e76896a3a20;
+  } catch (error2) {
+    if ('MODULE_NOT_FOUND' !== error2.code) throw error2;
+    throw error1;
+  }
+}
+try {
+  ($1ff909ba7d7c401e$exports.typescript.nodeTypeInfo = parcelRequire('6oIfz')),
+    ($1ff909ba7d7c401e$exports.tsx.nodeTypeInfo = parcelRequire('aQMjn'));
+} catch (_) {}
+var $a4e150a2e58d0435$exports = {},
+  $1ccc9e6c62835c92$exports = {};
+function $1ccc9e6c62835c92$var$balanced(r, s, i) {
+  r instanceof RegExp && (r = $1ccc9e6c62835c92$var$maybeMatch(r, i)),
+    s instanceof RegExp && (s = $1ccc9e6c62835c92$var$maybeMatch(s, i));
+  var a = $1ccc9e6c62835c92$var$range(r, s, i);
+  return (
+    a && {
+      start: a[0],
+      end: a[1],
+      pre: i.slice(0, a[0]),
+      body: i.slice(a[0] + r.length, a[1]),
+      post: i.slice(a[1] + s.length),
+    }
+  );
+}
+function $1ccc9e6c62835c92$var$maybeMatch(r, s) {
+  var i = s.match(r);
+  return i ? i[0] : null;
+}
+function $1ccc9e6c62835c92$var$range(r, s, i) {
+  var a,
+    u,
+    l,
+    p,
+    d,
+    o = i.indexOf(r),
+    m = i.indexOf(s, o + 1),
+    y = o;
+  if (o >= 0 && m > 0) {
+    if (r === s) return [o, m];
+    for (a = [], l = i.length; y >= 0 && !d; )
+      y == o
+        ? (a.push(y), (o = i.indexOf(r, y + 1)))
+        : 1 == a.length
+        ? (d = [a.pop(), m])
+        : ((u = a.pop()) < l && ((l = u), (p = m)), (m = i.indexOf(s, y + 1))),
+        (y = o < m && o >= 0 ? o : m);
+    a.length && (d = [l, p]);
+  }
+  return d;
+}
+($1ccc9e6c62835c92$exports = $1ccc9e6c62835c92$var$balanced),
+  ($1ccc9e6c62835c92$var$balanced.range = $1ccc9e6c62835c92$var$range),
+  ($a4e150a2e58d0435$exports = $a4e150a2e58d0435$var$expandTop);
+var $a4e150a2e58d0435$var$escSlash = '\x00SLASH' + Math.random() + '\x00',
+  $a4e150a2e58d0435$var$escOpen = '\x00OPEN' + Math.random() + '\x00',
+  $a4e150a2e58d0435$var$escClose = '\x00CLOSE' + Math.random() + '\x00',
+  $a4e150a2e58d0435$var$escComma = '\x00COMMA' + Math.random() + '\x00',
+  $a4e150a2e58d0435$var$escPeriod = '\x00PERIOD' + Math.random() + '\x00';
+function $a4e150a2e58d0435$var$numeric(r) {
+  return parseInt(r, 10) == r ? parseInt(r, 10) : r.charCodeAt(0);
+}
+function $a4e150a2e58d0435$var$escapeBraces(r) {
+  return r
+    .split('\\\\')
+    .join($a4e150a2e58d0435$var$escSlash)
+    .split('\\{')
+    .join($a4e150a2e58d0435$var$escOpen)
+    .split('\\}')
+    .join($a4e150a2e58d0435$var$escClose)
+    .split('\\,')
+    .join($a4e150a2e58d0435$var$escComma)
+    .split('\\.')
+    .join($a4e150a2e58d0435$var$escPeriod);
+}
+function $a4e150a2e58d0435$var$unescapeBraces(r) {
+  return r
+    .split($a4e150a2e58d0435$var$escSlash)
+    .join('\\')
+    .split($a4e150a2e58d0435$var$escOpen)
+    .join('{')
+    .split($a4e150a2e58d0435$var$escClose)
+    .join('}')
+    .split($a4e150a2e58d0435$var$escComma)
+    .join(',')
+    .split($a4e150a2e58d0435$var$escPeriod)
+    .join('.');
+} // Basically just str.split(","), but handling cases
+// where we have nested braced sections, which should be
+// treated as individual members, like {a,{b,c},d}
+function $a4e150a2e58d0435$var$parseCommaParts(r) {
+  if (!r) return [''];
+  var s = [],
+    i = $1ccc9e6c62835c92$exports('{', '}', r);
+  if (!i) return r.split(',');
+  var a = i.pre,
+    u = i.body,
+    l = i.post,
+    p = a.split(',');
+  p[p.length - 1] += '{' + u + '}';
+  var d = $a4e150a2e58d0435$var$parseCommaParts(l);
+  return (
+    l.length && ((p[p.length - 1] += d.shift()), p.push.apply(p, d)),
+    s.push.apply(s, p),
+    s
+  );
+}
+function $a4e150a2e58d0435$var$expandTop(r) {
+  return r
+    ? ('{}' === r.substr(0, 2) && (r = '\\{\\}' + r.substr(2)),
+      $a4e150a2e58d0435$var$expand(
+        $a4e150a2e58d0435$var$escapeBraces(r),
+        !0,
+      ).map($a4e150a2e58d0435$var$unescapeBraces))
+    : [];
+}
+function $a4e150a2e58d0435$var$embrace(r) {
+  return '{' + r + '}';
+}
+function $a4e150a2e58d0435$var$isPadded(r) {
+  return /^-?0\d/.test(r);
+}
+function $a4e150a2e58d0435$var$lte(r, s) {
+  return r <= s;
+}
+function $a4e150a2e58d0435$var$gte(r, s) {
+  return r >= s;
+}
+function $a4e150a2e58d0435$var$expand(r, s) {
+  var i = [],
+    a = $1ccc9e6c62835c92$exports('{', '}', r);
+  if (!a) return [r]; // no need to expand pre, since it is guaranteed to be free of brace-sets
+  var u = a.pre,
+    l = a.post.length ? $a4e150a2e58d0435$var$expand(a.post, !1) : [''];
+  if (/\$$/.test(a.pre))
+    for (var p = 0; p < l.length; p++) {
+      var d = u + '{' + a.body + '}' + l[p];
+      i.push(d);
+    }
+  else {
+    var o = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(a.body),
+      m = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(a.body),
+      y = o || m,
+      h = a.body.indexOf(',') >= 0;
+    if (!y && !h)
+      return (
+        // {a},b}
+        a.post.match(/,.*\}/)
+          ? $a4e150a2e58d0435$var$expand(
+              (r =
+                a.pre + '{' + a.body + $a4e150a2e58d0435$var$escClose + a.post),
+            )
+          : [r]
+      );
+    if (y) f = a.body.split(/\.\./);
+    else if (
+      1 === (f = $a4e150a2e58d0435$var$parseCommaParts(a.body)).length &&
+      1 === // x{{a,b}}y ==> x{a}y x{b}y
+        (f = $a4e150a2e58d0435$var$expand(f[0], !1).map(
+          $a4e150a2e58d0435$var$embrace,
+        )).length
+    )
+      return l.map(function (r) {
+        return a.pre + f[0] + r;
+      });
+    if (y) {
+      var f,
+        c,
+        g,
+        D = $a4e150a2e58d0435$var$numeric(f[0]),
+        b = $a4e150a2e58d0435$var$numeric(f[1]),
+        x = Math.max(f[0].length, f[1].length),
+        w = 3 == f.length ? Math.abs($a4e150a2e58d0435$var$numeric(f[2])) : 1,
+        v = $a4e150a2e58d0435$var$lte;
+      b < D && ((w *= -1), (v = $a4e150a2e58d0435$var$gte));
+      var q = f.some($a4e150a2e58d0435$var$isPadded);
+      c = [];
+      for (var C = D; v(C, b); C += w) {
+        if (m) '\\' === (g = String.fromCharCode(C)) && (g = '');
+        else if (((g = String(C)), q)) {
+          var E = x - g.length;
+          if (E > 0) {
+            var F = Array(E + 1).join('0');
+            g = C < 0 ? '-' + F + g.slice(1) : F + g;
+          }
+        }
+        c.push(g);
+      }
+    } else {
+      c = [];
+      for (var S = 0; S < f.length; S++)
+        c.push.apply(c, $a4e150a2e58d0435$var$expand(f[S], !1));
+    }
+    for (var S = 0; S < c.length; S++)
+      for (var p = 0; p < l.length; p++) {
+        var d = u + c[S] + l[p];
+        (!s || y || d) && i.push(d);
+      }
+  }
+  return i;
+}
+const $b7d2acb1d73fcfed$var$MAX_PATTERN_LENGTH = 65536,
+  $b7d2acb1d73fcfed$export$fd15c38a89c33022 = (r) => {
+    if ('string' != typeof r) throw TypeError('invalid pattern');
+    if (r.length > $b7d2acb1d73fcfed$var$MAX_PATTERN_LENGTH)
+      throw TypeError('pattern is too long');
+  },
+  $b599bb745ce670d5$var$posixClasses = {
+    '[:alnum:]': ['\\p{L}\\p{Nl}\\p{Nd}', !0],
+    '[:alpha:]': ['\\p{L}\\p{Nl}', !0],
+    '[:ascii:]': ['\\x00-\\x7f', !1],
+    '[:blank:]': ['\\p{Zs}\\t', !0],
+    '[:cntrl:]': ['\\p{Cc}', !0],
+    '[:digit:]': ['\\p{Nd}', !0],
+    '[:graph:]': ['\\p{Z}\\p{C}', !0, !0],
+    '[:lower:]': ['\\p{Ll}', !0],
+    '[:print:]': ['\\p{C}', !0],
+    '[:punct:]': ['\\p{P}', !0],
+    '[:space:]': ['\\p{Z}\\t\\r\\n\\v\\f', !0],
+    '[:upper:]': ['\\p{Lu}', !0],
+    '[:word:]': ['\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}', !0],
+    '[:xdigit:]': ['A-Fa-f0-9', !1],
+  },
+  $b599bb745ce670d5$var$braceEscape = (r) => r.replace(/[[\]\\-]/g, '\\$&'),
+  $b599bb745ce670d5$var$regexpEscape = (r) =>
+    r.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&'),
+  $b599bb745ce670d5$var$rangesToString = (r) => r.join(''),
+  $b599bb745ce670d5$export$542081d93172af = (r, s) => {
+    let i = s;
+    /* c8 ignore start */ if ('[' !== r.charAt(i))
+      throw Error('not in a brace expression');
+    /* c8 ignore stop */ let a = [],
+      u = [],
+      l = i + 1,
+      p = !1,
+      d = !1,
+      o = !1,
+      m = !1,
+      y = i,
+      h = '';
+    e: for (; l < r.length; ) {
+      let s = r.charAt(l);
+      if (('!' === s || '^' === s) && l === i + 1) {
+        (m = !0), l++;
+        continue;
+      }
+      if (']' === s && p && !o) {
+        y = l + 1;
+        break;
+      }
+      if (((p = !0), '\\' === s && !o)) {
+        (o = !0), l++;
+        continue;
+      }
+      if ('[' === s && !o) {
+        // either a posix class, a collation equivalent, or just a [
+        for (let [s, [p, o, m]] of Object.entries(
+          $b599bb745ce670d5$var$posixClasses,
+        ))
+          if (r.startsWith(s, l)) {
+            // invalid, [a-[] is fine, but not [a-[:alpha]]
+            if (h) return ['$.', !1, r.length - i, !0];
+            (l += s.length), m ? u.push(p) : a.push(p), (d = d || o);
+            continue e;
+          }
+      }
+      if (
+        // now it's just a normal character, effectively
+        ((o = !1), h)
+      ) {
+        s > h
+          ? a.push(
+              $b599bb745ce670d5$var$braceEscape(h) +
+                '-' +
+                $b599bb745ce670d5$var$braceEscape(s),
+            )
+          : s === h && a.push($b599bb745ce670d5$var$braceEscape(s)),
+          (h = ''),
+          l++;
+        continue;
+      } // now might be the start of a range.
+      // can be either c-d or c-] or c<more...>] or c] at this point
+      if (r.startsWith('-]', l + 1)) {
+        a.push($b599bb745ce670d5$var$braceEscape(s + '-')), (l += 2);
+        continue;
+      }
+      if (r.startsWith('-', l + 1)) {
+        (h = s), (l += 2);
+        continue;
+      } // not the start of a range, just a single character
+      a.push($b599bb745ce670d5$var$braceEscape(s)), l++;
+    }
+    if (y < l)
+      // but might still be valid as a literal match.
+      return ['', !1, 0, !1]; // if we got no ranges and no negates, then we have a range that
+    // cannot possibly match anything, and that poisons the whole glob
+    if (!a.length && !u.length) return ['$.', !1, r.length - i, !0]; // if we got one positive range, and it's a single character, then that's
+    // not actually a magic pattern, it's just that one literal character.
+    // we should not treat that as "magic", we should just return the literal
+    // character. [_] is a perfectly valid way to escape glob magic chars.
+    if (0 === u.length && 1 === a.length && /^\\?.$/.test(a[0]) && !m) {
+      let r = 2 === a[0].length ? a[0].slice(-1) : a[0];
+      return [$b599bb745ce670d5$var$regexpEscape(r), !1, y - i, !1];
+    }
+    let f =
+        '[' + (m ? '^' : '') + $b599bb745ce670d5$var$rangesToString(a) + ']',
+      c = '[' + (m ? '' : '^') + $b599bb745ce670d5$var$rangesToString(u) + ']',
+      g = a.length && u.length ? '(' + f + '|' + c + ')' : a.length ? f : c;
+    return [g, d, y - i, !0];
+  },
+  $66d0fd54a52323e4$export$e8bacd2802a88316 = (
+    r,
+    { windowsPathsNoEscape: s = !1 } = {},
+  ) =>
+    s
+      ? r.replace(/\[([^\/\\])\]/g, '$1')
+      : r
+          .replace(/((?!\\).|^)\[([^\/\\])\]/g, '$1$2')
+          .replace(/\\([^\/])/g, '$1'),
+  $b8e27f7a13af296b$var$types = new Set(['!', '?', '+', '*', '@']),
+  $b8e27f7a13af296b$var$isExtglobType = (r) =>
+    $b8e27f7a13af296b$var$types.has(r),
+  $b8e27f7a13af296b$var$startNoTraversal = '(?!\\.\\.?(?:$|/))',
+  $b8e27f7a13af296b$var$startNoDot = '(?!\\.)',
+  $b8e27f7a13af296b$var$addPatternStart = new Set(['[', '.']),
+  $b8e27f7a13af296b$var$justDots = new Set(['..', '.']),
+  $b8e27f7a13af296b$var$reSpecials = new Set('().*{}+?[]^$\\!'),
+  $b8e27f7a13af296b$var$regExpEscape = (r) =>
+    r.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&'),
+  $b8e27f7a13af296b$var$qmark = '[^/]',
+  $b8e27f7a13af296b$var$star = $b8e27f7a13af296b$var$qmark + '*?',
+  $b8e27f7a13af296b$var$starNoEmpty = $b8e27f7a13af296b$var$qmark + '+?';
+class $b8e27f7a13af296b$export$f65a2bad84928952 {
+  type;
+  #e;
+  #t;
+  #r = !1;
+  #s = [];
+  #i;
+  #n;
+  #a;
+  #u = !1;
+  #l;
+  #p; // set to true if it's an extglob with no children
+  // (which really means one child of '')
+  #d = !1;
+  constructor(r, s, i = {}) {
+    (this.type = r),
+      r && (this.#t = !0),
+      (this.#i = s),
+      (this.#e = this.#i ? this.#i.#e : this),
+      (this.#l = this.#e === this ? i : this.#e.#l),
+      (this.#a = this.#e === this ? [] : this.#e.#a),
+      '!' !== r || this.#e.#u || this.#a.push(this),
+      (this.#n = this.#i ? this.#i.#s.length : 0);
+  }
+  get hasMagic() {
+    /* c8 ignore start */ if (void 0 !== this.#t) return this.#t;
+    /* c8 ignore stop */ for (let r of this.#s)
+      if ('string' != typeof r && (r.type || r.hasMagic)) return (this.#t = !0); // note: will be undefined until we generate the regexp src and find out
+    return this.#t;
+  } // reconstructs the pattern
+  toString() {
+    return void 0 !== this.#p
+      ? this.#p
+      : this.type
+      ? (this.#p =
+          this.type + '(' + this.#s.map((r) => String(r)).join('|') + ')')
+      : (this.#p = this.#s.map((r) => String(r)).join(''));
+  }
+  #o() {
+    let r;
+    /* c8 ignore start */ if (this !== this.#e)
+      throw Error('should only call on root');
+    if (this.#u) return this;
+    for (
+      /* c8 ignore stop */ // call toString() once to fill this out
+      this.toString(), this.#u = !0;
+      (r = this.#a.pop());
+
+    ) {
+      if ('!' !== r.type) continue; // walk up the tree, appending everthing that comes AFTER parentIndex
+      let s = r,
+        i = s.#i;
+      for (; i; ) {
+        for (let a = s.#n + 1; !i.type && a < i.#s.length; a++)
+          for (let s of r.#s) {
+            /* c8 ignore start */ if ('string' == typeof s)
+              throw Error('string part in extglob AST??');
+            /* c8 ignore stop */ s.copyIn(i.#s[a]);
+          }
+        i = (s = i).#i;
+      }
+    }
+    return this;
+  }
+  push(...r) {
+    for (let s of r)
+      if ('' !== s) {
+        /* c8 ignore start */ if (
+          'string' != typeof s &&
+          !(
+            s instanceof $b8e27f7a13af296b$export$f65a2bad84928952 &&
+            s.#i === this
+          )
+        )
+          throw Error('invalid part: ' + s);
+        /* c8 ignore stop */ this.#s.push(s);
+      }
+  }
+  toJSON() {
+    let r =
+      null === this.type
+        ? this.#s.slice().map((r) => ('string' == typeof r ? r : r.toJSON()))
+        : [this.type, ...this.#s.map((r) => r.toJSON())];
+    return (
+      this.isStart() && !this.type && r.unshift([]),
+      this.isEnd() &&
+        (this === this.#e || (this.#e.#u && this.#i?.type === '!')) &&
+        r.push({}),
+      r
+    );
+  }
+  isStart() {
+    if (this.#e === this) return !0; // if (this.type) return !!this.#parent?.isStart()
+    if (!this.#i?.isStart()) return !1;
+    if (0 === this.#n) return !0; // if everything AHEAD of this is a negation, then it's still the "start"
+    let r = this.#i;
+    for (let s = 0; s < this.#n; s++) {
+      let i = r.#s[s];
+      if (
+        !(
+          i instanceof $b8e27f7a13af296b$export$f65a2bad84928952 &&
+          '!' === i.type
+        )
+      )
+        return !1;
+    }
+    return !0;
+  }
+  isEnd() {
+    if (this.#e === this || this.#i?.type === '!') return !0;
+    if (!this.#i?.isEnd()) return !1;
+    if (!this.type) return this.#i?.isEnd(); // if not root, it'll always have a parent
+    /* c8 ignore start */ let r = this.#i ? this.#i.#s.length : 0;
+    /* c8 ignore stop */ return this.#n === r - 1;
+  }
+  copyIn(r) {
+    'string' == typeof r ? this.push(r) : this.push(r.clone(this));
+  }
+  clone(r) {
+    let s = new $b8e27f7a13af296b$export$f65a2bad84928952(this.type, r);
+    for (let r of this.#s) s.copyIn(r);
+    return s;
+  }
+  static #m(r, s, i, a) {
+    let u = !1,
+      l = !1,
+      p = -1,
+      d = !1;
+    if (null === s.type) {
+      // outside of a extglob, append until we find a start
+      let o = i,
+        m = '';
+      for (; o < r.length; ) {
+        let i = r.charAt(o++); // still accumulate escapes at this point, but we do ignore
+        // starts that are escaped
+        if (u || '\\' === i) {
+          (u = !u), (m += i);
+          continue;
+        }
+        if (l) {
+          o === p + 1
+            ? ('^' === i || '!' === i) && (d = !0)
+            : ']' !== i || (o === p + 2 && d) || (l = !1),
+            (m += i);
+          continue;
+        }
+        if ('[' === i) {
+          (l = !0), (p = o), (d = !1), (m += i);
+          continue;
+        }
+        if (
+          !a.noext &&
+          $b8e27f7a13af296b$var$isExtglobType(i) &&
+          '(' === r.charAt(o)
+        ) {
+          s.push(m), (m = '');
+          let u = new $b8e27f7a13af296b$export$f65a2bad84928952(i, s);
+          (o = $b8e27f7a13af296b$export$f65a2bad84928952.#m(r, u, o, a)),
+            s.push(u);
+          continue;
+        }
+        m += i;
+      }
+      return s.push(m), o;
+    } // some kind of extglob, pos is at the (
+    // find the next | or )
+    let o = i + 1,
+      m = new $b8e27f7a13af296b$export$f65a2bad84928952(null, s),
+      y = [],
+      h = '';
+    for (; o < r.length; ) {
+      let i = r.charAt(o++); // still accumulate escapes at this point, but we do ignore
+      // starts that are escaped
+      if (u || '\\' === i) {
+        (u = !u), (h += i);
+        continue;
+      }
+      if (l) {
+        o === p + 1
+          ? ('^' === i || '!' === i) && (d = !0)
+          : ']' !== i || (o === p + 2 && d) || (l = !1),
+          (h += i);
+        continue;
+      }
+      if ('[' === i) {
+        (l = !0), (p = o), (d = !1), (h += i);
+        continue;
+      }
+      if ($b8e27f7a13af296b$var$isExtglobType(i) && '(' === r.charAt(o)) {
+        m.push(h), (h = '');
+        let s = new $b8e27f7a13af296b$export$f65a2bad84928952(i, m);
+        m.push(s),
+          (o = $b8e27f7a13af296b$export$f65a2bad84928952.#m(r, s, o, a));
+        continue;
+      }
+      if ('|' === i) {
+        m.push(h),
+          (h = ''),
+          y.push(m),
+          (m = new $b8e27f7a13af296b$export$f65a2bad84928952(null, s));
+        continue;
+      }
+      if (')' === i)
+        return (
+          '' === h && 0 === s.#s.length && (s.#d = !0),
+          m.push(h),
+          (h = ''),
+          s.push(...y, m),
+          o
+        );
+      h += i;
+    }
+    return (
+      // unfinished extglob
+      // if we got here, it was a malformed extglob! not an extglob, but
+      // maybe something else in there.
+      (s.type = null), (s.#t = void 0), (s.#s = [r.substring(i - 1)]), o
+    );
+  }
+  static fromGlob(r, s = {}) {
+    let i = new $b8e27f7a13af296b$export$f65a2bad84928952(null, void 0, s);
+    return $b8e27f7a13af296b$export$f65a2bad84928952.#m(r, i, 0, s), i;
+  } // returns the regular expression if there's magic, or the unescaped
+  // string if not.
+  toMMPattern() {
+    // should only be called on root
+    /* c8 ignore start */ if (this !== this.#e) return this.#e.toMMPattern();
+    /* c8 ignore stop */ let r = this.toString(),
+      [s, i, a, u] = this.toRegExpSource(),
+      l =
+        a ||
+        this.#t ||
+        (this.#l.nocase &&
+          !this.#l.nocaseMagicOnly &&
+          r.toUpperCase() !== r.toLowerCase());
+    if (!l) return i;
+    let p = (this.#l.nocase ? 'i' : '') + (u ? 'u' : '');
+    return Object.assign(RegExp(`^${s}$`, p), { _src: s, _glob: r });
+  } // returns the string match, the regexp source, whether there's magic
+  // in the regexp (so a regular expression is required) and whether or
+  // not the uflag is needed for the regular expression (for posix classes)
+  // TODO: instead of injecting the start/end at this point, just return
+  // the BODY of the regexp, along with the start/end portions suitable
+  // for binding the start/end in either a joined full-path makeRe context
+  // (where we bind to (^|/), or a standalone matchPart context (where
+  // we bind to ^, and not /).  Otherwise slashes get duped!
+  //
+  // In part-matching mode, the start is:
+  // - if not isStart: nothing
+  // - if traversal possible, but not allowed: ^(?!\.\.?$)
+  // - if dots allowed or not possible: ^
+  // - if dots possible and not allowed: ^(?!\.)
+  // end is:
+  // - if not isEnd(): nothing
+  // - else: $
+  //
+  // In full-path matching mode, we put the slash at the START of the
+  // pattern, so start is:
+  // - if first pattern: same as part-matching mode
+  // - if not isStart(): nothing
+  // - if traversal possible, but not allowed: /(?!\.\.?(?:$|/))
+  // - if dots allowed or not possible: /
+  // - if dots possible and not allowed: /(?!\.)
+  // end is:
+  // - if last pattern, same as part-matching mode
+  // - else nothing
+  //
+  // Always put the (?:$|/) on negated tails, though, because that has to be
+  // there to bind the end of the negated pattern portion, and it's easier to
+  // just stick it in now rather than try to inject it later in the middle of
+  // the pattern.
+  //
+  // We can just always return the same end, and leave it up to the caller
+  // to know whether it's going to be used joined or in parts.
+  // And, if the start is adjusted slightly, can do the same there:
+  // - if not isStart: nothing
+  // - if traversal possible, but not allowed: (?:/|^)(?!\.\.?$)
+  // - if dots allowed or not possible: (?:/|^)
+  // - if dots possible and not allowed: (?:/|^)(?!\.)
+  //
+  // But it's better to have a simpler binding without a conditional, for
+  // performance, so probably better to return both start options.
+  //
+  // Then the caller just ignores the end if it's not the first pattern,
+  // and the start always gets applied.
+  //
+  // But that's always going to be $ if it's the ending pattern, or nothing,
+  // so the caller can just attach $ at the end of the pattern when building.
+  //
+  // So the todo is:
+  // - better detect what kind of start is needed
+  // - return both flavors of starting pattern
+  // - attach $ at the end of the pattern when creating the actual RegExp
+  //
+  // Ah, but wait, no, that all only applies to the root when the first pattern
+  // is not an extglob. If the first pattern IS an extglob, then we need all
+  // that dot prevention biz to live in the extglob portions, because eg
+  // +(*|.x*) can match .xy but not .yx.
+  //
+  // So, return the two flavors if it's #root and the first child is not an
+  // AST, otherwise leave it to the child AST to handle it, and there,
+  // use the (?:^|/) style of start binding.
+  //
+  // Even simplified further:
+  // - Since the start for a join is eg /(?!\.) and the start for a part
+  // is ^(?!\.), we can just prepend (?!\.) to the pattern (either root
+  // or start or whatever) and prepend ^ or / at the Regexp construction.
+  toRegExpSource() {
+    if ((this.#e === this && this.#o(), !this.type)) {
+      let r = this.isStart() && this.isEnd(),
+        s = this.#s
+          .map((s) => {
+            let [i, a, u, l] =
+              'string' == typeof s
+                ? $b8e27f7a13af296b$export$f65a2bad84928952.#y(s, this.#t, r)
+                : s.toRegExpSource();
+            return (this.#t = this.#t || u), (this.#r = this.#r || l), i;
+          })
+          .join(''),
+        i = '';
+      if (this.isStart() && 'string' == typeof this.#s[0]) {
+        // this is the string that will match the start of the pattern,
+        // so we need to protect against dots and such.
+        // '.' and '..' cannot match unless the pattern is that exactly,
+        // even if it starts with . or dot:true is set.
+        let r =
+          1 === this.#s.length &&
+          $b8e27f7a13af296b$var$justDots.has(this.#s[0]);
+        if (!r) {
+          let r = $b8e27f7a13af296b$var$addPatternStart,
+            a =
+              (this.#l.dot && r.has(s.charAt(0))) || // the pattern starts with \., and then [ or .
+              (s.startsWith('\\.') && r.has(s.charAt(2))) || // the pattern starts with \.\., and then [ or .
+              (s.startsWith('\\.\\.') && r.has(s.charAt(4))),
+            u = !this.#l.dot && r.has(s.charAt(0));
+          i = a
+            ? $b8e27f7a13af296b$var$startNoTraversal
+            : u
+            ? $b8e27f7a13af296b$var$startNoDot
+            : '';
+        }
+      } // append the "end of path portion" pattern to negation tails
+      let a = '';
+      this.isEnd() && this.#e.#u && this.#i?.type === '!' && (a = '(?:$|\\/)');
+      let u = i + s + a;
+      return [
+        u,
+        $66d0fd54a52323e4$export$e8bacd2802a88316(s),
+        (this.#t = !!this.#t),
+        this.#r,
+      ];
+    } // some kind of extglob
+    let r = '!' === this.type ? '(?:(?!(?:' : '(?:',
+      s = this.#s
+        .map((r) => {
+          // extglob ASTs should only contain parent ASTs
+          /* c8 ignore start */ if ('string' == typeof r)
+            throw Error('string type in extglob ast??'); /* c8 ignore stop */ // can ignore hasMagic, because extglobs are already always magic
+          let [s, i, a, u] = r.toRegExpSource();
+          return (this.#r = this.#r || u), s;
+        })
+        .filter((r) => !(this.isStart() && this.isEnd()) || !!r)
+        .join('|');
+    if (this.isStart() && this.isEnd() && !s && '!' !== this.type) {
+      // invalid extglob, has to at least be *something* present, if it's
+      // the entire path portion.
+      let r = this.toString();
+      return (
+        (this.#s = [r]),
+        (this.type = null),
+        (this.#t = void 0),
+        [r, $66d0fd54a52323e4$export$e8bacd2802a88316(this.toString()), !1, !1]
+      );
+    } // an empty !() is exactly equivalent to a starNoEmpty
+    let i = '';
+    if ('!' === this.type && this.#d)
+      i =
+        (this.isStart() && !this.#l.dot
+          ? $b8e27f7a13af296b$var$startNoDot
+          : '') + $b8e27f7a13af296b$var$starNoEmpty;
+    else {
+      let a =
+        '!' === this.type
+          ? '))' +
+            (this.isStart() && !this.#l.dot
+              ? $b8e27f7a13af296b$var$startNoDot
+              : '') +
+            $b8e27f7a13af296b$var$star +
+            ')'
+          : '@' === this.type
+          ? ')'
+          : `)${this.type}`;
+      i = r + s + a;
+    }
+    return [
+      i,
+      $66d0fd54a52323e4$export$e8bacd2802a88316(s),
+      (this.#t = !!this.#t),
+      this.#r,
+    ];
+  }
+  static #y(r, s, i = !1) {
+    let a = !1,
+      u = '',
+      l = !1;
+    for (let p = 0; p < r.length; p++) {
+      let d = r.charAt(p);
+      if (a) {
+        (a = !1),
+          (u += ($b8e27f7a13af296b$var$reSpecials.has(d) ? '\\' : '') + d);
+        continue;
+      }
+      if ('\\' === d) {
+        p === r.length - 1 ? (u += '\\\\') : (a = !0);
+        continue;
+      }
+      if ('[' === d) {
+        let [i, a, d, o] = $b599bb745ce670d5$export$542081d93172af(r, p);
+        if (d) {
+          (u += i), (l = l || a), (p += d - 1), (s = s || o);
+          continue;
+        }
+      }
+      if ('*' === d) {
+        i && '*' === r
+          ? (u += $b8e27f7a13af296b$var$starNoEmpty)
+          : (u += $b8e27f7a13af296b$var$star),
+          (s = !0);
+        continue;
+      }
+      if ('?' === d) {
+        (u += $b8e27f7a13af296b$var$qmark), (s = !0);
+        continue;
+      }
+      u += $b8e27f7a13af296b$var$regExpEscape(d);
+    }
+    return [u, $66d0fd54a52323e4$export$e8bacd2802a88316(r), !!s, l];
+  }
+}
+/**
+ * Escape all magic characters in a glob pattern.
+ *
+ * If the {@link windowsPathsNoEscape | GlobOptions.windowsPathsNoEscape}
+ * option is used, then characters are escaped by wrapping in `[]`, because
+ * a magic character wrapped in a character class can only be satisfied by
+ * that exact character.  In this mode, `\` is _not_ escaped, because it is
+ * not interpreted as a magic character, but instead as a path separator.
+ */ const $e5347651fcac73e1$export$4e7f196112fea3c5 = (
+    r,
+    { windowsPathsNoEscape: s = !1 } = {},
+  ) =>
+    s ? r.replace(/[?*()[\]]/g, '[$&]') : r.replace(/[?*()[\]\\]/g, '\\$&'),
+  $9504914e0907baa9$export$262af1bf5171b3a1 = (
+    r,
+    s,
+    i = {}, // shortcut: comments match nothing.
+  ) => (
+    $b7d2acb1d73fcfed$export$fd15c38a89c33022(s),
+    (!!i.nocomment || '#' !== s.charAt(0)) &&
+      new $9504914e0907baa9$export$cdceb28afdae3ea9(s, i).match(r)
+  ),
+  $9504914e0907baa9$var$starDotExtRE = /^\*+([^+@!?\*\[\(]*)$/,
+  $9504914e0907baa9$var$starDotExtTest = (r) => (s) =>
+    !s.startsWith('.') && s.endsWith(r),
+  $9504914e0907baa9$var$starDotExtTestDot = (r) => (s) => s.endsWith(r),
+  $9504914e0907baa9$var$starDotExtTestNocase = (r) => (
+    (r = r.toLowerCase()),
+    (s) => !s.startsWith('.') && s.toLowerCase().endsWith(r)
+  ),
+  $9504914e0907baa9$var$starDotExtTestNocaseDot = (r) => (
+    (r = r.toLowerCase()), (s) => s.toLowerCase().endsWith(r)
+  ),
+  $9504914e0907baa9$var$starDotStarRE = /^\*+\.\*+$/,
+  $9504914e0907baa9$var$starDotStarTest = (r) =>
+    !r.startsWith('.') && r.includes('.'),
+  $9504914e0907baa9$var$starDotStarTestDot = (r) =>
+    '.' !== r && '..' !== r && r.includes('.'),
+  $9504914e0907baa9$var$dotStarRE = /^\.\*+$/,
+  $9504914e0907baa9$var$dotStarTest = (r) =>
+    '.' !== r && '..' !== r && r.startsWith('.'),
+  $9504914e0907baa9$var$starRE = /^\*+$/,
+  $9504914e0907baa9$var$starTest = (r) => 0 !== r.length && !r.startsWith('.'),
+  $9504914e0907baa9$var$starTestDot = (r) =>
+    0 !== r.length && '.' !== r && '..' !== r,
+  $9504914e0907baa9$var$qmarksRE = /^\?+([^+@!?\*\[\(]*)?$/,
+  $9504914e0907baa9$var$qmarksTestNocase = ([r, s = '']) => {
+    let i = $9504914e0907baa9$var$qmarksTestNoExt([r]);
+    return s
+      ? ((s = s.toLowerCase()), (r) => i(r) && r.toLowerCase().endsWith(s))
+      : i;
+  },
+  $9504914e0907baa9$var$qmarksTestNocaseDot = ([r, s = '']) => {
+    let i = $9504914e0907baa9$var$qmarksTestNoExtDot([r]);
+    return s
+      ? ((s = s.toLowerCase()), (r) => i(r) && r.toLowerCase().endsWith(s))
+      : i;
+  },
+  $9504914e0907baa9$var$qmarksTestDot = ([r, s = '']) => {
+    let i = $9504914e0907baa9$var$qmarksTestNoExtDot([r]);
+    return s ? (r) => i(r) && r.endsWith(s) : i;
+  },
+  $9504914e0907baa9$var$qmarksTest = ([r, s = '']) => {
+    let i = $9504914e0907baa9$var$qmarksTestNoExt([r]);
+    return s ? (r) => i(r) && r.endsWith(s) : i;
+  },
+  $9504914e0907baa9$var$qmarksTestNoExt = ([r]) => {
+    let s = r.length;
+    return (r) => r.length === s && !r.startsWith('.');
+  },
+  $9504914e0907baa9$var$qmarksTestNoExtDot = ([r]) => {
+    let s = r.length;
+    return (r) => r.length === s && '.' !== r && '..' !== r;
+  },
+  $9504914e0907baa9$var$defaultPlatform =
+    'object' == typeof process && process
+      ? ('object' == typeof process.env &&
+          process.env &&
+          process.env.__MINIMATCH_TESTING_PLATFORM__) ||
+        process.platform
+      : 'posix',
+  $9504914e0907baa9$var$path = { win32: { sep: '\\' }, posix: { sep: '/' } },
+  $9504914e0907baa9$export$5aee1a5bd9743d8f =
+    'win32' === $9504914e0907baa9$var$defaultPlatform
+      ? $9504914e0907baa9$var$path.win32.sep
+      : $9504914e0907baa9$var$path.posix.sep;
+$9504914e0907baa9$export$262af1bf5171b3a1.sep =
+  $9504914e0907baa9$export$5aee1a5bd9743d8f;
+const $9504914e0907baa9$export$6c01ffe652e570ac = Symbol('globstar **');
+$9504914e0907baa9$export$262af1bf5171b3a1.GLOBSTAR =
+  $9504914e0907baa9$export$6c01ffe652e570ac; // any single thing other than /
+// don't need to escape / when using new RegExp()
+const $9504914e0907baa9$var$qmark = '[^/]',
+  $9504914e0907baa9$var$star = $9504914e0907baa9$var$qmark + '*?',
+  $9504914e0907baa9$var$twoStarDot = '(?:(?!(?:\\/|^)(?:\\.{1,2})($|\\/)).)*?',
+  $9504914e0907baa9$var$twoStarNoDot = '(?:(?!(?:\\/|^)\\.).)*?',
+  $9504914e0907baa9$export$3dea766d36a8935f =
+    (r, s = {}) =>
+    (i) =>
+      $9504914e0907baa9$export$262af1bf5171b3a1(i, r, s);
+$9504914e0907baa9$export$262af1bf5171b3a1.filter =
+  $9504914e0907baa9$export$3dea766d36a8935f;
+const $9504914e0907baa9$var$ext = (r, s = {}) => Object.assign({}, r, s),
+  $9504914e0907baa9$export$ebe90cb607ad99e = (r) => {
+    if (!r || 'object' != typeof r || !Object.keys(r).length)
+      return $9504914e0907baa9$export$262af1bf5171b3a1;
+    let s = $9504914e0907baa9$export$262af1bf5171b3a1,
+      i = (i, a, u = {}) => s(i, a, $9504914e0907baa9$var$ext(r, u));
+    return Object.assign(i, {
+      Minimatch: class extends s.Minimatch {
+        constructor(s, i = {}) {
+          super(s, $9504914e0907baa9$var$ext(r, i));
+        }
+        static defaults(i) {
+          return s.defaults($9504914e0907baa9$var$ext(r, i)).Minimatch;
+        }
+      },
+      AST: class extends s.AST {
+        /* c8 ignore start */ constructor(s, i, a = {}) {
+          super(s, i, $9504914e0907baa9$var$ext(r, a));
+        }
+        /* c8 ignore stop */ static fromGlob(i, a = {}) {
+          return s.AST.fromGlob(i, $9504914e0907baa9$var$ext(r, a));
+        }
+      },
+      unescape: (i, a = {}) => s.unescape(i, $9504914e0907baa9$var$ext(r, a)),
+      escape: (i, a = {}) => s.escape(i, $9504914e0907baa9$var$ext(r, a)),
+      filter: (i, a = {}) => s.filter(i, $9504914e0907baa9$var$ext(r, a)),
+      defaults: (i) => s.defaults($9504914e0907baa9$var$ext(r, i)),
+      makeRe: (i, a = {}) => s.makeRe(i, $9504914e0907baa9$var$ext(r, a)),
+      braceExpand: (i, a = {}) =>
+        s.braceExpand(i, $9504914e0907baa9$var$ext(r, a)),
+      match: (i, a, u = {}) => s.match(i, a, $9504914e0907baa9$var$ext(r, u)),
+      sep: s.sep,
+      GLOBSTAR: $9504914e0907baa9$export$6c01ffe652e570ac,
+    });
+  };
+$9504914e0907baa9$export$262af1bf5171b3a1.defaults =
+  $9504914e0907baa9$export$ebe90cb607ad99e;
+const $9504914e0907baa9$export$3dcea0790d30fa81 = (
+  r,
+  s = {}, // Thanks to Yeting Li <https://github.com/yetingli> for
+) =>
+  // improving this regexp to avoid a ReDOS vulnerability.
+  ($b7d2acb1d73fcfed$export$fd15c38a89c33022(r),
+  s.nobrace || !/\{(?:(?!\{).)*\}/.test(r))
+    ? [r]
+    : /*@__PURE__*/ $parcel$interopDefault($a4e150a2e58d0435$exports)(r);
+$9504914e0907baa9$export$262af1bf5171b3a1.braceExpand =
+  $9504914e0907baa9$export$3dcea0790d30fa81;
+const $9504914e0907baa9$export$db5325c3ebfcff08 = (r, s = {}) =>
+  new $9504914e0907baa9$export$cdceb28afdae3ea9(r, s).makeRe();
+$9504914e0907baa9$export$262af1bf5171b3a1.makeRe =
+  $9504914e0907baa9$export$db5325c3ebfcff08;
+const $9504914e0907baa9$export$4659b591c19bdf3d = (r, s, i = {}) => {
+  let a = new $9504914e0907baa9$export$cdceb28afdae3ea9(s, i);
+  return (
+    (r = r.filter((r) => a.match(r))),
+    a.options.nonull && !r.length && r.push(s),
+    r
+  );
+};
+$9504914e0907baa9$export$262af1bf5171b3a1.match =
+  $9504914e0907baa9$export$4659b591c19bdf3d; // replace stuff like \* with *
+const $9504914e0907baa9$var$globMagic = /[?*]|[+@!]\(.*?\)|\[|\]/,
+  $9504914e0907baa9$var$regExpEscape = (r) =>
+    r.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+class $9504914e0907baa9$export$cdceb28afdae3ea9 {
+  options;
+  set;
+  pattern;
+  windowsPathsNoEscape;
+  nonegate;
+  negate;
+  comment;
+  empty;
+  preserveMultipleSlashes;
+  partial;
+  globSet;
+  globParts;
+  nocase;
+  isWindows;
+  platform;
+  windowsNoMagicRoot;
+  regexp;
+  constructor(r, s = {}) {
+    $b7d2acb1d73fcfed$export$fd15c38a89c33022(r),
+      (s = s || {}),
+      (this.options = s),
+      (this.pattern = r),
+      (this.platform = s.platform || $9504914e0907baa9$var$defaultPlatform),
+      (this.isWindows = 'win32' === this.platform),
+      (this.windowsPathsNoEscape =
+        !!s.windowsPathsNoEscape || !1 === s.allowWindowsEscape),
+      this.windowsPathsNoEscape &&
+        (this.pattern = this.pattern.replace(/\\/g, '/')),
+      (this.preserveMultipleSlashes = !!s.preserveMultipleSlashes),
+      (this.regexp = null),
+      (this.negate = !1),
+      (this.nonegate = !!s.nonegate),
+      (this.comment = !1),
+      (this.empty = !1),
+      (this.partial = !!s.partial),
+      (this.nocase = !!this.options.nocase),
+      (this.windowsNoMagicRoot =
+        void 0 !== s.windowsNoMagicRoot
+          ? s.windowsNoMagicRoot
+          : !!(this.isWindows && this.nocase)),
+      (this.globSet = []),
+      (this.globParts = []),
+      (this.set = []), // make the set of regexps etc.
+      this.make();
+  }
+  hasMagic() {
+    if (this.options.magicalBraces && this.set.length > 1) return !0;
+    for (let r of this.set)
+      for (let s of r) if ('string' != typeof s) return !0;
+    return !1;
+  }
+  debug(...r) {}
+  make() {
+    let r = this.pattern,
+      s = this.options; // empty patterns and comments match nothing.
+    if (!s.nocomment && '#' === r.charAt(0)) {
+      this.comment = !0;
+      return;
+    }
+    if (!r) {
+      this.empty = !0;
+      return;
+    } // step 1: figure out negation, etc.
+    this.parseNegate(), // step 2: expand braces
+      (this.globSet = [...new Set(this.braceExpand())]),
+      s.debug && (this.debug = (...r) => console.error(...r)),
+      this.debug(this.pattern, this.globSet); // step 3: now we have a set, so turn each one into a series of
+    // path-portion matching patterns.
+    // These will be regexps, except in the case of "**", which is
+    // set to the GLOBSTAR object for globstar behavior,
+    // and will not contain any / characters
+    //
+    // First, we preprocess to make the glob pattern sets a bit simpler
+    // and deduped.  There are some perf-killing patterns that can cause
+    // problems with a glob walk, but we can simplify them down a bit.
+    let i = this.globSet.map((r) => this.slashSplit(r));
+    (this.globParts = this.preprocess(i)),
+      this.debug(this.pattern, this.globParts); // glob --> regexps
+    let a = this.globParts.map((r, s, i) => {
+      if (this.isWindows && this.windowsNoMagicRoot) {
+        // check if it's a drive or unc path.
+        let s =
+            '' === r[0] &&
+            '' === r[1] &&
+            ('?' === r[2] || !$9504914e0907baa9$var$globMagic.test(r[2])) &&
+            !$9504914e0907baa9$var$globMagic.test(r[3]),
+          i = /^[a-z]:/i.test(r[0]);
+        if (s)
+          return [...r.slice(0, 4), ...r.slice(4).map((r) => this.parse(r))];
+        if (i) return [r[0], ...r.slice(1).map((r) => this.parse(r))];
+      }
+      return r.map((r) => this.parse(r));
+    }); // do not treat the ? in UNC paths as magic
+    if (
+      (this.debug(this.pattern, a), // filter out everything that didn't compile properly.
+      (this.set = a.filter((r) => -1 === r.indexOf(!1))),
+      this.isWindows)
+    )
+      for (let r = 0; r < this.set.length; r++) {
+        let s = this.set[r];
+        '' === s[0] &&
+          '' === s[1] &&
+          '?' === this.globParts[r][2] &&
+          'string' == typeof s[3] &&
+          /^[a-z]:$/i.test(s[3]) &&
+          (s[2] = '?');
+      }
+    this.debug(this.pattern, this.set);
+  } // various transforms to equivalent pattern sets that are
+  // faster to process in a filesystem walk.  The goal is to
+  // eliminate what we can, and push all ** patterns as far
+  // to the right as possible, even if it increases the number
+  // of patterns that we have to process.
+  preprocess(r) {
+    // if we're not in globstar mode, then turn all ** into *
+    if (this.options.noglobstar)
+      for (let s = 0; s < r.length; s++)
+        for (let i = 0; i < r[s].length; i++)
+          '**' === r[s][i] && (r[s][i] = '*');
+    let { optimizationLevel: s = 1 } = this.options;
+    return (
+      s >= 2 // aggressive optimization for the purpose of fs walking
+        ? ((r = this.firstPhasePreProcess(r)),
+          (r = this.secondPhasePreProcess(r)))
+        : (r =
+            s >= 1
+              ? this.levelOneOptimize(r)
+              : this.adjascentGlobstarOptimize(r)),
+      r
+    );
+  } // just get rid of adjascent ** portions
+  adjascentGlobstarOptimize(r) {
+    return r.map((r) => {
+      let s = -1;
+      for (; -1 !== (s = r.indexOf('**', s + 1)); ) {
+        let i = s;
+        for (; '**' === r[i + 1]; ) i++;
+        i !== s && r.splice(s, i - s);
+      }
+      return r;
+    });
+  } // get rid of adjascent ** and resolve .. portions
+  levelOneOptimize(r) {
+    return r.map((r) =>
+      0 ===
+      (r = r.reduce((r, s) => {
+        let i = r[r.length - 1];
+        return (
+          ('**' === s && '**' === i) ||
+            ('..' === s && i && '..' !== i && '.' !== i && '**' !== i
+              ? r.pop()
+              : r.push(s)),
+          r
+        );
+      }, [])).length
+        ? ['']
+        : r,
+    );
+  }
+  levelTwoFileOptimize(r) {
+    Array.isArray(r) || (r = this.slashSplit(r));
+    let s = !1;
+    do {
+      // <pre>/<e>/<rest> -> <pre>/<rest>
+      if (((s = !1), !this.preserveMultipleSlashes)) {
+        for (let i = 1; i < r.length - 1; i++) {
+          let a = r[i]; // don't squeeze out UNC patterns
+          (1 !== i || '' !== a || '' !== r[0]) &&
+            ('.' === a || '' === a) &&
+            ((s = !0), r.splice(i, 1), i--);
+        }
+        '.' === r[0] &&
+          2 === r.length &&
+          ('.' === r[1] || '' === r[1]) &&
+          ((s = !0), r.pop());
+      } // <pre>/<p>/../<rest> -> <pre>/<rest>
+      let i = 0;
+      for (; -1 !== (i = r.indexOf('..', i + 1)); ) {
+        let a = r[i - 1];
+        a &&
+          '.' !== a &&
+          '..' !== a &&
+          '**' !== a &&
+          ((s = !0), r.splice(i - 1, 2), (i -= 2));
+      }
+    } while (s);
+    return 0 === r.length ? [''] : r;
+  } // First phase: single-pattern processing
+  // <pre> is 1 or more portions
+  // <rest> is 1 or more portions
+  // <p> is any portion other than ., .., '', or **
+  // <e> is . or ''
+  //
+  // **/.. is *brutal* for filesystem walking performance, because
+  // it effectively resets the recursive walk each time it occurs,
+  // and ** cannot be reduced out by a .. pattern part like a regexp
+  // or most strings (other than .., ., and '') can be.
+  //
+  // <pre>/**/../<p>/<p>/<rest> -> {<pre>/../<p>/<p>/<rest>,<pre>/**/<p>/<p>/<rest>}
+  // <pre>/<e>/<rest> -> <pre>/<rest>
+  // <pre>/<p>/../<rest> -> <pre>/<rest>
+  // **/**/<rest> -> **/<rest>
+  //
+  // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
+  // this WOULD be allowed if ** did follow symlinks, or * didn't
+  firstPhasePreProcess(r) {
+    let s = !1;
+    do
+      // <pre>/**/../<p>/<p>/<rest> -> {<pre>/../<p>/<p>/<rest>,<pre>/**/<p>/<p>/<rest>}
+      for (let i of ((s = !1), r)) {
+        let a = -1;
+        for (; -1 !== (a = i.indexOf('**', a + 1)); ) {
+          let u = a;
+          for (; '**' === i[u + 1]; ) u++;
+          u > a && i.splice(a + 1, u - a);
+          let l = i[a + 1],
+            p = i[a + 2],
+            d = i[a + 3];
+          if (
+            '..' !== l ||
+            !p ||
+            '.' === p ||
+            '..' === p ||
+            !d ||
+            '.' === d ||
+            '..' === d
+          )
+            continue;
+          (s = !0), // edit parts in place, and push the new one
+            i.splice(a, 1);
+          let o = i.slice(0);
+          (o[a] = '**'), r.push(o), a--;
+        } // <pre>/<e>/<rest> -> <pre>/<rest>
+        if (!this.preserveMultipleSlashes) {
+          for (let r = 1; r < i.length - 1; r++) {
+            let a = i[r]; // don't squeeze out UNC patterns
+            (1 !== r || '' !== a || '' !== i[0]) &&
+              ('.' === a || '' === a) &&
+              ((s = !0), i.splice(r, 1), r--);
+          }
+          '.' === i[0] &&
+            2 === i.length &&
+            ('.' === i[1] || '' === i[1]) &&
+            ((s = !0), i.pop());
+        } // <pre>/<p>/../<rest> -> <pre>/<rest>
+        let u = 0;
+        for (; -1 !== (u = i.indexOf('..', u + 1)); ) {
+          let r = i[u - 1];
+          if (r && '.' !== r && '..' !== r && '**' !== r) {
+            s = !0;
+            let r = 1 === u && '**' === i[u + 1],
+              a = r ? ['.'] : [];
+            i.splice(u - 1, 2, ...a), 0 === i.length && i.push(''), (u -= 2);
+          }
+        }
+      }
+    while (s);
+    return r;
+  } // second phase: multi-pattern dedupes
+  // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
+  // {<pre>/<rest>,<pre>/<rest>} -> <pre>/<rest>
+  // {<pre>/**/<rest>,<pre>/<rest>} -> <pre>/**/<rest>
+  //
+  // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
+  // ^-- not valid because ** doens't follow symlinks
+  secondPhasePreProcess(r) {
+    for (let s = 0; s < r.length - 1; s++)
+      for (let i = s + 1; i < r.length; i++) {
+        let a = this.partsMatch(r[s], r[i], !this.preserveMultipleSlashes);
+        a && ((r[s] = a), (r[i] = []));
+      }
+    return r.filter((r) => r.length);
+  }
+  partsMatch(r, s, i = !1) {
+    let a = 0,
+      u = 0,
+      l = [],
+      p = '';
+    for (; a < r.length && u < s.length; )
+      if (r[a] === s[u]) l.push('b' === p ? s[u] : r[a]), a++, u++;
+      else if (i && '**' === r[a] && s[u] === r[a + 1]) l.push(r[a]), a++;
+      else if (i && '**' === s[u] && r[a] === s[u + 1]) l.push(s[u]), u++;
+      else if (
+        '*' === r[a] &&
+        s[u] &&
+        (this.options.dot || !s[u].startsWith('.')) &&
+        '**' !== s[u]
+      ) {
+        if ('b' === p) return !1;
+        (p = 'a'), l.push(r[a]), a++, u++;
+      } else {
+        if (
+          '*' !== s[u] ||
+          !r[a] ||
+          (!this.options.dot && r[a].startsWith('.')) ||
+          '**' === r[a] ||
+          'a' === p
+        )
+          return !1;
+        (p = 'b'), l.push(s[u]), a++, u++;
+      } // if we fall out of the loop, it means they two are identical
+    // as long as their lengths match
+    return r.length === s.length && l;
+  }
+  parseNegate() {
+    if (this.nonegate) return;
+    let r = this.pattern,
+      s = !1,
+      i = 0;
+    for (let a = 0; a < r.length && '!' === r.charAt(a); a++) (s = !s), i++;
+    i && (this.pattern = r.slice(i)), (this.negate = s);
+  } // set partial to true to test if, for example,
+  // "/a/b" matches the start of "/*/b/*/d"
+  // Partial means, if you run out of file before you run
+  // out of pattern, then that's fine, as long as all
+  // the parts match.
+  matchOne(r, s, i = !1) {
+    let a = this.options; // a UNC pattern like //?/c:/* can match a path like c:/x
+    // and vice versa
+    if (this.isWindows) {
+      let i =
+          '' === r[0] &&
+          '' === r[1] &&
+          '?' === r[2] &&
+          'string' == typeof r[3] &&
+          /^[a-z]:$/i.test(r[3]),
+        a =
+          '' === s[0] &&
+          '' === s[1] &&
+          '?' === s[2] &&
+          'string' == typeof s[3] &&
+          /^[a-z]:$/i.test(s[3]);
+      if (i && a) {
+        let i = r[3],
+          a = s[3];
+        i.toLowerCase() === a.toLowerCase() && (r[3] = a);
+      } else if (a && 'string' == typeof r[0]) {
+        let i = s[3],
+          a = r[0];
+        i.toLowerCase() === a.toLowerCase() && ((s[3] = a), (s = s.slice(3)));
+      } else if (i && 'string' == typeof s[0]) {
+        let i = r[3];
+        i.toLowerCase() === s[0].toLowerCase() &&
+          ((s[0] = i), (r = r.slice(3)));
+      }
+    } // resolve and reduce . and .. portions in the file as well.
+    // dont' need to do the second phase, because it's only one string[]
+    let { optimizationLevel: u = 1 } = this.options;
+    u >= 2 && (r = this.levelTwoFileOptimize(r)),
+      this.debug('matchOne', this, { file: r, pattern: s }),
+      this.debug('matchOne', r.length, s.length);
+    for (
+      var l = 0, p = 0, d = r.length, o = s.length;
+      l < d && p < o;
+      l++, p++
+    ) {
+      let u;
+      this.debug('matchOne loop');
+      var m = s[p],
+        y = r[l]; // should be impossible.
+      // some invalid regexp stuff in the set.
+      /* c8 ignore start */ if ((this.debug(s, m, y), !1 === m)) return !1;
+      /* c8 ignore stop */ if (
+        m === $9504914e0907baa9$export$6c01ffe652e570ac
+      ) {
+        this.debug('GLOBSTAR', [s, m, y]); // "**"
+        // a/**/b/**/c would match the following:
+        // a/b/x/y/z/c
+        // a/x/y/z/b/c
+        // a/b/x/b/x/c
+        // a/b/c
+        // To do this, take the rest of the pattern after
+        // the **, and see if it would match the file remainder.
+        // If so, return success.
+        // If not, the ** "swallows" a segment, and try again.
+        // This is recursively awful.
+        //
+        // a/**/b/**/c matching a/b/x/y/z/c
+        // - a matches a
+        // - doublestar
+        //   - matchOne(b/x/y/z/c, b/**/c)
+        //     - b matches b
+        //     - doublestar
+        //       - matchOne(x/y/z/c, c) -> no
+        //       - matchOne(y/z/c, c) -> no
+        //       - matchOne(z/c, c) -> no
+        //       - matchOne(c, c) yes, hit
+        var h = l,
+          f = p + 1;
+        if (f === o) {
+          // a ** at the end will just swallow the rest.
+          // We have found a match.
+          // however, it will not swallow /.x, unless
+          // options.dot is set.
+          // . and .. are *never* matched by **, for explosively
+          // exponential reasons.
+          for (this.debug('** at the end'); l < d; l++)
+            if (
+              '.' === r[l] ||
+              '..' === r[l] ||
+              (!a.dot && '.' === r[l].charAt(0))
+            )
+              return !1;
+          return !0;
+        } // ok, let's see if we can swallow whatever we can.
+        for (; h < d; ) {
+          var c = r[h]; // XXX remove this slice.  Just pass the start index.
+          if (
+            (this.debug('\nglobstar while', r, h, s, f, c),
+            this.matchOne(r.slice(h), s.slice(f), i))
+          )
+            // found a match.
+            return this.debug('globstar found match!', h, d, c), !0; // can't swallow "." or ".." ever.
+          // can only swallow ".foo" when explicitly asked.
+          if ('.' === c || '..' === c || (!a.dot && '.' === c.charAt(0))) {
+            this.debug('dot detected!', r, h, s, f);
+            break;
+          } // ** swallows a segment, and continue.
+          this.debug('globstar swallow a segment, and continue'), h++;
+        } // no match was found.
+        // However, in partial mode, we can't say this is necessarily over.
+        /* c8 ignore start */ if (
+          i && // ran out of file
+          (this.debug('\n>>> no match, partial?', r, h, s, f), h === d)
+        )
+          return !0;
+        /* c8 ignore stop */ return !1;
+      }
+      if (
+        ('string' == typeof m
+          ? ((u = y === m), this.debug('string match', m, y, u))
+          : ((u = m.test(y)), this.debug('pattern match', m, y, u)),
+        !u)
+      )
+        return !1;
+    } // Note: ending in / means that we'll get a final ""
+    // at the end of the pattern.  This can only match a
+    // corresponding "" at the end of the file.
+    // If the file ends in /, then it can only match a
+    // a pattern that ends in /, unless the pattern just
+    // doesn't have any more for it. But, a/b/ should *not*
+    // match "a/b/*", even though "" matches against the
+    // [^/]*? pattern, except in partial mode, where it might
+    // simply not be reached yet.
+    // However, a/b/ should still satisfy a/*
+    // now either we fell off the end of the pattern, or we're done.
+    if (l === d && p === o)
+      // an exact hit!
+      return !0;
+    if (l === d)
+      // this is ok if we're doing the match as part of
+      // a glob fs traversal.
+      return i;
+    if (p === o)
+      // this is only acceptable if we're on the very last
+      // empty segment of a file with a trailing slash.
+      // a/* should match a/b/
+      return l === d - 1 && '' === r[l];
+    throw Error('wtf?'); /* c8 ignore stop */
+  }
+  braceExpand() {
+    return $9504914e0907baa9$export$3dcea0790d30fa81(
+      this.pattern,
+      this.options,
+    );
+  }
+  parse(r) {
+    let s;
+    $b7d2acb1d73fcfed$export$fd15c38a89c33022(r);
+    let i = this.options; // shortcuts
+    if ('**' === r) return $9504914e0907baa9$export$6c01ffe652e570ac;
+    if ('' === r) return '';
+    let a = null;
+    (s = r.match($9504914e0907baa9$var$starRE))
+      ? (a = i.dot
+          ? $9504914e0907baa9$var$starTestDot
+          : $9504914e0907baa9$var$starTest)
+      : (s = r.match($9504914e0907baa9$var$starDotExtRE))
+      ? (a = (
+          i.nocase
+            ? i.dot
+              ? $9504914e0907baa9$var$starDotExtTestNocaseDot
+              : $9504914e0907baa9$var$starDotExtTestNocase
+            : i.dot
+            ? $9504914e0907baa9$var$starDotExtTestDot
+            : $9504914e0907baa9$var$starDotExtTest
+        )(s[1]))
+      : (s = r.match($9504914e0907baa9$var$qmarksRE))
+      ? (a = (
+          i.nocase
+            ? i.dot
+              ? $9504914e0907baa9$var$qmarksTestNocaseDot
+              : $9504914e0907baa9$var$qmarksTestNocase
+            : i.dot
+            ? $9504914e0907baa9$var$qmarksTestDot
+            : $9504914e0907baa9$var$qmarksTest
+        )(s))
+      : (s = r.match($9504914e0907baa9$var$starDotStarRE))
+      ? (a = i.dot
+          ? $9504914e0907baa9$var$starDotStarTestDot
+          : $9504914e0907baa9$var$starDotStarTest)
+      : (s = r.match($9504914e0907baa9$var$dotStarRE)) &&
+        (a = $9504914e0907baa9$var$dotStarTest);
+    let u = $b8e27f7a13af296b$export$f65a2bad84928952
+      .fromGlob(r, this.options)
+      .toMMPattern();
+    return a ? Object.assign(u, { test: a }) : u;
+  }
+  makeRe() {
+    if (this.regexp || !1 === this.regexp) return this.regexp; // at this point, this.set is a 2d array of partial
+    // pattern strings, or "**".
+    //
+    // It's better to use .match().  This function shouldn't
+    // be used, really, but it's pretty convenient sometimes,
+    // when you just want to work with a regex.
+    let r = this.set;
+    if (!r.length) return (this.regexp = !1), this.regexp;
+    let s = this.options,
+      i = s.noglobstar
+        ? $9504914e0907baa9$var$star
+        : s.dot
+        ? $9504914e0907baa9$var$twoStarDot
+        : $9504914e0907baa9$var$twoStarNoDot,
+      a = new Set(s.nocase ? ['i'] : []),
+      u = r
+        .map((r) => {
+          let s = r.map((r) => {
+            if (r instanceof RegExp) for (let s of r.flags.split('')) a.add(s);
+            return 'string' == typeof r
+              ? $9504914e0907baa9$var$regExpEscape(r)
+              : r === $9504914e0907baa9$export$6c01ffe652e570ac
+              ? $9504914e0907baa9$export$6c01ffe652e570ac
+              : r._src;
+          });
+          return (
+            s.forEach((r, a) => {
+              let u = s[a + 1],
+                l = s[a - 1];
+              r === $9504914e0907baa9$export$6c01ffe652e570ac &&
+                l !== $9504914e0907baa9$export$6c01ffe652e570ac &&
+                (void 0 === l
+                  ? void 0 !== u &&
+                    u !== $9504914e0907baa9$export$6c01ffe652e570ac
+                    ? (s[a + 1] = '(?:\\/|' + i + '\\/)?' + u)
+                    : (s[a] = i)
+                  : void 0 === u
+                  ? (s[a - 1] = l + '(?:\\/|' + i + ')?')
+                  : u !== $9504914e0907baa9$export$6c01ffe652e570ac &&
+                    ((s[a - 1] = l + '(?:\\/|\\/' + i + '\\/)' + u),
+                    (s[a + 1] = $9504914e0907baa9$export$6c01ffe652e570ac)));
+            }),
+            s
+              .filter((r) => r !== $9504914e0907baa9$export$6c01ffe652e570ac)
+              .join('/')
+          );
+        })
+        .join('|'),
+      [l, p] = r.length > 1 ? ['(?:', ')'] : ['', '']; // must match entire pattern
+    // ending in a * or ** will make it less strict.
+    (u = '^' + l + u + p + '$'), this.negate && (u = '^(?!' + u + ').+$');
+    try {
+      this.regexp = new RegExp(u, [...a].join('')); /* c8 ignore start */
+    } catch (r) {
+      // should be impossible
+      this.regexp = !1;
+    }
+    /* c8 ignore stop */ return this.regexp;
+  }
+  slashSplit(r) {
+    return (
+      // if p starts with // on windows, we preserve that
+      // so that UNC paths aren't broken.  Otherwise, any number of
+      // / characters are coalesced into one, unless
+      // preserveMultipleSlashes is set to true.
+      this.preserveMultipleSlashes
+        ? r.split('/')
+        : this.isWindows && /^\/\/[^\/]+/.test(r)
+        ? ['', ...r.split(/\/+/)]
+        : r.split(/\/+/)
+    );
+  }
+  match(r, s = this.partial) {
+    // short-circuit in the case of busted things.
+    // comments, etc.
+    if ((this.debug('match', r, this.pattern), this.comment)) return !1;
+    if (this.empty) return '' === r;
+    if ('/' === r && s) return !0;
+    let i = this.options;
+    this.isWindows && (r = r.split('\\').join('/')); // treat the test path as a set of pathparts.
+    let a = this.slashSplit(r);
+    this.debug(this.pattern, 'split', a); // just ONE of the pattern sets in this.set needs to match
+    // in order for it to be valid.  If negating, then just one
+    // match means that we have failed.
+    // Either way, return on the first hit.
+    let u = this.set;
+    this.debug(this.pattern, 'set', u); // Find the basename of the path by looking for the last non-empty segment
+    let l = a[a.length - 1];
+    if (!l) for (let r = a.length - 2; !l && r >= 0; r--) l = a[r];
+    for (let r = 0; r < u.length; r++) {
+      let p = u[r],
+        d = a;
+      i.matchBase && 1 === p.length && (d = [l]);
+      let o = this.matchOne(d, p, s);
+      if (o) {
+        if (i.flipNegate) return !0;
+        return !this.negate;
+      }
+    }
+    return (
+      // didn't get any hits.  this is success if it's a negative
+      // pattern, failure otherwise.
+      !i.flipNegate && this.negate
+    );
+  }
+  static defaults(r) {
+    return $9504914e0907baa9$export$262af1bf5171b3a1.defaults(r).Minimatch;
+  }
+}
+/* c8 ignore stop */ ($9504914e0907baa9$export$262af1bf5171b3a1.AST =
+  $b8e27f7a13af296b$export$f65a2bad84928952),
+  ($9504914e0907baa9$export$262af1bf5171b3a1.Minimatch =
+    $9504914e0907baa9$export$cdceb28afdae3ea9),
+  ($9504914e0907baa9$export$262af1bf5171b3a1.escape =
+    $e5347651fcac73e1$export$4e7f196112fea3c5),
+  ($9504914e0907baa9$export$262af1bf5171b3a1.unescape =
+    $66d0fd54a52323e4$export$e8bacd2802a88316);
+/**
+ * @module LRUCache
+ */ const $0ba643acd0b443bc$var$perf =
+    'object' == typeof performance &&
+    performance &&
+    'function' == typeof performance.now
+      ? performance
+      : Date,
+  $0ba643acd0b443bc$var$warned = new Set(),
+  $0ba643acd0b443bc$var$PROCESS =
+    'object' == typeof process && process ? process : {},
+  $0ba643acd0b443bc$var$emitWarning = (r, s, i, a) => {
+    'function' == typeof $0ba643acd0b443bc$var$PROCESS.emitWarning
+      ? $0ba643acd0b443bc$var$PROCESS.emitWarning(r, s, i, a)
+      : console.error(`[${i}] ${s}: ${r}`);
+  };
+let $0ba643acd0b443bc$var$AC = globalThis.AbortController,
+  $0ba643acd0b443bc$var$AS = globalThis.AbortSignal;
+/* c8 ignore start */ if (void 0 === $0ba643acd0b443bc$var$AC) {
+  //@ts-ignore
+  ($0ba643acd0b443bc$var$AS = class {
+    onabort;
+    _onabort = [];
+    reason;
+    aborted = !1;
+    addEventListener(r, s) {
+      this._onabort.push(s);
+    }
+  }), //@ts-ignore
+    ($0ba643acd0b443bc$var$AC = class {
+      constructor() {
+        warnACPolyfill();
+      }
+      signal = new $0ba643acd0b443bc$var$AS();
+      abort(r) {
+        if (!this.signal.aborted) {
+          //@ts-ignore
+          for (let s of ((this.signal.reason = //@ts-ignore
+            r), //@ts-ignore
+          (this.signal.aborted = !0),
+          this.signal._onabort))
+            s(r);
+          this.signal.onabort?.(r);
+        }
+      }
+    });
+  let printACPolyfillWarning =
+      $0ba643acd0b443bc$var$PROCESS.env?.LRU_CACHE_IGNORE_AC_WARNING !== '1',
+    warnACPolyfill = () => {
+      printACPolyfillWarning &&
+        ((printACPolyfillWarning = !1),
+        $0ba643acd0b443bc$var$emitWarning(
+          'AbortController is not defined. If using lru-cache in node 14, load an AbortController polyfill from the `node-abort-controller` package. A minimal polyfill is provided for use by LRUCache.fetch(), but it should not be relied upon in other contexts (eg, passing it to other APIs that use AbortController/AbortSignal might have undesirable effects). You may disable this with LRU_CACHE_IGNORE_AC_WARNING=1 in the env.',
+          'NO_ABORT_CONTROLLER',
+          'ENOTSUP',
+          warnACPolyfill,
+        ));
+    };
+}
+/* c8 ignore stop */ const $0ba643acd0b443bc$var$shouldWarn = (r) =>
+  !$0ba643acd0b443bc$var$warned.has(r);
+Symbol('type');
+const $0ba643acd0b443bc$var$isPosInt = (r) =>
+    r && r === Math.floor(r) && r > 0 && isFinite(r),
+  $0ba643acd0b443bc$var$getUintArray = (r) =>
+    $0ba643acd0b443bc$var$isPosInt(r)
+      ? r <= 256
+        ? Uint8Array
+        : r <= 65536
+        ? Uint16Array
+        : r <= 4294967296
+        ? Uint32Array
+        : r <= Number.MAX_SAFE_INTEGER
+        ? $0ba643acd0b443bc$var$ZeroArray
+        : null
+      : null;
+/* c8 ignore stop */ class $0ba643acd0b443bc$var$ZeroArray extends Array {
+  constructor(r) {
+    super(r), this.fill(0);
+  }
+}
+class $0ba643acd0b443bc$var$Stack {
+  heap;
+  length; // private constructor
+  static #h = !1;
+  static create(r) {
+    let s = $0ba643acd0b443bc$var$getUintArray(r);
+    if (!s) return [];
+    $0ba643acd0b443bc$var$Stack.#h = !0;
+    let i = new $0ba643acd0b443bc$var$Stack(r, s);
+    return ($0ba643acd0b443bc$var$Stack.#h = !1), i;
+  }
+  constructor(r, s) {
+    /* c8 ignore start */ if (!$0ba643acd0b443bc$var$Stack.#h)
+      throw TypeError('instantiate Stack using Stack.create(n)');
+    /* c8 ignore stop */ (this.heap = new s(r)), (this.length = 0);
+  }
+  push(r) {
+    this.heap[this.length++] = r;
+  }
+  pop() {
+    return this.heap[--this.length];
+  }
+}
+class $0ba643acd0b443bc$export$182500e6725aad9a {
+  // properties coming in from the options of these, only max and maxSize
+  // really *need* to be protected. The rest can be modified, as they just
+  // set defaults for various methods.
+  #f;
+  #c;
+  #g;
+  #_;
+  #D;
+  /**
+   * {@link LRUCache.OptionsBase.ttl}
+   */ ttl;
+  /**
+   * {@link LRUCache.OptionsBase.ttlResolution}
+   */ ttlResolution;
+  /**
+   * {@link LRUCache.OptionsBase.ttlAutopurge}
+   */ ttlAutopurge;
+  /**
+   * {@link LRUCache.OptionsBase.updateAgeOnGet}
+   */ updateAgeOnGet;
+  /**
+   * {@link LRUCache.OptionsBase.updateAgeOnHas}
+   */ updateAgeOnHas;
+  /**
+   * {@link LRUCache.OptionsBase.allowStale}
+   */ allowStale;
+  /**
+   * {@link LRUCache.OptionsBase.noDisposeOnSet}
+   */ noDisposeOnSet;
+  /**
+   * {@link LRUCache.OptionsBase.noUpdateTTL}
+   */ noUpdateTTL;
+  /**
+   * {@link LRUCache.OptionsBase.maxEntrySize}
+   */ maxEntrySize;
+  /**
+   * {@link LRUCache.OptionsBase.sizeCalculation}
+   */ sizeCalculation;
+  /**
+   * {@link LRUCache.OptionsBase.noDeleteOnFetchRejection}
+   */ noDeleteOnFetchRejection;
+  /**
+   * {@link LRUCache.OptionsBase.noDeleteOnStaleGet}
+   */ noDeleteOnStaleGet;
+  /**
+   * {@link LRUCache.OptionsBase.allowStaleOnFetchAbort}
+   */ allowStaleOnFetchAbort;
+  /**
+   * {@link LRUCache.OptionsBase.allowStaleOnFetchRejection}
+   */ allowStaleOnFetchRejection;
+  /**
+   * {@link LRUCache.OptionsBase.ignoreFetchAbort}
+   */ ignoreFetchAbort; // computed properties
+  #b;
+  #x;
+  #w;
+  #v;
+  #q;
+  #C;
+  #E;
+  #F;
+  #S;
+  #k;
+  #A;
+  #O;
+  #j;
+  #B;
+  #M;
+  #L;
+  #P;
+  /**
+   * Do not call this method unless you need to inspect the
+   * inner workings of the cache.  If anything returned by this
+   * object is modified in any way, strange breakage may occur.
+   *
+   * These fields are private for a reason!
+   *
+   * @internal
+   */ static unsafeExposeInternals(r) {
+    return {
+      // properties
+      starts: r.#j,
+      ttls: r.#B,
+      sizes: r.#O,
+      keyMap: r.#w,
+      keyList: r.#v,
+      valList: r.#q,
+      next: r.#C,
+      prev: r.#E,
+      get head() {
+        return r.#F;
+      },
+      get tail() {
+        return r.#S;
+      },
+      free: r.#k, // methods
+      isBackgroundFetch: (s) => r.#N(s),
+      backgroundFetch: (s, i, a, u) => r.#T(s, i, a, u),
+      moveToTail: (s) => r.#z(s),
+      indexes: (s) => r.#$(s),
+      rindexes: (s) => r.#I(s),
+      isStale: (s) => r.#R(s),
+    };
+  } // Protected read-only members
+  /**
+   * {@link LRUCache.OptionsBase.max} (read-only)
+   */ get max() {
+    return this.#f;
+  }
+  /**
+   * {@link LRUCache.OptionsBase.maxSize} (read-only)
+   */ get maxSize() {
+    return this.#c;
+  }
+  /**
+   * The total computed size of items in the cache (read-only)
+   */ get calculatedSize() {
+    return this.#x;
+  }
+  /**
+   * The number of items stored in the cache (read-only)
+   */ get size() {
+    return this.#b;
+  }
+  /**
+   * {@link LRUCache.OptionsBase.fetchMethod} (read-only)
+   */ get fetchMethod() {
+    return this.#D;
+  }
+  /**
+   * {@link LRUCache.OptionsBase.dispose} (read-only)
+   */ get dispose() {
+    return this.#g;
+  }
+  /**
+   * {@link LRUCache.OptionsBase.disposeAfter} (read-only)
+   */ get disposeAfter() {
+    return this.#_;
+  }
+  constructor(r) {
+    let {
+      max: s = 0,
+      ttl: i,
+      ttlResolution: a = 1,
+      ttlAutopurge: u,
+      updateAgeOnGet: l,
+      updateAgeOnHas: p,
+      allowStale: d,
+      dispose: o,
+      disposeAfter: m,
+      noDisposeOnSet: y,
+      noUpdateTTL: h,
+      maxSize: f = 0,
+      maxEntrySize: c = 0,
+      sizeCalculation: g,
+      fetchMethod: D,
+      noDeleteOnFetchRejection: b,
+      noDeleteOnStaleGet: x,
+      allowStaleOnFetchRejection: w,
+      allowStaleOnFetchAbort: v,
+      ignoreFetchAbort: q,
+    } = r;
+    if (0 !== s && !$0ba643acd0b443bc$var$isPosInt(s))
+      throw TypeError('max option must be a nonnegative integer');
+    let C = s ? $0ba643acd0b443bc$var$getUintArray(s) : Array;
+    if (!C) throw Error('invalid max value: ' + s);
+    if (
+      ((this.#f = s),
+      (this.#c = f),
+      (this.maxEntrySize = c || this.#c),
+      (this.sizeCalculation = g),
+      this.sizeCalculation)
+    ) {
+      if (!this.#c && !this.maxEntrySize)
+        throw TypeError(
+          'cannot set sizeCalculation without setting maxSize or maxEntrySize',
+        );
+      if ('function' != typeof this.sizeCalculation)
+        throw TypeError('sizeCalculation set to non-function');
+    }
+    if (void 0 !== D && 'function' != typeof D)
+      throw TypeError('fetchMethod must be a function if specified'); // NB: maxEntrySize is set to maxSize if it's set
+    if (
+      ((this.#D = D),
+      (this.#L = !!D),
+      (this.#w = new Map()),
+      (this.#v = Array(s).fill(void 0)),
+      (this.#q = Array(s).fill(void 0)),
+      (this.#C = new C(s)),
+      (this.#E = new C(s)),
+      (this.#F = 0),
+      (this.#S = 0),
+      (this.#k = $0ba643acd0b443bc$var$Stack.create(s)),
+      (this.#b = 0),
+      (this.#x = 0),
+      'function' == typeof o && (this.#g = o),
+      'function' == typeof m
+        ? ((this.#_ = m), (this.#A = []))
+        : ((this.#_ = void 0), (this.#A = void 0)),
+      (this.#M = !!this.#g),
+      (this.#P = !!this.#_),
+      (this.noDisposeOnSet = !!y),
+      (this.noUpdateTTL = !!h),
+      (this.noDeleteOnFetchRejection = !!b),
+      (this.allowStaleOnFetchRejection = !!w),
+      (this.allowStaleOnFetchAbort = !!v),
+      (this.ignoreFetchAbort = !!q),
+      0 !== this.maxEntrySize)
+    ) {
+      if (0 !== this.#c && !$0ba643acd0b443bc$var$isPosInt(this.#c))
+        throw TypeError('maxSize must be a positive integer if specified');
+      if (!$0ba643acd0b443bc$var$isPosInt(this.maxEntrySize))
+        throw TypeError('maxEntrySize must be a positive integer if specified');
+      this.#W();
+    }
+    if (
+      ((this.allowStale = !!d),
+      (this.noDeleteOnStaleGet = !!x),
+      (this.updateAgeOnGet = !!l),
+      (this.updateAgeOnHas = !!p),
+      (this.ttlResolution =
+        $0ba643acd0b443bc$var$isPosInt(a) || 0 === a ? a : 1),
+      (this.ttlAutopurge = !!u),
+      (this.ttl = i || 0),
+      this.ttl)
+    ) {
+      if (!$0ba643acd0b443bc$var$isPosInt(this.ttl))
+        throw TypeError('ttl must be a positive integer if specified');
+      this.#U();
+    } // do not allow completely unbounded caches
+    if (0 === this.#f && 0 === this.ttl && 0 === this.#c)
+      throw TypeError('At least one of max, maxSize, or ttl is required');
+    if (!this.ttlAutopurge && !this.#f && !this.#c) {
+      let r = 'LRU_CACHE_UNBOUNDED';
+      if ($0ba643acd0b443bc$var$shouldWarn(r)) {
+        $0ba643acd0b443bc$var$warned.add(r);
+        let s =
+          'TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.';
+        $0ba643acd0b443bc$var$emitWarning(
+          s,
+          'UnboundedCacheWarning',
+          r,
+          $0ba643acd0b443bc$export$182500e6725aad9a,
+        );
+      }
+    }
+  }
+  /**
+   * Return the remaining TTL time for a given entry key
+   */ getRemainingTTL(r) {
+    return this.#w.has(r) ? 1 / 0 : 0;
+  }
+  #U() {
+    let r = new $0ba643acd0b443bc$var$ZeroArray(this.#f),
+      s = new $0ba643acd0b443bc$var$ZeroArray(this.#f);
+    (this.#B = r),
+      (this.#j = s),
+      (this.#G = (i, a, u = $0ba643acd0b443bc$var$perf.now()) => {
+        if (
+          ((s[i] = 0 !== a ? u : 0), (r[i] = a), 0 !== a && this.ttlAutopurge)
+        ) {
+          let r = setTimeout(() => {
+            this.#R(i) && this.delete(this.#v[i]);
+          }, a + 1); // unref() not supported on all platforms
+          /* c8 ignore start */ r.unref && r.unref(); /* c8 ignore stop */
+        }
+      }),
+      (this.#H = (i) => {
+        s[i] = 0 !== r[i] ? $0ba643acd0b443bc$var$perf.now() : 0;
+      }),
+      (this.#V = (u, l) => {
+        if (r[l]) {
+          let p = r[l],
+            d = s[l];
+          (u.ttl = p),
+            (u.start = d),
+            (u.now = i || a()),
+            (u.remainingTTL = u.now + p - d);
+        }
+      }); // debounce calls to perf.now() to 1s so we're not hitting
+    // that costly call repeatedly.
+    let i = 0,
+      a = () => {
+        let r = $0ba643acd0b443bc$var$perf.now();
+        if (this.ttlResolution > 0) {
+          i = r;
+          let s = setTimeout(() => (i = 0), this.ttlResolution); // not available on all platforms
+          /* c8 ignore start */ s.unref && s.unref(); /* c8 ignore stop */
+        }
+        return r;
+      };
+    (this.getRemainingTTL = (u) => {
+      let l = this.#w.get(u);
+      return void 0 === l
+        ? 0
+        : 0 === r[l] || 0 === s[l]
+        ? 1 / 0
+        : s[l] + r[l] - (i || a());
+    }),
+      (this.#R = (u) => 0 !== r[u] && 0 !== s[u] && (i || a()) - s[u] > r[u]);
+  } // conditionally set private methods related to TTL
+  #H = () => {};
+  #V = () => {};
+  #G = () => {};
+  /* c8 ignore stop */ #R = () => !1;
+  #W() {
+    let r = new $0ba643acd0b443bc$var$ZeroArray(this.#f);
+    (this.#x = 0),
+      (this.#O = r),
+      (this.#Y = (s) => {
+        (this.#x -= r[s]), (r[s] = 0);
+      }),
+      (this.#K = (r, s, i, a) => {
+        // provisionally accept background fetches.
+        // actual value size will be checked when they return.
+        if (this.#N(s)) return 0;
+        if (!$0ba643acd0b443bc$var$isPosInt(i)) {
+          if (a) {
+            if ('function' != typeof a)
+              throw TypeError('sizeCalculation must be a function');
+            if (!$0ba643acd0b443bc$var$isPosInt((i = a(s, r))))
+              throw TypeError(
+                'sizeCalculation return invalid (expect positive integer)',
+              );
+          } else
+            throw TypeError(
+              'invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.',
+            );
+        }
+        return i;
+      }),
+      (this.#Z = (s, i, a) => {
+        if (((r[s] = i), this.#c)) {
+          let i = this.#c - r[s];
+          for (; this.#x > i; ) this.#J(!0);
+        }
+        (this.#x += r[s]),
+          a && ((a.entrySize = i), (a.totalCalculatedSize = this.#x));
+      });
+  }
+  #Y = (r) => {};
+  #Z = (r, s, i) => {};
+  #K = (r, s, i, a) => {
+    if (i || a)
+      throw TypeError(
+        'cannot set size without setting maxSize or maxEntrySize on cache',
+      );
+    return 0;
+  };
+  *#$({ allowStale: r = this.allowStale } = {}) {
+    if (this.#b)
+      for (
+        let s = this.#S;
+        this.#Q(s) && ((r || !this.#R(s)) && (yield s), s !== this.#F);
+
+      )
+        s = this.#E[s];
+  }
+  *#I({ allowStale: r = this.allowStale } = {}) {
+    if (this.#b)
+      for (
+        let s = this.#F;
+        this.#Q(s) && ((r || !this.#R(s)) && (yield s), s !== this.#S);
+
+      )
+        s = this.#C[s];
+  }
+  #Q(r) {
+    return void 0 !== r && this.#w.get(this.#v[r]) === r;
+  }
+  /**
+   * Return a generator yielding `[key, value]` pairs,
+   * in order from most recently used to least recently used.
+   */ *entries() {
+    for (let r of this.#$())
+      void 0 === this.#q[r] ||
+        void 0 === this.#v[r] ||
+        this.#N(this.#q[r]) ||
+        (yield [this.#v[r], this.#q[r]]);
+  }
+  /**
+   * Inverse order version of {@link LRUCache.entries}
+   *
+   * Return a generator yielding `[key, value]` pairs,
+   * in order from least recently used to most recently used.
+   */ *rentries() {
+    for (let r of this.#I())
+      void 0 === this.#q[r] ||
+        void 0 === this.#v[r] ||
+        this.#N(this.#q[r]) ||
+        (yield [this.#v[r], this.#q[r]]);
+  }
+  /**
+   * Return a generator yielding the keys in the cache,
+   * in order from most recently used to least recently used.
+   */ *keys() {
+    for (let r of this.#$()) {
+      let s = this.#v[r];
+      void 0 === s || this.#N(this.#q[r]) || (yield s);
+    }
+  }
+  /**
+   * Inverse order version of {@link LRUCache.keys}
+   *
+   * Return a generator yielding the keys in the cache,
+   * in order from least recently used to most recently used.
+   */ *rkeys() {
+    for (let r of this.#I()) {
+      let s = this.#v[r];
+      void 0 === s || this.#N(this.#q[r]) || (yield s);
+    }
+  }
+  /**
+   * Return a generator yielding the values in the cache,
+   * in order from most recently used to least recently used.
+   */ *values() {
+    for (let r of this.#$()) {
+      let s = this.#q[r];
+      void 0 === s || this.#N(this.#q[r]) || (yield this.#q[r]);
+    }
+  }
+  /**
+   * Inverse order version of {@link LRUCache.values}
+   *
+   * Return a generator yielding the values in the cache,
+   * in order from least recently used to most recently used.
+   */ *rvalues() {
+    for (let r of this.#I()) {
+      let s = this.#q[r];
+      void 0 === s || this.#N(this.#q[r]) || (yield this.#q[r]);
+    }
+  }
+  /**
+   * Iterating over the cache itself yields the same results as
+   * {@link LRUCache.entries}
+   */ [Symbol.iterator]() {
+    return this.entries();
+  }
+  /**
+   * Find a value for which the supplied fn method returns a truthy value,
+   * similar to Array.find().  fn is called as fn(value, key, cache).
+   */ find(r, s = {}) {
+    for (let i of this.#$()) {
+      let a = this.#q[i],
+        u = this.#N(a) ? a.__staleWhileFetching : a;
+      if (void 0 !== u && r(u, this.#v[i], this))
+        return this.get(this.#v[i], s);
+    }
+  }
+  /**
+   * Call the supplied function on each item in the cache, in order from
+   * most recently used to least recently used.  fn is called as
+   * fn(value, key, cache).  Does not update age or recenty of use.
+   * Does not iterate over stale values.
+   */ forEach(r, s = this) {
+    for (let i of this.#$()) {
+      let a = this.#q[i],
+        u = this.#N(a) ? a.__staleWhileFetching : a;
+      void 0 !== u && r.call(s, u, this.#v[i], this);
+    }
+  }
+  /**
+   * The same as {@link LRUCache.forEach} but items are iterated over in
+   * reverse order.  (ie, less recently used items are iterated over first.)
+   */ rforEach(r, s = this) {
+    for (let i of this.#I()) {
+      let a = this.#q[i],
+        u = this.#N(a) ? a.__staleWhileFetching : a;
+      void 0 !== u && r.call(s, u, this.#v[i], this);
+    }
+  }
+  /**
+   * Delete any stale entries. Returns true if anything was removed,
+   * false otherwise.
+   */ purgeStale() {
+    let r = !1;
+    for (let s of this.#I({ allowStale: !0 }))
+      this.#R(s) && (this.delete(this.#v[s]), (r = !0));
+    return r;
+  }
+  /**
+   * Return an array of [key, {@link LRUCache.Entry}] tuples which can be
+   * passed to cache.load()
+   */ dump() {
+    let r = [];
+    for (let s of this.#$({ allowStale: !0 })) {
+      let i = this.#v[s],
+        a = this.#q[s],
+        u = this.#N(a) ? a.__staleWhileFetching : a;
+      if (void 0 === u || void 0 === i) continue;
+      let l = { value: u };
+      if (this.#B && this.#j) {
+        l.ttl = this.#B[s]; // always dump the start relative to a portable timestamp
+        // it's ok for this to be a bit slow, it's a rare operation.
+        let r = $0ba643acd0b443bc$var$perf.now() - this.#j[s];
+        l.start = Math.floor(Date.now() - r);
+      }
+      this.#O && (l.size = this.#O[s]), r.unshift([i, l]);
+    }
+    return r;
+  }
+  /**
+   * Reset the cache and load in the items in entries in the order listed.
+   * Note that the shape of the resulting cache may be different if the
+   * same options are not used in both caches.
+   */ load(r) {
+    for (let [s, i] of (this.clear(), r)) {
+      if (i.start) {
+        // entry.start is a portable timestamp, but we may be using
+        // node's performance.now(), so calculate the offset, so that
+        // we get the intended remaining TTL, no matter how long it's
+        // been on ice.
+        //
+        // it's ok for this to be a bit slow, it's a rare operation.
+        let r = Date.now() - i.start;
+        i.start = $0ba643acd0b443bc$var$perf.now() - r;
+      }
+      this.set(s, i.value, i);
+    }
+  }
+  /**
+   * Add a value to the cache.
+   *
+   * Note: if `undefined` is specified as a value, this is an alias for
+   * {@link LRUCache#delete}
+   */ set(r, s, i = {}) {
+    if (void 0 === s) return this.delete(r), this;
+    let {
+        ttl: a = this.ttl,
+        start: u,
+        noDisposeOnSet: l = this.noDisposeOnSet,
+        sizeCalculation: p = this.sizeCalculation,
+        status: d,
+      } = i,
+      { noUpdateTTL: o = this.noUpdateTTL } = i,
+      m = this.#K(r, s, i.size || 0, p); // if the item doesn't fit, don't do anything
+    // NB: maxEntrySize set to maxSize by default
+    if (this.maxEntrySize && m > this.maxEntrySize)
+      return (
+        d && ((d.set = 'miss'), (d.maxEntrySizeExceeded = !0)), // have to delete, in case something is there already.
+        this.delete(r),
+        this
+      );
+    let y = 0 === this.#b ? void 0 : this.#w.get(r);
+    if (void 0 === y)
+      // addition
+      (y =
+        0 === this.#b
+          ? this.#S
+          : 0 !== this.#k.length
+          ? this.#k.pop()
+          : this.#b === this.#f
+          ? this.#J(!1)
+          : this.#b),
+        (this.#v[y] = r),
+        (this.#q[y] = s),
+        this.#w.set(r, y),
+        (this.#C[this.#S] = y),
+        (this.#E[y] = this.#S),
+        (this.#S = y),
+        this.#b++,
+        this.#Z(y, m, d),
+        d && (d.set = 'add'),
+        (o = !1);
+    else {
+      // update
+      this.#z(y);
+      let i = this.#q[y];
+      if (s !== i) {
+        if (
+          (this.#L && this.#N(i)
+            ? i.__abortController.abort(Error('replaced'))
+            : !l &&
+              (this.#M && this.#g?.(i, r, 'set'),
+              this.#P && this.#A?.push([i, r, 'set'])),
+          this.#Y(y),
+          this.#Z(y, m, d),
+          (this.#q[y] = s),
+          d)
+        ) {
+          d.set = 'replace';
+          let r = i && this.#N(i) ? i.__staleWhileFetching : i;
+          void 0 !== r && (d.oldValue = r);
+        }
+      } else d && (d.set = 'update');
+    }
+    if (
+      (0 === a || this.#B || this.#U(),
+      this.#B && (o || this.#G(y, a, u), d && this.#V(d, y)),
+      !l && this.#P && this.#A)
+    ) {
+      let r;
+      let s = this.#A;
+      for (; (r = s?.shift()); ) this.#_?.(...r);
+    }
+    return this;
+  }
+  /**
+   * Evict the least recently used item, returning its value or
+   * `undefined` if cache is empty.
+   */ pop() {
+    try {
+      for (; this.#b; ) {
+        let r = this.#q[this.#F];
+        if ((this.#J(!0), this.#N(r))) {
+          if (r.__staleWhileFetching) return r.__staleWhileFetching;
+        } else if (void 0 !== r) return r;
+      }
+    } finally {
+      if (this.#P && this.#A) {
+        let r;
+        let s = this.#A;
+        for (; (r = s?.shift()); ) this.#_?.(...r);
+      }
+    }
+  }
+  #J(r) {
+    let s = this.#F,
+      i = this.#v[s],
+      a = this.#q[s];
+    return (
+      this.#L && this.#N(a)
+        ? a.__abortController.abort(Error('evicted'))
+        : (this.#M || this.#P) &&
+          (this.#M && this.#g?.(a, i, 'evict'),
+          this.#P && this.#A?.push([a, i, 'evict'])),
+      this.#Y(s),
+      r && ((this.#v[s] = void 0), (this.#q[s] = void 0), this.#k.push(s)),
+      1 === this.#b
+        ? ((this.#F = this.#S = 0), (this.#k.length = 0))
+        : (this.#F = this.#C[s]),
+      this.#w.delete(i),
+      this.#b--,
+      s
+    );
+  }
+  /**
+   * Check if a key is in the cache, without updating the recency of use.
+   * Will return false if the item is stale, even though it is technically
+   * in the cache.
+   *
+   * Will not update item age unless
+   * {@link LRUCache.OptionsBase.updateAgeOnHas} is set.
+   */ has(r, s = {}) {
+    let { updateAgeOnHas: i = this.updateAgeOnHas, status: a } = s,
+      u = this.#w.get(r);
+    if (void 0 !== u) {
+      let r = this.#q[u];
+      if (this.#N(r) && void 0 === r.__staleWhileFetching) return !1;
+      if (!this.#R(u))
+        return i && this.#H(u), a && ((a.has = 'hit'), this.#V(a, u)), !0;
+      a && ((a.has = 'stale'), this.#V(a, u));
+    } else a && (a.has = 'miss');
+    return !1;
+  }
+  /**
+   * Like {@link LRUCache#get} but doesn't update recency or delete stale
+   * items.
+   *
+   * Returns `undefined` if the item is stale, unless
+   * {@link LRUCache.OptionsBase.allowStale} is set.
+   */ peek(r, s = {}) {
+    let { allowStale: i = this.allowStale } = s,
+      a = this.#w.get(r);
+    if (void 0 !== a && (i || !this.#R(a))) {
+      let r = this.#q[a]; // either stale and allowed, or forcing a refresh of non-stale value
+      return this.#N(r) ? r.__staleWhileFetching : r;
+    }
+  }
+  #T(r, s, i, a) {
+    let u = void 0 === s ? void 0 : this.#q[s];
+    if (this.#N(u)) return u;
+    let l = new $0ba643acd0b443bc$var$AC(),
+      { signal: p } = i; // when/if our AC signals, then stop listening to theirs.
+    p?.addEventListener('abort', () => l.abort(p.reason), { signal: l.signal });
+    let d = { signal: l.signal, options: i, context: a },
+      o = (a, u = !1) => {
+        let { aborted: p } = l.signal,
+          o = i.ignoreFetchAbort && void 0 !== a;
+        if (
+          (i.status &&
+            (p && !u
+              ? ((i.status.fetchAborted = !0),
+                (i.status.fetchError = l.signal.reason),
+                o && (i.status.fetchAbortIgnored = !0))
+              : (i.status.fetchResolved = !0)),
+          p && !o && !u)
+        )
+          return y(l.signal.reason); // either we didn't abort, and are still here, or we did, and ignored
+        let m = f;
+        return (
+          this.#q[s] === f &&
+            (void 0 === a
+              ? m.__staleWhileFetching
+                ? (this.#q[s] = m.__staleWhileFetching)
+                : this.delete(r)
+              : (i.status && (i.status.fetchUpdated = !0),
+                this.set(r, a, d.options))),
+          a
+        );
+      },
+      m = (r) => (
+        i.status && ((i.status.fetchRejected = !0), (i.status.fetchError = r)),
+        y(r)
+      ),
+      y = (a) => {
+        let { aborted: u } = l.signal,
+          p = u && i.allowStaleOnFetchAbort,
+          d = p || i.allowStaleOnFetchRejection,
+          o = d || i.noDeleteOnFetchRejection,
+          m = f;
+        if (this.#q[s] === f) {
+          // if we allow stale on fetch rejections, then we need to ensure that
+          // the stale value is not removed from the cache when the fetch fails.
+          let i = !o || void 0 === m.__staleWhileFetching;
+          i
+            ? this.delete(r)
+            : p || // since we are done with the promise at this point.
+              // leave it untouched if we're still waiting for an
+              // aborted background fetch that hasn't yet returned.
+              (this.#q[s] = m.__staleWhileFetching);
+        }
+        if (d)
+          return (
+            i.status &&
+              void 0 !== m.__staleWhileFetching &&
+              (i.status.returnedStale = !0),
+            m.__staleWhileFetching
+          );
+        if (m.__returned === m) throw a;
+      },
+      h = (s, a) => {
+        let p = this.#D?.(r, u, d);
+        p && p instanceof Promise && p.then((r) => s(r), a), // ignored, we go until we finish, regardless.
+          // defer check until we are actually aborting,
+          // so fetchMethod can override.
+          l.signal.addEventListener('abort', () => {
+            (!i.ignoreFetchAbort || i.allowStaleOnFetchAbort) &&
+              (s(), i.allowStaleOnFetchAbort && (s = (r) => o(r, !0)));
+          });
+      };
+    i.status && (i.status.fetchDispatched = !0);
+    let f = new Promise(h).then(o, m),
+      c = Object.assign(f, {
+        __abortController: l,
+        __staleWhileFetching: u,
+        __returned: void 0,
+      });
+    return (
+      void 0 === s // internal, don't expose status.
+        ? (this.set(r, c, { ...d.options, status: void 0 }),
+          (s = this.#w.get(r)))
+        : (this.#q[s] = c),
+      c
+    );
+  }
+  #N(r) {
+    if (!this.#L) return !1;
+    let s = r;
+    return (
+      !!s &&
+      s instanceof Promise &&
+      s.hasOwnProperty('__staleWhileFetching') &&
+      s.__abortController instanceof $0ba643acd0b443bc$var$AC
+    );
+  }
+  async fetch(r, s = {}) {
+    let {
+      allowStale: i = this.allowStale,
+      updateAgeOnGet: a = this.updateAgeOnGet,
+      noDeleteOnStaleGet: u = this.noDeleteOnStaleGet,
+      ttl: l = this.ttl,
+      noDisposeOnSet: p = this.noDisposeOnSet,
+      size: d = 0,
+      sizeCalculation: o = this.sizeCalculation,
+      noUpdateTTL: m = this.noUpdateTTL,
+      noDeleteOnFetchRejection: y = this.noDeleteOnFetchRejection,
+      allowStaleOnFetchRejection: h = this.allowStaleOnFetchRejection,
+      ignoreFetchAbort: f = this.ignoreFetchAbort,
+      allowStaleOnFetchAbort: c = this.allowStaleOnFetchAbort,
+      context: g,
+      forceRefresh: D = !1,
+      status: b,
+      signal: x,
+    } = s;
+    if (!this.#L)
+      return (
+        b && (b.fetch = 'get'),
+        this.get(r, {
+          allowStale: i,
+          updateAgeOnGet: a,
+          noDeleteOnStaleGet: u,
+          status: b,
+        })
+      );
+    let w = {
+        allowStale: i,
+        updateAgeOnGet: a,
+        noDeleteOnStaleGet: u,
+        ttl: l,
+        noDisposeOnSet: p,
+        size: d,
+        sizeCalculation: o,
+        noUpdateTTL: m,
+        noDeleteOnFetchRejection: y,
+        allowStaleOnFetchRejection: h,
+        allowStaleOnFetchAbort: c,
+        ignoreFetchAbort: f,
+        status: b,
+        signal: x,
+      },
+      v = this.#w.get(r);
+    if (void 0 === v) {
+      b && (b.fetch = 'miss');
+      let s = this.#T(r, v, w, g);
+      return (s.__returned = s);
+    }
+    {
+      // in cache, maybe already fetching
+      let s = this.#q[v];
+      if (this.#N(s)) {
+        let r = i && void 0 !== s.__staleWhileFetching;
+        return (
+          b && ((b.fetch = 'inflight'), r && (b.returnedStale = !0)),
+          r ? s.__staleWhileFetching : (s.__returned = s)
+        );
+      } // if we force a refresh, that means do NOT serve the cached value,
+      // unless we are already in the process of refreshing the cache.
+      let u = this.#R(v);
+      if (!D && !u)
+        return (
+          b && (b.fetch = 'hit'),
+          this.#z(v),
+          a && this.#H(v),
+          b && this.#V(b, v),
+          s
+        ); // ok, it is stale or a forced refresh, and not already fetching.
+      // refresh the cache.
+      let l = this.#T(r, v, w, g),
+        p = void 0 !== l.__staleWhileFetching,
+        d = p && i;
+      return (
+        b &&
+          ((b.fetch = u ? 'stale' : 'refresh'),
+          d && u && (b.returnedStale = !0)),
+        d ? l.__staleWhileFetching : (l.__returned = l)
+      );
+    }
+  }
+  /**
+   * Return a value from the cache. Will update the recency of the cache
+   * entry found.
+   *
+   * If the key is not found, get() will return `undefined`.
+   */ get(r, s = {}) {
+    let {
+        allowStale: i = this.allowStale,
+        updateAgeOnGet: a = this.updateAgeOnGet,
+        noDeleteOnStaleGet: u = this.noDeleteOnStaleGet,
+        status: l,
+      } = s,
+      p = this.#w.get(r);
+    if (void 0 !== p) {
+      let s = this.#q[p],
+        d = this.#N(s);
+      return (l && this.#V(l, p), this.#R(p)) // delete only if not an in-flight background fetch
+        ? (l && (l.get = 'stale'), d)
+          ? (l &&
+              i &&
+              void 0 !== s.__staleWhileFetching &&
+              (l.returnedStale = !0),
+            i ? s.__staleWhileFetching : void 0)
+          : (u || this.delete(r),
+            l && i && (l.returnedStale = !0),
+            i ? s : void 0) // if we're currently fetching it, we don't actually have it yet
+        : // it's not stale, which means this isn't a staleWhileRefetching.
+        // If it's not stale, and fetching, AND has a __staleWhileFetching
+        // value, then that means the user fetched with {forceRefresh:true},
+        // so it's safe to return that value.
+        (l && (l.get = 'hit'), d)
+        ? s.__staleWhileFetching
+        : (this.#z(p), a && this.#H(p), s);
+    }
+    l && (l.get = 'miss');
+  }
+  #X(r, s) {
+    (this.#E[s] = r), (this.#C[r] = s);
+  }
+  #z(r) {
+    // if tail already, nothing to do
+    // if head, move head to next[index]
+    // else
+    //   move next[prev[index]] to next[index] (head has no prev)
+    //   move prev[next[index]] to prev[index]
+    // prev[index] = tail
+    // next[tail] = index
+    // tail = index
+    r !== this.#S &&
+      (r === this.#F ? (this.#F = this.#C[r]) : this.#X(this.#E[r], this.#C[r]),
+      this.#X(this.#S, r),
+      (this.#S = r));
+  }
+  /**
+   * Deletes a key out of the cache.
+   * Returns true if the key was deleted, false otherwise.
+   */ delete(r) {
+    let s = !1;
+    if (0 !== this.#b) {
+      let i = this.#w.get(r);
+      if (void 0 !== i) {
+        if (((s = !0), 1 === this.#b)) this.clear();
+        else {
+          this.#Y(i);
+          let s = this.#q[i];
+          this.#N(s)
+            ? s.__abortController.abort(Error('deleted'))
+            : (this.#M || this.#P) &&
+              (this.#M && this.#g?.(s, r, 'delete'),
+              this.#P && this.#A?.push([s, r, 'delete'])),
+            this.#w.delete(r),
+            (this.#v[i] = void 0),
+            (this.#q[i] = void 0),
+            i === this.#S
+              ? (this.#S = this.#E[i])
+              : i === this.#F
+              ? (this.#F = this.#C[i])
+              : ((this.#C[this.#E[i]] = this.#C[i]),
+                (this.#E[this.#C[i]] = this.#E[i])),
+            this.#b--,
+            this.#k.push(i);
+        }
+      }
+    }
+    if (this.#P && this.#A?.length) {
+      let r;
+      let s = this.#A;
+      for (; (r = s?.shift()); ) this.#_?.(...r);
+    }
+    return s;
+  }
+  /**
+   * Clear the cache entirely, throwing away all values.
+   */ clear() {
+    for (let r of this.#I({ allowStale: !0 })) {
+      let s = this.#q[r];
+      if (this.#N(s)) s.__abortController.abort(Error('deleted'));
+      else {
+        let i = this.#v[r];
+        this.#M && this.#g?.(s, i, 'delete'),
+          this.#P && this.#A?.push([s, i, 'delete']);
+      }
+    }
+    if (
+      (this.#w.clear(),
+      this.#q.fill(void 0),
+      this.#v.fill(void 0),
+      this.#B && this.#j && (this.#B.fill(0), this.#j.fill(0)),
+      this.#O && this.#O.fill(0),
+      (this.#F = 0),
+      (this.#S = 0),
+      (this.#k.length = 0),
+      (this.#x = 0),
+      (this.#b = 0),
+      this.#P && this.#A)
+    ) {
+      let r;
+      let s = this.#A;
+      for (; (r = s?.shift()); ) this.#_?.(...r);
+    }
+  }
+}
+const $778896a249522b2c$var$proc =
+    'object' == typeof process && process
+      ? process
+      : { stdout: null, stderr: null },
+  $778896a249522b2c$var$SD = $parcel$interopDefault(
+    $lAS8A$string_decoder,
+  ).StringDecoder,
+  $778896a249522b2c$var$EOF = Symbol('EOF'),
+  $778896a249522b2c$var$MAYBE_EMIT_END = Symbol('maybeEmitEnd'),
+  $778896a249522b2c$var$EMITTED_END = Symbol('emittedEnd'),
+  $778896a249522b2c$var$EMITTING_END = Symbol('emittingEnd'),
+  $778896a249522b2c$var$EMITTED_ERROR = Symbol('emittedError'),
+  $778896a249522b2c$var$CLOSED = Symbol('closed'),
+  $778896a249522b2c$var$READ = Symbol('read'),
+  $778896a249522b2c$var$FLUSH = Symbol('flush'),
+  $778896a249522b2c$var$FLUSHCHUNK = Symbol('flushChunk'),
+  $778896a249522b2c$var$ENCODING = Symbol('encoding'),
+  $778896a249522b2c$var$DECODER = Symbol('decoder'),
+  $778896a249522b2c$var$FLOWING = Symbol('flowing'),
+  $778896a249522b2c$var$PAUSED = Symbol('paused'),
+  $778896a249522b2c$var$RESUME = Symbol('resume'),
+  $778896a249522b2c$var$BUFFER = Symbol('buffer'),
+  $778896a249522b2c$var$PIPES = Symbol('pipes'),
+  $778896a249522b2c$var$BUFFERLENGTH = Symbol('bufferLength'),
+  $778896a249522b2c$var$BUFFERPUSH = Symbol('bufferPush'),
+  $778896a249522b2c$var$BUFFERSHIFT = Symbol('bufferShift'),
+  $778896a249522b2c$var$OBJECTMODE = Symbol('objectMode'),
+  $778896a249522b2c$var$DESTROYED = Symbol('destroyed'),
+  $778896a249522b2c$var$ERROR = Symbol('error'),
+  $778896a249522b2c$var$EMITDATA = Symbol('emitData'),
+  $778896a249522b2c$var$EMITEND = Symbol('emitEnd'),
+  $778896a249522b2c$var$EMITEND2 = Symbol('emitEnd2'),
+  $778896a249522b2c$var$ASYNC = Symbol('async'),
+  $778896a249522b2c$var$ABORT = Symbol('abort'),
+  $778896a249522b2c$var$ABORTED = Symbol('aborted'),
+  $778896a249522b2c$var$SIGNAL = Symbol('signal'),
+  $778896a249522b2c$var$defer = (r) => Promise.resolve().then(r),
+  $778896a249522b2c$var$doIter =
+    '1' !== $parcel$global._MP_NO_ITERATOR_SYMBOLS_,
+  $778896a249522b2c$var$ASYNCITERATOR =
+    ($778896a249522b2c$var$doIter && Symbol.asyncIterator) ||
+    Symbol('asyncIterator not implemented'),
+  $778896a249522b2c$var$ITERATOR =
+    ($778896a249522b2c$var$doIter && Symbol.iterator) ||
+    Symbol('iterator not implemented'),
+  $778896a249522b2c$var$isEndish = (r) =>
+    'end' === r || 'finish' === r || 'prefinish' === r,
+  $778896a249522b2c$var$isArrayBuffer = (r) =>
+    r instanceof ArrayBuffer ||
+    ('object' == typeof r &&
+      r.constructor &&
+      'ArrayBuffer' === r.constructor.name &&
+      r.byteLength >= 0),
+  $778896a249522b2c$var$isArrayBufferView = (r) =>
+    !Buffer.isBuffer(r) && ArrayBuffer.isView(r);
+class $778896a249522b2c$var$Pipe {
+  constructor(r, s, i) {
+    (this.src = r),
+      (this.dest = s),
+      (this.opts = i),
+      (this.ondrain = () => r[$778896a249522b2c$var$RESUME]()),
+      s.on('drain', this.ondrain);
+  }
+  unpipe() {
+    this.dest.removeListener('drain', this.ondrain);
+  } // istanbul ignore next - only here for the prototype
+  proxyErrors() {}
+  end() {
+    this.unpipe(), this.opts.end && this.dest.end();
+  }
+}
+class $778896a249522b2c$var$PipeProxyErrors extends $778896a249522b2c$var$Pipe {
+  unpipe() {
+    this.src.removeListener('error', this.proxyErrors), super.unpipe();
+  }
+  constructor(r, s, i) {
+    super(r, s, i),
+      (this.proxyErrors = (r) => s.emit('error', r)),
+      r.on('error', this.proxyErrors);
+  }
+}
+class $778896a249522b2c$export$b58754842f4821b1 extends $parcel$interopDefault(
+  $lAS8A$stream,
+) {
+  constructor(r) {
+    super(),
+      (this[$778896a249522b2c$var$FLOWING] = !1), // whether we're explicitly paused
+      (this[$778896a249522b2c$var$PAUSED] = !1),
+      (this[$778896a249522b2c$var$PIPES] = []),
+      (this[$778896a249522b2c$var$BUFFER] = []),
+      (this[$778896a249522b2c$var$OBJECTMODE] = (r && r.objectMode) || !1),
+      this[$778896a249522b2c$var$OBJECTMODE]
+        ? (this[$778896a249522b2c$var$ENCODING] = null)
+        : (this[$778896a249522b2c$var$ENCODING] = (r && r.encoding) || null),
+      'buffer' === this[$778896a249522b2c$var$ENCODING] &&
+        (this[$778896a249522b2c$var$ENCODING] = null),
+      (this[$778896a249522b2c$var$ASYNC] = (r && !!r.async) || !1),
+      (this[$778896a249522b2c$var$DECODER] = this[
+        $778896a249522b2c$var$ENCODING
+      ]
+        ? new $778896a249522b2c$var$SD(this[$778896a249522b2c$var$ENCODING])
+        : null),
+      (this[$778896a249522b2c$var$EOF] = !1),
+      (this[$778896a249522b2c$var$EMITTED_END] = !1),
+      (this[$778896a249522b2c$var$EMITTING_END] = !1),
+      (this[$778896a249522b2c$var$CLOSED] = !1),
+      (this[$778896a249522b2c$var$EMITTED_ERROR] = null),
+      (this.writable = !0),
+      (this.readable = !0),
+      (this[$778896a249522b2c$var$BUFFERLENGTH] = 0),
+      (this[$778896a249522b2c$var$DESTROYED] = !1),
+      r &&
+        !0 === r.debugExposeBuffer &&
+        Object.defineProperty(this, 'buffer', {
+          get: () => this[$778896a249522b2c$var$BUFFER],
+        }),
+      r &&
+        !0 === r.debugExposePipes &&
+        Object.defineProperty(this, 'pipes', {
+          get: () => this[$778896a249522b2c$var$PIPES],
+        }),
+      (this[$778896a249522b2c$var$SIGNAL] = r && r.signal),
+      (this[$778896a249522b2c$var$ABORTED] = !1),
+      this[$778896a249522b2c$var$SIGNAL] &&
+        (this[$778896a249522b2c$var$SIGNAL].addEventListener('abort', () =>
+          this[$778896a249522b2c$var$ABORT](),
+        ),
+        this[$778896a249522b2c$var$SIGNAL].aborted &&
+          this[$778896a249522b2c$var$ABORT]());
+  }
+  get bufferLength() {
+    return this[$778896a249522b2c$var$BUFFERLENGTH];
+  }
+  get encoding() {
+    return this[$778896a249522b2c$var$ENCODING];
+  }
+  set encoding(r) {
+    if (this[$778896a249522b2c$var$OBJECTMODE])
+      throw Error('cannot set encoding in objectMode');
+    if (
+      this[$778896a249522b2c$var$ENCODING] &&
+      r !== this[$778896a249522b2c$var$ENCODING] &&
+      ((this[$778896a249522b2c$var$DECODER] &&
+        this[$778896a249522b2c$var$DECODER].lastNeed) ||
+        this[$778896a249522b2c$var$BUFFERLENGTH])
+    )
+      throw Error('cannot change encoding');
+    this[$778896a249522b2c$var$ENCODING] !== r &&
+      ((this[$778896a249522b2c$var$DECODER] = r
+        ? new $778896a249522b2c$var$SD(r)
+        : null),
+      this[$778896a249522b2c$var$BUFFER].length &&
+        (this[$778896a249522b2c$var$BUFFER] = this[
+          $778896a249522b2c$var$BUFFER
+        ].map((r) => this[$778896a249522b2c$var$DECODER].write(r)))),
+      (this[$778896a249522b2c$var$ENCODING] = r);
+  }
+  setEncoding(r) {
+    this.encoding = r;
+  }
+  get objectMode() {
+    return this[$778896a249522b2c$var$OBJECTMODE];
+  }
+  set objectMode(r) {
+    this[$778896a249522b2c$var$OBJECTMODE] =
+      this[$778896a249522b2c$var$OBJECTMODE] || !!r;
+  }
+  get async() {
+    return this[$778896a249522b2c$var$ASYNC];
+  }
+  set async(r) {
+    this[$778896a249522b2c$var$ASYNC] =
+      this[$778896a249522b2c$var$ASYNC] || !!r;
+  } // drop everything and get out of the flow completely
+  [$778896a249522b2c$var$ABORT]() {
+    (this[$778896a249522b2c$var$ABORTED] = !0),
+      this.emit('abort', this[$778896a249522b2c$var$SIGNAL].reason),
+      this.destroy(this[$778896a249522b2c$var$SIGNAL].reason);
+  }
+  get aborted() {
+    return this[$778896a249522b2c$var$ABORTED];
+  }
+  set aborted(r) {}
+  write(r, s, i) {
+    if (this[$778896a249522b2c$var$ABORTED]) return !1;
+    if (this[$778896a249522b2c$var$EOF]) throw Error('write after end');
+    if (this[$778896a249522b2c$var$DESTROYED])
+      return (
+        this.emit(
+          'error',
+          Object.assign(
+            Error('Cannot call write after a stream was destroyed'),
+            { code: 'ERR_STREAM_DESTROYED' },
+          ),
+        ),
+        !0
+      );
+    'function' == typeof s && ((i = s), (s = 'utf8')), s || (s = 'utf8');
+    let a = this[$778896a249522b2c$var$ASYNC]
+      ? $778896a249522b2c$var$defer
+      : (r) => r();
+    return (
+      (this[$778896a249522b2c$var$OBJECTMODE] ||
+        Buffer.isBuffer(r) ||
+        ($778896a249522b2c$var$isArrayBufferView(r)
+          ? (r = Buffer.from(r.buffer, r.byteOffset, r.byteLength))
+          : $778896a249522b2c$var$isArrayBuffer(r)
+          ? (r = Buffer.from(r))
+          : 'string' == typeof r || (this.objectMode = !0)),
+      this[$778896a249522b2c$var$OBJECTMODE])
+        ? (this.flowing &&
+            0 !== this[$778896a249522b2c$var$BUFFERLENGTH] &&
+            this[$778896a249522b2c$var$FLUSH](!0),
+          this.flowing
+            ? this.emit('data', r)
+            : this[$778896a249522b2c$var$BUFFERPUSH](r))
+        : r.length &&
+          ('string' == typeof r &&
+            (s !== this[$778896a249522b2c$var$ENCODING] ||
+              this[$778896a249522b2c$var$DECODER].lastNeed) &&
+            (r = Buffer.from(r, s)),
+          Buffer.isBuffer(r) &&
+            this[$778896a249522b2c$var$ENCODING] &&
+            (r = this[$778896a249522b2c$var$DECODER].write(r)),
+          this.flowing &&
+            0 !== this[$778896a249522b2c$var$BUFFERLENGTH] &&
+            this[$778896a249522b2c$var$FLUSH](!0),
+          this.flowing
+            ? this.emit('data', r)
+            : this[$778896a249522b2c$var$BUFFERPUSH](r)),
+      0 !== this[$778896a249522b2c$var$BUFFERLENGTH] && this.emit('readable'),
+      i && a(i),
+      this.flowing
+    );
+  }
+  read(r) {
+    if (this[$778896a249522b2c$var$DESTROYED]) return null;
+    if (
+      0 === this[$778896a249522b2c$var$BUFFERLENGTH] ||
+      0 === r ||
+      r > this[$778896a249522b2c$var$BUFFERLENGTH]
+    )
+      return this[$778896a249522b2c$var$MAYBE_EMIT_END](), null;
+    this[$778896a249522b2c$var$OBJECTMODE] && (r = null),
+      this[$778896a249522b2c$var$BUFFER].length > 1 &&
+        !this[$778896a249522b2c$var$OBJECTMODE] &&
+        (this.encoding
+          ? (this[$778896a249522b2c$var$BUFFER] = [
+              this[$778896a249522b2c$var$BUFFER].join(''),
+            ])
+          : (this[$778896a249522b2c$var$BUFFER] = [
+              Buffer.concat(
+                this[$778896a249522b2c$var$BUFFER],
+                this[$778896a249522b2c$var$BUFFERLENGTH],
+              ),
+            ]));
+    let s = this[$778896a249522b2c$var$READ](
+      r || null,
+      this[$778896a249522b2c$var$BUFFER][0],
+    );
+    return this[$778896a249522b2c$var$MAYBE_EMIT_END](), s;
+  }
+  [$778896a249522b2c$var$READ](r, s) {
+    return (
+      r === s.length || null === r
+        ? this[$778896a249522b2c$var$BUFFERSHIFT]()
+        : ((this[$778896a249522b2c$var$BUFFER][0] = s.slice(r)),
+          (s = s.slice(0, r)),
+          (this[$778896a249522b2c$var$BUFFERLENGTH] -= r)),
+      this.emit('data', s),
+      this[$778896a249522b2c$var$BUFFER].length ||
+        this[$778896a249522b2c$var$EOF] ||
+        this.emit('drain'),
+      s
+    );
+  }
+  end(r, s, i) {
+    return (
+      'function' == typeof r && ((i = r), (r = null)),
+      'function' == typeof s && ((i = s), (s = 'utf8')),
+      r && this.write(r, s),
+      i && this.once('end', i),
+      (this[$778896a249522b2c$var$EOF] = !0),
+      (this.writable = !1),
+      (this.flowing || !this[$778896a249522b2c$var$PAUSED]) &&
+        this[$778896a249522b2c$var$MAYBE_EMIT_END](),
+      this
+    );
+  } // don't let the internal resume be overwritten
+  [$778896a249522b2c$var$RESUME]() {
+    this[$778896a249522b2c$var$DESTROYED] ||
+      ((this[$778896a249522b2c$var$PAUSED] = !1),
+      (this[$778896a249522b2c$var$FLOWING] = !0),
+      this.emit('resume'),
+      this[$778896a249522b2c$var$BUFFER].length
+        ? this[$778896a249522b2c$var$FLUSH]()
+        : this[$778896a249522b2c$var$EOF]
+        ? this[$778896a249522b2c$var$MAYBE_EMIT_END]()
+        : this.emit('drain'));
+  }
+  resume() {
+    return this[$778896a249522b2c$var$RESUME]();
+  }
+  pause() {
+    (this[$778896a249522b2c$var$FLOWING] = !1),
+      (this[$778896a249522b2c$var$PAUSED] = !0);
+  }
+  get destroyed() {
+    return this[$778896a249522b2c$var$DESTROYED];
+  }
+  get flowing() {
+    return this[$778896a249522b2c$var$FLOWING];
+  }
+  get paused() {
+    return this[$778896a249522b2c$var$PAUSED];
+  }
+  [$778896a249522b2c$var$BUFFERPUSH](r) {
+    this[$778896a249522b2c$var$OBJECTMODE]
+      ? (this[$778896a249522b2c$var$BUFFERLENGTH] += 1)
+      : (this[$778896a249522b2c$var$BUFFERLENGTH] += r.length),
+      this[$778896a249522b2c$var$BUFFER].push(r);
+  }
+  [$778896a249522b2c$var$BUFFERSHIFT]() {
+    return (
+      this[$778896a249522b2c$var$OBJECTMODE]
+        ? (this[$778896a249522b2c$var$BUFFERLENGTH] -= 1)
+        : (this[$778896a249522b2c$var$BUFFERLENGTH] -=
+            this[$778896a249522b2c$var$BUFFER][0].length),
+      this[$778896a249522b2c$var$BUFFER].shift()
+    );
+  }
+  [$778896a249522b2c$var$FLUSH](r) {
+    do;
+    while (
+      this[$778896a249522b2c$var$FLUSHCHUNK](
+        this[$778896a249522b2c$var$BUFFERSHIFT](),
+      ) &&
+      this[$778896a249522b2c$var$BUFFER].length
+    );
+    r ||
+      this[$778896a249522b2c$var$BUFFER].length ||
+      this[$778896a249522b2c$var$EOF] ||
+      this.emit('drain');
+  }
+  [$778896a249522b2c$var$FLUSHCHUNK](r) {
+    return this.emit('data', r), this.flowing;
+  }
+  pipe(r, s) {
+    if (this[$778896a249522b2c$var$DESTROYED]) return;
+    let i = this[$778896a249522b2c$var$EMITTED_END];
+    return (
+      (s = s || {}),
+      r === $778896a249522b2c$var$proc.stdout ||
+      r === $778896a249522b2c$var$proc.stderr
+        ? (s.end = !1)
+        : (s.end = !1 !== s.end),
+      (s.proxyErrors = !!s.proxyErrors),
+      i
+        ? s.end && r.end()
+        : (this[$778896a249522b2c$var$PIPES].push(
+            s.proxyErrors
+              ? new $778896a249522b2c$var$PipeProxyErrors(this, r, s)
+              : new $778896a249522b2c$var$Pipe(this, r, s),
+          ),
+          this[$778896a249522b2c$var$ASYNC]
+            ? $778896a249522b2c$var$defer(() =>
+                this[$778896a249522b2c$var$RESUME](),
+              )
+            : this[$778896a249522b2c$var$RESUME]()),
+      r
+    );
+  }
+  unpipe(r) {
+    let s = this[$778896a249522b2c$var$PIPES].find((s) => s.dest === r);
+    s &&
+      (this[$778896a249522b2c$var$PIPES].splice(
+        this[$778896a249522b2c$var$PIPES].indexOf(s),
+        1,
+      ),
+      s.unpipe());
+  }
+  addListener(r, s) {
+    return this.on(r, s);
+  }
+  on(r, s) {
+    let i = super.on(r, s);
+    return (
+      'data' !== r || this[$778896a249522b2c$var$PIPES].length || this.flowing
+        ? 'readable' === r && 0 !== this[$778896a249522b2c$var$BUFFERLENGTH]
+          ? super.emit('readable')
+          : $778896a249522b2c$var$isEndish(r) &&
+            this[$778896a249522b2c$var$EMITTED_END]
+          ? (super.emit(r), this.removeAllListeners(r))
+          : 'error' === r &&
+            this[$778896a249522b2c$var$EMITTED_ERROR] &&
+            (this[$778896a249522b2c$var$ASYNC]
+              ? $778896a249522b2c$var$defer(() =>
+                  s.call(this, this[$778896a249522b2c$var$EMITTED_ERROR]),
+                )
+              : s.call(this, this[$778896a249522b2c$var$EMITTED_ERROR]))
+        : this[$778896a249522b2c$var$RESUME](),
+      i
+    );
+  }
+  get emittedEnd() {
+    return this[$778896a249522b2c$var$EMITTED_END];
+  }
+  [$778896a249522b2c$var$MAYBE_EMIT_END]() {
+    this[$778896a249522b2c$var$EMITTING_END] ||
+      this[$778896a249522b2c$var$EMITTED_END] ||
+      this[$778896a249522b2c$var$DESTROYED] ||
+      0 !== this[$778896a249522b2c$var$BUFFER].length ||
+      !this[$778896a249522b2c$var$EOF] ||
+      ((this[$778896a249522b2c$var$EMITTING_END] = !0),
+      this.emit('end'),
+      this.emit('prefinish'),
+      this.emit('finish'),
+      this[$778896a249522b2c$var$CLOSED] && this.emit('close'),
+      (this[$778896a249522b2c$var$EMITTING_END] = !1));
+  }
+  emit(r, s, ...i) {
+    // error and close are only events allowed after calling destroy()
+    if (
+      'error' !== r &&
+      'close' !== r &&
+      r !== $778896a249522b2c$var$DESTROYED &&
+      this[$778896a249522b2c$var$DESTROYED]
+    )
+      return;
+    if ('data' === r)
+      return (
+        (!!this[$778896a249522b2c$var$OBJECTMODE] || !!s) &&
+        (this[$778896a249522b2c$var$ASYNC]
+          ? $778896a249522b2c$var$defer(() =>
+              this[$778896a249522b2c$var$EMITDATA](s),
+            )
+          : this[$778896a249522b2c$var$EMITDATA](s))
+      );
+    if ('end' === r) return this[$778896a249522b2c$var$EMITEND]();
+    if ('close' === r) {
+      // don't emit close before 'end' and 'finish'
+      if (
+        ((this[$778896a249522b2c$var$CLOSED] = !0),
+        !this[$778896a249522b2c$var$EMITTED_END] &&
+          !this[$778896a249522b2c$var$DESTROYED])
+      )
+        return;
+      let r = super.emit('close');
+      return this.removeAllListeners('close'), r;
+    }
+    if ('error' === r) {
+      (this[$778896a249522b2c$var$EMITTED_ERROR] = s),
+        super.emit($778896a249522b2c$var$ERROR, s);
+      let r =
+        (!this[$778896a249522b2c$var$SIGNAL] ||
+          !!this.listeners('error').length) &&
+        super.emit('error', s);
+      return this[$778896a249522b2c$var$MAYBE_EMIT_END](), r;
+    }
+    if ('resume' === r) {
+      let r = super.emit('resume');
+      return this[$778896a249522b2c$var$MAYBE_EMIT_END](), r;
+    }
+    if ('finish' === r || 'prefinish' === r) {
+      let s = super.emit(r);
+      return this.removeAllListeners(r), s;
+    } // Some other unknown event
+    let a = super.emit(r, s, ...i);
+    return this[$778896a249522b2c$var$MAYBE_EMIT_END](), a;
+  }
+  [$778896a249522b2c$var$EMITDATA](r) {
+    for (let s of this[$778896a249522b2c$var$PIPES])
+      !1 === s.dest.write(r) && this.pause();
+    let s = super.emit('data', r);
+    return this[$778896a249522b2c$var$MAYBE_EMIT_END](), s;
+  }
+  [$778896a249522b2c$var$EMITEND]() {
+    this[$778896a249522b2c$var$EMITTED_END] ||
+      ((this[$778896a249522b2c$var$EMITTED_END] = !0),
+      (this.readable = !1),
+      this[$778896a249522b2c$var$ASYNC]
+        ? $778896a249522b2c$var$defer(() =>
+            this[$778896a249522b2c$var$EMITEND2](),
+          )
+        : this[$778896a249522b2c$var$EMITEND2]());
+  }
+  [$778896a249522b2c$var$EMITEND2]() {
+    if (this[$778896a249522b2c$var$DECODER]) {
+      let r = this[$778896a249522b2c$var$DECODER].end();
+      if (r) {
+        for (let s of this[$778896a249522b2c$var$PIPES]) s.dest.write(r);
+        super.emit('data', r);
+      }
+    }
+    for (let r of this[$778896a249522b2c$var$PIPES]) r.end();
+    let r = super.emit('end');
+    return this.removeAllListeners('end'), r;
+  } // const all = await stream.collect()
+  collect() {
+    let r = [];
+    this[$778896a249522b2c$var$OBJECTMODE] || (r.dataLength = 0); // set the promise first, in case an error is raised
+    // by triggering the flow here.
+    let s = this.promise();
+    return (
+      this.on('data', (s) => {
+        r.push(s),
+          this[$778896a249522b2c$var$OBJECTMODE] || (r.dataLength += s.length);
+      }),
+      s.then(() => r)
+    );
+  } // const data = await stream.concat()
+  concat() {
+    return this[$778896a249522b2c$var$OBJECTMODE]
+      ? Promise.reject(Error('cannot concat in objectMode'))
+      : this.collect().then((r) =>
+          this[$778896a249522b2c$var$OBJECTMODE]
+            ? Promise.reject(Error('cannot concat in objectMode'))
+            : this[$778896a249522b2c$var$ENCODING]
+            ? r.join('')
+            : Buffer.concat(r, r.dataLength),
+        );
+  } // stream.promise().then(() => done, er => emitted error)
+  promise() {
+    return new Promise((r, s) => {
+      this.on($778896a249522b2c$var$DESTROYED, () =>
+        s(Error('stream destroyed')),
+      ),
+        this.on('error', (r) => s(r)),
+        this.on('end', () => r());
+    });
+  } // for await (let chunk of stream)
+  [$778896a249522b2c$var$ASYNCITERATOR]() {
+    let r = !1,
+      s = () => (this.pause(), (r = !0), Promise.resolve({ done: !0 })),
+      i = () => {
+        if (r) return s();
+        let i = this.read();
+        if (null !== i) return Promise.resolve({ done: !1, value: i });
+        if (this[$778896a249522b2c$var$EOF]) return s();
+        let a = null,
+          u = null,
+          l = (r) => {
+            this.removeListener('data', p),
+              this.removeListener('end', d),
+              this.removeListener($778896a249522b2c$var$DESTROYED, o),
+              s(),
+              u(r);
+          },
+          p = (r) => {
+            this.removeListener('error', l),
+              this.removeListener('end', d),
+              this.removeListener($778896a249522b2c$var$DESTROYED, o),
+              this.pause(),
+              a({ value: r, done: !!this[$778896a249522b2c$var$EOF] });
+          },
+          d = () => {
+            this.removeListener('error', l),
+              this.removeListener('data', p),
+              this.removeListener($778896a249522b2c$var$DESTROYED, o),
+              s(),
+              a({ done: !0 });
+          },
+          o = () => l(Error('stream destroyed'));
+        return new Promise((r, s) => {
+          (u = s),
+            (a = r),
+            this.once($778896a249522b2c$var$DESTROYED, o),
+            this.once('error', l),
+            this.once('end', d),
+            this.once('data', p);
+        });
+      };
+    return {
+      next: i,
+      throw: s,
+      return: s,
+      [$778896a249522b2c$var$ASYNCITERATOR]() {
+        return this;
+      },
+    };
+  } // for (let chunk of stream)
+  [$778896a249522b2c$var$ITERATOR]() {
+    let r = !1,
+      s = () => (
+        this.pause(),
+        this.removeListener($778896a249522b2c$var$ERROR, s),
+        this.removeListener($778896a249522b2c$var$DESTROYED, s),
+        this.removeListener('end', s),
+        (r = !0),
+        { done: !0 }
+      ),
+      i = () => {
+        if (r) return s();
+        let i = this.read();
+        return null === i ? s() : { value: i };
+      };
+    return (
+      this.once('end', s),
+      this.once($778896a249522b2c$var$ERROR, s),
+      this.once($778896a249522b2c$var$DESTROYED, s),
+      {
+        next: i,
+        throw: s,
+        return: s,
+        [$778896a249522b2c$var$ITERATOR]() {
+          return this;
+        },
+      }
+    );
+  }
+  destroy(r) {
+    return (
+      this[$778896a249522b2c$var$DESTROYED] ||
+        ((this[$778896a249522b2c$var$DESTROYED] = !0), // throw away all buffered data, it's never coming out
+        (this[$778896a249522b2c$var$BUFFER].length = 0),
+        (this[$778896a249522b2c$var$BUFFERLENGTH] = 0),
+        'function' != typeof this.close ||
+          this[$778896a249522b2c$var$CLOSED] ||
+          this.close()),
+      r ? this.emit('error', r) : this.emit($778896a249522b2c$var$DESTROYED),
+      this
+    );
+  }
+  static isStream(r) {
+    return (
+      !!r &&
+      (r instanceof $778896a249522b2c$export$b58754842f4821b1 ||
+        r instanceof $parcel$interopDefault($lAS8A$stream) ||
+        (r instanceof $parcel$interopDefault($lAS8A$events) && // readable
+          ('function' == typeof r.pipe || // writable
+            ('function' == typeof r.write && 'function' == typeof r.end))))
+    );
+  }
+}
+const $8d9d6d4e26577f88$var$realpathSync = $lAS8A$fs.realpathSync.native,
+  $8d9d6d4e26577f88$var$defaultFS = {
+    lstatSync: $lAS8A$fs.lstatSync,
+    readdir: $lAS8A$fs.readdir,
+    readdirSync: $lAS8A$fs.readdirSync,
+    readlinkSync: $lAS8A$fs.readlinkSync,
+    realpathSync: $8d9d6d4e26577f88$var$realpathSync,
+    promises: {
+      lstat: $lAS8A$fspromises.lstat,
+      readdir: $lAS8A$fspromises.readdir,
+      readlink: $lAS8A$fspromises.readlink,
+      realpath: $lAS8A$fspromises.realpath,
+    },
+  },
+  $8d9d6d4e26577f88$var$fsFromOption = (r) =>
+    r && r !== $8d9d6d4e26577f88$var$defaultFS && r !== $lAS8A$fs
+      ? {
+          ...$8d9d6d4e26577f88$var$defaultFS,
+          ...r,
+          promises: {
+            ...$8d9d6d4e26577f88$var$defaultFS.promises,
+            ...(r.promises || {}),
+          },
+        }
+      : $8d9d6d4e26577f88$var$defaultFS,
+  $8d9d6d4e26577f88$var$uncDriveRegexp = /^\\\\\?\\([a-z]:)\\?$/i,
+  $8d9d6d4e26577f88$var$uncToDrive = (r) =>
+    r
+      .replace(/\//g, '\\')
+      .replace($8d9d6d4e26577f88$var$uncDriveRegexp, '$1\\'),
+  $8d9d6d4e26577f88$var$eitherSep = /[\\\/]/,
+  $8d9d6d4e26577f88$var$UNKNOWN = 0,
+  $8d9d6d4e26577f88$var$IFIFO = 1,
+  $8d9d6d4e26577f88$var$IFCHR = 2,
+  $8d9d6d4e26577f88$var$IFDIR = 4,
+  $8d9d6d4e26577f88$var$IFBLK = 6,
+  $8d9d6d4e26577f88$var$IFREG = 8,
+  $8d9d6d4e26577f88$var$IFLNK = 10,
+  $8d9d6d4e26577f88$var$IFSOCK = 12,
+  $8d9d6d4e26577f88$var$IFMT = 15,
+  $8d9d6d4e26577f88$var$IFMT_UNKNOWN = ~$8d9d6d4e26577f88$var$IFMT,
+  $8d9d6d4e26577f88$var$READDIR_CALLED = 16,
+  $8d9d6d4e26577f88$var$LSTAT_CALLED = 32,
+  $8d9d6d4e26577f88$var$ENOTDIR = 64,
+  $8d9d6d4e26577f88$var$ENOENT = 128,
+  $8d9d6d4e26577f88$var$ENOREADLINK = 256,
+  $8d9d6d4e26577f88$var$ENOREALPATH = 512,
+  $8d9d6d4e26577f88$var$ENOCHILD =
+    $8d9d6d4e26577f88$var$ENOTDIR |
+    $8d9d6d4e26577f88$var$ENOENT |
+    $8d9d6d4e26577f88$var$ENOREALPATH,
+  $8d9d6d4e26577f88$var$TYPEMASK = 1023,
+  $8d9d6d4e26577f88$var$entToType = (r) =>
+    r.isFile()
+      ? $8d9d6d4e26577f88$var$IFREG
+      : r.isDirectory()
+      ? $8d9d6d4e26577f88$var$IFDIR
+      : r.isSymbolicLink()
+      ? $8d9d6d4e26577f88$var$IFLNK
+      : r.isCharacterDevice()
+      ? $8d9d6d4e26577f88$var$IFCHR
+      : r.isBlockDevice()
+      ? $8d9d6d4e26577f88$var$IFBLK
+      : r.isSocket()
+      ? $8d9d6d4e26577f88$var$IFSOCK
+      : r.isFIFO()
+      ? $8d9d6d4e26577f88$var$IFIFO
+      : $8d9d6d4e26577f88$var$UNKNOWN,
+  $8d9d6d4e26577f88$var$normalizeCache = new Map(),
+  $8d9d6d4e26577f88$var$normalize = (r) => {
+    let s = $8d9d6d4e26577f88$var$normalizeCache.get(r);
+    if (s) return s;
+    let i = r.normalize('NFKD');
+    return $8d9d6d4e26577f88$var$normalizeCache.set(r, i), i;
+  },
+  $8d9d6d4e26577f88$var$normalizeNocaseCache = new Map(),
+  $8d9d6d4e26577f88$var$normalizeNocase = (r) => {
+    let s = $8d9d6d4e26577f88$var$normalizeNocaseCache.get(r);
+    if (s) return s;
+    let i = $8d9d6d4e26577f88$var$normalize(r.toLowerCase());
+    return $8d9d6d4e26577f88$var$normalizeNocaseCache.set(r, i), i;
+  };
+class $8d9d6d4e26577f88$export$f7b701b00235eba8 extends $0ba643acd0b443bc$export$182500e6725aad9a {
+  constructor() {
+    super({ max: 256 });
+  }
+}
+class $8d9d6d4e26577f88$export$b3c20b4c0ffb92d extends $0ba643acd0b443bc$export$182500e6725aad9a {
+  constructor(r = 16384) {
+    super({
+      maxSize: r, // parent + children
+      sizeCalculation: (r) => r.length + 1,
+    });
+  }
+}
+class $8d9d6d4e26577f88$export$c621ee89e184566e {
+  /**
+   * the basename of this path
+   *
+   * **Important**: *always* test the path name against any test string
+   * usingthe {@link isNamed} method, and not by directly comparing this
+   * string. Otherwise, unicode path strings that the system sees as identical
+   * will not be properly treated as the same path, leading to incorrect
+   * behavior and possible security issues.
+   */ name;
+  /**
+   * the Path entry corresponding to the path root.
+   *
+   * @internal
+   */ root;
+  /**
+   * All roots found within the current PathScurry family
+   *
+   * @internal
+   */ roots;
+  /**
+   * a reference to the parent path, or undefined in the case of root entries
+   *
+   * @internal
+   */ parent;
+  /**
+   * boolean indicating whether paths are compared case-insensitively
+   * @internal
+   */ nocase; // potential default fs override
+  #ee; // Stats fields
+  #et;
+  get dev() {
+    return this.#et;
+  }
+  #er;
+  get mode() {
+    return this.#er;
+  }
+  #es;
+  get nlink() {
+    return this.#es;
+  }
+  #ei;
+  get uid() {
+    return this.#ei;
+  }
+  #en;
+  get gid() {
+    return this.#en;
+  }
+  #ea;
+  get rdev() {
+    return this.#ea;
+  }
+  #eu;
+  get blksize() {
+    return this.#eu;
+  }
+  #el;
+  get ino() {
+    return this.#el;
+  }
+  #b;
+  get size() {
+    return this.#b;
+  }
+  #ep;
+  get blocks() {
+    return this.#ep;
+  }
+  #ed;
+  get atimeMs() {
+    return this.#ed;
+  }
+  #eo;
+  get mtimeMs() {
+    return this.#eo;
+  }
+  #em;
+  get ctimeMs() {
+    return this.#em;
+  }
+  #ey;
+  get birthtimeMs() {
+    return this.#ey;
+  }
+  #eh;
+  get atime() {
+    return this.#eh;
+  }
+  #ef;
+  get mtime() {
+    return this.#ef;
+  }
+  #ec;
+  get ctime() {
+    return this.#ec;
+  }
+  #eg;
+  get birthtime() {
+    return this.#eg;
+  }
+  #e_;
+  #eD;
+  #eb;
+  #ex;
+  #ew;
+  #ev;
+  #eq;
+  #eC;
+  #eE;
+  #eF;
+  /**
+   * Do not create new Path objects directly.  They should always be accessed
+   * via the PathScurry class or other methods on the Path class.
+   *
+   * @internal
+   */ constructor(r, s = $8d9d6d4e26577f88$var$UNKNOWN, i, a, u, l, p) {
+    (this.name = r),
+      (this.#e_ = u
+        ? $8d9d6d4e26577f88$var$normalizeNocase(r)
+        : $8d9d6d4e26577f88$var$normalize(r)),
+      (this.#eq = s & $8d9d6d4e26577f88$var$TYPEMASK),
+      (this.nocase = u),
+      (this.roots = a),
+      (this.root = i || this),
+      (this.#eC = l),
+      (this.#eb = p.fullpath),
+      (this.#ew = p.relative),
+      (this.#ev = p.relativePosix),
+      (this.parent = p.parent),
+      this.parent
+        ? (this.#ee = this.parent.#ee)
+        : (this.#ee = $8d9d6d4e26577f88$var$fsFromOption(p.fs));
+  }
+  /**
+   * Returns the depth of the Path object from its root.
+   *
+   * For example, a path at `/foo/bar` would have a depth of 2.
+   */ depth() {
+    return void 0 !== this.#eD
+      ? this.#eD
+      : this.parent
+      ? (this.#eD = this.parent.depth() + 1)
+      : (this.#eD = 0);
+  }
+  /**
+   * @internal
+   */ childrenCache() {
+    return this.#eC;
+  }
+  /**
+   * Get the Path object referenced by the string path, resolved from this Path
+   */ resolve(r) {
+    if (!r) return this;
+    let s = this.getRootString(r),
+      i = r.substring(s.length),
+      a = i.split(this.splitSep),
+      u = s ? this.getRoot(s).#eS(a) : this.#eS(a);
+    return u;
+  }
+  #eS(r) {
+    let s = this;
+    for (let i of r) s = s.child(i);
+    return s;
+  }
+  /**
+   * Returns the cached children Path objects, if still available.  If they
+   * have fallen out of the cache, then returns an empty array, and resets the
+   * READDIR_CALLED bit, so that future calls to readdir() will require an fs
+   * lookup.
+   *
+   * @internal
+   */ children() {
+    let r = this.#eC.get(this);
+    if (r) return r;
+    let s = Object.assign([], { provisional: 0 });
+    return (
+      this.#eC.set(this, s),
+      (this.#eq &= ~$8d9d6d4e26577f88$var$READDIR_CALLED),
+      s
+    );
+  }
+  /**
+   * Resolves a path portion and returns or creates the child Path.
+   *
+   * Returns `this` if pathPart is `''` or `'.'`, or `parent` if pathPart is
+   * `'..'`.
+   *
+   * This should not be called directly.  If `pathPart` contains any path
+   * separators, it will lead to unsafe undefined behavior.
+   *
+   * Use `Path.resolve()` instead.
+   *
+   * @internal
+   */ child(r, s) {
+    if ('' === r || '.' === r) return this;
+    if ('..' === r) return this.parent || this; // find the child
+    let i = this.children(),
+      a = this.nocase
+        ? $8d9d6d4e26577f88$var$normalizeNocase(r)
+        : $8d9d6d4e26577f88$var$normalize(r);
+    for (let r of i) if (r.#e_ === a) return r; // didn't find it, create provisional child, since it might not
+    // actually exist.  If we know the parent isn't a dir, then
+    // in fact it CAN'T exist.
+    let u = this.parent ? this.sep : '',
+      l = this.#eb ? this.#eb + u + r : void 0,
+      p = this.newChild(r, $8d9d6d4e26577f88$var$UNKNOWN, {
+        ...s,
+        parent: this,
+        fullpath: l,
+      });
+    return (
+      this.canReaddir() || (p.#eq |= $8d9d6d4e26577f88$var$ENOENT), // don't have to update provisional, because if we have real children,
+      // then provisional is set to children.length, otherwise a lower number
+      i.push(p),
+      p
+    );
+  }
+  /**
+   * The relative path from the cwd. If it does not share an ancestor with
+   * the cwd, then this ends up being equivalent to the fullpath()
+   */ relative() {
+    if (void 0 !== this.#ew) return this.#ew;
+    let r = this.name,
+      s = this.parent;
+    if (!s) return (this.#ew = this.name);
+    let i = s.relative(),
+      a = i + (i && s.parent ? this.sep : '') + r;
+    return (this.#ew = a);
+  }
+  /**
+   * The relative path from the cwd, using / as the path separator.
+   * If it does not share an ancestor with
+   * the cwd, then this ends up being equivalent to the fullpathPosix()
+   * On posix systems, this is identical to relative().
+   */ relativePosix() {
+    if ('/' === this.sep) return this.relative();
+    if (void 0 !== this.#ev) return this.#ev;
+    let r = this.name,
+      s = this.parent;
+    if (!s) return (this.#ev = this.fullpathPosix());
+    let i = s.relativePosix(),
+      a = i + (i && s.parent ? '/' : '') + r;
+    return (this.#ev = a);
+  }
+  /**
+   * The fully resolved path string for this Path entry
+   */ fullpath() {
+    if (void 0 !== this.#eb) return this.#eb;
+    let r = this.name,
+      s = this.parent;
+    if (!s) return (this.#eb = this.name);
+    let i = s.fullpath(),
+      a = i + (s.parent ? this.sep : '') + r;
+    return (this.#eb = a);
+  }
+  /**
+   * On platforms other than windows, this is identical to fullpath.
+   *
+   * On windows, this is overridden to return the forward-slash form of the
+   * full UNC path.
+   */ fullpathPosix() {
+    if (void 0 !== this.#ex) return this.#ex;
+    if ('/' === this.sep) return (this.#ex = this.fullpath());
+    if (!this.parent) {
+      let r = this.fullpath().replace(/\\/g, '/');
+      return /^[a-z]:\//i.test(r) ? (this.#ex = `//?/${r}`) : (this.#ex = r);
+    }
+    let r = this.parent,
+      s = r.fullpathPosix(),
+      i = s + (s && r.parent ? '/' : '') + this.name;
+    return (this.#ex = i);
+  }
+  /**
+   * Is the Path of an unknown type?
+   *
+   * Note that we might know *something* about it if there has been a previous
+   * filesystem operation, for example that it does not exist, or is not a
+   * link, or whether it has child entries.
+   */ isUnknown() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$UNKNOWN
+    );
+  }
+  /**
+   * Is the Path a regular file?
+   */ isFile() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFREG
+    );
+  }
+  /**
+   * Is the Path a directory?
+   */ isDirectory() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFDIR
+    );
+  }
+  /**
+   * Is the path a character device?
+   */ isCharacterDevice() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFCHR
+    );
+  }
+  /**
+   * Is the path a block device?
+   */ isBlockDevice() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFBLK
+    );
+  }
+  /**
+   * Is the path a FIFO pipe?
+   */ isFIFO() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFIFO
+    );
+  }
+  /**
+   * Is the path a socket?
+   */ isSocket() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFSOCK
+    );
+  }
+  /**
+   * Is the path a symbolic link?
+   */ isSymbolicLink() {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFLNK) === $8d9d6d4e26577f88$var$IFLNK
+    );
+  }
+  /**
+   * Return the entry if it has been subject of a successful lstat, or
+   * undefined otherwise.
+   *
+   * Does not read the filesystem, so an undefined result *could* simply
+   * mean that we haven't called lstat on it.
+   */ lstatCached() {
+    return this.#eq & $8d9d6d4e26577f88$var$LSTAT_CALLED ? this : void 0;
+  }
+  /**
+   * Return the cached link target if the entry has been the subject of a
+   * successful readlink, or undefined otherwise.
+   *
+   * Does not read the filesystem, so an undefined result *could* just mean we
+   * don't have any cached data. Only use it if you are very sure that a
+   * readlink() has been called at some point.
+   */ readlinkCached() {
+    return this.#eE;
+  }
+  /**
+   * Returns the cached realpath target if the entry has been the subject
+   * of a successful realpath, or undefined otherwise.
+   *
+   * Does not read the filesystem, so an undefined result *could* just mean we
+   * don't have any cached data. Only use it if you are very sure that a
+   * realpath() has been called at some point.
+   */ realpathCached() {
+    return this.#eF;
+  }
+  /**
+   * Returns the cached child Path entries array if the entry has been the
+   * subject of a successful readdir(), or [] otherwise.
+   *
+   * Does not read the filesystem, so an empty array *could* just mean we
+   * don't have any cached data. Only use it if you are very sure that a
+   * readdir() has been called recently enough to still be valid.
+   */ readdirCached() {
+    let r = this.children();
+    return r.slice(0, r.provisional);
+  }
+  /**
+   * Return true if it's worth trying to readlink.  Ie, we don't (yet) have
+   * any indication that readlink will definitely fail.
+   *
+   * Returns false if the path is known to not be a symlink, if a previous
+   * readlink failed, or if the entry does not exist.
+   */ canReadlink() {
+    if (this.#eE) return !0;
+    if (!this.parent) return !1; // cases where it cannot possibly succeed
+    let r = this.#eq & $8d9d6d4e26577f88$var$IFMT;
+    return !(
+      (r !== $8d9d6d4e26577f88$var$UNKNOWN &&
+        r !== $8d9d6d4e26577f88$var$IFLNK) ||
+      this.#eq & $8d9d6d4e26577f88$var$ENOREADLINK ||
+      this.#eq & $8d9d6d4e26577f88$var$ENOENT
+    );
+  }
+  /**
+   * Return true if readdir has previously been successfully called on this
+   * path, indicating that cachedReaddir() is likely valid.
+   */ calledReaddir() {
+    return !!(this.#eq & $8d9d6d4e26577f88$var$READDIR_CALLED);
+  }
+  /**
+   * Returns true if the path is known to not exist. That is, a previous lstat
+   * or readdir failed to verify its existence when that would have been
+   * expected, or a parent entry was marked either enoent or enotdir.
+   */ isENOENT() {
+    return !!(this.#eq & $8d9d6d4e26577f88$var$ENOENT);
+  }
+  /**
+   * Return true if the path is a match for the given path name.  This handles
+   * case sensitivity and unicode normalization.
+   *
+   * Note: even on case-sensitive systems, it is **not** safe to test the
+   * equality of the `.name` property to determine whether a given pathname
+   * matches, due to unicode normalization mismatches.
+   *
+   * Always use this method instead of testing the `path.name` property
+   * directly.
+   */ isNamed(r) {
+    return this.nocase
+      ? this.#e_ === $8d9d6d4e26577f88$var$normalizeNocase(r)
+      : this.#e_ === $8d9d6d4e26577f88$var$normalize(r);
+  }
+  /**
+   * Return the Path object corresponding to the target of a symbolic link.
+   *
+   * If the Path is not a symbolic link, or if the readlink call fails for any
+   * reason, `undefined` is returned.
+   *
+   * Result is cached, and thus may be outdated if the filesystem is mutated.
+   */ async readlink() {
+    let r = this.#eE;
+    if (r) return r;
+    if (this.canReadlink() && this.parent)
+      /* c8 ignore stop */ try {
+        let r = await this.#ee.promises.readlink(this.fullpath()),
+          s = this.parent.resolve(r);
+        if (s) return (this.#eE = s);
+      } catch (r) {
+        this.#ek(r.code);
+        return;
+      }
+  }
+  /**
+   * Synchronous {@link PathBase.readlink}
+   */ readlinkSync() {
+    let r = this.#eE;
+    if (r) return r;
+    if (this.canReadlink() && this.parent)
+      /* c8 ignore stop */ try {
+        let r = this.#ee.readlinkSync(this.fullpath()),
+          s = this.parent.resolve(r);
+        if (s) return (this.#eE = s);
+      } catch (r) {
+        this.#ek(r.code);
+        return;
+      }
+  }
+  #eA(r) {
+    // succeeded, mark readdir called bit
+    this.#eq |= $8d9d6d4e26577f88$var$READDIR_CALLED; // mark all remaining provisional children as ENOENT
+    for (let s = r.provisional; s < r.length; s++) r[s].#eO();
+  }
+  #eO() {
+    // mark as UNKNOWN and ENOENT
+    this.#eq & $8d9d6d4e26577f88$var$ENOENT ||
+      ((this.#eq =
+        (this.#eq | $8d9d6d4e26577f88$var$ENOENT) &
+        $8d9d6d4e26577f88$var$IFMT_UNKNOWN),
+      this.#ej());
+  }
+  #ej() {
+    // all children are provisional and do not exist
+    let r = this.children();
+    for (let s of ((r.provisional = 0), r)) s.#eO();
+  }
+  #eB() {
+    (this.#eq |= $8d9d6d4e26577f88$var$ENOREALPATH), this.#eM();
+  } // save the information when we know the entry is not a dir
+  #eM() {
+    // entry is not a directory, so any children can't exist.
+    // this *should* be impossible, since any children created
+    // after it's been marked ENOTDIR should be marked ENOENT,
+    // so it won't even get to this point.
+    /* c8 ignore start */ if (this.#eq & $8d9d6d4e26577f88$var$ENOTDIR) return;
+    /* c8 ignore stop */ let r = this.#eq;
+    (r & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFDIR &&
+      (r &= $8d9d6d4e26577f88$var$IFMT_UNKNOWN),
+      (this.#eq = r | $8d9d6d4e26577f88$var$ENOTDIR),
+      this.#ej();
+  }
+  #eL(r = '') {
+    // markENOTDIR and markENOENT also set provisional=0
+    'ENOTDIR' === r || 'EPERM' === r
+      ? this.#eM()
+      : 'ENOENT' === r
+      ? this.#eO()
+      : (this.children().provisional = 0);
+  }
+  #eP(r = '') {
+    // Windows just raises ENOENT in this case, disable for win CI
+    /* c8 ignore start */ if ('ENOTDIR' === r) {
+      // already know it has a parent by this point
+      let r = this.parent;
+      r.#eM();
+    } else 'ENOENT' === r && /* c8 ignore stop */ this.#eO();
+  }
+  #ek(r = '') {
+    let s = this.#eq;
+    (s |= $8d9d6d4e26577f88$var$ENOREADLINK),
+      'ENOENT' === r && (s |= $8d9d6d4e26577f88$var$ENOENT),
+      ('EINVAL' === r || 'UNKNOWN' === r) && // all IFMT bits.
+        (s &= $8d9d6d4e26577f88$var$IFMT_UNKNOWN),
+      (this.#eq = s),
+      'ENOTDIR' === r && this.parent && this.parent.#eM(); /* c8 ignore stop */
+  }
+  #eN(r, s) {
+    return this.#eT(r, s) || this.#ez(r, s);
+  }
+  #ez(r, s) {
+    // alloc new entry at head, so it's never provisional
+    let i = $8d9d6d4e26577f88$var$entToType(r),
+      a = this.newChild(r.name, i, { parent: this }),
+      u = a.#eq & $8d9d6d4e26577f88$var$IFMT;
+    return (
+      u !== $8d9d6d4e26577f88$var$IFDIR &&
+        u !== $8d9d6d4e26577f88$var$IFLNK &&
+        u !== $8d9d6d4e26577f88$var$UNKNOWN &&
+        (a.#eq |= $8d9d6d4e26577f88$var$ENOTDIR),
+      s.unshift(a),
+      s.provisional++,
+      a
+    );
+  }
+  #eT(r, s) {
+    for (let i = s.provisional; i < s.length; i++) {
+      let a = s[i],
+        u = this.nocase
+          ? $8d9d6d4e26577f88$var$normalizeNocase(r.name)
+          : $8d9d6d4e26577f88$var$normalize(r.name);
+      if (u === a.#e_) return this.#e$(r, a, i, s);
+    }
+  }
+  #e$(r, s, i, a) {
+    let u = s.name;
+    return (
+      // retain any other flags, but set ifmt from dirent
+      (s.#eq =
+        (s.#eq & $8d9d6d4e26577f88$var$IFMT_UNKNOWN) |
+        $8d9d6d4e26577f88$var$entToType(r)),
+      u !== r.name && (s.name = r.name),
+      i !== a.provisional &&
+        (i === a.length - 1 ? a.pop() : a.splice(i, 1), a.unshift(s)),
+      a.provisional++,
+      s
+    );
+  }
+  /**
+   * Call lstat() on this Path, and update all known information that can be
+   * determined.
+   *
+   * Note that unlike `fs.lstat()`, the returned value does not contain some
+   * information, such as `mode`, `dev`, `nlink`, and `ino`.  If that
+   * information is required, you will need to call `fs.lstat` yourself.
+   *
+   * If the Path refers to a nonexistent file, or if the lstat call fails for
+   * any reason, `undefined` is returned.  Otherwise the updated Path object is
+   * returned.
+   *
+   * Results are cached, and thus may be out of date if the filesystem is
+   * mutated.
+   */ async lstat() {
+    if ((this.#eq & $8d9d6d4e26577f88$var$ENOENT) == 0)
+      try {
+        return this.#eI(await this.#ee.promises.lstat(this.fullpath())), this;
+      } catch (r) {
+        this.#eP(r.code);
+      }
+  }
+  /**
+   * synchronous {@link PathBase.lstat}
+   */ lstatSync() {
+    if ((this.#eq & $8d9d6d4e26577f88$var$ENOENT) == 0)
+      try {
+        return this.#eI(this.#ee.lstatSync(this.fullpath())), this;
+      } catch (r) {
+        this.#eP(r.code);
+      }
+  }
+  #eI(r) {
+    let {
+      atime: s,
+      atimeMs: i,
+      birthtime: a,
+      birthtimeMs: u,
+      blksize: l,
+      blocks: p,
+      ctime: d,
+      ctimeMs: o,
+      dev: m,
+      gid: y,
+      ino: h,
+      mode: f,
+      mtime: c,
+      mtimeMs: g,
+      nlink: D,
+      rdev: b,
+      size: x,
+      uid: w,
+    } = r;
+    (this.#eh = s),
+      (this.#ed = i),
+      (this.#eg = a),
+      (this.#ey = u),
+      (this.#eu = l),
+      (this.#ep = p),
+      (this.#ec = d),
+      (this.#em = o),
+      (this.#et = m),
+      (this.#en = y),
+      (this.#el = h),
+      (this.#er = f),
+      (this.#ef = c),
+      (this.#eo = g),
+      (this.#es = D),
+      (this.#ea = b),
+      (this.#b = x),
+      (this.#ei = w);
+    let v = $8d9d6d4e26577f88$var$entToType(r); // retain any other flags, but set the ifmt
+    (this.#eq =
+      (this.#eq & $8d9d6d4e26577f88$var$IFMT_UNKNOWN) |
+      v |
+      $8d9d6d4e26577f88$var$LSTAT_CALLED),
+      v !== $8d9d6d4e26577f88$var$UNKNOWN &&
+        v !== $8d9d6d4e26577f88$var$IFDIR &&
+        v !== $8d9d6d4e26577f88$var$IFLNK &&
+        (this.#eq |= $8d9d6d4e26577f88$var$ENOTDIR);
+  }
+  #eR = [];
+  #eW = !1;
+  #eU(r) {
+    this.#eW = !1;
+    let s = this.#eR.slice();
+    (this.#eR.length = 0), s.forEach((s) => s(null, r));
+  }
+  /**
+   * Standard node-style callback interface to get list of directory entries.
+   *
+   * If the Path cannot or does not contain any children, then an empty array
+   * is returned.
+   *
+   * Results are cached, and thus may be out of date if the filesystem is
+   * mutated.
+   *
+   * @param cb The callback called with (er, entries).  Note that the `er`
+   * param is somewhat extraneous, as all readdir() errors are handled and
+   * simply result in an empty set of entries being returned.
+   * @param allowZalgo Boolean indicating that immediately known results should
+   * *not* be deferred with `queueMicrotask`. Defaults to `false`. Release
+   * zalgo at your peril, the dark pony lord is devious and unforgiving.
+   */ readdirCB(r, s = !1) {
+    if (!this.canReaddir()) {
+      s ? r(null, []) : queueMicrotask(() => r(null, []));
+      return;
+    }
+    let i = this.children();
+    if (this.calledReaddir()) {
+      let a = i.slice(0, i.provisional);
+      s ? r(null, a) : queueMicrotask(() => r(null, a));
+      return;
+    }
+    if (
+      // don't have to worry about zalgo at this point.
+      (this.#eR.push(r), this.#eW)
+    )
+      return;
+    this.#eW = !0; // else read the directory, fill up children
+    // de-provisionalize any provisional children.
+    let a = this.fullpath();
+    this.#ee.readdir(a, { withFileTypes: !0 }, (r, s) => {
+      if (r) this.#eL(r.code), (i.provisional = 0);
+      else {
+        // if we didn't get an error, we always get entries.
+        //@ts-ignore
+        for (let r of s) this.#eN(r, i);
+        this.#eA(i);
+      }
+      this.#eU(i.slice(0, i.provisional));
+    });
+  }
+  #eG;
+  /**
+   * Return an array of known child entries.
+   *
+   * If the Path cannot or does not contain any children, then an empty array
+   * is returned.
+   *
+   * Results are cached, and thus may be out of date if the filesystem is
+   * mutated.
+   */ async readdir() {
+    if (!this.canReaddir()) return [];
+    let r = this.children();
+    if (this.calledReaddir()) return r.slice(0, r.provisional); // else read the directory, fill up children
+    // de-provisionalize any provisional children.
+    let s = this.fullpath();
+    if (this.#eG) await this.#eG;
+    else {
+      /* c8 ignore start */ let i = () => {};
+      /* c8 ignore stop */ this.#eG = new Promise((r) => (i = r));
+      try {
+        for (let i of await this.#ee.promises.readdir(s, { withFileTypes: !0 }))
+          this.#eN(i, r);
+        this.#eA(r);
+      } catch (s) {
+        this.#eL(s.code), (r.provisional = 0);
+      }
+      (this.#eG = void 0), i();
+    }
+    return r.slice(0, r.provisional);
+  }
+  /**
+   * synchronous {@link PathBase.readdir}
+   */ readdirSync() {
+    if (!this.canReaddir()) return [];
+    let r = this.children();
+    if (this.calledReaddir()) return r.slice(0, r.provisional); // else read the directory, fill up children
+    // de-provisionalize any provisional children.
+    let s = this.fullpath();
+    try {
+      for (let i of this.#ee.readdirSync(s, { withFileTypes: !0 }))
+        this.#eN(i, r);
+      this.#eA(r);
+    } catch (s) {
+      this.#eL(s.code), (r.provisional = 0);
+    }
+    return r.slice(0, r.provisional);
+  }
+  canReaddir() {
+    if (this.#eq & $8d9d6d4e26577f88$var$ENOCHILD) return !1;
+    let r = $8d9d6d4e26577f88$var$IFMT & this.#eq;
+    return (
+      r === $8d9d6d4e26577f88$var$UNKNOWN ||
+      r === $8d9d6d4e26577f88$var$IFDIR ||
+      r === $8d9d6d4e26577f88$var$IFLNK
+    );
+  }
+  shouldWalk(r, s) {
+    return (
+      (this.#eq & $8d9d6d4e26577f88$var$IFDIR) ===
+        $8d9d6d4e26577f88$var$IFDIR &&
+      !(this.#eq & $8d9d6d4e26577f88$var$ENOCHILD) &&
+      !r.has(this) &&
+      (!s || s(this))
+    );
+  }
+  /**
+   * Return the Path object corresponding to path as resolved
+   * by realpath(3).
+   *
+   * If the realpath call fails for any reason, `undefined` is returned.
+   *
+   * Result is cached, and thus may be outdated if the filesystem is mutated.
+   * On success, returns a Path object.
+   */ async realpath() {
+    if (this.#eF) return this.#eF;
+    if (
+      !(
+        ($8d9d6d4e26577f88$var$ENOREALPATH |
+          $8d9d6d4e26577f88$var$ENOREADLINK |
+          $8d9d6d4e26577f88$var$ENOENT) &
+        this.#eq
+      )
+    )
+      try {
+        let r = await this.#ee.promises.realpath(this.fullpath());
+        return (this.#eF = this.resolve(r));
+      } catch (r) {
+        this.#eB();
+      }
+  }
+  /**
+   * Synchronous {@link realpath}
+   */ realpathSync() {
+    if (this.#eF) return this.#eF;
+    if (
+      !(
+        ($8d9d6d4e26577f88$var$ENOREALPATH |
+          $8d9d6d4e26577f88$var$ENOREADLINK |
+          $8d9d6d4e26577f88$var$ENOENT) &
+        this.#eq
+      )
+    )
+      try {
+        let r = this.#ee.realpathSync(this.fullpath());
+        return (this.#eF = this.resolve(r));
+      } catch (r) {
+        this.#eB();
+      }
+  }
+}
+class $8d9d6d4e26577f88$export$2c925c1f0fc8307d extends $8d9d6d4e26577f88$export$c621ee89e184566e {
+  /**
+   * Separator for generating path strings.
+   */ sep = '\\';
+  /**
+   * Separator for parsing path strings.
+   */ splitSep = $8d9d6d4e26577f88$var$eitherSep;
+  /**
+   * Do not create new Path objects directly.  They should always be accessed
+   * via the PathScurry class or other methods on the Path class.
+   *
+   * @internal
+   */ constructor(r, s = $8d9d6d4e26577f88$var$UNKNOWN, i, a, u, l, p) {
+    super(r, s, i, a, u, l, p);
+  }
+  /**
+   * @internal
+   */ newChild(r, s = $8d9d6d4e26577f88$var$UNKNOWN, i = {}) {
+    return new $8d9d6d4e26577f88$export$2c925c1f0fc8307d(
+      r,
+      s,
+      this.root,
+      this.roots,
+      this.nocase,
+      this.childrenCache(),
+      i,
+    );
+  }
+  /**
+   * @internal
+   */ getRootString(r) {
+    return (0, $lAS8A$path.win32).parse(r).root;
+  }
+  /**
+   * @internal
+   */ getRoot(r) {
+    if (
+      (r = $8d9d6d4e26577f88$var$uncToDrive(r.toUpperCase())) === this.root.name
+    )
+      return this.root; // ok, not that one, check if it matches another we know about
+    for (let [s, i] of Object.entries(this.roots))
+      if (this.sameRoot(r, s)) return (this.roots[r] = i); // otherwise, have to create a new one.
+    return (this.roots[r] = new $8d9d6d4e26577f88$export$a0220c82ee548576(
+      r,
+      this,
+    ).root);
+  }
+  /**
+   * @internal
+   */ sameRoot(r, s = this.root.name) {
+    return (
+      // windows can (rarely) have case-sensitive filesystem, but
+      // UNC and drive letters are always case-insensitive, and canonically
+      // represented uppercase.
+      (r = r
+        .toUpperCase()
+        .replace(/\//g, '\\')
+        .replace($8d9d6d4e26577f88$var$uncDriveRegexp, '$1\\')) === s
+    );
+  }
+}
+class $8d9d6d4e26577f88$export$bc4289a1f512bf0 extends $8d9d6d4e26577f88$export$c621ee89e184566e {
+  /**
+   * separator for parsing path strings
+   */ splitSep = '/';
+  /**
+   * separator for generating path strings
+   */ sep = '/';
+  /**
+   * Do not create new Path objects directly.  They should always be accessed
+   * via the PathScurry class or other methods on the Path class.
+   *
+   * @internal
+   */ constructor(r, s = $8d9d6d4e26577f88$var$UNKNOWN, i, a, u, l, p) {
+    super(r, s, i, a, u, l, p);
+  }
+  /**
+   * @internal
+   */ getRootString(r) {
+    return r.startsWith('/') ? '/' : '';
+  }
+  /**
+   * @internal
+   */ getRoot(r) {
+    return this.root;
+  }
+  /**
+   * @internal
+   */ newChild(r, s = $8d9d6d4e26577f88$var$UNKNOWN, i = {}) {
+    return new $8d9d6d4e26577f88$export$bc4289a1f512bf0(
+      r,
+      s,
+      this.root,
+      this.roots,
+      this.nocase,
+      this.childrenCache(),
+      i,
+    );
+  }
+}
+class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
+  /**
+   * The root Path entry for the current working directory of this Scurry
+   */ root;
+  /**
+   * The string path for the root of this Scurry's current working directory
+   */ rootPath;
+  /**
+   * A collection of all roots encountered, referenced by rootPath
+   */ roots;
+  /**
+   * The Path entry corresponding to this PathScurry's current working directory.
+   */ cwd;
+  #eH;
+  #eV;
+  #eC;
+  /**
+   * Perform path comparisons case-insensitively.
+   *
+   * Defaults true on Darwin and Windows systems, false elsewhere.
+   */ nocase;
+  #ee;
+  /**
+   * This class should not be instantiated directly.
+   *
+   * Use PathScurryWin32, PathScurryDarwin, PathScurryPosix, or PathScurry
+   *
+   * @internal
+   */ constructor(
+    r = process.cwd(),
+    s,
+    i,
+    {
+      nocase: a,
+      childrenCacheSize: u = 16384,
+      fs: l = $8d9d6d4e26577f88$var$defaultFS,
+    } = {},
+  ) {
+    (this.#ee = $8d9d6d4e26577f88$var$fsFromOption(l)),
+      (r instanceof URL || r.startsWith('file://')) &&
+        (r = (0, $lAS8A$url.fileURLToPath)(r)); // resolve and split root, and then add to the store.
+    // this is the only time we call path.resolve()
+    let p = s.resolve(r);
+    (this.roots = Object.create(null)),
+      (this.rootPath = this.parseRootPath(p)),
+      (this.#eH = new $8d9d6d4e26577f88$export$f7b701b00235eba8()),
+      (this.#eV = new $8d9d6d4e26577f88$export$f7b701b00235eba8()),
+      (this.#eC = new $8d9d6d4e26577f88$export$b3c20b4c0ffb92d(u));
+    let d = p.substring(this.rootPath.length).split(i);
+    /* c8 ignore start */ if ((1 !== d.length || d[0] || d.pop(), void 0 === a))
+      throw TypeError('must provide nocase setting to PathScurryBase ctor');
+    /* c8 ignore stop */ (this.nocase = a),
+      (this.root = this.newRoot(this.#ee)),
+      (this.roots[this.rootPath] = this.root);
+    let o = this.root,
+      m = d.length - 1,
+      y = s.sep,
+      h = this.rootPath,
+      f = !1;
+    for (let r of d) {
+      let s = m--;
+      (o = o.child(r, {
+        relative: Array(s).fill('..').join(y),
+        relativePosix: Array(s).fill('..').join('/'),
+        fullpath: (h += (f ? '' : y) + r),
+      })),
+        (f = !0);
+    }
+    this.cwd = o;
+  }
+  /**
+   * Get the depth of a provided path, string, or the cwd
+   */ depth(r = this.cwd) {
+    return 'string' == typeof r && (r = this.cwd.resolve(r)), r.depth();
+  }
+  /**
+   * Return the cache of child entries.  Exposed so subclasses can create
+   * child Path objects in a platform-specific way.
+   *
+   * @internal
+   */ childrenCache() {
+    return this.#eC;
+  }
+  /**
+   * Resolve one or more path strings to a resolved string
+   *
+   * Same interface as require('path').resolve.
+   *
+   * Much faster than path.resolve() when called multiple times for the same
+   * path, because the resolved Path objects are cached.  Much slower
+   * otherwise.
+   */ resolve(...r) {
+    // first figure out the minimum number of paths we have to test
+    // we always start at cwd, but any absolutes will bump the start
+    let s = '';
+    for (let i = r.length - 1; i >= 0; i--) {
+      let a = r[i];
+      if (a && '.' !== a && ((s = s ? `${a}/${s}` : a), this.isAbsolute(a)))
+        break;
+    }
+    let i = this.#eH.get(s);
+    if (void 0 !== i) return i;
+    let a = this.cwd.resolve(s).fullpath();
+    return this.#eH.set(s, a), a;
+  }
+  /**
+   * Resolve one or more path strings to a resolved string, returning
+   * the posix path.  Identical to .resolve() on posix systems, but on
+   * windows will return a forward-slash separated UNC path.
+   *
+   * Same interface as require('path').resolve.
+   *
+   * Much faster than path.resolve() when called multiple times for the same
+   * path, because the resolved Path objects are cached.  Much slower
+   * otherwise.
+   */ resolvePosix(...r) {
+    // first figure out the minimum number of paths we have to test
+    // we always start at cwd, but any absolutes will bump the start
+    let s = '';
+    for (let i = r.length - 1; i >= 0; i--) {
+      let a = r[i];
+      if (a && '.' !== a && ((s = s ? `${a}/${s}` : a), this.isAbsolute(a)))
+        break;
+    }
+    let i = this.#eV.get(s);
+    if (void 0 !== i) return i;
+    let a = this.cwd.resolve(s).fullpathPosix();
+    return this.#eV.set(s, a), a;
+  }
+  /**
+   * find the relative path from the cwd to the supplied path string or entry
+   */ relative(r = this.cwd) {
+    return 'string' == typeof r && (r = this.cwd.resolve(r)), r.relative();
+  }
+  /**
+   * find the relative path from the cwd to the supplied path string or
+   * entry, using / as the path delimiter, even on Windows.
+   */ relativePosix(r = this.cwd) {
+    return 'string' == typeof r && (r = this.cwd.resolve(r)), r.relativePosix();
+  }
+  /**
+   * Return the basename for the provided string or Path object
+   */ basename(r = this.cwd) {
+    return 'string' == typeof r && (r = this.cwd.resolve(r)), r.name;
+  }
+  /**
+   * Return the dirname for the provided string or Path object
+   */ dirname(r = this.cwd) {
+    return (
+      'string' == typeof r && (r = this.cwd.resolve(r)),
+      (r.parent || r).fullpath()
+    );
+  }
+  async readdir(r = this.cwd, s = { withFileTypes: !0 }) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r), (r = this.cwd));
+    let { withFileTypes: i } = s;
+    if (!r.canReaddir()) return [];
+    {
+      let s = await r.readdir();
+      return i ? s : s.map((r) => r.name);
+    }
+  }
+  readdirSync(r = this.cwd, s = { withFileTypes: !0 }) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r), (r = this.cwd));
+    let { withFileTypes: i = !0 } = s;
+    return r.canReaddir()
+      ? i
+        ? r.readdirSync()
+        : r.readdirSync().map((r) => r.name)
+      : [];
+  }
+  /**
+   * Call lstat() on the string or Path object, and update all known
+   * information that can be determined.
+   *
+   * Note that unlike `fs.lstat()`, the returned value does not contain some
+   * information, such as `mode`, `dev`, `nlink`, and `ino`.  If that
+   * information is required, you will need to call `fs.lstat` yourself.
+   *
+   * If the Path refers to a nonexistent file, or if the lstat call fails for
+   * any reason, `undefined` is returned.  Otherwise the updated Path object is
+   * returned.
+   *
+   * Results are cached, and thus may be out of date if the filesystem is
+   * mutated.
+   */ async lstat(r = this.cwd) {
+    return 'string' == typeof r && (r = this.cwd.resolve(r)), r.lstat();
+  }
+  /**
+   * synchronous {@link PathScurryBase.lstat}
+   */ lstatSync(r = this.cwd) {
+    return 'string' == typeof r && (r = this.cwd.resolve(r)), r.lstatSync();
+  }
+  async readlink(r = this.cwd, { withFileTypes: s } = { withFileTypes: !1 }) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r.withFileTypes), (r = this.cwd));
+    let i = await r.readlink();
+    return s ? i : i?.fullpath();
+  }
+  readlinkSync(r = this.cwd, { withFileTypes: s } = { withFileTypes: !1 }) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r.withFileTypes), (r = this.cwd));
+    let i = r.readlinkSync();
+    return s ? i : i?.fullpath();
+  }
+  async realpath(r = this.cwd, { withFileTypes: s } = { withFileTypes: !1 }) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r.withFileTypes), (r = this.cwd));
+    let i = await r.realpath();
+    return s ? i : i?.fullpath();
+  }
+  realpathSync(r = this.cwd, { withFileTypes: s } = { withFileTypes: !1 }) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r.withFileTypes), (r = this.cwd));
+    let i = r.realpathSync();
+    return s ? i : i?.fullpath();
+  }
+  async walk(r = this.cwd, s = {}) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r), (r = this.cwd));
+    let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
+      p = [];
+    (!u || u(r)) && p.push(i ? r : r.fullpath());
+    let d = new Set(),
+      o = (r, s) => {
+        d.add(r),
+          r.readdirCB((r, m) => {
+            /* c8 ignore start */ if (r) return s(r);
+            /* c8 ignore stop */ let y = m.length;
+            if (!y) return s();
+            let h = () => {
+              0 == --y && s();
+            };
+            for (let r of m)
+              (!u || u(r)) && p.push(i ? r : r.fullpath()),
+                a && r.isSymbolicLink()
+                  ? r
+                      .realpath()
+                      .then((r) => (r?.isUnknown() ? r.lstat() : r))
+                      .then((r) => (r?.shouldWalk(d, l) ? o(r, h) : h()))
+                  : r.shouldWalk(d, l)
+                  ? o(r, h)
+                  : h();
+          }, !0);
+      },
+      m = r;
+    return new Promise((r, s) => {
+      o(m, (i) => {
+        /* c8 ignore start */ if (i) return s(i);
+        /* c8 ignore stop */ r(p);
+      });
+    });
+  }
+  walkSync(r = this.cwd, s = {}) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r), (r = this.cwd));
+    let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
+      p = [];
+    (!u || u(r)) && p.push(i ? r : r.fullpath());
+    let d = new Set([r]);
+    for (let r of d) {
+      let s = r.readdirSync();
+      for (let r of s) {
+        (!u || u(r)) && p.push(i ? r : r.fullpath());
+        let s = r;
+        if (r.isSymbolicLink()) {
+          if (!(a && (s = r.realpathSync()))) continue;
+          s.isUnknown() && s.lstatSync();
+        }
+        s.shouldWalk(d, l) && d.add(s);
+      }
+    }
+    return p;
+  }
+  /**
+   * Support for `for await`
+   *
+   * Alias for {@link PathScurryBase.iterate}
+   *
+   * Note: As of Node 19, this is very slow, compared to other methods of
+   * walking.  Consider using {@link PathScurryBase.stream} if memory overhead
+   * and backpressure are concerns, or {@link PathScurryBase.walk} if not.
+   */ [Symbol.asyncIterator]() {
+    return this.iterate();
+  }
+  iterate(r = this.cwd, s = {}) {
+    return (
+      'string' == typeof r
+        ? (r = this.cwd.resolve(r))
+        : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+          ((s = r), (r = this.cwd)),
+      this.stream(r, s)[Symbol.asyncIterator]()
+    );
+  }
+  /**
+   * Iterating over a PathScurry performs a synchronous walk.
+   *
+   * Alias for {@link PathScurryBase.iterateSync}
+   */ [Symbol.iterator]() {
+    return this.iterateSync();
+  }
+  *iterateSync(r = this.cwd, s = {}) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r), (r = this.cwd));
+    let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s;
+    (!u || u(r)) && (yield i ? r : r.fullpath());
+    let p = new Set([r]);
+    for (let r of p) {
+      let s = r.readdirSync();
+      for (let r of s) {
+        (!u || u(r)) && (yield i ? r : r.fullpath());
+        let s = r;
+        if (r.isSymbolicLink()) {
+          if (!(a && (s = r.realpathSync()))) continue;
+          s.isUnknown() && s.lstatSync();
+        }
+        s.shouldWalk(p, l) && p.add(s);
+      }
+    }
+  }
+  stream(r = this.cwd, s = {}) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r), (r = this.cwd));
+    let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
+      p = new $778896a249522b2c$export$b58754842f4821b1({ objectMode: !0 });
+    (!u || u(r)) && p.write(i ? r : r.fullpath());
+    let d = new Set(),
+      o = [r],
+      m = 0,
+      y = () => {
+        let r = !1;
+        for (; !r; ) {
+          let s = o.shift();
+          if (!s) {
+            0 === m && p.end();
+            return;
+          }
+          m++, d.add(s);
+          let h = (s, c, g = !1) => {
+              /* c8 ignore start */ if (s) return p.emit('error', s);
+              /* c8 ignore stop */ if (a && !g) {
+                let r = [];
+                for (let s of c)
+                  s.isSymbolicLink() &&
+                    r.push(
+                      s
+                        .realpath()
+                        .then((r) => (r?.isUnknown() ? r.lstat() : r)),
+                    );
+                if (r.length) {
+                  Promise.all(r).then(() => h(null, c, !0));
+                  return;
+                }
+              }
+              for (let s of c)
+                s && (!u || u(s)) && !p.write(i ? s : s.fullpath()) && (r = !0);
+              for (let r of (m--, c)) {
+                let s = r.realpathCached() || r;
+                s.shouldWalk(d, l) && o.push(s);
+              }
+              r && !p.flowing ? p.once('drain', y) : f || y();
+            },
+            f = !0;
+          s.readdirCB(h, !0), (f = !1);
+        }
+      };
+    return y(), p;
+  }
+  streamSync(r = this.cwd, s = {}) {
+    'string' == typeof r
+      ? (r = this.cwd.resolve(r))
+      : r instanceof $8d9d6d4e26577f88$export$c621ee89e184566e ||
+        ((s = r), (r = this.cwd));
+    let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
+      p = new $778896a249522b2c$export$b58754842f4821b1({ objectMode: !0 }),
+      d = new Set();
+    (!u || u(r)) && p.write(i ? r : r.fullpath());
+    let o = [r],
+      m = 0,
+      y = () => {
+        let r = !1;
+        for (; !r; ) {
+          let s = o.shift();
+          if (!s) {
+            0 === m && p.end();
+            return;
+          }
+          m++, d.add(s);
+          let y = s.readdirSync();
+          for (let s of y)
+            (!u || u(s)) && !p.write(i ? s : s.fullpath()) && (r = !0);
+          for (let r of (m--, y)) {
+            let s = r;
+            if (r.isSymbolicLink()) {
+              if (!(a && (s = r.realpathSync()))) continue;
+              s.isUnknown() && s.lstatSync();
+            }
+            s.shouldWalk(d, l) && o.push(s);
+          }
+        }
+        r && !p.flowing && p.once('drain', y);
+      };
+    return y(), p;
+  }
+}
+class $8d9d6d4e26577f88$export$a0220c82ee548576 extends $8d9d6d4e26577f88$export$8fbe38ce532e888d {
+  /**
+   * separator for generating path strings
+   */ sep = '\\';
+  constructor(r = process.cwd(), s = {}) {
+    let { nocase: i = !0 } = s;
+    super(r, $lAS8A$path.win32, '\\', { ...s, nocase: i }), (this.nocase = i);
+    for (let r = this.cwd; r; r = r.parent) r.nocase = this.nocase;
+  }
+  /**
+   * @internal
+   */ parseRootPath(r) {
+    // if the path starts with a single separator, it's not a UNC, and we'll
+    // just get separator as the root, and driveFromUNC will return \
+    // In that case, mount \ on the root from the cwd.
+    return (0, $lAS8A$path.win32).parse(r).root.toUpperCase();
+  }
+  /**
+   * @internal
+   */ newRoot(r) {
+    return new $8d9d6d4e26577f88$export$2c925c1f0fc8307d(
+      this.rootPath,
+      $8d9d6d4e26577f88$var$IFDIR,
+      void 0,
+      this.roots,
+      this.nocase,
+      this.childrenCache(),
+      { fs: r },
+    );
+  }
+  /**
+   * Return true if the provided path string is an absolute path
+   */ isAbsolute(r) {
+    return r.startsWith('/') || r.startsWith('\\') || /^[a-z]:(\/|\\)/i.test(r);
+  }
+}
+class $8d9d6d4e26577f88$export$89019861ba1f0ca0 extends $8d9d6d4e26577f88$export$8fbe38ce532e888d {
+  /**
+   * separator for generating path strings
+   */ sep = '/';
+  constructor(r = process.cwd(), s = {}) {
+    let { nocase: i = !1 } = s;
+    super(r, $lAS8A$path.posix, '/', { ...s, nocase: i }), (this.nocase = i);
+  }
+  /**
+   * @internal
+   */ parseRootPath(r) {
+    return '/';
+  }
+  /**
+   * @internal
+   */ newRoot(r) {
+    return new $8d9d6d4e26577f88$export$bc4289a1f512bf0(
+      this.rootPath,
+      $8d9d6d4e26577f88$var$IFDIR,
+      void 0,
+      this.roots,
+      this.nocase,
+      this.childrenCache(),
+      { fs: r },
+    );
+  }
+  /**
+   * Return true if the provided path string is an absolute path
+   */ isAbsolute(r) {
+    return r.startsWith('/');
+  }
+}
+class $8d9d6d4e26577f88$export$533a18f6e39f5257 extends $8d9d6d4e26577f88$export$89019861ba1f0ca0 {
+  constructor(r = process.cwd(), s = {}) {
+    let { nocase: i = !0 } = s;
+    super(r, { ...s, nocase: i });
+  }
+}
+process.platform;
+const $8d9d6d4e26577f88$export$da03c98b1969becc =
+    'win32' === process.platform
+      ? $8d9d6d4e26577f88$export$a0220c82ee548576
+      : 'darwin' === process.platform
+      ? $8d9d6d4e26577f88$export$533a18f6e39f5257
+      : $8d9d6d4e26577f88$export$89019861ba1f0ca0,
+  $ce10647fc4eff56d$var$isPatternList = (r) => r.length >= 1,
+  $ce10647fc4eff56d$var$isGlobList = (r) => r.length >= 1;
+class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
+  #eY;
+  #eK;
+  #eZ;
+  length;
+  #eJ;
+  #eQ;
+  #eX;
+  #e0;
+  #e1;
+  #e2;
+  #e3 = !0;
+  constructor(r, s, i, a) {
+    if (!$ce10647fc4eff56d$var$isPatternList(r))
+      throw TypeError('empty pattern list');
+    if (!$ce10647fc4eff56d$var$isGlobList(s))
+      throw TypeError('empty glob list');
+    if (s.length !== r.length)
+      throw TypeError('mismatched pattern list and glob list lengths');
+    if (((this.length = r.length), i < 0 || i >= this.length))
+      throw TypeError('index out of range'); // normalize root entries of absolute patterns on initial creation.
+    if (
+      ((this.#eY = r),
+      (this.#eK = s),
+      (this.#eZ = i),
+      (this.#eJ = a),
+      0 === this.#eZ)
+    ) {
+      // c: => ['c:/']
+      // C:/ => ['C:/']
+      // C:/x => ['C:/', 'x']
+      // //host/share => ['//host/share/']
+      // //host/share/ => ['//host/share/']
+      // //host/share/x => ['//host/share/', 'x']
+      // /etc => ['/', 'etc']
+      // / => ['/']
+      if (this.isUNC()) {
+        // '' / '' / 'host' / 'share'
+        let [r, s, i, a, ...u] = this.#eY,
+          [l, p, d, o, ...m] = this.#eK;
+        '' === u[0] && // ends in /
+          (u.shift(), m.shift());
+        let y = [r, s, i, a, ''].join('/'),
+          h = [l, p, d, o, ''].join('/');
+        (this.#eY = [y, ...u]),
+          (this.#eK = [h, ...m]),
+          (this.length = this.#eY.length);
+      } else if (this.isDrive() || this.isAbsolute()) {
+        let [r, ...s] = this.#eY,
+          [i, ...a] = this.#eK;
+        '' === s[0] && // ends in /
+          (s.shift(), a.shift());
+        let u = r + '/',
+          l = i + '/';
+        (this.#eY = [u, ...s]),
+          (this.#eK = [l, ...a]),
+          (this.length = this.#eY.length);
+      }
+    }
+  }
+  /**
+   * The first entry in the parsed list of patterns
+   */ pattern() {
+    return this.#eY[this.#eZ];
+  }
+  /**
+   * true of if pattern() returns a string
+   */ isString() {
+    return 'string' == typeof this.#eY[this.#eZ];
+  }
+  /**
+   * true of if pattern() returns GLOBSTAR
+   */ isGlobstar() {
+    return this.#eY[this.#eZ] === $9504914e0907baa9$export$6c01ffe652e570ac;
+  }
+  /**
+   * true if pattern() returns a regexp
+   */ isRegExp() {
+    return this.#eY[this.#eZ] instanceof RegExp;
+  }
+  /**
+   * The /-joined set of glob parts that make up this pattern
+   */ globString() {
+    return (this.#eX =
+      this.#eX ||
+      (0 === this.#eZ
+        ? this.isAbsolute()
+          ? this.#eK[0] + this.#eK.slice(1).join('/')
+          : this.#eK.join('/')
+        : this.#eK.slice(this.#eZ).join('/')));
+  }
+  /**
+   * true if there are more pattern parts after this one
+   */ hasMore() {
+    return this.length > this.#eZ + 1;
+  }
+  /**
+   * The rest of the pattern after this part, or null if this is the end
+   */ rest() {
+    return void 0 !== this.#eQ
+      ? this.#eQ
+      : this.hasMore()
+      ? ((this.#eQ = new $ce10647fc4eff56d$export$47606a6ae3eaed8e(
+          this.#eY,
+          this.#eK,
+          this.#eZ + 1,
+          this.#eJ,
+        )),
+        (this.#eQ.#e2 = this.#e2),
+        (this.#eQ.#e1 = this.#e1),
+        (this.#eQ.#e0 = this.#e0),
+        this.#eQ)
+      : (this.#eQ = null);
+  }
+  /**
+   * true if the pattern represents a //unc/path/ on windows
+   */ isUNC() {
+    let r = this.#eY;
+    return void 0 !== this.#e1
+      ? this.#e1
+      : (this.#e1 =
+          'win32' === this.#eJ &&
+          0 === this.#eZ &&
+          '' === r[0] &&
+          '' === r[1] &&
+          'string' == typeof r[2] &&
+          !!r[2] &&
+          'string' == typeof r[3] &&
+          !!r[3]);
+  } // pattern like C:/...
+  // split = ['C:', ...]
+  // XXX: would be nice to handle patterns like `c:*` to test the cwd
+  // in c: for *, but I don't know of a way to even figure out what that
+  // cwd is without actually chdir'ing into it?
+  /**
+   * True if the pattern starts with a drive letter on Windows
+   */ isDrive() {
+    let r = this.#eY;
+    return void 0 !== this.#e0
+      ? this.#e0
+      : (this.#e0 =
+          'win32' === this.#eJ &&
+          0 === this.#eZ &&
+          this.length > 1 &&
+          'string' == typeof r[0] &&
+          /^[a-z]:$/i.test(r[0]));
+  } // pattern = '/' or '/...' or '/x/...'
+  // split = ['', ''] or ['', ...] or ['', 'x', ...]
+  // Drive and UNC both considered absolute on windows
+  /**
+   * True if the pattern is rooted on an absolute path
+   */ isAbsolute() {
+    let r = this.#eY;
+    return void 0 !== this.#e2
+      ? this.#e2
+      : (this.#e2 =
+          ('' === r[0] && r.length > 1) || this.isDrive() || this.isUNC());
+  }
+  /**
+   * consume the root of the pattern, and return it
+   */ root() {
+    let r = this.#eY[0];
+    return 'string' == typeof r && this.isAbsolute() && 0 === this.#eZ ? r : '';
+  }
+  /**
+   * Check to see if the current globstar pattern is allowed to follow
+   * a symbolic link.
+   */ checkFollowGlobstar() {
+    return !(0 === this.#eZ || !this.isGlobstar() || !this.#e3);
+  }
+  /**
+   * Mark that the current globstar pattern is following a symbolic link
+   */ markFollowGlobstar() {
+    return (
+      !!(0 !== this.#eZ && this.isGlobstar()) &&
+      !!this.#e3 &&
+      ((this.#e3 = !1), !0)
+    );
+  }
+}
+const $d87721876557517a$var$proc =
+    'object' == typeof process && process
+      ? process
+      : { stdout: null, stderr: null },
+  $d87721876557517a$var$SD = $parcel$interopDefault(
+    $lAS8A$string_decoder,
+  ).StringDecoder,
+  $d87721876557517a$var$EOF = Symbol('EOF'),
+  $d87721876557517a$var$MAYBE_EMIT_END = Symbol('maybeEmitEnd'),
+  $d87721876557517a$var$EMITTED_END = Symbol('emittedEnd'),
+  $d87721876557517a$var$EMITTING_END = Symbol('emittingEnd'),
+  $d87721876557517a$var$EMITTED_ERROR = Symbol('emittedError'),
+  $d87721876557517a$var$CLOSED = Symbol('closed'),
+  $d87721876557517a$var$READ = Symbol('read'),
+  $d87721876557517a$var$FLUSH = Symbol('flush'),
+  $d87721876557517a$var$FLUSHCHUNK = Symbol('flushChunk'),
+  $d87721876557517a$var$ENCODING = Symbol('encoding'),
+  $d87721876557517a$var$DECODER = Symbol('decoder'),
+  $d87721876557517a$var$FLOWING = Symbol('flowing'),
+  $d87721876557517a$var$PAUSED = Symbol('paused'),
+  $d87721876557517a$var$RESUME = Symbol('resume'),
+  $d87721876557517a$var$BUFFER = Symbol('buffer'),
+  $d87721876557517a$var$PIPES = Symbol('pipes'),
+  $d87721876557517a$var$BUFFERLENGTH = Symbol('bufferLength'),
+  $d87721876557517a$var$BUFFERPUSH = Symbol('bufferPush'),
+  $d87721876557517a$var$BUFFERSHIFT = Symbol('bufferShift'),
+  $d87721876557517a$var$OBJECTMODE = Symbol('objectMode'),
+  $d87721876557517a$var$DESTROYED = Symbol('destroyed'),
+  $d87721876557517a$var$ERROR = Symbol('error'),
+  $d87721876557517a$var$EMITDATA = Symbol('emitData'),
+  $d87721876557517a$var$EMITEND = Symbol('emitEnd'),
+  $d87721876557517a$var$EMITEND2 = Symbol('emitEnd2'),
+  $d87721876557517a$var$ASYNC = Symbol('async'),
+  $d87721876557517a$var$ABORT = Symbol('abort'),
+  $d87721876557517a$var$ABORTED = Symbol('aborted'),
+  $d87721876557517a$var$SIGNAL = Symbol('signal'),
+  $d87721876557517a$var$defer = (r) => Promise.resolve().then(r),
+  $d87721876557517a$var$doIter =
+    '1' !== $parcel$global._MP_NO_ITERATOR_SYMBOLS_,
+  $d87721876557517a$var$ASYNCITERATOR =
+    ($d87721876557517a$var$doIter && Symbol.asyncIterator) ||
+    Symbol('asyncIterator not implemented'),
+  $d87721876557517a$var$ITERATOR =
+    ($d87721876557517a$var$doIter && Symbol.iterator) ||
+    Symbol('iterator not implemented'),
+  $d87721876557517a$var$isEndish = (r) =>
+    'end' === r || 'finish' === r || 'prefinish' === r,
+  $d87721876557517a$var$isArrayBuffer = (r) =>
+    r instanceof ArrayBuffer ||
+    ('object' == typeof r &&
+      r.constructor &&
+      'ArrayBuffer' === r.constructor.name &&
+      r.byteLength >= 0),
+  $d87721876557517a$var$isArrayBufferView = (r) =>
+    !Buffer.isBuffer(r) && ArrayBuffer.isView(r);
+class $d87721876557517a$var$Pipe {
+  constructor(r, s, i) {
+    (this.src = r),
+      (this.dest = s),
+      (this.opts = i),
+      (this.ondrain = () => r[$d87721876557517a$var$RESUME]()),
+      s.on('drain', this.ondrain);
+  }
+  unpipe() {
+    this.dest.removeListener('drain', this.ondrain);
+  } // istanbul ignore next - only here for the prototype
+  proxyErrors() {}
+  end() {
+    this.unpipe(), this.opts.end && this.dest.end();
+  }
+}
+class $d87721876557517a$var$PipeProxyErrors extends $d87721876557517a$var$Pipe {
+  unpipe() {
+    this.src.removeListener('error', this.proxyErrors), super.unpipe();
+  }
+  constructor(r, s, i) {
+    super(r, s, i),
+      (this.proxyErrors = (r) => s.emit('error', r)),
+      r.on('error', this.proxyErrors);
+  }
+}
+class $d87721876557517a$var$Minipass extends $parcel$interopDefault(
+  $lAS8A$stream,
+) {
+  constructor(r) {
+    super(),
+      (this[$d87721876557517a$var$FLOWING] = !1), // whether we're explicitly paused
+      (this[$d87721876557517a$var$PAUSED] = !1),
+      (this[$d87721876557517a$var$PIPES] = []),
+      (this[$d87721876557517a$var$BUFFER] = []),
+      (this[$d87721876557517a$var$OBJECTMODE] = (r && r.objectMode) || !1),
+      this[$d87721876557517a$var$OBJECTMODE]
+        ? (this[$d87721876557517a$var$ENCODING] = null)
+        : (this[$d87721876557517a$var$ENCODING] = (r && r.encoding) || null),
+      'buffer' === this[$d87721876557517a$var$ENCODING] &&
+        (this[$d87721876557517a$var$ENCODING] = null),
+      (this[$d87721876557517a$var$ASYNC] = (r && !!r.async) || !1),
+      (this[$d87721876557517a$var$DECODER] = this[
+        $d87721876557517a$var$ENCODING
+      ]
+        ? new $d87721876557517a$var$SD(this[$d87721876557517a$var$ENCODING])
+        : null),
+      (this[$d87721876557517a$var$EOF] = !1),
+      (this[$d87721876557517a$var$EMITTED_END] = !1),
+      (this[$d87721876557517a$var$EMITTING_END] = !1),
+      (this[$d87721876557517a$var$CLOSED] = !1),
+      (this[$d87721876557517a$var$EMITTED_ERROR] = null),
+      (this.writable = !0),
+      (this.readable = !0),
+      (this[$d87721876557517a$var$BUFFERLENGTH] = 0),
+      (this[$d87721876557517a$var$DESTROYED] = !1),
+      r &&
+        !0 === r.debugExposeBuffer &&
+        Object.defineProperty(this, 'buffer', {
+          get: () => this[$d87721876557517a$var$BUFFER],
+        }),
+      r &&
+        !0 === r.debugExposePipes &&
+        Object.defineProperty(this, 'pipes', {
+          get: () => this[$d87721876557517a$var$PIPES],
+        }),
+      (this[$d87721876557517a$var$SIGNAL] = r && r.signal),
+      (this[$d87721876557517a$var$ABORTED] = !1),
+      this[$d87721876557517a$var$SIGNAL] &&
+        (this[$d87721876557517a$var$SIGNAL].addEventListener('abort', () =>
+          this[$d87721876557517a$var$ABORT](),
+        ),
+        this[$d87721876557517a$var$SIGNAL].aborted &&
+          this[$d87721876557517a$var$ABORT]());
+  }
+  get bufferLength() {
+    return this[$d87721876557517a$var$BUFFERLENGTH];
+  }
+  get encoding() {
+    return this[$d87721876557517a$var$ENCODING];
+  }
+  set encoding(r) {
+    if (this[$d87721876557517a$var$OBJECTMODE])
+      throw Error('cannot set encoding in objectMode');
+    if (
+      this[$d87721876557517a$var$ENCODING] &&
+      r !== this[$d87721876557517a$var$ENCODING] &&
+      ((this[$d87721876557517a$var$DECODER] &&
+        this[$d87721876557517a$var$DECODER].lastNeed) ||
+        this[$d87721876557517a$var$BUFFERLENGTH])
+    )
+      throw Error('cannot change encoding');
+    this[$d87721876557517a$var$ENCODING] !== r &&
+      ((this[$d87721876557517a$var$DECODER] = r
+        ? new $d87721876557517a$var$SD(r)
+        : null),
+      this[$d87721876557517a$var$BUFFER].length &&
+        (this[$d87721876557517a$var$BUFFER] = this[
+          $d87721876557517a$var$BUFFER
+        ].map((r) => this[$d87721876557517a$var$DECODER].write(r)))),
+      (this[$d87721876557517a$var$ENCODING] = r);
+  }
+  setEncoding(r) {
+    this.encoding = r;
+  }
+  get objectMode() {
+    return this[$d87721876557517a$var$OBJECTMODE];
+  }
+  set objectMode(r) {
+    this[$d87721876557517a$var$OBJECTMODE] =
+      this[$d87721876557517a$var$OBJECTMODE] || !!r;
+  }
+  get async() {
+    return this[$d87721876557517a$var$ASYNC];
+  }
+  set async(r) {
+    this[$d87721876557517a$var$ASYNC] =
+      this[$d87721876557517a$var$ASYNC] || !!r;
+  } // drop everything and get out of the flow completely
+  [$d87721876557517a$var$ABORT]() {
+    (this[$d87721876557517a$var$ABORTED] = !0),
+      this.emit('abort', this[$d87721876557517a$var$SIGNAL].reason),
+      this.destroy(this[$d87721876557517a$var$SIGNAL].reason);
+  }
+  get aborted() {
+    return this[$d87721876557517a$var$ABORTED];
+  }
+  set aborted(r) {}
+  write(r, s, i) {
+    if (this[$d87721876557517a$var$ABORTED]) return !1;
+    if (this[$d87721876557517a$var$EOF]) throw Error('write after end');
+    if (this[$d87721876557517a$var$DESTROYED])
+      return (
+        this.emit(
+          'error',
+          Object.assign(
+            Error('Cannot call write after a stream was destroyed'),
+            { code: 'ERR_STREAM_DESTROYED' },
+          ),
+        ),
+        !0
+      );
+    'function' == typeof s && ((i = s), (s = 'utf8')), s || (s = 'utf8');
+    let a = this[$d87721876557517a$var$ASYNC]
+      ? $d87721876557517a$var$defer
+      : (r) => r();
+    return (
+      (this[$d87721876557517a$var$OBJECTMODE] ||
+        Buffer.isBuffer(r) ||
+        ($d87721876557517a$var$isArrayBufferView(r)
+          ? (r = Buffer.from(r.buffer, r.byteOffset, r.byteLength))
+          : $d87721876557517a$var$isArrayBuffer(r)
+          ? (r = Buffer.from(r))
+          : 'string' == typeof r || (this.objectMode = !0)),
+      this[$d87721876557517a$var$OBJECTMODE])
+        ? (this.flowing &&
+            0 !== this[$d87721876557517a$var$BUFFERLENGTH] &&
+            this[$d87721876557517a$var$FLUSH](!0),
+          this.flowing
+            ? this.emit('data', r)
+            : this[$d87721876557517a$var$BUFFERPUSH](r))
+        : r.length &&
+          ('string' == typeof r &&
+            (s !== this[$d87721876557517a$var$ENCODING] ||
+              this[$d87721876557517a$var$DECODER].lastNeed) &&
+            (r = Buffer.from(r, s)),
+          Buffer.isBuffer(r) &&
+            this[$d87721876557517a$var$ENCODING] &&
+            (r = this[$d87721876557517a$var$DECODER].write(r)),
+          this.flowing &&
+            0 !== this[$d87721876557517a$var$BUFFERLENGTH] &&
+            this[$d87721876557517a$var$FLUSH](!0),
+          this.flowing
+            ? this.emit('data', r)
+            : this[$d87721876557517a$var$BUFFERPUSH](r)),
+      0 !== this[$d87721876557517a$var$BUFFERLENGTH] && this.emit('readable'),
+      i && a(i),
+      this.flowing
+    );
+  }
+  read(r) {
+    if (this[$d87721876557517a$var$DESTROYED]) return null;
+    if (
+      0 === this[$d87721876557517a$var$BUFFERLENGTH] ||
+      0 === r ||
+      r > this[$d87721876557517a$var$BUFFERLENGTH]
+    )
+      return this[$d87721876557517a$var$MAYBE_EMIT_END](), null;
+    this[$d87721876557517a$var$OBJECTMODE] && (r = null),
+      this[$d87721876557517a$var$BUFFER].length > 1 &&
+        !this[$d87721876557517a$var$OBJECTMODE] &&
+        (this.encoding
+          ? (this[$d87721876557517a$var$BUFFER] = [
+              this[$d87721876557517a$var$BUFFER].join(''),
+            ])
+          : (this[$d87721876557517a$var$BUFFER] = [
+              Buffer.concat(
+                this[$d87721876557517a$var$BUFFER],
+                this[$d87721876557517a$var$BUFFERLENGTH],
+              ),
+            ]));
+    let s = this[$d87721876557517a$var$READ](
+      r || null,
+      this[$d87721876557517a$var$BUFFER][0],
+    );
+    return this[$d87721876557517a$var$MAYBE_EMIT_END](), s;
+  }
+  [$d87721876557517a$var$READ](r, s) {
+    return (
+      r === s.length || null === r
+        ? this[$d87721876557517a$var$BUFFERSHIFT]()
+        : ((this[$d87721876557517a$var$BUFFER][0] = s.slice(r)),
+          (s = s.slice(0, r)),
+          (this[$d87721876557517a$var$BUFFERLENGTH] -= r)),
+      this.emit('data', s),
+      this[$d87721876557517a$var$BUFFER].length ||
+        this[$d87721876557517a$var$EOF] ||
+        this.emit('drain'),
+      s
+    );
+  }
+  end(r, s, i) {
+    return (
+      'function' == typeof r && ((i = r), (r = null)),
+      'function' == typeof s && ((i = s), (s = 'utf8')),
+      r && this.write(r, s),
+      i && this.once('end', i),
+      (this[$d87721876557517a$var$EOF] = !0),
+      (this.writable = !1),
+      (this.flowing || !this[$d87721876557517a$var$PAUSED]) &&
+        this[$d87721876557517a$var$MAYBE_EMIT_END](),
+      this
+    );
+  } // don't let the internal resume be overwritten
+  [$d87721876557517a$var$RESUME]() {
+    this[$d87721876557517a$var$DESTROYED] ||
+      ((this[$d87721876557517a$var$PAUSED] = !1),
+      (this[$d87721876557517a$var$FLOWING] = !0),
+      this.emit('resume'),
+      this[$d87721876557517a$var$BUFFER].length
+        ? this[$d87721876557517a$var$FLUSH]()
+        : this[$d87721876557517a$var$EOF]
+        ? this[$d87721876557517a$var$MAYBE_EMIT_END]()
+        : this.emit('drain'));
+  }
+  resume() {
+    return this[$d87721876557517a$var$RESUME]();
+  }
+  pause() {
+    (this[$d87721876557517a$var$FLOWING] = !1),
+      (this[$d87721876557517a$var$PAUSED] = !0);
+  }
+  get destroyed() {
+    return this[$d87721876557517a$var$DESTROYED];
+  }
+  get flowing() {
+    return this[$d87721876557517a$var$FLOWING];
+  }
+  get paused() {
+    return this[$d87721876557517a$var$PAUSED];
+  }
+  [$d87721876557517a$var$BUFFERPUSH](r) {
+    this[$d87721876557517a$var$OBJECTMODE]
+      ? (this[$d87721876557517a$var$BUFFERLENGTH] += 1)
+      : (this[$d87721876557517a$var$BUFFERLENGTH] += r.length),
+      this[$d87721876557517a$var$BUFFER].push(r);
+  }
+  [$d87721876557517a$var$BUFFERSHIFT]() {
+    return (
+      this[$d87721876557517a$var$OBJECTMODE]
+        ? (this[$d87721876557517a$var$BUFFERLENGTH] -= 1)
+        : (this[$d87721876557517a$var$BUFFERLENGTH] -=
+            this[$d87721876557517a$var$BUFFER][0].length),
+      this[$d87721876557517a$var$BUFFER].shift()
+    );
+  }
+  [$d87721876557517a$var$FLUSH](r) {
+    do;
+    while (
+      this[$d87721876557517a$var$FLUSHCHUNK](
+        this[$d87721876557517a$var$BUFFERSHIFT](),
+      ) &&
+      this[$d87721876557517a$var$BUFFER].length
+    );
+    r ||
+      this[$d87721876557517a$var$BUFFER].length ||
+      this[$d87721876557517a$var$EOF] ||
+      this.emit('drain');
+  }
+  [$d87721876557517a$var$FLUSHCHUNK](r) {
+    return this.emit('data', r), this.flowing;
+  }
+  pipe(r, s) {
+    if (this[$d87721876557517a$var$DESTROYED]) return;
+    let i = this[$d87721876557517a$var$EMITTED_END];
+    return (
+      (s = s || {}),
+      r === $d87721876557517a$var$proc.stdout ||
+      r === $d87721876557517a$var$proc.stderr
+        ? (s.end = !1)
+        : (s.end = !1 !== s.end),
+      (s.proxyErrors = !!s.proxyErrors),
+      i
+        ? s.end && r.end()
+        : (this[$d87721876557517a$var$PIPES].push(
+            s.proxyErrors
+              ? new $d87721876557517a$var$PipeProxyErrors(this, r, s)
+              : new $d87721876557517a$var$Pipe(this, r, s),
+          ),
+          this[$d87721876557517a$var$ASYNC]
+            ? $d87721876557517a$var$defer(() =>
+                this[$d87721876557517a$var$RESUME](),
+              )
+            : this[$d87721876557517a$var$RESUME]()),
+      r
+    );
+  }
+  unpipe(r) {
+    let s = this[$d87721876557517a$var$PIPES].find((s) => s.dest === r);
+    s &&
+      (this[$d87721876557517a$var$PIPES].splice(
+        this[$d87721876557517a$var$PIPES].indexOf(s),
+        1,
+      ),
+      s.unpipe());
+  }
+  addListener(r, s) {
+    return this.on(r, s);
+  }
+  on(r, s) {
+    let i = super.on(r, s);
+    return (
+      'data' !== r || this[$d87721876557517a$var$PIPES].length || this.flowing
+        ? 'readable' === r && 0 !== this[$d87721876557517a$var$BUFFERLENGTH]
+          ? super.emit('readable')
+          : $d87721876557517a$var$isEndish(r) &&
+            this[$d87721876557517a$var$EMITTED_END]
+          ? (super.emit(r), this.removeAllListeners(r))
+          : 'error' === r &&
+            this[$d87721876557517a$var$EMITTED_ERROR] &&
+            (this[$d87721876557517a$var$ASYNC]
+              ? $d87721876557517a$var$defer(() =>
+                  s.call(this, this[$d87721876557517a$var$EMITTED_ERROR]),
+                )
+              : s.call(this, this[$d87721876557517a$var$EMITTED_ERROR]))
+        : this[$d87721876557517a$var$RESUME](),
+      i
+    );
+  }
+  get emittedEnd() {
+    return this[$d87721876557517a$var$EMITTED_END];
+  }
+  [$d87721876557517a$var$MAYBE_EMIT_END]() {
+    this[$d87721876557517a$var$EMITTING_END] ||
+      this[$d87721876557517a$var$EMITTED_END] ||
+      this[$d87721876557517a$var$DESTROYED] ||
+      0 !== this[$d87721876557517a$var$BUFFER].length ||
+      !this[$d87721876557517a$var$EOF] ||
+      ((this[$d87721876557517a$var$EMITTING_END] = !0),
+      this.emit('end'),
+      this.emit('prefinish'),
+      this.emit('finish'),
+      this[$d87721876557517a$var$CLOSED] && this.emit('close'),
+      (this[$d87721876557517a$var$EMITTING_END] = !1));
+  }
+  emit(r, s, ...i) {
+    // error and close are only events allowed after calling destroy()
+    if (
+      'error' !== r &&
+      'close' !== r &&
+      r !== $d87721876557517a$var$DESTROYED &&
+      this[$d87721876557517a$var$DESTROYED]
+    )
+      return;
+    if ('data' === r)
+      return (
+        (!!this[$d87721876557517a$var$OBJECTMODE] || !!s) &&
+        (this[$d87721876557517a$var$ASYNC]
+          ? $d87721876557517a$var$defer(() =>
+              this[$d87721876557517a$var$EMITDATA](s),
+            )
+          : this[$d87721876557517a$var$EMITDATA](s))
+      );
+    if ('end' === r) return this[$d87721876557517a$var$EMITEND]();
+    if ('close' === r) {
+      // don't emit close before 'end' and 'finish'
+      if (
+        ((this[$d87721876557517a$var$CLOSED] = !0),
+        !this[$d87721876557517a$var$EMITTED_END] &&
+          !this[$d87721876557517a$var$DESTROYED])
+      )
+        return;
+      let r = super.emit('close');
+      return this.removeAllListeners('close'), r;
+    }
+    if ('error' === r) {
+      (this[$d87721876557517a$var$EMITTED_ERROR] = s),
+        super.emit($d87721876557517a$var$ERROR, s);
+      let r =
+        (!this[$d87721876557517a$var$SIGNAL] ||
+          !!this.listeners('error').length) &&
+        super.emit('error', s);
+      return this[$d87721876557517a$var$MAYBE_EMIT_END](), r;
+    }
+    if ('resume' === r) {
+      let r = super.emit('resume');
+      return this[$d87721876557517a$var$MAYBE_EMIT_END](), r;
+    }
+    if ('finish' === r || 'prefinish' === r) {
+      let s = super.emit(r);
+      return this.removeAllListeners(r), s;
+    } // Some other unknown event
+    let a = super.emit(r, s, ...i);
+    return this[$d87721876557517a$var$MAYBE_EMIT_END](), a;
+  }
+  [$d87721876557517a$var$EMITDATA](r) {
+    for (let s of this[$d87721876557517a$var$PIPES])
+      !1 === s.dest.write(r) && this.pause();
+    let s = super.emit('data', r);
+    return this[$d87721876557517a$var$MAYBE_EMIT_END](), s;
+  }
+  [$d87721876557517a$var$EMITEND]() {
+    this[$d87721876557517a$var$EMITTED_END] ||
+      ((this[$d87721876557517a$var$EMITTED_END] = !0),
+      (this.readable = !1),
+      this[$d87721876557517a$var$ASYNC]
+        ? $d87721876557517a$var$defer(() =>
+            this[$d87721876557517a$var$EMITEND2](),
+          )
+        : this[$d87721876557517a$var$EMITEND2]());
+  }
+  [$d87721876557517a$var$EMITEND2]() {
+    if (this[$d87721876557517a$var$DECODER]) {
+      let r = this[$d87721876557517a$var$DECODER].end();
+      if (r) {
+        for (let s of this[$d87721876557517a$var$PIPES]) s.dest.write(r);
+        super.emit('data', r);
+      }
+    }
+    for (let r of this[$d87721876557517a$var$PIPES]) r.end();
+    let r = super.emit('end');
+    return this.removeAllListeners('end'), r;
+  } // const all = await stream.collect()
+  collect() {
+    let r = [];
+    this[$d87721876557517a$var$OBJECTMODE] || (r.dataLength = 0); // set the promise first, in case an error is raised
+    // by triggering the flow here.
+    let s = this.promise();
+    return (
+      this.on('data', (s) => {
+        r.push(s),
+          this[$d87721876557517a$var$OBJECTMODE] || (r.dataLength += s.length);
+      }),
+      s.then(() => r)
+    );
+  } // const data = await stream.concat()
+  concat() {
+    return this[$d87721876557517a$var$OBJECTMODE]
+      ? Promise.reject(Error('cannot concat in objectMode'))
+      : this.collect().then((r) =>
+          this[$d87721876557517a$var$OBJECTMODE]
+            ? Promise.reject(Error('cannot concat in objectMode'))
+            : this[$d87721876557517a$var$ENCODING]
+            ? r.join('')
+            : Buffer.concat(r, r.dataLength),
+        );
+  } // stream.promise().then(() => done, er => emitted error)
+  promise() {
+    return new Promise((r, s) => {
+      this.on($d87721876557517a$var$DESTROYED, () =>
+        s(Error('stream destroyed')),
+      ),
+        this.on('error', (r) => s(r)),
+        this.on('end', () => r());
+    });
+  } // for await (let chunk of stream)
+  [$d87721876557517a$var$ASYNCITERATOR]() {
+    let r = !1,
+      s = () => (this.pause(), (r = !0), Promise.resolve({ done: !0 })),
+      i = () => {
+        if (r) return s();
+        let i = this.read();
+        if (null !== i) return Promise.resolve({ done: !1, value: i });
+        if (this[$d87721876557517a$var$EOF]) return s();
+        let a = null,
+          u = null,
+          l = (r) => {
+            this.removeListener('data', p),
+              this.removeListener('end', d),
+              this.removeListener($d87721876557517a$var$DESTROYED, o),
+              s(),
+              u(r);
+          },
+          p = (r) => {
+            this.removeListener('error', l),
+              this.removeListener('end', d),
+              this.removeListener($d87721876557517a$var$DESTROYED, o),
+              this.pause(),
+              a({ value: r, done: !!this[$d87721876557517a$var$EOF] });
+          },
+          d = () => {
+            this.removeListener('error', l),
+              this.removeListener('data', p),
+              this.removeListener($d87721876557517a$var$DESTROYED, o),
+              s(),
+              a({ done: !0 });
+          },
+          o = () => l(Error('stream destroyed'));
+        return new Promise((r, s) => {
+          (u = s),
+            (a = r),
+            this.once($d87721876557517a$var$DESTROYED, o),
+            this.once('error', l),
+            this.once('end', d),
+            this.once('data', p);
+        });
+      };
+    return {
+      next: i,
+      throw: s,
+      return: s,
+      [$d87721876557517a$var$ASYNCITERATOR]() {
+        return this;
+      },
+    };
+  } // for (let chunk of stream)
+  [$d87721876557517a$var$ITERATOR]() {
+    let r = !1,
+      s = () => (
+        this.pause(),
+        this.removeListener($d87721876557517a$var$ERROR, s),
+        this.removeListener($d87721876557517a$var$DESTROYED, s),
+        this.removeListener('end', s),
+        (r = !0),
+        { done: !0 }
+      ),
+      i = () => {
+        if (r) return s();
+        let i = this.read();
+        return null === i ? s() : { value: i };
+      };
+    return (
+      this.once('end', s),
+      this.once($d87721876557517a$var$ERROR, s),
+      this.once($d87721876557517a$var$DESTROYED, s),
+      {
+        next: i,
+        throw: s,
+        return: s,
+        [$d87721876557517a$var$ITERATOR]() {
+          return this;
+        },
+      }
+    );
+  }
+  destroy(r) {
+    return (
+      this[$d87721876557517a$var$DESTROYED] ||
+        ((this[$d87721876557517a$var$DESTROYED] = !0), // throw away all buffered data, it's never coming out
+        (this[$d87721876557517a$var$BUFFER].length = 0),
+        (this[$d87721876557517a$var$BUFFERLENGTH] = 0),
+        'function' != typeof this.close ||
+          this[$d87721876557517a$var$CLOSED] ||
+          this.close()),
+      r ? this.emit('error', r) : this.emit($d87721876557517a$var$DESTROYED),
+      this
+    );
+  }
+  static isStream(r) {
+    return (
+      !!r &&
+      (r instanceof $d87721876557517a$var$Minipass ||
+        r instanceof $parcel$interopDefault($lAS8A$stream) ||
+        (r instanceof $parcel$interopDefault($lAS8A$events) && // readable
+          ('function' == typeof r.pipe || // writable
+            ('function' == typeof r.write && 'function' == typeof r.end))))
+    );
+  }
+}
+var $d87721876557517a$export$2e2bcd8739ae039 = $d87721876557517a$var$Minipass; // give it a pattern, and it'll be able to tell you if
+// a given path should be ignored.
+// Ignoring a path ignores its children if the pattern ends in /**
+// Ignores are always parsed in dot:true mode
+const $e1867f6d0c8f1059$var$defaultPlatform =
+  'object' == typeof process && process && 'string' == typeof process.platform
+    ? process.platform
+    : 'linux';
+class $e1867f6d0c8f1059$export$e92c65af050aed9a {
+  relative;
+  relativeChildren;
+  absolute;
+  absoluteChildren;
+  constructor(
+    r,
+    {
+      nobrace: s,
+      nocase: i,
+      noext: a,
+      noglobstar: u,
+      platform: l = $e1867f6d0c8f1059$var$defaultPlatform,
+    },
+  ) {
+    (this.relative = []),
+      (this.absolute = []),
+      (this.relativeChildren = []),
+      (this.absoluteChildren = []);
+    let p = {
+      dot: !0,
+      nobrace: s,
+      nocase: i,
+      noext: a,
+      noglobstar: u,
+      optimizationLevel: 2,
+      platform: l,
+      nocomment: !0,
+      nonegate: !0,
+    }; // this is a little weird, but it gives us a clean set of optimized
+    // minimatch matchers, without getting tripped up if one of them
+    // ends in /** inside a brace section, and it's only inefficient at
+    // the start of the walk, not along it.
+    // It'd be nice if the Pattern class just had a .test() method, but
+    // handling globstars is a bit of a pita, and that code already lives
+    // in minimatch anyway.
+    // Another way would be if maybe Minimatch could take its set/globParts
+    // as an option, and then we could at least just use Pattern to test
+    // for absolute-ness.
+    // Yet another way, Minimatch could take an array of glob strings, and
+    // a cwd option, and do the right thing.
+    for (let s of r) {
+      let r = new $9504914e0907baa9$export$cdceb28afdae3ea9(s, p);
+      for (let s = 0; s < r.set.length; s++) {
+        let i = r.set[s],
+          a = r.globParts[s],
+          u = new $ce10647fc4eff56d$export$47606a6ae3eaed8e(i, a, 0, l),
+          d = new $9504914e0907baa9$export$cdceb28afdae3ea9(u.globString(), p),
+          o = '**' === a[a.length - 1],
+          m = u.isAbsolute();
+        m ? this.absolute.push(d) : this.relative.push(d),
+          o &&
+            (m ? this.absoluteChildren.push(d) : this.relativeChildren.push(d));
+      }
+    }
+  }
+  ignored(r) {
+    let s = r.fullpath(),
+      i = `${s}/`,
+      a = r.relative() || '.',
+      u = `${a}/`;
+    for (let r of this.relative) if (r.match(a) || r.match(u)) return !0;
+    for (let r of this.absolute) if (r.match(s) || r.match(i)) return !0;
+    return !1;
+  }
+  childrenIgnored(r) {
+    let s = r.fullpath() + '/',
+      i = (r.relative() || '.') + '/';
+    for (let r of this.relativeChildren) if (r.match(i)) return !0;
+    for (let r of this.absoluteChildren) r.match(s);
+    return !1;
+  }
+} // synchronous utility for filtering entries and calculating subwalks
+class $91e271eec0b2b97a$export$af10a44c2e3b6171 {
+  store;
+  constructor(r = new Map()) {
+    this.store = r;
+  }
+  copy() {
+    return new $91e271eec0b2b97a$export$af10a44c2e3b6171(new Map(this.store));
+  }
+  hasWalked(r, s) {
+    return this.store.get(r.fullpath())?.has(s.globString());
+  }
+  storeWalked(r, s) {
+    let i = r.fullpath(),
+      a = this.store.get(i);
+    a ? a.add(s.globString()) : this.store.set(i, new Set([s.globString()]));
+  }
+}
+class $91e271eec0b2b97a$export$2d29a491d0f5def0 {
+  store = new Map();
+  add(r, s, i) {
+    let a = (s ? 2 : 0) | (i ? 1 : 0),
+      u = this.store.get(r);
+    this.store.set(r, void 0 === u ? a : a & u);
+  } // match, absolute, ifdir
+  entries() {
+    return [...this.store.entries()].map(([r, s]) => [r, !!(2 & s), !!(1 & s)]);
+  }
+}
+class $91e271eec0b2b97a$export$c32232ab2dd0a665 {
+  store = new Map();
+  add(r, s) {
+    if (!r.canReaddir()) return;
+    let i = this.store.get(r);
+    i
+      ? i.find((r) => r.globString() === s.globString()) || i.push(s)
+      : this.store.set(r, [s]);
+  }
+  get(r) {
+    let s = this.store.get(r);
+    /* c8 ignore start */ if (!s)
+      throw Error('attempting to walk unknown path');
+    /* c8 ignore stop */ return s;
+  }
+  entries() {
+    return this.keys().map((r) => [r, this.store.get(r)]);
+  }
+  keys() {
+    return [...this.store.keys()].filter((r) => r.canReaddir());
+  }
+}
+class $91e271eec0b2b97a$export$c30cd198d731db19 {
+  hasWalkedCache;
+  matches = new $91e271eec0b2b97a$export$2d29a491d0f5def0();
+  subwalks = new $91e271eec0b2b97a$export$c32232ab2dd0a665();
+  patterns;
+  follow;
+  dot;
+  opts;
+  constructor(r, s) {
+    (this.opts = r),
+      (this.follow = !!r.follow),
+      (this.dot = !!r.dot),
+      (this.hasWalkedCache = s
+        ? s.copy()
+        : new $91e271eec0b2b97a$export$af10a44c2e3b6171());
+  }
+  processPatterns(r, s) {
+    this.patterns = s;
+    let i = s.map((s) => [r, s]); // map of paths to the magic-starting subwalks they need to walk
+    // first item in patterns is the filter
+    for (let [r, s] of i) {
+      let i, a;
+      this.hasWalkedCache.storeWalked(r, s);
+      let u = s.root(),
+        l = s.isAbsolute() && !1 !== this.opts.absolute; // start absolute patterns at root
+      if (u) {
+        r = r.resolve(
+          '/' === u && void 0 !== this.opts.root ? this.opts.root : u,
+        );
+        let i = s.rest();
+        if (i) s = i;
+        else {
+          this.matches.add(r, !0, !1);
+          continue;
+        }
+      }
+      if (r.isENOENT()) continue;
+      let p = !1;
+      for (; 'string' == typeof (i = s.pattern()) && (a = s.rest()); ) {
+        let u = r.resolve(i); // we can be reasonably sure that .. is a readable dir
+        if (u.isUnknown() && '..' !== i) break;
+        (r = u), (s = a), (p = !0);
+      }
+      if (((i = s.pattern()), (a = s.rest()), p)) {
+        if (this.hasWalkedCache.hasWalked(r, s)) continue;
+        this.hasWalkedCache.storeWalked(r, s);
+      } // now we have either a final string for a known entry,
+      // more strings for an unknown entry,
+      // or a pattern starting with magic, mounted on t.
+      if ('string' == typeof i) {
+        // must be final entry
+        if (a) this.subwalks.add(r, s);
+        else {
+          let s = '..' === i || '' === i || '.' === i;
+          this.matches.add(r.resolve(i), l, s);
+        }
+        continue;
+      }
+      if (i === $9504914e0907baa9$export$6c01ffe652e570ac) {
+        // if no rest, match and subwalk pattern
+        // if rest, process rest and subwalk pattern
+        // if it's a symlink, but we didn't get here by way of a
+        // globstar match (meaning it's the first time THIS globstar
+        // has traversed a symlink), then we follow it. Otherwise, stop.
+        (!r.isSymbolicLink() || this.follow || s.checkFollowGlobstar()) &&
+          this.subwalks.add(r, s);
+        let i = a?.pattern(),
+          u = a?.rest();
+        if (a && (('' !== i && '.' !== i) || u)) {
+          if ('..' === i) {
+            // this would mean you're matching **/.. at the fs root,
+            // and no thanks, I'm not gonna test that specific case.
+            /* c8 ignore start */ let s = r.parent || r;
+            /* c8 ignore stop */ u
+              ? this.hasWalkedCache.hasWalked(s, u) || this.subwalks.add(s, u)
+              : this.matches.add(s, l, !0);
+          }
+        } // but ending in ** will match files as well.
+        else this.matches.add(r, l, '' === i || '.' === i);
+      } else i instanceof RegExp && this.subwalks.add(r, s);
+    }
+    return this;
+  }
+  subwalkTargets() {
+    return this.subwalks.keys();
+  }
+  child() {
+    return new $91e271eec0b2b97a$export$c30cd198d731db19(
+      this.opts,
+      this.hasWalkedCache,
+    );
+  } // return a new Processor containing the subwalks for each
+  // child entry, and a set of matches, and
+  // a hasWalkedCache that's a copy of this one
+  // then we're going to call
+  filterEntries(r, s) {
+    let i = this.subwalks.get(r),
+      a = this.child();
+    for (let r of s)
+      for (let s of i) {
+        let i = s.isAbsolute(),
+          u = s.pattern(),
+          l = s.rest();
+        u === $9504914e0907baa9$export$6c01ffe652e570ac
+          ? a.testGlobstar(r, s, l, i)
+          : u instanceof RegExp
+          ? a.testRegExp(r, u, l, i)
+          : a.testString(r, u, l, i);
+      }
+    return a;
+  }
+  testGlobstar(r, s, i, a) {
+    // if the NEXT thing matches this entry, then also add
+    // the rest.
+    if (
+      ((this.dot || !r.name.startsWith('.')) &&
+        (s.hasMore() || this.matches.add(r, a, !1),
+        r.canReaddir() &&
+          (this.follow || !r.isSymbolicLink()
+            ? this.subwalks.add(r, s)
+            : r.isSymbolicLink() &&
+              (i && s.checkFollowGlobstar()
+                ? this.subwalks.add(r, i)
+                : s.markFollowGlobstar() && this.subwalks.add(r, s)))),
+      i)
+    ) {
+      let s = i.pattern();
+      if (
+        'string' == typeof s && // dots and empty were handled already
+        '..' !== s &&
+        '' !== s &&
+        '.' !== s
+      )
+        this.testString(r, s, i.rest(), a);
+      else if ('..' === s) {
+        /* c8 ignore start */ let s = r.parent || r;
+        /* c8 ignore stop */ this.subwalks.add(s, i);
+      } else s instanceof RegExp && this.testRegExp(r, s, i.rest(), a);
+    }
+  }
+  testRegExp(r, s, i, a) {
+    s.test(r.name) &&
+      (i ? this.subwalks.add(r, i) : this.matches.add(r, a, !1));
+  }
+  testString(r, s, i, a) {
+    // should never happen?
+    r.isNamed(s) && (i ? this.subwalks.add(r, i) : this.matches.add(r, a, !1));
+  }
+}
+const $a93fa06e601c6481$var$makeIgnore = (r, s) =>
+  'string' == typeof r
+    ? new $e1867f6d0c8f1059$export$e92c65af050aed9a([r], s)
+    : Array.isArray(r)
+    ? new $e1867f6d0c8f1059$export$e92c65af050aed9a(r, s)
+    : r;
+class $a93fa06e601c6481$export$3165cefe45946982 {
+  path;
+  patterns;
+  opts;
+  seen = new Set();
+  paused = !1;
+  aborted = !1;
+  #e8 = [];
+  #e6;
+  #e7;
+  signal;
+  maxDepth;
+  constructor(r, s, i) {
+    (this.patterns = r),
+      (this.path = s),
+      (this.opts = i),
+      (this.#e7 = 'win32' === i.platform ? '\\' : '/'),
+      i.ignore && (this.#e6 = $a93fa06e601c6481$var$makeIgnore(i.ignore, i)), // ignore, always set with maxDepth, but it's optional on the
+      // GlobOptions type
+      /* c8 ignore start */ (this.maxDepth = i.maxDepth || 1 / 0),
+      i.signal &&
+        ((this.signal = i.signal),
+        this.signal.addEventListener('abort', () => {
+          this.#e8.length = 0;
+        }));
+  }
+  #e9(r) {
+    return this.seen.has(r) || !!this.#e6?.ignored?.(r);
+  }
+  #e4(r) {
+    return !!this.#e6?.childrenIgnored?.(r);
+  } // backpressure mechanism
+  pause() {
+    this.paused = !0;
+  }
+  resume() {
+    let r;
+    /* c8 ignore start */ if (!this.signal?.aborted)
+      for (
+        /* c8 ignore stop */ this.paused = !1;
+        !this.paused && (r = this.#e8.shift());
+
+      )
+        r();
+  }
+  onResume(r) {
+    this.signal?.aborted ||
+      (this.paused ? /* c8 ignore stop */ this.#e8.push(r) : r());
+  } // do the requisite realpath/stat checking, and return the path
+  // to add or undefined to filter it out.
+  async matchCheck(r, s) {
+    let i;
+    if (s && this.opts.nodir) return;
+    if (this.opts.realpath) {
+      if (!(i = r.realpathCached() || (await r.realpath()))) return;
+      r = i;
+    }
+    let a = r.isUnknown() || this.opts.stat;
+    return this.matchCheckTest(a ? await r.lstat() : r, s);
+  }
+  matchCheckTest(r, s) {
+    return r &&
+      (this.maxDepth === 1 / 0 || r.depth() <= this.maxDepth) &&
+      (!s || r.canReaddir()) &&
+      (!this.opts.nodir || !r.isDirectory()) &&
+      !this.#e9(r)
+      ? r
+      : void 0;
+  }
+  matchCheckSync(r, s) {
+    let i;
+    if (s && this.opts.nodir) return;
+    if (this.opts.realpath) {
+      if (!(i = r.realpathCached() || r.realpathSync())) return;
+      r = i;
+    }
+    let a = r.isUnknown() || this.opts.stat;
+    return this.matchCheckTest(a ? r.lstatSync() : r, s);
+  }
+  matchFinish(r, s) {
+    if (this.#e9(r)) return;
+    let i = void 0 === this.opts.absolute ? s : this.opts.absolute;
+    this.seen.add(r);
+    let a = this.opts.mark && r.isDirectory() ? this.#e7 : ''; // ok, we have what we need!
+    if (this.opts.withFileTypes) this.matchEmit(r);
+    else if (i) this.matchEmit(r.fullpath() + a);
+    else {
+      let s = r.relative(),
+        i =
+          this.opts.dotRelative && !s.startsWith('..' + this.#e7)
+            ? '.' + this.#e7
+            : '';
+      this.matchEmit(!s && a ? '.' + a : i + s + a);
+    }
+  }
+  async match(r, s, i) {
+    let a = await this.matchCheck(r, i);
+    a && this.matchFinish(a, s);
+  }
+  matchSync(r, s, i) {
+    let a = this.matchCheckSync(r, i);
+    a && this.matchFinish(a, s);
+  }
+  walkCB(r, s, i) {
+    this.signal?.aborted && i(),
+      /* c8 ignore stop */ this.walkCB2(
+        r,
+        s,
+        new $91e271eec0b2b97a$export$c30cd198d731db19(this.opts),
+        i,
+      );
+  }
+  walkCB2(r, s, i, a) {
+    if (this.#e4(r)) return a();
+    if ((this.signal?.aborted && a(), this.paused)) {
+      this.onResume(() => this.walkCB2(r, s, i, a));
+      return;
+    }
+    i.processPatterns(r, s); // done processing.  all of the above is sync, can be abstracted out.
+    // subwalks is a map of paths to the entry filters they need
+    // matches is a map of paths to [absolute, ifDir] tuples.
+    let u = 1,
+      l = () => {
+        0 == --u && a();
+      };
+    for (let [r, s, a] of i.matches.entries())
+      this.#e9(r) || (u++, this.match(r, s, a).then(() => l()));
+    for (let r of i.subwalkTargets()) {
+      if (this.maxDepth !== 1 / 0 && r.depth() >= this.maxDepth) continue;
+      u++;
+      let s = r.readdirCached();
+      r.calledReaddir()
+        ? this.walkCB3(r, s, i, l)
+        : r.readdirCB((s, a) => this.walkCB3(r, a, i, l), !0);
+    }
+    l();
+  }
+  walkCB3(r, s, i, a) {
+    i = i.filterEntries(r, s);
+    let u = 1,
+      l = () => {
+        0 == --u && a();
+      };
+    for (let [r, s, a] of i.matches.entries())
+      this.#e9(r) || (u++, this.match(r, s, a).then(() => l()));
+    for (let [r, s] of i.subwalks.entries())
+      u++, this.walkCB2(r, s, i.child(), l);
+    l();
+  }
+  walkCBSync(r, s, i) {
+    this.signal?.aborted && i(),
+      /* c8 ignore stop */ this.walkCB2Sync(
+        r,
+        s,
+        new $91e271eec0b2b97a$export$c30cd198d731db19(this.opts),
+        i,
+      );
+  }
+  walkCB2Sync(r, s, i, a) {
+    if (this.#e4(r)) return a();
+    if ((this.signal?.aborted && a(), this.paused)) {
+      this.onResume(() => this.walkCB2Sync(r, s, i, a));
+      return;
+    }
+    i.processPatterns(r, s); // done processing.  all of the above is sync, can be abstracted out.
+    // subwalks is a map of paths to the entry filters they need
+    // matches is a map of paths to [absolute, ifDir] tuples.
+    let u = 1,
+      l = () => {
+        0 == --u && a();
+      };
+    for (let [r, s, a] of i.matches.entries())
+      this.#e9(r) || this.matchSync(r, s, a);
+    for (let r of i.subwalkTargets()) {
+      if (this.maxDepth !== 1 / 0 && r.depth() >= this.maxDepth) continue;
+      u++;
+      let s = r.readdirSync();
+      this.walkCB3Sync(r, s, i, l);
+    }
+    l();
+  }
+  walkCB3Sync(r, s, i, a) {
+    i = i.filterEntries(r, s);
+    let u = 1,
+      l = () => {
+        0 == --u && a();
+      };
+    for (let [r, s, a] of i.matches.entries())
+      this.#e9(r) || this.matchSync(r, s, a);
+    for (let [r, s] of i.subwalks.entries())
+      u++, this.walkCB2Sync(r, s, i.child(), l);
+    l();
+  }
+}
+class $a93fa06e601c6481$export$d7e1bc779906c157 extends $a93fa06e601c6481$export$3165cefe45946982 {
+  matches;
+  constructor(r, s, i) {
+    super(r, s, i), (this.matches = new Set());
+  }
+  matchEmit(r) {
+    this.matches.add(r);
+  }
+  async walk() {
+    if (this.signal?.aborted) throw this.signal.reason;
+    return (
+      this.path.isUnknown() && (await this.path.lstat()),
+      await new Promise((r, s) => {
+        this.walkCB(this.path, this.patterns, () => {
+          this.signal?.aborted ? s(this.signal.reason) : r(this.matches);
+        });
+      }),
+      this.matches
+    );
+  }
+  walkSync() {
+    if (this.signal?.aborted) throw this.signal.reason;
+    return (
+      this.path.isUnknown() && this.path.lstatSync(), // nothing for the callback to do, because this never pauses
+      this.walkCBSync(this.path, this.patterns, () => {
+        if (this.signal?.aborted) throw this.signal.reason;
+      }),
+      this.matches
+    );
+  }
+}
+class $a93fa06e601c6481$export$1a663810fc090d93 extends $a93fa06e601c6481$export$3165cefe45946982 {
+  results;
+  constructor(r, s, i) {
+    super(r, s, i),
+      (this.results = new $d87721876557517a$export$2e2bcd8739ae039({
+        signal: this.signal,
+        objectMode: !0,
+      })),
+      this.results.on('drain', () => this.resume()),
+      this.results.on('resume', () => this.resume());
+  }
+  matchEmit(r) {
+    this.results.write(r), this.results.flowing || this.pause();
+  }
+  stream() {
+    let r = this.path;
+    return (
+      r.isUnknown()
+        ? r.lstat().then(() => {
+            this.walkCB(r, this.patterns, () => this.results.end());
+          })
+        : this.walkCB(r, this.patterns, () => this.results.end()),
+      this.results
+    );
+  }
+  streamSync() {
+    return (
+      this.path.isUnknown() && this.path.lstatSync(),
+      this.walkCBSync(this.path, this.patterns, () => this.results.end()),
+      this.results
+    );
+  }
+} // if no process global, just call it linux.
+// so we default to case-sensitive, / separators
+const $0efca4ff6b5a35b1$var$defaultPlatform =
+  'object' == typeof process && process && 'string' == typeof process.platform
+    ? process.platform
+    : 'linux';
+class $0efca4ff6b5a35b1$export$e1c4d8357a9b5598 {
+  absolute;
+  cwd;
+  root;
+  dot;
+  dotRelative;
+  follow;
+  ignore;
+  magicalBraces;
+  mark;
+  matchBase;
+  maxDepth;
+  nobrace;
+  nocase;
+  nodir;
+  noext;
+  noglobstar;
+  pattern;
+  platform;
+  realpath;
+  scurry;
+  stat;
+  signal;
+  windowsPathsNoEscape;
+  withFileTypes;
+  /**
+   * The options provided to the constructor.
+   */ opts;
+  /**
+   * An array of parsed immutable {@link Pattern} objects.
+   */ patterns;
+  /**
+   * All options are stored as properties on the `Glob` object.
+   *
+   * See {@link GlobOptions} for full options descriptions.
+   *
+   * Note that a previous `Glob` object can be passed as the
+   * `GlobOptions` to another `Glob` instantiation to re-use settings
+   * and caches with a new pattern.
+   *
+   * Traversal functions can be called multiple times to run the walk
+   * again.
+   */ constructor(r, s) {
+    if (
+      ((this.withFileTypes = !!s.withFileTypes),
+      (this.signal = s.signal),
+      (this.follow = !!s.follow),
+      (this.dot = !!s.dot),
+      (this.dotRelative = !!s.dotRelative),
+      (this.nodir = !!s.nodir),
+      (this.mark = !!s.mark),
+      s.cwd
+        ? (s.cwd instanceof URL || s.cwd.startsWith('file://')) &&
+          (s.cwd = (0, $lAS8A$url.fileURLToPath)(s.cwd))
+        : (this.cwd = ''),
+      (this.cwd = s.cwd || ''),
+      (this.root = s.root),
+      (this.magicalBraces = !!s.magicalBraces),
+      (this.nobrace = !!s.nobrace),
+      (this.noext = !!s.noext),
+      (this.realpath = !!s.realpath),
+      (this.absolute = s.absolute),
+      (this.noglobstar = !!s.noglobstar),
+      (this.matchBase = !!s.matchBase),
+      (this.maxDepth = 'number' == typeof s.maxDepth ? s.maxDepth : 1 / 0),
+      (this.stat = !!s.stat),
+      (this.ignore = s.ignore),
+      this.withFileTypes && void 0 !== this.absolute)
+    )
+      throw Error('cannot set absolute and withFileTypes:true');
+    if (
+      ('string' == typeof r && (r = [r]),
+      (this.windowsPathsNoEscape =
+        !!s.windowsPathsNoEscape || !1 === s.allowWindowsEscape),
+      this.windowsPathsNoEscape && (r = r.map((r) => r.replace(/\\/g, '/'))),
+      this.matchBase)
+    ) {
+      if (s.noglobstar) throw TypeError('base matching requires globstar');
+      r = r.map((r) => (r.includes('/') ? r : `./**/${r}`));
+    }
+    if (
+      ((this.pattern = r),
+      (this.platform = s.platform || $0efca4ff6b5a35b1$var$defaultPlatform),
+      (this.opts = { ...s, platform: this.platform }),
+      s.scurry)
+    ) {
+      if (
+        ((this.scurry = s.scurry),
+        void 0 !== s.nocase && s.nocase !== s.scurry.nocase)
+      )
+        throw Error('nocase option contradicts provided scurry option');
+    } else {
+      let r =
+        'win32' === s.platform
+          ? $8d9d6d4e26577f88$export$a0220c82ee548576
+          : 'darwin' === s.platform
+          ? $8d9d6d4e26577f88$export$533a18f6e39f5257
+          : s.platform
+          ? $8d9d6d4e26577f88$export$89019861ba1f0ca0
+          : $8d9d6d4e26577f88$export$da03c98b1969becc;
+      this.scurry = new r(this.cwd, { nocase: s.nocase, fs: s.fs });
+    }
+    this.nocase = this.scurry.nocase;
+    let i = {
+        // default nocase based on platform
+        ...s,
+        dot: this.dot,
+        matchBase: this.matchBase,
+        nobrace: this.nobrace,
+        nocase: this.nocase,
+        nocaseMagicOnly: !0,
+        nocomment: !0,
+        noext: this.noext,
+        nonegate: !0,
+        optimizationLevel: 2,
+        platform: this.platform,
+        windowsPathsNoEscape: this.windowsPathsNoEscape,
+      },
+      a = this.pattern.map(
+        (r) => new $9504914e0907baa9$export$cdceb28afdae3ea9(r, i),
+      ),
+      [u, l] = a.reduce(
+        (r, s) => (r[0].push(...s.set), r[1].push(...s.globParts), r),
+        [[], []],
+      );
+    this.patterns = u.map(
+      (r, s) =>
+        new $ce10647fc4eff56d$export$47606a6ae3eaed8e(
+          r,
+          l[s],
+          0,
+          this.platform,
+        ),
+    );
+  }
+  async walk() {
+    // Walkers always return array of Path objects, so we just have to
+    // coerce them into the right shape.  It will have already called
+    // realpath() if the option was set to do so, so we know that's cached.
+    // start out knowing the cwd, at least
+    return [
+      ...(await new $a93fa06e601c6481$export$d7e1bc779906c157(
+        this.patterns,
+        this.scurry.cwd,
+        {
+          ...this.opts,
+          maxDepth:
+            this.maxDepth !== 1 / 0
+              ? this.maxDepth + this.scurry.cwd.depth()
+              : 1 / 0,
+          platform: this.platform,
+          nocase: this.nocase,
+        },
+      ).walk()),
+    ];
+  }
+  walkSync() {
+    return [
+      ...new $a93fa06e601c6481$export$d7e1bc779906c157(
+        this.patterns,
+        this.scurry.cwd,
+        {
+          ...this.opts,
+          maxDepth:
+            this.maxDepth !== 1 / 0
+              ? this.maxDepth + this.scurry.cwd.depth()
+              : 1 / 0,
+          platform: this.platform,
+          nocase: this.nocase,
+        },
+      ).walkSync(),
+    ];
+  }
+  stream() {
+    return new $a93fa06e601c6481$export$1a663810fc090d93(
+      this.patterns,
+      this.scurry.cwd,
+      {
+        ...this.opts,
+        maxDepth:
+          this.maxDepth !== 1 / 0
+            ? this.maxDepth + this.scurry.cwd.depth()
+            : 1 / 0,
+        platform: this.platform,
+        nocase: this.nocase,
+      },
+    ).stream();
+  }
+  streamSync() {
+    return new $a93fa06e601c6481$export$1a663810fc090d93(
+      this.patterns,
+      this.scurry.cwd,
+      {
+        ...this.opts,
+        maxDepth:
+          this.maxDepth !== 1 / 0
+            ? this.maxDepth + this.scurry.cwd.depth()
+            : 1 / 0,
+        platform: this.platform,
+        nocase: this.nocase,
+      },
+    ).streamSync();
+  }
+  /**
+   * Default sync iteration function. Returns a Generator that
+   * iterates over the results.
+   */ iterateSync() {
+    return this.streamSync()[Symbol.iterator]();
+  }
+  [Symbol.iterator]() {
+    return this.iterateSync();
+  }
+  /**
+   * Default async iteration function. Returns an AsyncGenerator that
+   * iterates over the results.
+   */ iterate() {
+    return this.stream()[Symbol.asyncIterator]();
+  }
+  [Symbol.asyncIterator]() {
+    return this.iterate();
+  }
+}
+const $1c00887b01a426ca$export$5827b259f9bc75ad = (r, s = {}) => {
+  for (let i of (Array.isArray(r) || (r = [r]), r))
+    if (new $9504914e0907baa9$export$cdceb28afdae3ea9(i, s).hasMagic())
+      return !0;
+  return !1;
+};
+function $bb20e35d6fff9371$export$1cd6fcc327dcced6(r, s = {}) {
+  return new $0efca4ff6b5a35b1$export$e1c4d8357a9b5598(r, s).streamSync();
+}
+function $bb20e35d6fff9371$export$35a98d5687b39067(r, s = {}) {
+  return new $0efca4ff6b5a35b1$export$e1c4d8357a9b5598(r, s).stream();
+}
+function $bb20e35d6fff9371$export$42275ba87174c828(r, s = {}) {
+  return new $0efca4ff6b5a35b1$export$e1c4d8357a9b5598(r, s).walkSync();
+}
+async function $bb20e35d6fff9371$export$442f1a04865e4790(r, s = {}) {
+  return new $0efca4ff6b5a35b1$export$e1c4d8357a9b5598(r, s).walk();
+}
+function $bb20e35d6fff9371$export$8a4b1ec4aab5a609(r, s = {}) {
+  return new $0efca4ff6b5a35b1$export$e1c4d8357a9b5598(r, s).iterateSync();
+}
+function $bb20e35d6fff9371$export$92a34a48fc0f2337(r, s = {}) {
+  return new $0efca4ff6b5a35b1$export$e1c4d8357a9b5598(r, s).iterate();
+}
+const $bb20e35d6fff9371$export$13dba9b86051d7d8 =
+    $bb20e35d6fff9371$export$1cd6fcc327dcced6,
+  $bb20e35d6fff9371$export$4938110305e6185f = Object.assign(
+    $bb20e35d6fff9371$export$35a98d5687b39067,
+    { sync: $bb20e35d6fff9371$export$1cd6fcc327dcced6 },
+  ),
+  $bb20e35d6fff9371$export$65bf8fd3304d501a =
+    $bb20e35d6fff9371$export$8a4b1ec4aab5a609,
+  $bb20e35d6fff9371$export$c1a059043cc9c119 = Object.assign(
+    $bb20e35d6fff9371$export$92a34a48fc0f2337,
+    { sync: $bb20e35d6fff9371$export$8a4b1ec4aab5a609 },
+  ),
+  $bb20e35d6fff9371$export$92d6409d68f0739a = Object.assign(
+    $bb20e35d6fff9371$export$42275ba87174c828,
+    {
+      stream: $bb20e35d6fff9371$export$1cd6fcc327dcced6,
+      iterate: $bb20e35d6fff9371$export$8a4b1ec4aab5a609,
+    },
+  );
+var /* c8 ignore stop */ $bb20e35d6fff9371$export$2e2bcd8739ae039 =
+    Object.assign($bb20e35d6fff9371$export$442f1a04865e4790, {
+      glob: $bb20e35d6fff9371$export$442f1a04865e4790,
+      globSync: $bb20e35d6fff9371$export$42275ba87174c828,
+      sync: $bb20e35d6fff9371$export$92d6409d68f0739a,
+      globStream: $bb20e35d6fff9371$export$35a98d5687b39067,
+      stream: $bb20e35d6fff9371$export$4938110305e6185f,
+      globStreamSync: $bb20e35d6fff9371$export$1cd6fcc327dcced6,
+      streamSync: $bb20e35d6fff9371$export$13dba9b86051d7d8,
+      globIterate: $bb20e35d6fff9371$export$92a34a48fc0f2337,
+      iterate: $bb20e35d6fff9371$export$c1a059043cc9c119,
+      globIterateSync: $bb20e35d6fff9371$export$8a4b1ec4aab5a609,
+      iterateSync: $bb20e35d6fff9371$export$65bf8fd3304d501a,
+      Glob: $0efca4ff6b5a35b1$export$e1c4d8357a9b5598,
+      hasMagic: $1c00887b01a426ca$export$5827b259f9bc75ad,
+      escape: $e5347651fcac73e1$export$4e7f196112fea3c5,
+      unescape: $66d0fd54a52323e4$export$e8bacd2802a88316,
+    });
 const $4d0a9ab86b8e6f75$var$sourceGlob =
     process.env.FILE_GLOB || '**/test/*!(*.test).+(js|ts)',
-  $4d0a9ab86b8e6f75$var$getSourceFiles = async () => {
-    let r = await (0, $4d0a9ab86b8e6f75$var$_glob.default)(
+  $4d0a9ab86b8e6f75$export$f6d34475a0e8221d = async () => {
+    let r = await $bb20e35d6fff9371$export$2e2bcd8739ae039(
       $4d0a9ab86b8e6f75$var$sourceGlob,
       { ignore: 'node_modules/**' },
     );
     return console.log('sourceFiles', r), r;
-  };
-$4d0a9ab86b8e6f75$exports.getSourceFiles = $4d0a9ab86b8e6f75$var$getSourceFiles;
-const $4d0a9ab86b8e6f75$var$getCodeFromFile = (r) =>
-  $4d0a9ab86b8e6f75$var$_nodeFs.default.readFileSync(r, 'utf8');
-function $40b3014b023950ef$var$_interopRequireDefault(r) {
-  return r && r.__esModule ? r : { default: r };
-}
-$4d0a9ab86b8e6f75$exports.getCodeFromFile =
-  $4d0a9ab86b8e6f75$var$getCodeFromFile;
-const $40b3014b023950ef$var$parser =
-  new $40b3014b023950ef$var$_treeSitter.default();
+  },
+  $4d0a9ab86b8e6f75$export$5f54b0fc788e33ee = (r) =>
+    $parcel$interopDefault($lAS8A$nodefs).readFileSync(r, 'utf8'),
+  $40b3014b023950ef$var$parser = new /*@__PURE__*/ ($parcel$interopDefault(
+    $7ZglJ,
+  ))();
 $40b3014b023950ef$var$parser.setLanguage(
-  $40b3014b023950ef$var$_treeSitterJavascript.default,
+  /*@__PURE__*/ $parcel$interopDefault($6c37920ac612d144$exports),
 );
 const $40b3014b023950ef$var$parsersForFileExtension = {
-    js: $40b3014b023950ef$var$_treeSitterJavascript.default,
-    ts: $40b3014b023950ef$var$_treeSitterTypescript.default.typescript,
+    js: /*@__PURE__*/ $parcel$interopDefault($6c37920ac612d144$exports),
+    ts: /*@__PURE__*/ $parcel$interopDefault($1ff909ba7d7c401e$exports)
+      .typescript,
   },
   $40b3014b023950ef$var$getParserForFile = (r) => {
     let s = r.split('.')[r.split('.').length - 1];
@@ -12048,7 +12330,7 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
   },
   $40b3014b023950ef$var$TEST_COMMAND =
     process.env.TEST_COMMAND || 'pnpm test:mutation',
-  $40b3014b023950ef$var$mutateSourceFile = (r, s) => {
+  $40b3014b023950ef$export$94d46e3680b411b6 = (r, s) => {
     console.log('mutating', r), // Todo: is this costly? If so group files by type and only switch when necessary
       $40b3014b023950ef$var$parser.setLanguage(
         $40b3014b023950ef$var$getParserForFile(r.fileName),
@@ -12064,166 +12346,135 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
       console.log('mutated source code', p),
       { mutatedStatement: p, mutatedSourceCode: d, originalStatement: l }
     );
-  };
-$40b3014b023950ef$exports.mutateSourceFile =
-  $40b3014b023950ef$var$mutateSourceFile;
-const $40b3014b023950ef$var$identifyMutations = (r, s) => {
-  console.log('identifyng mutations in', s), // Console.debug(sourceCode);
-    $40b3014b023950ef$var$parser.setLanguage(
-      $40b3014b023950ef$var$getParserForFile(s),
-    );
-  let i = $40b3014b023950ef$var$parser.parse(r),
-    a = [],
-    u = i.walk();
-  u.gotoFirstChild();
-  let l = 0;
-  do {
-    // Console.debug(
-    //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-    //   cursor.nodeText,
-    //   " \n ----- \n "
-    // );
-    let r = Object.entries($40b3014b023950ef$var$mutationTypes).find(
-      ([r, { nodeType: s, stringToReplace: i }]) =>
-        u.currentNode.type === s && u.nodeText.includes(i),
-    ); // Console.log('found mutationType', mutationType);
-    if (r) {
-      let s = {
-          type: r[0],
-          text: u.nodeText,
-          index: u.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
-        },
-        i = $40b3014b023950ef$var$getMutationHash(s);
-      a.push({ id: i, ...s }), // Mutations[`${id}`] = {
-        //   id,
-        //   ...mutationInfo,
-        // };
-        console.log('identified mutation', s);
-    } // Todo: log which nodes dont match a defined type so the mutationTypes can be expanded
-    // Console.debug("children ", cursor.currentNode.childCount);
-    // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
-    if (u.gotoFirstChild() || u.gotoNextSibling()) continue;
-    do u.gotoParent();
-    while (!u.currentNode.nextSibling && u.currentNode !== i.rootNode);
-    u.gotoNextSibling(), l++;
-  } while (u.currentNode !== i.rootNode);
-  return console.debug('loop took', l, 'iterations found mutations', a), a;
-};
-$40b3014b023950ef$exports.identifyMutations =
-  $40b3014b023950ef$var$identifyMutations;
-const $40b3014b023950ef$var$getMutationHash = (r) =>
-    $40b3014b023950ef$var$_nodeCrypto.default
+  },
+  $40b3014b023950ef$export$3de0d8a7e2a67195 = (r, s) => {
+    console.log('identifyng mutations in', s), // Console.debug(sourceCode);
+      $40b3014b023950ef$var$parser.setLanguage(
+        $40b3014b023950ef$var$getParserForFile(s),
+      );
+    let i = $40b3014b023950ef$var$parser.parse(r),
+      a = [],
+      u = i.walk();
+    u.gotoFirstChild();
+    let l = 0;
+    do {
+      // Console.debug(
+      //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
+      //   cursor.nodeText,
+      //   " \n ----- \n "
+      // );
+      let r = Object.entries($40b3014b023950ef$var$mutationTypes).find(
+        ([r, { nodeType: s, stringToReplace: i }]) =>
+          u.currentNode.type === s && u.nodeText.includes(i),
+      ); // Console.log('found mutationType', mutationType);
+      if (r) {
+        let s = {
+            type: r[0],
+            text: u.nodeText,
+            index: u.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
+          },
+          i = $40b3014b023950ef$var$getMutationHash(s);
+        a.push({ id: i, ...s }), // Mutations[`${id}`] = {
+          //   id,
+          //   ...mutationInfo,
+          // };
+          console.log('identified mutation', s);
+      } // Todo: log which nodes dont match a defined type so the mutationTypes can be expanded
+      // Console.debug("children ", cursor.currentNode.childCount);
+      // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
+      if (u.gotoFirstChild() || u.gotoNextSibling()) continue;
+      do u.gotoParent();
+      while (!u.currentNode.nextSibling && u.currentNode !== i.rootNode);
+      u.gotoNextSibling(), l++;
+    } while (u.currentNode !== i.rootNode);
+    return console.debug('loop took', l, 'iterations found mutations', a), a;
+  },
+  $40b3014b023950ef$var$getMutationHash = (r) =>
+    $parcel$interopDefault($lAS8A$nodecrypto)
       .createHash('md5')
       .update(`${r.index}-${r.fileName}-${r.type}-${r.text}`)
       .digest('hex'),
-  $40b3014b023950ef$var$runMutationForFile = async (r) => {
+  $40b3014b023950ef$export$662128ae2b41f8c4 = async (r) => {
     console.log('running mutation', r);
     let { fileName: s } = r,
-      i = $40b3014b023950ef$var$_nodeFs.default.readFileSync(s, 'utf8'),
+      i = $parcel$interopDefault($lAS8A$nodefs).readFileSync(s, 'utf8'),
       { mutatedStatement: a, mutatedSourceCode: u } =
-        $40b3014b023950ef$var$mutateSourceFile(r, i);
+        $40b3014b023950ef$export$94d46e3680b411b6(r, i);
     if (!u) return r;
-    $40b3014b023950ef$var$_nodeFs.default.writeFileSync(s, u),
+    $parcel$interopDefault($lAS8A$nodefs).writeFileSync(s, u),
       console.log('running tests for mutation', r);
-    let l = await (0, $843443657aee08fb$exports.executeScript)(
+    let l = await $843443657aee08fb$export$9087f1a05b437404(
       $40b3014b023950ef$var$TEST_COMMAND,
     );
     return ((r.mutationTested = !0),
-    (r.mutatedStatement = a), // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
-    $40b3014b023950ef$var$_nodeFs.default.writeFileSync(s, i),
+    (r.mutatedStatement = a),
+    $parcel$interopDefault($lAS8A$nodefs).writeFileSync(s, i),
     l)
       ? (console.log('test succeeded, added surviving mutation'),
         { ...r, mutationSurvived: !0 })
       : (console.log('some test failed, mutation was killed'),
         { ...r, mutationSurvived: !1 });
-  };
-$40b3014b023950ef$exports.runMutationForFile =
-  $40b3014b023950ef$var$runMutationForFile;
-const $40b3014b023950ef$var$mutationTypes = {
+  },
+  $40b3014b023950ef$var$mutationTypes = {
     'binary_===': {
       nodeType: 'binary_expression',
       stringToReplace: '===',
       replacement: '!==',
     },
   },
-  $40b3014b023950ef$var$getMutationsForFiles = (r) =>
+  $40b3014b023950ef$export$1283ae2e4f9683cc = (r) =>
     r.reduce((r, s) => {
-      let i = (0, $4d0a9ab86b8e6f75$exports.getCodeFromFile)(s),
-        a = $40b3014b023950ef$var$identifyMutations(i, s).map((r) => ({
+      let i = $4d0a9ab86b8e6f75$export$5f54b0fc788e33ee(s),
+        a = $40b3014b023950ef$export$3de0d8a7e2a67195(i, s).map((r) => ({
           ...r,
           fileName: s,
           mutationTested: !1,
         })),
         u = Object.fromEntries(a.map((r) => [r.id, r]));
       return { ...r, ...u };
-    }, {});
-$40b3014b023950ef$exports.getMutationsForFiles =
-  $40b3014b023950ef$var$getMutationsForFiles;
-var $e9e004a6c8c18eec$exports = {};
-Object.defineProperty($e9e004a6c8c18eec$exports, '__esModule', { value: !0 }),
-  ($e9e004a6c8c18eec$exports.saveMutationState =
-    $e9e004a6c8c18eec$exports.getMutationState =
-      void 0);
-var $e9e004a6c8c18eec$var$_nodeFs =
-    $e9e004a6c8c18eec$var$_interopRequireDefault($lAS8A$nodefs),
-  $e9e004a6c8c18eec$var$_nodePath =
-    $e9e004a6c8c18eec$var$_interopRequireDefault($lAS8A$nodepath);
-function $e9e004a6c8c18eec$var$_interopRequireDefault(r) {
-  return r && r.__esModule ? r : { default: r };
-}
-const $e9e004a6c8c18eec$var$mutationFile =
+    }, {}),
+  $e9e004a6c8c18eec$var$mutationFile =
     process.env.MUTATION_FILE || 'mutations.json',
-  $e9e004a6c8c18eec$var$saveMutationState = (r) => {
-    $e9e004a6c8c18eec$var$_nodeFs.default.writeFileSync(
+  $e9e004a6c8c18eec$export$f441c743ab9c3137 = (r) => {
+    $parcel$interopDefault($lAS8A$nodefs).writeFileSync(
       $e9e004a6c8c18eec$var$mutationFile,
       JSON.stringify(r, null, 2),
     );
-  }; // Todo: could be replaced by this json being stored somewhere else
-$e9e004a6c8c18eec$exports.saveMutationState =
-  $e9e004a6c8c18eec$var$saveMutationState;
-const $e9e004a6c8c18eec$var$getMutationState = () => {
-  let r = $e9e004a6c8c18eec$var$_nodePath.default.resolve(
-    process.cwd(),
-    $e9e004a6c8c18eec$var$mutationFile,
-  );
-  return (
-    console.log('mutationsPath', r),
-    $e9e004a6c8c18eec$var$_nodeFs.default.existsSync(r)
-      ? JSON.parse(
-          $e9e004a6c8c18eec$var$_nodeFs.default.readFileSync(r, 'utf8'),
-        )
-      : {}
-  );
-};
-$e9e004a6c8c18eec$exports.getMutationState =
-  $e9e004a6c8c18eec$var$getMutationState;
-var $255fb41b132aa566$exports = {};
-Object.defineProperty($255fb41b132aa566$exports, '__esModule', { value: !0 }),
-  ($255fb41b132aa566$exports.argv = void 0);
-const $255fb41b132aa566$var$argv = parcelRequire('4vrNm')(
-  process.argv.slice(2),
-); // module.exports = { argv };
-// export argv;
-$255fb41b132aa566$exports.argv = $255fb41b132aa566$var$argv; // import yargs from 'yargs';
-// const argv = yargs(process.argv.slice(2));
-// todo: make configurable
-const $465c34e80e257774$var$MAX_ISSUES = 1,
+  },
+  $e9e004a6c8c18eec$export$9c1a4d5435a29982 = () => {
+    let r = $parcel$interopDefault($lAS8A$nodepath).resolve(
+      process.cwd(),
+      $e9e004a6c8c18eec$var$mutationFile,
+    );
+    return (
+      console.log('mutationsPath', r),
+      $parcel$interopDefault($lAS8A$nodefs).existsSync(r)
+        ? JSON.parse(
+            $parcel$interopDefault($lAS8A$nodefs).readFileSync(r, 'utf8'),
+          )
+        : {}
+    );
+  },
+  $255fb41b132aa566$export$6f4ae1207c703045 = parcelRequire('4vrNm')(
+    process.argv.slice(2),
+  ),
+  $465c34e80e257774$var$MAX_ISSUES = 1,
   $465c34e80e257774$var$runMutationFinding = async () => {
     console.log('starting mutation process');
-    let r = await (0, $4d0a9ab86b8e6f75$exports.getSourceFiles)();
+    let r = await $4d0a9ab86b8e6f75$export$f6d34475a0e8221d();
     if (0 === r.length) {
       console.log('no files to mutate');
       return;
     }
-    let s = (0, $40b3014b023950ef$exports.getMutationsForFiles)(r);
+    let s = $40b3014b023950ef$export$1283ae2e4f9683cc(r);
     console.log('merging old and new mutations');
-    let i = (0, $e9e004a6c8c18eec$exports.getMutationState)(),
+    let i = $e9e004a6c8c18eec$export$9c1a4d5435a29982(),
       a = { ...s, ...i };
     console.log('mutations after merge', a);
     let u = Object.keys(i).filter((r) => !Object.keys(s).includes(r));
     for (let r of (console.log('old mutations', u), u)) delete a[r];
     return (
-      (0, $e9e004a6c8c18eec$exports.saveMutationState)(a),
+      $e9e004a6c8c18eec$export$f441c743ab9c3137(a),
       console.log('mutations found', a),
       a
     );
@@ -12232,17 +12483,17 @@ const $465c34e80e257774$var$MAX_ISSUES = 1,
     let s = Object.values(r).filter(({ issueCreated: r }) => !!r);
     for (let i of s) {
       // todo: run this in a separate step or a different schedule?
-      /* eslint-disable no-await-in-loop */ let s = await (0,
-      $40b3014b023950ef$exports.runMutationForFile)(i);
+      /* eslint-disable no-await-in-loop */ let s =
+        await $40b3014b023950ef$export$662128ae2b41f8c4(i);
       r[`${s.id}`] = s; /* eslint-enable no-await-in-loop */
     }
     if (
-      ((0, $e9e004a6c8c18eec$exports.saveMutationState)(r),
+      ($e9e004a6c8c18eec$export$f441c743ab9c3137(r),
       s.length < $465c34e80e257774$var$MAX_ISSUES)
     )
       for (let s of Object.values(r).filter(({ mutationTested: r }) => !r)) {
-        /* eslint-disable no-await-in-loop */ let i = await (0,
-        $40b3014b023950ef$exports.runMutationForFile)(s);
+        /* eslint-disable no-await-in-loop */ let i =
+          await $40b3014b023950ef$export$662128ae2b41f8c4(s);
         /* eslint-enable no-await-in-loop */ if (
           ((r[`${i.id}`] = i), i.mutationSurvived)
         ) {
@@ -12250,9 +12501,9 @@ const $465c34e80e257774$var$MAX_ISSUES = 1,
           break;
         }
       }
-    (0, $e9e004a6c8c18eec$exports.saveMutationState)(r);
-    let i = await (0, $3c760160715c7dbd$exports.updateIssuesForMutations)(r);
-    (0, $e9e004a6c8c18eec$exports.saveMutationState)(i);
+    $e9e004a6c8c18eec$export$f441c743ab9c3137(r);
+    let i = await $3c760160715c7dbd$export$771976587873f9a3(r);
+    $e9e004a6c8c18eec$export$f441c743ab9c3137(i);
   },
   $465c34e80e257774$var$runEntireProcess = async () => {
     let r = await $465c34e80e257774$var$runMutationFinding();
@@ -12262,7 +12513,7 @@ const $465c34e80e257774$var$MAX_ISSUES = 1,
     }
     await $465c34e80e257774$var$runMutationsAndCreateIssues(r);
   };
-$255fb41b132aa566$exports.argv
+$255fb41b132aa566$export$6f4ae1207c703045
   .command(
     'find-mutations',
     'find mutations and save in state',
@@ -12276,7 +12527,7 @@ $255fb41b132aa566$exports.argv
     'run test for every mutation and create issues',
     () => {},
     () => {
-      let r = (0, $e9e004a6c8c18eec$exports.getMutationState)();
+      let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
       $465c34e80e257774$var$runMutationsAndCreateIssues(r);
     },
   )
