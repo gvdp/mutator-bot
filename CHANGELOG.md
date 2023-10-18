@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.10.3](https://github.com/gvdp/mutator-bot/compare/v1.10.2...v1.10.3) (2023-10-18)
+
+### Bug Fixes
+
+- dont close issues when none should be created ([862891b](https://github.com/gvdp/mutator-bot/commit/862891b31c494c9986163e7863453d197a6ad9e1))
+- dont log entire test error ([586be85](https://github.com/gvdp/mutator-bot/commit/586be85474a46b81d84c451d51e50a6596eb98d0))
+
 ### [1.10.2](https://github.com/gvdp/mutator-bot/compare/v1.10.1...v1.10.2) (2023-10-18)
 
 ### [1.10.1](https://github.com/gvdp/mutator-bot/compare/v1.10.0...v1.10.1) (2023-10-14)

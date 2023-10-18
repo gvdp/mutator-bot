@@ -18,9 +18,10 @@ function $parcel$interopDefault(a) {
 const $3934d3142b5b4a8a$export$9087f1a05b437404 = async (script) =>
   new Promise((resolve) => {
     console.log('execute', script);
-    (0, $1VQao$nodechild_process.exec)(script, (error, stdout, stderr) => {
+    (0, $1VQao$nodechild_process.exec)(script, (error, stdout) => {
       if (error) {
-        console.log(`error: ${error.message}`, stderr);
+        console.log(`error: ${error.message}`);
+        // console.debug(stderr)
         resolve(false);
         return;
       }
@@ -60,9 +61,10 @@ const $a50c78cf9e1357da$export$8837f4fc672e936d = async () => {
     .filter((issue) => issue.includes('Mutation survived'));
 };
 const $a50c78cf9e1357da$export$8360e631d277ea4d = async (issueKey) => {
-  await (0, $3934d3142b5b4a8a$export$9087f1a05b437404)(
-    `gh issue close ${issueKey}`,
-  );
+  if ($a50c78cf9e1357da$var$CREATE_ISSUES)
+    await (0, $3934d3142b5b4a8a$export$9087f1a05b437404)(
+      `gh issue close ${issueKey}`,
+    );
 };
 const $a50c78cf9e1357da$export$185802fd694ee1f5 = async (mutation) => {
   console.log('creating issue for', mutation);
@@ -81,14 +83,16 @@ const $a50c78cf9e1357da$export$722fbec263ad908a = async (
   mutation,
   issueKey,
 ) => {
-  const body = (0, $a9d6c3e5677f3023$export$b443de428723626)(mutation);
-  // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
-  const tmpfile = '.tmp-issue-body';
-  (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(tmpfile, body);
-  await (0, $3934d3142b5b4a8a$export$9087f1a05b437404)(
-    `gh issue edit ${issueKey} --body-file ${tmpfile}`,
-  );
-  (0, $parcel$interopDefault($1VQao$nodefs)).rmSync(tmpfile);
+  if ($a50c78cf9e1357da$var$CREATE_ISSUES) {
+    const body = (0, $a9d6c3e5677f3023$export$b443de428723626)(mutation);
+    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+    const tmpfile = '.tmp-issue-body';
+    (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(tmpfile, body);
+    await (0, $3934d3142b5b4a8a$export$9087f1a05b437404)(
+      `gh issue edit ${issueKey} --body-file ${tmpfile}`,
+    );
+    (0, $parcel$interopDefault($1VQao$nodefs)).rmSync(tmpfile);
+  }
 };
 
 const $a9bc2c5dd0130bf9$var$closeObsoleteIssues = async (mutations) => {

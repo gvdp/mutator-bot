@@ -5740,9 +5740,10 @@ ${r.join('\n')}`
 const $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
     new Promise((s) => {
       console.log('execute', r),
-        (0, $lAS8A$nodechild_process.exec)(r, (r, i, a) => {
+        (0, $lAS8A$nodechild_process.exec)(r, (r, i) => {
           if (r) {
-            console.log(`error: ${r.message}`, a), s(!1);
+            console.log(`error: ${r.message}`), // console.debug(stderr)
+              s(!1);
             return;
           } // console.debug(`stdout: ${stdout}`);
           console.log('script executed succesfully'), s(i);
@@ -5769,7 +5770,8 @@ ${r.mutatedStatement}
     return r.split('\n').filter((r) => r.includes('Mutation survived'));
   },
   $b4cdcea8ae887f2b$export$8360e631d277ea4d = async (r) => {
-    await $843443657aee08fb$export$9087f1a05b437404(`gh issue close ${r}`);
+    $b4cdcea8ae887f2b$var$CREATE_ISSUES &&
+      (await $843443657aee08fb$export$9087f1a05b437404(`gh issue close ${r}`));
   },
   $b4cdcea8ae887f2b$export$185802fd694ee1f5 = async (r) => {
     console.log('creating issue for', r);
@@ -5786,13 +5788,15 @@ ${r.mutatedStatement}
     );
   },
   $b4cdcea8ae887f2b$export$722fbec263ad908a = async (r, s) => {
-    let i = $fc6ee8671cb7f178$export$b443de428723626(r),
-      a = '.tmp-issue-body';
-    $parcel$interopDefault($lAS8A$nodefs).writeFileSync(a, i),
-      await $843443657aee08fb$export$9087f1a05b437404(
-        `gh issue edit ${s} --body-file ${a}`,
-      ),
-      $parcel$interopDefault($lAS8A$nodefs).rmSync(a);
+    if ($b4cdcea8ae887f2b$var$CREATE_ISSUES) {
+      let i = $fc6ee8671cb7f178$export$b443de428723626(r),
+        a = '.tmp-issue-body';
+      $parcel$interopDefault($lAS8A$nodefs).writeFileSync(a, i),
+        await $843443657aee08fb$export$9087f1a05b437404(
+          `gh issue edit ${s} --body-file ${a}`,
+        ),
+        $parcel$interopDefault($lAS8A$nodefs).rmSync(a);
+    }
   },
   $3c760160715c7dbd$var$closeObsoleteIssues = async (r) => {
     let s = await $b4cdcea8ae887f2b$export$8837f4fc672e936d();
