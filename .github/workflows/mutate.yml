@@ -37,7 +37,7 @@ jobs:
       # # todo: this is probably not necessary, should be possible to just run node dist/index.mjs without any dependencies or manager
       - uses: pnpm/action-setup@v2
         with:
-          #     run_install: true
+          run_install: true
           version: latest
       - run: pnpm mutate:build
         env:
