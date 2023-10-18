@@ -19,6 +19,7 @@ export const close = async (issueKey) => {
 };
 
 export const create = async (mutation) => {
+  console.log('creating issue for', mutation);
   const body = getIssueBody(mutation);
   const tmpfile = '.tmp-issue-body';
   fs.writeFileSync(tmpfile, body);

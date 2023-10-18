@@ -20,9 +20,21 @@ jobs:
           version: latest
       - run: pnpm mutate:build
         env:
+          MUTATION_FILE: test-mutations.json
           GH_TOKEN: ${{ github.token }}
-      - run: npx json-diff mutations.json expected-mutations.json
+      - run: pnpm mutate:build
+        env:
+          FILE_GLOB: '**/src/**.js'
+          # MUTATION_FILE: test-mutations.json
+          GH_TOKEN: ${{ github.token }}
+      - run: npx json-diff test-mutations.json expected-mutations.json
         name: Check mutation json output
       - run: pnpm run-mutations:build
         env:
+          MUTATION_FILE: test-mutations.json
+          GH_TOKEN: ${{ github.token }}
+      - run: pnpm run-mutations:build
+        env:
+          # MUTATION_FILE: test-mutations.json
+          CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
