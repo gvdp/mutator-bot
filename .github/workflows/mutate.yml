@@ -41,7 +41,7 @@ jobs:
           version: latest
       - run: pnpm mutate:build
         env:
-          FILE_GLOB: '**/src/**.js'
+          FILE_GLOB: '**/src/**/!(*.test).js'
           GH_TOKEN: ${{ github.token }}
       - run: pnpm run-mutations:build
         env:
