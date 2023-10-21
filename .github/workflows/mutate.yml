@@ -42,10 +42,20 @@ jobs:
       - run: pnpm mutate:build
         env:
           FILE_GLOB: '**/src/**.js'
-          # MUTATION_FILE: test-mutations.json
           GH_TOKEN: ${{ github.token }}
       - run: pnpm run-mutations:build
         env:
-          # MUTATION_FILE: test-mutations.json
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
+      - run: pnpm create-issues:build
+        env:
+          CREATE_ISSUES: true
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.email "you@example.com"
+          git config user.name "Your Name"
+          npx prettier --write mutations.json
+          git add mutations.json
+      - run: git status
+      - run: 'git diff-index --quiet HEAD || git commit -m "chore: update mutation state [skip ci]"'
+      - run: git push

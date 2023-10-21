@@ -7,7 +7,7 @@ const isFour = (val) => {
 };
 
 const isFive = (val) => {
-  return val !== 5;
+  return val === 5;
 };
 
 module.exports = { isThree };

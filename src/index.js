@@ -1,54 +1,13 @@
 #!/usr/bin/env node
 
 import { updateIssuesForMutations } from './issues/issues.js';
-import { getMutationsForFiles, runMutationForFile } from './mutating/mutate.js';
+import { runMutationForFile } from './mutating/mutate.js';
 import { getMutationState, saveMutationState } from './state/state.js';
-import { getSourceFiles } from './util/files.js';
 import { argv } from './args.js';
-// import yargs from 'yargs';
-// const argv = yargs(process.argv.slice(2));
+import { config } from './config.js';
+import { runMutationFinding } from './mutating/find-mutations.js';
 
-// todo: make configurable
-const MAX_ISSUES = 1;
-
-const runMutationFinding = async () => {
-  console.log('starting mutation process');
-  const sourceFiles = await getSourceFiles();
-
-  if (sourceFiles.length === 0) {
-    console.log('no files to mutate');
-    return;
-  }
-
-  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);
-
-  console.log('merging old and new mutations');
-  const existingMutationState = getMutationState();
-
-  const mutations = {
-    ...mutationsForCurrentSourceFiles,
-    ...existingMutationState,
-  };
-  console.log('mutations after merge', mutations);
-
-  const oldMutations = Object.keys(existingMutationState).filter(
-    (existingKey) =>
-      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),
-  );
-
-  console.log('old mutations', oldMutations);
-
-  for (const oldMutation of oldMutations) {
-    delete mutations[oldMutation];
-  }
-
-  saveMutationState(mutations);
-
-  console.log('mutations found', mutations);
-  return mutations;
-};
-
-const runMutationsAndCreateIssues = async (mutations) => {
+const runMutations = async (mutations) => {
   const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
     Boolean(issueCreated),
   );
@@ -63,38 +22,37 @@ const runMutationsAndCreateIssues = async (mutations) => {
 
   saveMutationState(mutations);
 
-  if (existingIssues.length < MAX_ISSUES) {
-    for (const mutation of Object.values(mutations).filter(
-      ({ mutationTested }) => !mutationTested,
-    )) {
-      /* eslint-disable no-await-in-loop */
-      const mutationResult = await runMutationForFile(mutation);
-      mutations[`${mutationResult.id}`] = mutationResult;
-      /* eslint-enable no-await-in-loop */
+  const mutationsToTest = Object.values(mutations)
+    .filter(({ mutationTested }) => !mutationTested)
+    .slice(0, config.mutationsToTestInOneRun);
 
-      if (mutationResult.mutationSurvived) {
-        console.log('found a surviving mutation, exiting');
-        break;
-      }
-    }
+  for (const mutation of mutationsToTest) {
+    /* eslint-disable no-await-in-loop */
+    const mutationResult = await runMutationForFile(mutation);
+    mutations[`${mutationResult.id}`] = mutationResult;
+    /* eslint-enable no-await-in-loop */
   }
 
   saveMutationState(mutations);
+  return mutations;
+};
 
+const createIssues = async (mutations) => {
   const mutationsWithCorrectIssues = await updateIssuesForMutations(mutations);
 
   saveMutationState(mutationsWithCorrectIssues);
 };
 
 const runEntireProcess = async () => {
-  const mutations = await runMutationFinding();
+  let mutations = await runMutationFinding();
 
   if (!Object.values(mutations)) {
     console.log('no mutations, exiting');
     return;
   }
 
-  await runMutationsAndCreateIssues(mutations);
+  mutations = await runMutations(mutations);
+  await createIssues(mutations);
 };
 
 argv
@@ -112,7 +70,16 @@ argv
     () => {},
     () => {
       const mutations = getMutationState();
-      runMutationsAndCreateIssues(mutations);
+      runMutations(mutations);
+    },
+  )
+  .command(
+    'create-issues',
+    'run test for every mutation and create issues',
+    () => {},
+    () => {
+      const mutations = getMutationState();
+      createIssues(mutations);
     },
   )
   .command(

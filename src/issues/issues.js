@@ -1,5 +1,5 @@
-// Todo: fix these imports so the .js is not needed
-import { close, create, list, update } from './client.js';
+import { config } from '../config';
+import { close, create, list, update } from './client';
 
 const closeObsoleteIssues = async (mutations) => {
   const existingIssues = await list();
@@ -13,25 +13,9 @@ const closeObsoleteIssues = async (mutations) => {
     );
     console.log(issue, mutationWithIssueKeyExists);
 
-    if (!issue) {
-      continue;
-    }
-
     const issueKey = issue.split('\t')[0];
-    const mutationKey = Object.keys(mutations).find((mutationKey) =>
-      issue.includes(mutationKey),
-    );
 
-    if (mutationWithIssueKeyExists) {
-      // Todo: this should be in a separate method, has nothing to do with obsolete issues
-
-      console.log(
-        `issue ${issueKey} exists for mutation`,
-        mutations[mutationKey],
-      );
-      console.log('updating issue with latest form of body');
-      await update(mutations[mutationKey], issueKey);
-    } else {
+    if (!mutationWithIssueKeyExists) {
       console.log('issue has key which does not exist as mutation, deleting');
       await close(issueKey);
     }
@@ -62,43 +46,64 @@ const closeIssuesWithKilledMutations = async (mutations) => {
   return mutations;
 };
 
+const updateExistingIssueBodies = async (mutations) => {
+  const existingIssues = await list();
+  /* eslint-disable no-await-in-loop */
+  for (const issue of existingIssues) {
+    const issueKey = issue.split('\t')[0];
+    const mutationKey = Object.keys(mutations).find((mutationKey) =>
+      issue.includes(mutationKey),
+    );
+
+    console.log(
+      `issue ${issueKey} exists for mutation`,
+      mutations[mutationKey],
+    );
+    console.log('updating issue with latest form of body');
+    await update(mutations[mutationKey], issueKey);
+  }
+  /* eslint-enable no-await-in-loop */
+
+  return mutations;
+};
+
 export const updateIssuesForMutations = async (mutations) => {
-  const mutationsAfterIssueCreation = await createIssuesForSurvivingMutations(
-    mutations,
-  );
+  mutations = await closeIssuesWithKilledMutations(mutations);
 
-  const mutationsWithoutObsoleteIssues = await closeObsoleteIssues(
-    mutationsAfterIssueCreation,
-  );
+  mutations = await closeObsoleteIssues(mutations);
 
-  return closeIssuesWithKilledMutations(mutationsWithoutObsoleteIssues);
+  mutations = await updateExistingIssueBodies(mutations);
+
+  mutations = await createIssuesForSurvivingMutations(mutations);
+
+  return mutations;
 };
 
 const createIssuesForSurvivingMutations = async (mutations) => {
   console.log('processing mutation results, creating issues if needed');
 
-  /* eslint-disable no-await-in-loop */
+  const existingIssues = await list();
 
-  // Todo: remove outdated issues if needed
-  // todo: only create max number of issues, but more clever than just slicing
+  /* eslint-disable no-await-in-loop */
+  let createdIssues = 0;
   for (const mutation of Object.values(mutations).filter(
     ({ mutationSurvived }) => mutationSurvived,
   )) {
+    if (existingIssues + createdIssues >= config.maxConcurrentOpenIssues) {
+      break;
+    }
+
     if (mutation.issueCreated) {
       console.log('issue', mutation.issueCreated, 'already exists');
       continue;
     }
 
-    console.log('creating issue for', mutation);
-
-    // Todo: limit to max number of issues
     const issueCreated = await create(mutation);
     mutations[mutation.id] = { ...mutation, issueCreated };
 
     if (issueCreated) {
-      // Todo: configure limit of how many issues to create
+      createdIssues++;
       console.log('created issue', issueCreated);
-      break;
     } else {
       throw new Error('Creating issue failed');
     }

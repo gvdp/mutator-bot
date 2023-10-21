@@ -1,5 +1,6 @@
 // Todo: this will become an interface , could be issues in Github, Gitlab, anything ...
 import fs from 'node:fs';
+import { getMutationState } from '../state/state.js';
 import { executeScript } from '../util/execute.js';
 import { getIssueBody } from './issue-body.js';
 
@@ -7,11 +8,19 @@ import { getIssueBody } from './issue-body.js';
 const CREATE_ISSUES = process.env.CREATE_ISSUES === 'true';
 
 export const list = async () => {
-  const issueList = await executeScript('gh issue list --state open');
-  // Todo: return objects here instead of just strings
-  return issueList
-    .split('\n')
-    .filter((issue) => issue.includes('Mutation survived'));
+  if (CREATE_ISSUES) {
+    const issueList = await executeScript('gh issue list --state open');
+    // Todo: return objects here instead of just strings
+    return issueList
+      .split('\n')
+      .filter((issue) => issue.includes('Mutation survived'));
+  } else {
+    const mutations = getMutationState();
+
+    return Object.values(mutations)
+      .filter(({ issueCreated }) => Boolean(issueCreated))
+      .map(({ issueCreated }) => issueCreated);
+  }
 };
 
 export const close = async (issueKey) => {
