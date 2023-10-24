@@ -39,6 +39,7 @@ jobs:
         with:
           run_install: true
           version: latest
+      - run: pnpm build
       - run: pnpm mutate:build
         env:
           FILE_GLOB: '**/src/**/!(*.test).js'
