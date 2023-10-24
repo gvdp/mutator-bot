@@ -18,7 +18,8 @@
     "fileName": "src/mutating/mutate.js",
     "mutationTested": true,
     "mutatedStatement": "export const identifyMutations = (sourceCode, fileName) => {\n  console.log('identifyng mutations in', fileName);\n\n  parser.setLanguage(getParserForFile(fileName));\n\n  const tree = parser.parse(sourceCode);\n  const mutations = [];\n\n  const cursor = tree.walk();\n  cursor.gotoFirstChild();\n  do {\n    const mutationType = Object.entries(mutationTypes).find(\n      ([_key, { nodeType, stringToReplace }]) =>\n        cursor.currentNode.type !== nodeType &&\n        cursor.nodeText.includes(stringToReplace),\n    );\n\n    if (mutationType) {\n      const mutationInfo = {\n        type: mutationType[0],\n        text: cursor.nodeText,\n        index: cursor.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here\n      };\n\n      const id = getMutationHash(mutationInfo);\n\n      mutations.push({ id, ...mutationInfo });\n      console.log('identified mutation', mutationInfo);\n    }\n    // todo: log which nodes dont match a defined type so the mutationTypes can be expanded\n\n    if (cursor.gotoFirstChild()) {\n      continue;\n    }\n\n    if (cursor.gotoNextSibling()) {\n      continue;\n    }\n\n    do {\n      cursor.gotoParent();\n    } while (\n      !cursor.currentNode.nextSibling &&\n      cursor.currentNode !== tree.rootNode\n    );\n\n    cursor.gotoNextSibling();\n  } while (cursor.currentNode !== tree.rootNode);\n\n  if (mutations.length > 0) {\n    console.log('found', mutations.length, 'mutations');\n  }\n  return mutations;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": true,
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/98"
   },
   "a41a2caa1dfcf5752ec0ea8d415a1bb0": {
     "id": "a41a2caa1dfcf5752ec0ea8d415a1bb0",
@@ -27,7 +28,8 @@
     "index": 313,
     "fileName": "src/mutating/find-mutations.js",
     "mutationTested": true,
-    "mutatedStatement": "export const runMutationFinding = async () => {\n  console.log('starting mutation process');\n  const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    console.log('no files to mutate');\n    return;\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);\n\n  console.log('merging old and new mutations');\n  const existingMutationState = getMutationState();\n\n  const mutations = {\n    ...mutationsForCurrentSourceFiles,\n    ...existingMutationState,\n  };\n  console.log('mutations after merge', mutations);\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  console.log('old mutations', oldMutations);\n\n  for (const oldMutation of oldMutations) {\n    delete mutations[oldMutation];\n  }\n\n  saveMutationState(mutations);\n\n  console.log('mutations found', mutations);\n  return mutations;\n};",
-    "mutationSurvived": true
+    "mutatedStatement": "export const runMutationFinding = async () => {\n  console.log('starting mutation process');\n  const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    console.log('no files to mutate');\n    return;\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);\n\n  console.log('merging old and new mutations');\n  const existingMutationState = getMutationState();\n\n  const mutations = {\n    ...mutationsForCurrentSourceFiles,\n    ...existingMutationState,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    console.log('deleting mutation', oldMutation.fileName);\n    delete mutations[oldMutation];\n  }\n\n  saveMutationState(mutations);\n\n  console.log('mutations found', mutations);\n  return mutations;\n};",
+    "mutationSurvived": true,
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/99"
   }
 }
