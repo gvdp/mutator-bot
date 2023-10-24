@@ -3,11 +3,11 @@ const isThree = (val) => {
 };
 
 const isFour = (val) => {
-  return val !== 4;
+  return val === 4;
 };
 
 const isFive = (val) => {
-  return val !== 5;
+  return val === 5;
 };
 
 module.exports = { isThree };

@@ -100,6 +100,12 @@ const createIssuesForSurvivingMutations = async (mutations) => {
     ({ mutationSurvived }) => mutationSurvived,
   )) {
     if (existingIssues + createdIssues >= config.maxConcurrentOpenIssues) {
+      console.log(
+        'max number of issues created, exiting',
+        existingIssues,
+        createdIssues,
+        config.maxConcurrentOpenIssues,
+      );
       break;
     }
 
