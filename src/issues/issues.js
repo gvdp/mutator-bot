@@ -99,13 +99,17 @@ const createIssuesForSurvivingMutations = async (mutations) => {
   for (const mutation of Object.values(mutations).filter(
     ({ mutationSurvived }) => mutationSurvived,
   )) {
-    if (existingIssues + createdIssues >= config.maxConcurrentOpenIssues) {
-      console.log(
-        'max number of issues created, exiting',
-        existingIssues,
-        createdIssues,
-        config.maxConcurrentOpenIssues,
-      );
+    console.log(
+      'checking for max limit',
+      existingIssues.length + createdIssues,
+      '>=',
+      config.maxConcurrentOpenIssues,
+    );
+    if (
+      existingIssues.length + createdIssues >=
+      config.maxConcurrentOpenIssues
+    ) {
+      console.log('max number of issues created, exiting');
       break;
     }
 
