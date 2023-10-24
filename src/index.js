@@ -8,19 +8,7 @@ import { config } from './config.js';
 import { runMutationFinding } from './mutating/find-mutations.js';
 
 const runMutations = async (mutations) => {
-  const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
-    Boolean(issueCreated),
-  );
-
-  for (const mutation of existingIssues) {
-    // todo: run this in a separate step or a different schedule?
-    /* eslint-disable no-await-in-loop */
-    const mutationResult = await runMutationForFile(mutation);
-    mutations[`${mutationResult.id}`] = mutationResult;
-    /* eslint-enable no-await-in-loop */
-  }
-
-  saveMutationState(mutations);
+  retestMutations(mutations);
 
   const mutationsToTest = Object.values(mutations)
     .filter(({ mutationTested }) => !mutationTested)
@@ -37,7 +25,23 @@ const runMutations = async (mutations) => {
   return mutations;
 };
 
-const createIssues = async (mutations) => {
+const retestMutations = async (mutations) => {
+  const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
+    Boolean(issueCreated),
+  );
+
+  for (const mutation of existingIssues) {
+    /* eslint-disable no-await-in-loop */
+    const mutationResult = await runMutationForFile(mutation);
+    mutations[`${mutationResult.id}`] = mutationResult;
+    /* eslint-enable no-await-in-loop */
+  }
+
+  saveMutationState(mutations);
+  return mutations;
+};
+
+const updateIssuesAccordingToMutationState = async (mutations) => {
   const mutationsWithCorrectIssues = await updateIssuesForMutations(mutations);
 
   saveMutationState(mutationsWithCorrectIssues);
@@ -52,7 +56,7 @@ const runEntireProcess = async () => {
   }
 
   mutations = await runMutations(mutations);
-  await createIssues(mutations);
+  await updateIssuesAccordingToMutationState(mutations);
 };
 
 argv
@@ -74,12 +78,22 @@ argv
     },
   )
   .command(
+    'retest-mutations',
+    'run tests for mutations of created issues',
+    () => {},
+    () => {
+      let mutations = getMutationState();
+      mutations = retestMutations(mutations);
+      updateIssuesAccordingToMutationState(mutations);
+    },
+  )
+  .command(
     'create-issues',
-    'run test for every mutation and create issues',
+    'create new issues according to the current mutation state',
     () => {},
     () => {
       const mutations = getMutationState();
-      createIssues(mutations);
+      updateIssuesAccordingToMutationState(mutations);
     },
   )
   .command(

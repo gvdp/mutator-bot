@@ -17,6 +17,7 @@
     "mutate:build": "node dist/index.cjs find-mutations",
     "run-mutations:build": "node dist/index.cjs run-mutations",
     "create-issues:build": "node dist/index.cjs create-issues",
+    "retest-mutations:build": "node dist/index.cjs retest-mutations",
     "build": "rm -rf dist && parcel build",
     "lint": "xo src",
     "format": "prettier --write .",

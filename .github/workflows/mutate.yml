@@ -43,6 +43,10 @@ jobs:
         env:
           FILE_GLOB: '**/src/**/!(*.test).js'
           GH_TOKEN: ${{ github.token }}
+      - run: pnpm retest-mutations:build
+        env:
+          CREATE_ISSUES: true
+          GH_TOKEN: ${{ github.token }}
       - run: pnpm run-mutations:build
         env:
           CREATE_ISSUES: true
