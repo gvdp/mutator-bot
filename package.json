@@ -98,7 +98,8 @@
       "capitalized-comments": "off",
       "unicorn/prefer-top-level-await": "off",
       "operator-linebreak": "off",
-      "quotes": "off"
+      "quotes": "off",
+      "padding-line-between-statements": "off"
     }
   },
   "volta": {

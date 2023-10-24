@@ -20,16 +20,14 @@ export const runMutationFinding = async () => {
     ...mutationsForCurrentSourceFiles,
     ...existingMutationState,
   };
-  console.log('mutations after merge', mutations);
 
   const oldMutations = Object.keys(existingMutationState).filter(
     (existingKey) =>
       !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),
   );
 
-  console.log('old mutations', oldMutations);
-
   for (const oldMutation of oldMutations) {
+    console.log('deleting mutation', oldMutation.fileName);
     delete mutations[oldMutation];
   }
 

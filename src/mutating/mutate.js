@@ -16,7 +16,7 @@ const parsersForFileExtension = {
 
 const getParserForFile = (fileName) => {
   const extension = fileName.split('.')[fileName.split('.').length - 1];
-  console.log('getting parser for', fileName, extension);
+  // console.log('getting parser for', fileName, extension);
   const parser = parsersForFileExtension[extension];
   if (!parser) {
     throw new Error(`No parser available for .${extension} file`);
@@ -49,13 +49,11 @@ export const mutateSourceFile = (mutation, sourceCode) => {
     originalStatement,
     mutatedStatement,
   );
-  // console.log('mutated source code', mutatedStatement);
   return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
 export const identifyMutations = (sourceCode, fileName) => {
   console.log('identifyng mutations in', fileName);
-  // Console.debug(sourceCode);
 
   parser.setLanguage(getParserForFile(fileName));
 
@@ -64,21 +62,12 @@ export const identifyMutations = (sourceCode, fileName) => {
 
   const cursor = tree.walk();
   cursor.gotoFirstChild();
-  let count = 0;
   do {
-    // Console.debug(
-    //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-    //   cursor.nodeText,
-    //   " \n ----- \n "
-    // );
-
     const mutationType = Object.entries(mutationTypes).find(
       ([_key, { nodeType, stringToReplace }]) =>
         cursor.currentNode.type === nodeType &&
         cursor.nodeText.includes(stringToReplace),
     );
-
-    // Console.log('found mutationType', mutationType);
 
     if (mutationType) {
       const mutationInfo = {
@@ -90,52 +79,31 @@ export const identifyMutations = (sourceCode, fileName) => {
       const id = getMutationHash(mutationInfo);
 
       mutations.push({ id, ...mutationInfo });
-      // Mutations[`${id}`] = {
-      //   id,
-      //   ...mutationInfo,
-      // };
       console.log('identified mutation', mutationInfo);
     }
-    // Todo: log which nodes dont match a defined type so the mutationTypes can be expanded
+    // todo: log which nodes dont match a defined type so the mutationTypes can be expanded
 
-    // Console.debug("children ", cursor.currentNode.childCount);
-
-    // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
     if (cursor.gotoFirstChild()) {
-      // Console.debug("walking to child");
       continue;
     }
 
     if (cursor.gotoNextSibling()) {
-      // Console.debug("walking to sibling");
       continue;
     }
 
     do {
-      // Console.debug("walking to parent");
       cursor.gotoParent();
-      // Console.debug(
-      //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-      //   cursor.nodeText,
-      //   " \n ----- \n "
-      // );
-
-      // if (cursor.currentNode.nextSibling) {
-      //   // console.debug(
-      //   //   'has siblings ?',
-      //   //   Boolean(cursor.currentNode.nextSibling),
-      //   // );
-      // }
     } while (
       !cursor.currentNode.nextSibling &&
       cursor.currentNode !== tree.rootNode
     );
 
     cursor.gotoNextSibling();
-    count++;
   } while (cursor.currentNode !== tree.rootNode);
 
-  console.debug('loop took', count, 'iterations found mutations', mutations);
+  if (mutations.length > 0) {
+    console.log('found', mutations.length, 'mutations');
+  }
   return mutations;
 };
 
