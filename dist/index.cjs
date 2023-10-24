@@ -246,16 +246,17 @@ const $a9bc2c5dd0130bf9$var$createIssuesForSurvivingMutations = async (
   for (const mutation of Object.values(mutations).filter(
     ({ mutationSurvived: mutationSurvived }) => mutationSurvived,
   )) {
+    console.log(
+      'checking for max limit',
+      existingIssues.length + createdIssues,
+      '>=',
+      (0, $083a119de7bd9515$export$e506a1d27d1eaa20).maxConcurrentOpenIssues,
+    );
     if (
-      existingIssues + createdIssues >=
+      existingIssues.length + createdIssues >=
       (0, $083a119de7bd9515$export$e506a1d27d1eaa20).maxConcurrentOpenIssues
     ) {
-      console.log(
-        'max number of issues created, exiting',
-        existingIssues,
-        createdIssues,
-        (0, $083a119de7bd9515$export$e506a1d27d1eaa20).maxConcurrentOpenIssues,
-      );
+      console.log('max number of issues created, exiting');
       break;
     }
     if (mutation.issueCreated) {

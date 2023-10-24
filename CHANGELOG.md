@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.0](https://github.com/gvdp/mutator-bot/compare/v1.11.0...v1.12.0) (2023-10-24)
+
+### Features
+
+- add command to only retest existing issues ([698c6d1](https://github.com/gvdp/mutator-bot/commit/698c6d1ab4fdb1bd1e5f8e2880ca4f9567681ebb))
+
+### Bug Fixes
+
+- check correctly for max number of open issues ([a86f38a](https://github.com/gvdp/mutator-bot/commit/a86f38a38f9ae0bd626f1a211e034b9ad996af13))
+
 ## [1.11.0](https://github.com/gvdp/mutator-bot/compare/v1.10.3...v1.11.0) (2023-10-21)
 
 ### Features

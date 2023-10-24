@@ -6541,15 +6541,16 @@ const $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c = () =>
       a = 0;
     for (let u of Object.values(r).filter(({ mutationSurvived: r }) => r)) {
       if (
-        i + a >=
-        $5882dae597e6a3e6$export$e506a1d27d1eaa20.maxConcurrentOpenIssues
-      ) {
-        console.log(
-          'max number of issues created, exiting',
-          i,
-          a,
+        (console.log(
+          'checking for max limit',
+          i.length + a,
+          '>=',
           $5882dae597e6a3e6$export$e506a1d27d1eaa20.maxConcurrentOpenIssues,
-        );
+        ),
+        i.length + a >=
+          $5882dae597e6a3e6$export$e506a1d27d1eaa20.maxConcurrentOpenIssues)
+      ) {
+        console.log('max number of issues created, exiting');
         break;
       }
       if (u.issueCreated) {
