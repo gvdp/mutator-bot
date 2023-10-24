@@ -1,11 +1,14 @@
 import { updateIssuesForMutations } from './issues.js';
-import { close } from './client.js';
 
 /* global test, expect, jest, describe */
 
-jest.mock('./client.js', () => ({
-  list: () => Promise.resolve([]),
-  close: jest.fn(),
+const mockClose = jest.fn();
+
+jest.mock('./client/client', () => ({
+  getClient: () => ({
+    list: () => Promise.resolve([]),
+    close: mockClose,
+  }),
 }));
 
 const MUTATION = {
@@ -24,11 +27,12 @@ describe('issues', () => {
     const newMutations = await updateIssuesForMutations({
       '9b0226a283dd6e97c241e65bdf76a866': {
         ...MUTATION,
+        mutationSurvived: false,
         issueCreated: `https://github.com/gvdp/what-to-do/issues/644\n`,
       },
     });
 
-    expect(close).toHaveBeenCalledWith('644');
+    expect(mockClose).toHaveBeenCalledWith('644');
     expect(newMutations).toEqual({
       '9b0226a283dd6e97c241e65bdf76a866': MUTATION,
     });

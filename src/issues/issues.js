@@ -1,7 +1,9 @@
 import { config } from '../config';
-import { client } from './client/client';
+import { getClient } from './client/client';
 
 const closeObsoleteIssues = async (mutations) => {
+  const client = getClient();
+
   const existingIssues = await client.list();
 
   console.log('existingIssues', existingIssues);
@@ -27,6 +29,8 @@ const closeObsoleteIssues = async (mutations) => {
 };
 
 const closeIssuesWithKilledMutations = async (mutations) => {
+  const client = getClient();
+
   /* eslint-disable no-await-in-loop */
 
   for (const mutation of Object.values(mutations).filter(
@@ -34,10 +38,12 @@ const closeIssuesWithKilledMutations = async (mutations) => {
       Boolean(issueCreated) && !mutationSurvived,
   )) {
     console.log('mutation was killed, closing related issue', mutation);
+    console.log('client', client);
     const issueKey = mutation.issueCreated
       .replaceAll('\n', '')
       .split('/')
       .pop();
+
     await client.close(issueKey);
     delete mutation.issueCreated;
   }
@@ -47,6 +53,8 @@ const closeIssuesWithKilledMutations = async (mutations) => {
 };
 
 const updateExistingIssueBodies = async (mutations) => {
+  const client = getClient();
+
   const existingIssues = await client.list();
   /* eslint-disable no-await-in-loop */
   for (const issue of existingIssues) {
@@ -80,6 +88,8 @@ export const updateIssuesForMutations = async (mutations) => {
 };
 
 const createIssuesForSurvivingMutations = async (mutations) => {
+  const client = getClient();
+
   console.log('processing mutation results, creating issues if needed');
 
   const existingIssues = await client.list();
