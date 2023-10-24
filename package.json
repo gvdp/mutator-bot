@@ -24,7 +24,7 @@
     "test": "jest test",
     "test:mutation": "jest test -c jest.config.mutation.cjs",
     "test:watch": "jest --watch",
-    "compare-results": "json-diff mutations.json expected-mutations.json",
+    "compare-results": "json-diff test-mutations.json expected-mutations.json",
     "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"
   },

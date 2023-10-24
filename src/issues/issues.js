@@ -1,8 +1,8 @@
 import { config } from '../config';
-import { close, create, list, update } from './client';
+import { client } from './client/client';
 
 const closeObsoleteIssues = async (mutations) => {
-  const existingIssues = await list();
+  const existingIssues = await client.list();
 
   console.log('existingIssues', existingIssues);
 
@@ -17,7 +17,7 @@ const closeObsoleteIssues = async (mutations) => {
 
     if (!mutationWithIssueKeyExists) {
       console.log('issue has key which does not exist as mutation, deleting');
-      await close(issueKey);
+      await client.close(issueKey);
     }
     // Todo: remove these from mutations json too?
   }
@@ -38,7 +38,7 @@ const closeIssuesWithKilledMutations = async (mutations) => {
       .replaceAll('\n', '')
       .split('/')
       .pop();
-    await close(issueKey);
+    await client.close(issueKey);
     delete mutation.issueCreated;
   }
   /* eslint-enable no-await-in-loop */
@@ -47,7 +47,7 @@ const closeIssuesWithKilledMutations = async (mutations) => {
 };
 
 const updateExistingIssueBodies = async (mutations) => {
-  const existingIssues = await list();
+  const existingIssues = await client.list();
   /* eslint-disable no-await-in-loop */
   for (const issue of existingIssues) {
     const issueKey = issue.split('\t')[0];
@@ -60,7 +60,7 @@ const updateExistingIssueBodies = async (mutations) => {
       mutations[mutationKey],
     );
     console.log('updating issue with latest form of body');
-    await update(mutations[mutationKey], issueKey);
+    await client.update(mutations[mutationKey], issueKey);
   }
   /* eslint-enable no-await-in-loop */
 
@@ -82,7 +82,7 @@ export const updateIssuesForMutations = async (mutations) => {
 const createIssuesForSurvivingMutations = async (mutations) => {
   console.log('processing mutation results, creating issues if needed');
 
-  const existingIssues = await list();
+  const existingIssues = await client.list();
 
   /* eslint-disable no-await-in-loop */
   let createdIssues = 0;
@@ -98,7 +98,7 @@ const createIssuesForSurvivingMutations = async (mutations) => {
       continue;
     }
 
-    const issueCreated = await create(mutation);
+    const issueCreated = await client.create(mutation);
     mutations[mutation.id] = { ...mutation, issueCreated };
 
     if (issueCreated) {

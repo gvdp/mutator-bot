@@ -1,0 +1,43 @@
+import fs from 'node:fs';
+import { executeScript } from '../../util/execute.js';
+import { getIssueBody } from '../issue-body.js';
+import { BaseClient } from './base-client.js';
+
+export class GithubIssueClient extends BaseClient {
+  list = async () => {
+    const issueList = await executeScript('gh issue list --state open');
+    // Todo: return objects here instead of just strings
+    return issueList
+      .split('\n')
+      .filter((issue) => issue.includes('Mutation survived'));
+  };
+
+  close = async (issueKey) => {
+    await executeScript(`gh issue close ${issueKey}`);
+  };
+
+  create = async (mutation) => {
+    console.log('creating issue for', mutation);
+    const body = getIssueBody(mutation);
+    const tmpfile = '.tmp-issue-body';
+    fs.writeFileSync(tmpfile, body);
+
+    const createdIsse = await executeScript(
+      `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
+    );
+    fs.rmSync(tmpfile);
+
+    return createdIsse.replaceAll('\n', '');
+  };
+
+  update = async (mutation, issueKey) => {
+    const body = getIssueBody(mutation);
+    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+    const tmpfile = '.tmp-issue-body';
+    fs.writeFileSync(tmpfile, body);
+
+    await executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
+
+    fs.rmSync(tmpfile);
+  };
+}
