@@ -12,12 +12,6 @@ var $lAS8A$util = require('util'),
   $lAS8A$events = require('events'),
   $lAS8A$stream = require('stream'),
   $lAS8A$string_decoder = require('string_decoder');
-function $parcel$interopDefault(r) {
-  return r && r.__esModule ? r.default : r;
-}
-function $parcel$defineInteropFlag(r) {
-  Object.defineProperty(r, '__esModule', { value: !0, configurable: !0 });
-}
 function $parcel$export(r, s, i, a) {
   Object.defineProperty(r, s, {
     get: i,
@@ -25,6 +19,12 @@ function $parcel$export(r, s, i, a) {
     enumerable: !0,
     configurable: !0,
   });
+}
+function $parcel$interopDefault(r) {
+  return r && r.__esModule ? r.default : r;
+}
+function $parcel$defineInteropFlag(r) {
+  Object.defineProperty(r, '__esModule', { value: !0, configurable: !0 });
 }
 var $parcel$global = globalThis,
   $parcel$modules = {},
@@ -48,649 +48,1244 @@ null == parcelRequire &&
   }),
   ($parcel$global.parcelRequire33ce = parcelRequire));
 var parcelRegister = parcelRequire.register;
-parcelRegister('7ZglJ', function (module, exports) {
-  let binding;
-  try {
-    binding = $5d0ae98f5f68393c$import$2428ce144e00060f;
-  } catch (e) {
-    try {
-      binding = $5d0ae98f5f68393c$import$432489d1259e2a80;
-    } catch (_) {
-      throw e;
-    }
+parcelRegister('NgcaU', function (r, s) {
+  Object.defineProperty(r.exports, '__esModule', { value: !0 }),
+    (r.exports.testOnly =
+      r.exports.customCleanEnv =
+      r.exports.cleanEnv =
+        void 0);
+  var i = parcelRequire('iQwAK'),
+    a = parcelRequire('2EPDb');
+  /**
+   * Returns a sanitized, immutable environment object. _Only_ the env vars
+   * specified in the `validators` parameter will be accessible on the returned
+   * object.
+   * @param environment An object containing your env vars (eg. process.env).
+   * @param specs An object that specifies the format of required vars.
+   * @param options An object that specifies options for cleanEnv.
+   */ function u(r, s, u) {
+    void 0 === u && (u = {});
+    var l = (0, i.getSanitizedEnv)(r, s, u);
+    return Object.freeze((0, a.applyDefaultMiddleware)(l, r));
   }
-  let { Query, Parser, NodeMethods, Tree, TreeCursor } = binding,
-    { rootNode, edit } = Tree.prototype;
-  Object.defineProperty(Tree.prototype, 'rootNode', {
-    get() {
-      return unmarshalNode(rootNode.call(this), this);
-    },
-  }),
-    (Tree.prototype.edit = function (r) {
-      edit.call(
-        this,
-        r.startPosition.row,
-        r.startPosition.column,
-        r.oldEndPosition.row,
-        r.oldEndPosition.column,
-        r.newEndPosition.row,
-        r.newEndPosition.column,
-        r.startIndex,
-        r.oldEndIndex,
-        r.newEndIndex,
-      );
-    }),
-    (Tree.prototype.walk = function () {
-      return this.rootNode.walk();
-    });
-  /*
-   * Node
-   */ class SyntaxNode {
-    constructor(r) {
-      this.tree = r;
-    }
-    [$lAS8A$util.inspect.custom]() {
-      return (
-        this.constructor.name +
-        ' {\n  type: ' +
-        this.type +
-        ',\n  startPosition: ' +
-        pointToString(this.startPosition) +
-        ',\n  endPosition: ' +
-        pointToString(this.endPosition) +
-        ',\n  childCount: ' +
-        this.childCount +
-        ',\n}'
-      );
-    }
-    get type() {
-      return marshalNode(this), NodeMethods.type(this.tree);
-    }
-    get typeId() {
-      return marshalNode(this), NodeMethods.typeId(this.tree);
-    }
-    get isNamed() {
-      return marshalNode(this), NodeMethods.isNamed(this.tree);
-    }
-    get text() {
-      return this.tree.getText(this);
-    }
-    get startPosition() {
-      return (
-        marshalNode(this),
-        NodeMethods.startPosition(this.tree),
-        unmarshalPoint()
-      );
-    }
-    get endPosition() {
-      return (
-        marshalNode(this), NodeMethods.endPosition(this.tree), unmarshalPoint()
-      );
-    }
-    get startIndex() {
-      return marshalNode(this), NodeMethods.startIndex(this.tree);
-    }
-    get endIndex() {
-      return marshalNode(this), NodeMethods.endIndex(this.tree);
-    }
-    get parent() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.parent(this.tree), this.tree)
-      );
-    }
-    get children() {
-      return (
-        marshalNode(this),
-        unmarshalNodes(NodeMethods.children(this.tree), this.tree)
-      );
-    }
-    get namedChildren() {
-      return (
-        marshalNode(this),
-        unmarshalNodes(NodeMethods.namedChildren(this.tree), this.tree)
-      );
-    }
-    get childCount() {
-      return marshalNode(this), NodeMethods.childCount(this.tree);
-    }
-    get namedChildCount() {
-      return marshalNode(this), NodeMethods.namedChildCount(this.tree);
-    }
-    get firstChild() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.firstChild(this.tree), this.tree)
-      );
-    }
-    get firstNamedChild() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.firstNamedChild(this.tree), this.tree)
-      );
-    }
-    get lastChild() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.lastChild(this.tree), this.tree)
-      );
-    }
-    get lastNamedChild() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.lastNamedChild(this.tree), this.tree)
-      );
-    }
-    get nextSibling() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.nextSibling(this.tree), this.tree)
-      );
-    }
-    get nextNamedSibling() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.nextNamedSibling(this.tree), this.tree)
-      );
-    }
-    get previousSibling() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.previousSibling(this.tree), this.tree)
-      );
-    }
-    get previousNamedSibling() {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.previousNamedSibling(this.tree), this.tree)
-      );
-    }
-    hasChanges() {
-      return marshalNode(this), NodeMethods.hasChanges(this.tree);
-    }
-    hasError() {
-      return marshalNode(this), NodeMethods.hasError(this.tree);
-    }
-    isMissing() {
-      return marshalNode(this), NodeMethods.isMissing(this.tree);
-    }
-    toString() {
-      return marshalNode(this), NodeMethods.toString(this.tree);
-    }
-    child(r) {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.child(this.tree, r), this.tree)
-      );
-    }
-    namedChild(r) {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.namedChild(this.tree, r), this.tree)
-      );
-    }
-    firstChildForIndex(r) {
-      return (
-        marshalNode(this),
-        unmarshalNode(NodeMethods.firstChildForIndex(this.tree, r), this.tree)
-      );
-    }
-    firstNamedChildForIndex(r) {
-      return (
-        marshalNode(this),
-        unmarshalNode(
-          NodeMethods.firstNamedChildForIndex(this.tree, r),
-          this.tree,
-        )
-      );
-    }
-    namedDescendantForIndex(r, s) {
-      return (
-        marshalNode(this),
-        null == s && (s = r),
-        unmarshalNode(
-          NodeMethods.namedDescendantForIndex(this.tree, r, s),
-          this.tree,
-        )
-      );
-    }
-    descendantForIndex(r, s) {
-      return (
-        marshalNode(this),
-        null == s && (s = r),
-        unmarshalNode(
-          NodeMethods.descendantForIndex(this.tree, r, s),
-          this.tree,
-        )
-      );
-    }
-    descendantsOfType(r, s, i) {
-      return (
-        marshalNode(this),
-        'string' == typeof r && (r = [r]),
-        unmarshalNodes(
-          NodeMethods.descendantsOfType(this.tree, r, s, i),
-          this.tree,
-        )
-      );
-    }
-    namedDescendantForPosition(r, s) {
-      return (
-        marshalNode(this),
-        null == s && (s = r),
-        unmarshalNode(
-          NodeMethods.namedDescendantForPosition(this.tree, r, s),
-          this.tree,
-        )
-      );
-    }
-    descendantForPosition(r, s) {
-      return (
-        marshalNode(this),
-        null == s && (s = r),
-        unmarshalNode(
-          NodeMethods.descendantForPosition(this.tree, r, s),
-          this.tree,
-        )
-      );
-    }
-    closest(r) {
-      return (
-        marshalNode(this),
-        'string' == typeof r && (r = [r]),
-        unmarshalNode(NodeMethods.closest(this.tree, r), this.tree)
-      );
-    }
-    walk() {
-      marshalNode(this);
-      let r = NodeMethods.walk(this.tree);
-      return (r.tree = this.tree), r;
-    }
-  }
-  /*
-   * Parser
-   */ let { parse, setLanguage } = Parser.prototype,
-    languageSymbol = Symbol('parser.language');
-  (Parser.prototype.setLanguage = function (r) {
+  /**
+   * Returns a sanitized, immutable environment object, and passes it through a custom
+   * applyMiddleware function before being frozen. Most users won't need the flexibility of custom
+   * middleware; prefer cleanEnv() unless you're sure you need it
+   *
+   * @param environment An object containing your env vars (eg. process.env).
+   * @param specs An object that specifies the format of required vars.
+   * @param applyMiddleware A function that applies transformations to the cleaned env object
+   * @param options An object that specifies options for cleanEnv.
+   */ function l(r, s, a, u) {
     return (
-      setLanguage.call(this, r),
-      (this[languageSymbol] = r),
-      r.nodeSubclasses || initializeLanguageNodeClasses(r),
-      this
+      void 0 === u && (u = {}),
+      Object.freeze(a((0, i.getSanitizedEnv)(r, s, u), r))
     );
-  }),
-    (Parser.prototype.getLanguage = function (r) {
-      return this[languageSymbol] || null;
-    }),
-    (Parser.prototype.parse = function (
-      r,
-      s,
-      { bufferSize: i, includedRanges: a } = {},
-    ) {
-      let u,
-        l = r;
-      if ('string' == typeof r) {
-        let s = r;
-        (r = (r, i) => s.slice(r)), (u = getTextFromString);
-      } else u = getTextFromFunction;
-      let p = parse.call(this, r, s, i, a);
-      return (
-        p &&
-          ((p.input = l), (p.getText = u), (p.language = this.getLanguage())),
-        p
-      );
-    });
-  /*
-   * TreeCursor
-   */ let { startPosition, endPosition, currentNode, reset } =
-    TreeCursor.prototype;
-  Object.defineProperties(TreeCursor.prototype, {
-    currentNode: {
-      get() {
-        return unmarshalNode(currentNode.call(this), this.tree);
-      },
-    },
-    startPosition: {
-      get() {
-        return startPosition.call(this), unmarshalPoint();
-      },
-    },
-    endPosition: {
-      get() {
-        return endPosition.call(this), unmarshalPoint();
-      },
-    },
-    nodeText: {
-      get() {
-        return this.tree.getText(this);
-      },
-    },
-  }),
-    (TreeCursor.prototype.reset = function (r) {
-      marshalNode(r), reset.call(this);
-    });
-  /*
-   * Query
-   */ let { _matches, _captures } = Query.prototype,
-    PREDICATE_STEP_TYPE = { CAPTURE: 1, STRING: 2 },
-    ZERO_POINT = { row: 0, column: 0 };
-  /*
-   * Other functions
-   */ function getTextFromString(r) {
-    return this.input.substring(r.startIndex, r.endIndex);
   }
-  function getTextFromFunction({ startIndex: r, endIndex: s }) {
-    let { input: i } = this,
-      a = '',
-      u = s - r;
-    for (; a.length < u; ) {
-      let s = i(r + a.length);
-      a += s;
+  (r.exports.cleanEnv = u), (r.exports.customCleanEnv = l);
+  /**
+   * Utility function for providing default values only when NODE_ENV=test
+   *
+   * For more context, see https://github.com/af/envalid/issues/32
+   */ var p = function (r) {
+    return 'test' === process.env.NODE_ENV ? r : i.testOnlySymbol; // T is not strictly correct, but prevents type errors during usage
+  };
+  r.exports.testOnly = p;
+}),
+  parcelRegister('iQwAK', function (r, s) {
+    Object.defineProperty(r.exports, '__esModule', { value: !0 }),
+      (r.exports.getSanitizedEnv = r.exports.testOnlySymbol = void 0);
+    var i = parcelRequire('2uUOe'),
+      a = parcelRequire('cFG7F');
+    /**
+     * Validate a single env var, given a spec object
+     *
+     * @throws EnvError - If validation is unsuccessful
+     * @return - The cleaned value
+     */ function u(r) {
+      var s = r.spec,
+        a = r.name,
+        u = r.rawValue;
+      if ('function' != typeof s._parse)
+        throw new i.EnvError('Invalid spec for "'.concat(a, '"'));
+      var l = s._parse(u);
+      if (s.choices) {
+        if (Array.isArray(s.choices)) {
+          if (!s.choices.includes(l))
+            throw new i.EnvError(
+              'Value "'.concat(l, '" not in choices [').concat(s.choices, ']'),
+            );
+        } else
+          throw TypeError(
+            '"choices" must be an array (in spec for "'.concat(a, '")'),
+          );
+      }
+      if (null == l)
+        throw new i.EnvError('Invalid value for env var "'.concat(a, '"'));
+      return l;
+    } // Format a string error message for when a required env var is missing
+    function l(r) {
+      var s = r.example ? ' (eg. "'.concat(r.example, '")') : '',
+        i = r.docs ? '. See '.concat(r.docs) : '';
+      return ''.concat(r.desc).concat(s).concat(i);
     }
-    return a.substr(0, u);
-  }
-  (Query.prototype._init = function () {
+    r.exports.testOnlySymbol = Symbol('envalid - test only');
+    var p = function (r, s) {
+        return r[s];
+      },
+      o = function (s) {
+        return s === r.exports.testOnlySymbol;
+      };
+    /**
+     * Perform the central validation/sanitization logic on the full environment object
+     */ function d(r, s, d) {
+      void 0 === d && (d = {});
+      for (
+        var m = {},
+          y = s,
+          h = {},
+          f = Object.keys(y),
+          c = p(r, 'NODE_ENV'),
+          g = 0,
+          D = f;
+        g < D.length;
+        g++
+      ) {
+        var b = D[g],
+          x = y[b],
+          v = p(r, b); // If no value was given and default/devDefault were provided, return the appropriate default
+        // value without passing it through validation
+        if (void 0 === v) {
+          if (c && 'production' !== c && x.hasOwnProperty('devDefault')) {
+            if (((m[b] = x.devDefault), o(x.devDefault) && 'test' != c))
+              throw new i.EnvMissingError(l(x));
+            continue;
+          }
+          if ('default' in x) {
+            m[b] = x.default;
+            continue;
+          }
+        }
+        try {
+          if (void 0 === v)
+            throw ((m[b] = void 0), new i.EnvMissingError(l(x)));
+          m[b] = u({ name: b, spec: x, rawValue: v });
+        } catch (r) {
+          if ((null == d ? void 0 : d.reporter) === null) throw r;
+          r instanceof Error && (h[b] = r);
+        }
+      }
+      return (
+        ((null == d ? void 0 : d.reporter) || a.defaultReporter)({
+          errors: h,
+          env: m,
+        }),
+        m
+      );
+    }
+    r.exports.getSanitizedEnv = d;
+  }),
+  parcelRegister('2uUOe', function (r, s) {
+    // Surprisingly involved error subclassing
+    // See https://stackoverflow.com/questions/41102060/typescript-extending-error-class
+    Object.defineProperty(r.exports, '__esModule', { value: !0 }),
+      (r.exports.EnvMissingError = r.exports.EnvError = void 0);
+    var i = parcelRequire('d6FMZ'),
+      a = /** @class */ (function (r) {
+        function s(i) {
+          var a = this.constructor,
+            u = r.call(this, i) || this;
+          return (
+            Object.setPrototypeOf(u, a.prototype),
+            Error.captureStackTrace(u, s),
+            (u.name = u.constructor.name),
+            u
+          );
+        }
+        return i.__extends(s, r), s;
+      })(TypeError);
+    r.exports.EnvError = a;
+    var u = /** @class */ (function (r) {
+      function s(i) {
+        var a = this.constructor,
+          u = r.call(this, i) || this;
+        return (
+          Object.setPrototypeOf(u, a.prototype),
+          Error.captureStackTrace(u, s),
+          (u.name = u.constructor.name),
+          u
+        );
+      }
+      return i.__extends(s, r), s;
+    })(ReferenceError);
+    r.exports.EnvMissingError = u;
+  }),
+  parcelRegister('d6FMZ', function (r, s) {
+    $parcel$export(r.exports, '__extends', () => a),
+      $parcel$export(r.exports, '__assign', () => u),
+      $parcel$export(r.exports, '__exportStar', () => p);
+    /******************************************************************************
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+***************************************************************************** */ /* global Reflect, Promise, SuppressedError, Symbol */ var i =
+      function (r, s) {
+        return (i =
+          Object.setPrototypeOf ||
+          ({ __proto__: [] } instanceof Array &&
+            function (r, s) {
+              r.__proto__ = s;
+            }) ||
+          function (r, s) {
+            for (var i in s)
+              Object.prototype.hasOwnProperty.call(s, i) && (r[i] = s[i]);
+          })(r, s);
+      };
+    function a(r, s) {
+      if ('function' != typeof s && null !== s)
+        throw TypeError(
+          'Class extends value ' + String(s) + ' is not a constructor or null',
+        );
+      function a() {
+        this.constructor = r;
+      }
+      i(r, s),
+        (r.prototype =
+          null === s
+            ? Object.create(s)
+            : ((a.prototype = s.prototype), new a()));
+    }
+    var u = function () {
+        return (u =
+          Object.assign ||
+          function (r) {
+            for (var s, i = 1, a = arguments.length; i < a; i++)
+              for (var u in (s = arguments[i]))
+                Object.prototype.hasOwnProperty.call(s, u) && (r[u] = s[u]);
+            return r;
+          }).apply(this, arguments);
+      },
+      l = Object.create
+        ? function (r, s, i, a) {
+            void 0 === a && (a = i);
+            var u = Object.getOwnPropertyDescriptor(s, i);
+            (!u ||
+              ('get' in u ? !s.__esModule : u.writable || u.configurable)) &&
+              (u = {
+                enumerable: !0,
+                get: function () {
+                  return s[i];
+                },
+              }),
+              Object.defineProperty(r, a, u);
+          }
+        : function (r, s, i, a) {
+            void 0 === a && (a = i), (r[a] = s[i]);
+          };
+    function p(r, s) {
+      for (var i in r)
+        'default' === i ||
+          Object.prototype.hasOwnProperty.call(s, i) ||
+          l(s, r, i);
+    }
+    'function' == typeof SuppressedError && SuppressedError;
+  }),
+  parcelRegister('cFG7F', function (r, s) {
+    Object.defineProperty(r.exports, '__esModule', { value: !0 }),
+      (r.exports.defaultReporter = r.exports.envalidErrorFormatter = void 0);
+    var i,
+      a = parcelRequire('2uUOe'),
+      u = console.error.bind(console),
+      l = !!(
+        'object' == typeof process &&
+        (null === (i = null == process ? void 0 : process.versions) ||
+        void 0 === i
+          ? void 0
+          : i.node)
+      ),
+      p = function (r) {
+        return function (s) {
+          return l ? '\x1b['.concat(r, 'm').concat(s, '\x1b[0m') : s;
+        };
+      },
+      o = { blue: p('34'), white: p('37'), yellow: p('33') },
+      d = o.white('================================'),
+      m = function (r, s) {
+        void 0 === s && (s = u);
+        for (
+          var i = [], l = [], p = 0, m = Object.entries(r);
+          p < m.length;
+          p++
+        ) {
+          var y = m[p],
+            h = y[0],
+            f = y[1];
+          f instanceof a.EnvMissingError
+            ? i.push(
+                '    '
+                  .concat(o.blue(h), ': ')
+                  .concat(f.message || '(required)'),
+              )
+            : l.push(
+                '    '
+                  .concat(o.blue(h), ': ')
+                  .concat(
+                    (null == f ? void 0 : f.message) || '(invalid format)',
+                  ),
+              );
+        }
+        l.length &&
+          l.unshift(' '.concat(o.yellow('Invalid'), ' environment variables:')),
+          i.length &&
+            i.unshift(
+              ' '.concat(o.yellow('Missing'), ' environment variables:'),
+            ),
+          s(
+            [d, l.sort().join('\n'), i.sort().join('\n'), d]
+              .filter(function (r) {
+                return !!r;
+              })
+              .join('\n'),
+          );
+      };
+    r.exports.envalidErrorFormatter = m;
+    var y = function (s, i) {
+      var a = s.errors,
+        p = void 0 === a ? {} : a,
+        d = void 0 === i ? { logger: u } : i,
+        m = d.onError,
+        y = d.logger;
+      if (Object.keys(p).length) {
+        if (((0, r.exports.envalidErrorFormatter)(p, y), m)) m(p);
+        else if (l)
+          y(o.yellow('\n Exiting with error code 1')), process.exit(1);
+        else throw TypeError('Environment validation failed');
+      }
+    };
+    r.exports.defaultReporter = y;
+  }),
+  parcelRegister('2EPDb', function (r, s) {
+    Object.defineProperty(r.exports, '__esModule', { value: !0 }),
+      (r.exports.applyDefaultMiddleware =
+        r.exports.accessorMiddleware =
+        r.exports.strictProxyMiddleware =
+          void 0);
+    var i = function (r, s, i) {
+      void 0 === i && (i = {});
+      var a = i.extraInspectables,
+        u = void 0 === a ? [] : a,
+        l = [
+          'length',
+          'inspect',
+          'hasOwnProperty',
+          'toJSON',
+          Symbol.toStringTag,
+          Symbol.iterator, // For jest
+          'asymmetricMatch',
+          'nodeType', // For react-refresh, see #150
+          '$$typeof', // For libs that use `then` checks to see if objects are Promises (see #74):
+          'then', // For usage with TypeScript esModuleInterop flag
+          '__esModule',
+        ],
+        p = [
+          'Symbol(util.inspect.custom)',
+          'Symbol(nodejs.util.inspect.custom)',
+        ];
+      return new Proxy(r, {
+        get: function (r, i) {
+          var a; // These checks are needed because calling console.log on a
+          // proxy that throws crashes the entire process. This permits access on
+          // the necessary properties for `console.log(envObj)`, `envObj.length`,
+          // `envObj.hasOwnProperty('string')` to work.
+          if (l.includes(i) || p.includes(i.toString()) || u.includes(i))
+            return r[i];
+          if (!r.hasOwnProperty(i)) {
+            if (
+              'object' == typeof s &&
+              (null === (a = null == s ? void 0 : s.hasOwnProperty) ||
+              void 0 === a
+                ? void 0
+                : a.call(s, i))
+            )
+              throw ReferenceError(
+                '[envalid] Env var '.concat(
+                  i,
+                  ' was accessed but not validated. This var is set in the environment; please add an envalid validator for it.',
+                ),
+              );
+            throw ReferenceError('[envalid] Env var not found: '.concat(i));
+          }
+          return r[i];
+        },
+        set: function (r, s) {
+          throw TypeError(
+            '[envalid] Attempt to mutate environment value: '.concat(s),
+          );
+        },
+      });
+    };
+    r.exports.strictProxyMiddleware = i;
+    var a = function (r, s) {
+      // Attach is{Prod/Dev/Test} properties for more readable NODE_ENV checks
+      // Note that isDev and isProd are just aliases to isDevelopment and isProduction
+      // @ts-ignore attempt to read NODE_ENV even if it's not in the spec
+      var i = r.NODE_ENV || s.NODE_ENV,
+        a = !i || 'production' === i;
+      return (
+        Object.defineProperties(r, {
+          isDevelopment: { value: 'development' === i },
+          isDev: { value: 'development' === i },
+          isProduction: { value: a },
+          isProd: { value: a },
+          isTest: { value: 'test' === i },
+        }),
+        r
+      );
+    };
+    r.exports.accessorMiddleware = a;
+    var u = function (s, i) {
+      // Note: Ideally we would declare the default middlewares in an array and apply them in series with
+      // a generic pipe() function. However, a generically typed variadic pipe() appears to not be possible
+      // in TypeScript as of 4.x, so we just manually apply them below. See
+      // https://github.com/microsoft/TypeScript/pull/39094#issuecomment-647042984
+      return (0, r.exports.strictProxyMiddleware)(
+        (0, r.exports.accessorMiddleware)(s, i),
+        i,
+      );
+    };
+    r.exports.applyDefaultMiddleware = u;
+  }),
+  parcelRegister('kXeZK', function (r, s) {
+    Object.defineProperty(r.exports, '__esModule', { value: !0 });
+  }),
+  parcelRegister('jFlhF', function (r, s) {
+    Object.defineProperty(r.exports, '__esModule', { value: !0 }),
+      (r.exports.json =
+        r.exports.url =
+        r.exports.port =
+        r.exports.host =
+        r.exports.email =
+        r.exports.str =
+        r.exports.num =
+        r.exports.bool =
+          void 0);
+    var i = parcelRequire('2uUOe'),
+      a = parcelRequire('dPRJz'),
+      u = function (r) {
+        if (!r.length) return !1;
+        for (var s = r.split('.'), i = void 0, a = 0; a < s.length; a++)
+          if (
+            ((i = s[a]),
+            !/^[a-z\u00a1-\uffff0-9-]+$/i.test(i) ||
+              /[\uff01-\uff5e]/.test(i) ||
+              '-' === i[0] ||
+              '-' === i[i.length - 1])
+          )
+            return !1;
+        return !0;
+      },
+      l =
+        /^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$/,
+      p = /([a-f0-9]+:+)+[a-f0-9]+/,
+      o = function (r) {
+        return !!r.length && (l.test(r) || p.test(r));
+      },
+      d = /^[^@\s]+@[^@\s]+\.[^@\s]+$/; // We use exact validator here because narrowing down to either 'true' or 'false'
+    // makes no sense.
+    (r.exports.bool = (0, a.makeExactValidator)(function (r) {
+      switch (r) {
+        case !0:
+        case 'true':
+        case 't':
+        case '1':
+          return !0;
+        case !1:
+        case 'false':
+        case 'f':
+        case '0':
+          return !1;
+        default:
+          throw new i.EnvError('Invalid bool input: "'.concat(r, '"'));
+      }
+    })),
+      (r.exports.num = (0, a.makeValidator)(function (r) {
+        var s = parseFloat(r);
+        if (Number.isNaN(s))
+          throw new i.EnvError('Invalid number input: "'.concat(r, '"'));
+        return s;
+      })),
+      (r.exports.str = (0, a.makeValidator)(function (r) {
+        if ('string' == typeof r) return r;
+        throw new i.EnvError('Not a string: "'.concat(r, '"'));
+      })),
+      (r.exports.email = (0, a.makeValidator)(function (r) {
+        if (d.test(r)) return r;
+        throw new i.EnvError('Invalid email address: "'.concat(r, '"'));
+      })),
+      (r.exports.host = (0, a.makeValidator)(function (r) {
+        if (!u(r) && !o(r))
+          throw new i.EnvError('Invalid host (domain or ip): "'.concat(r, '"'));
+        return r;
+      })),
+      (r.exports.port = (0, a.makeValidator)(function (r) {
+        var s = +r;
+        if (
+          Number.isNaN(s) ||
+          ''.concat(s) !== ''.concat(r) ||
+          s % 1 != 0 ||
+          s < 1 ||
+          s > 65535
+        )
+          throw new i.EnvError('Invalid port input: "'.concat(r, '"'));
+        return s;
+      })),
+      (r.exports.url = (0, a.makeValidator)(function (r) {
+        try {
+          return new URL(r), r;
+        } catch (s) {
+          throw new i.EnvError('Invalid url: "'.concat(r, '"'));
+        }
+      })),
+      /**
+       * Unless passing a default property, it's recommended that you provide an explicit type parameter
+       * for json validation if you're using TypeScript. Otherwise the output will be typed as `any`.
+       * For example:
+       *
+       * ```ts
+       * cleanEnv({
+       *   MY_VAR: json<{ foo: number }>(),
+       * })
+       * ```
+       */ (r.exports.json = (0, a.makeStructuredValidator)(function (r) {
+        try {
+          return JSON.parse(r);
+        } catch (s) {
+          throw new i.EnvError('Invalid json: "'.concat(r, '"'));
+        }
+      }));
+  }),
+  parcelRegister('dPRJz', function (r, s) {
+    Object.defineProperty(r.exports, '__esModule', { value: !0 }),
+      (r.exports.makeStructuredValidator =
+        r.exports.makeExactValidator =
+        r.exports.makeValidator =
+          void 0);
+    var i = parcelRequire('d6FMZ'),
+      a = function (r) {
+        return function (s) {
+          return i.__assign(i.__assign({}, s), { _parse: r });
+        };
+      },
+      u = function (r) {
+        return a(r);
+      };
+    r.exports.makeValidator = u;
+    /**
+     * Creates a validator which output type is exactly T:
+     *
+     * ```ts
+     * const int = makeExactValidator<number>((input: string) => {
+     *   // Implementation details
+     * })
+     * const MAX_RETRIES = int({ choices: [1, 2, 3, 4] })
+     * // Output type 'number'
+     * ```
+     *
+     * @param parseFn - A function to parse and validate input.
+     * @returns A validator which output type is exactly `T`
+     */ var l = function (r) {
+      return a(r);
+    };
+    r.exports.makeExactValidator = l;
+    /**
+     * This validator is meant for inputs which can produce arbitrary output types (e.g. json).
+     * The typing logic behaves differently from other makers:
+     *
+     * - makeStructuredValidator has no type parameter.
+     * - When no types can be inferred from context, output type defaults to any.
+     * - Otherwise, infers type from `default` or `devDefault`.
+     * - Also generated validators have an output type parameter.
+     * - Finally, the generated validators disallow `choices` parameter.
+     *
+     * Below is an example of a validator for query parameters (e.g. `option1=foo&option2=bar`):
+     *
+     * ```ts
+     * const queryParams = makeStructuredValidator((input: string) => {
+     *   const params = new URLSearchParams(input)
+     *   return Object.fromEntries(params.entries())
+     * })
+     * const OPTIONS1 = queryParams()
+     * // Output type 'any'
+     * const OPTIONS2 = queryParams({ default: { option1: 'foo', option2: 'bar' } })
+     * // Output type '{ option1: string, option2: string }'
+     * const OPTIONS3 = queryParams<{ option1?: string; option2?: string }>({
+     *   default: { option1: 'foo', option2: 'bar' },
+     * })
+     * // Output type '{ option1?: string, option2?: string }'
+     * ```
+     *
+     * @param parseFn - A function to parse and validate input.
+     * @returns A validator which output type is exactly `T`
+     */ var p = function (r) {
+      return a(r);
+    };
+    r.exports.makeStructuredValidator = p;
+  }),
+  parcelRegister('7ZglJ', function (module, exports) {
+    let binding;
+    try {
+      binding = $5d0ae98f5f68393c$import$2428ce144e00060f;
+    } catch (e) {
+      try {
+        binding = $5d0ae98f5f68393c$import$432489d1259e2a80;
+      } catch (_) {
+        throw e;
+      }
+    }
+    let { Query, Parser, NodeMethods, Tree, TreeCursor } = binding,
+      { rootNode, edit } = Tree.prototype;
+    Object.defineProperty(Tree.prototype, 'rootNode', {
+      get() {
+        return unmarshalNode(rootNode.call(this), this);
+      },
+    }),
+      (Tree.prototype.edit = function (r) {
+        edit.call(
+          this,
+          r.startPosition.row,
+          r.startPosition.column,
+          r.oldEndPosition.row,
+          r.oldEndPosition.column,
+          r.newEndPosition.row,
+          r.newEndPosition.column,
+          r.startIndex,
+          r.oldEndIndex,
+          r.newEndIndex,
+        );
+      }),
+      (Tree.prototype.walk = function () {
+        return this.rootNode.walk();
+      });
     /*
-     * Initialize predicate functions
-     * format: [type1, value1, type2, value2, ...]
-     */ let r = this._getPredicates(),
-      s = r.length,
-      i = Array(s),
-      a = Array(s),
-      u = Array(s),
-      l = Array(s),
-      p = 0,
-      d = 2,
-      o = 4;
-    for (let s = 0; s < r.length; s++) {
-      l[s] = [];
-      for (let m = 0; m < r[s].length; m++) {
-        let y = r[s][m],
-          h = y.length / 2;
-        if (y[p] !== PREDICATE_STEP_TYPE.STRING)
-          throw Error('Predicates must begin with a literal value');
-        let f = y[p + 1],
-          c = !0;
-        switch (f) {
-          case 'not-eq?':
-            c = !1;
-          case 'eq?':
-            if (3 !== h)
-              throw Error(
-                `Wrong number of arguments to \`#eq?\` predicate. Expected 2, got ${
-                  h - 1
-                }`,
-              );
-            if (y[d] !== PREDICATE_STEP_TYPE.CAPTURE)
-              throw Error(
-                `First argument of \`#eq?\` predicate must be a capture. Got "${
-                  y[d + 1]
-                }"`,
-              );
-            if (y[o] === PREDICATE_STEP_TYPE.CAPTURE) {
-              let r = y[d + 1],
-                i = y[o + 1];
-              l[s].push(function (s) {
-                let a, u;
-                for (let l of s)
-                  l.name === r && (a = l.node), l.name === i && (u = l.node);
-                return (
-                  void 0 === a || void 0 === u || (a.text === u.text) === c
+     * Node
+     */ class SyntaxNode {
+      constructor(r) {
+        this.tree = r;
+      }
+      [$lAS8A$util.inspect.custom]() {
+        return (
+          this.constructor.name +
+          ' {\n  type: ' +
+          this.type +
+          ',\n  startPosition: ' +
+          pointToString(this.startPosition) +
+          ',\n  endPosition: ' +
+          pointToString(this.endPosition) +
+          ',\n  childCount: ' +
+          this.childCount +
+          ',\n}'
+        );
+      }
+      get type() {
+        return marshalNode(this), NodeMethods.type(this.tree);
+      }
+      get typeId() {
+        return marshalNode(this), NodeMethods.typeId(this.tree);
+      }
+      get isNamed() {
+        return marshalNode(this), NodeMethods.isNamed(this.tree);
+      }
+      get text() {
+        return this.tree.getText(this);
+      }
+      get startPosition() {
+        return (
+          marshalNode(this),
+          NodeMethods.startPosition(this.tree),
+          unmarshalPoint()
+        );
+      }
+      get endPosition() {
+        return (
+          marshalNode(this),
+          NodeMethods.endPosition(this.tree),
+          unmarshalPoint()
+        );
+      }
+      get startIndex() {
+        return marshalNode(this), NodeMethods.startIndex(this.tree);
+      }
+      get endIndex() {
+        return marshalNode(this), NodeMethods.endIndex(this.tree);
+      }
+      get parent() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.parent(this.tree), this.tree)
+        );
+      }
+      get children() {
+        return (
+          marshalNode(this),
+          unmarshalNodes(NodeMethods.children(this.tree), this.tree)
+        );
+      }
+      get namedChildren() {
+        return (
+          marshalNode(this),
+          unmarshalNodes(NodeMethods.namedChildren(this.tree), this.tree)
+        );
+      }
+      get childCount() {
+        return marshalNode(this), NodeMethods.childCount(this.tree);
+      }
+      get namedChildCount() {
+        return marshalNode(this), NodeMethods.namedChildCount(this.tree);
+      }
+      get firstChild() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.firstChild(this.tree), this.tree)
+        );
+      }
+      get firstNamedChild() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.firstNamedChild(this.tree), this.tree)
+        );
+      }
+      get lastChild() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.lastChild(this.tree), this.tree)
+        );
+      }
+      get lastNamedChild() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.lastNamedChild(this.tree), this.tree)
+        );
+      }
+      get nextSibling() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.nextSibling(this.tree), this.tree)
+        );
+      }
+      get nextNamedSibling() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.nextNamedSibling(this.tree), this.tree)
+        );
+      }
+      get previousSibling() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.previousSibling(this.tree), this.tree)
+        );
+      }
+      get previousNamedSibling() {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.previousNamedSibling(this.tree), this.tree)
+        );
+      }
+      hasChanges() {
+        return marshalNode(this), NodeMethods.hasChanges(this.tree);
+      }
+      hasError() {
+        return marshalNode(this), NodeMethods.hasError(this.tree);
+      }
+      isMissing() {
+        return marshalNode(this), NodeMethods.isMissing(this.tree);
+      }
+      toString() {
+        return marshalNode(this), NodeMethods.toString(this.tree);
+      }
+      child(r) {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.child(this.tree, r), this.tree)
+        );
+      }
+      namedChild(r) {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.namedChild(this.tree, r), this.tree)
+        );
+      }
+      firstChildForIndex(r) {
+        return (
+          marshalNode(this),
+          unmarshalNode(NodeMethods.firstChildForIndex(this.tree, r), this.tree)
+        );
+      }
+      firstNamedChildForIndex(r) {
+        return (
+          marshalNode(this),
+          unmarshalNode(
+            NodeMethods.firstNamedChildForIndex(this.tree, r),
+            this.tree,
+          )
+        );
+      }
+      namedDescendantForIndex(r, s) {
+        return (
+          marshalNode(this),
+          null == s && (s = r),
+          unmarshalNode(
+            NodeMethods.namedDescendantForIndex(this.tree, r, s),
+            this.tree,
+          )
+        );
+      }
+      descendantForIndex(r, s) {
+        return (
+          marshalNode(this),
+          null == s && (s = r),
+          unmarshalNode(
+            NodeMethods.descendantForIndex(this.tree, r, s),
+            this.tree,
+          )
+        );
+      }
+      descendantsOfType(r, s, i) {
+        return (
+          marshalNode(this),
+          'string' == typeof r && (r = [r]),
+          unmarshalNodes(
+            NodeMethods.descendantsOfType(this.tree, r, s, i),
+            this.tree,
+          )
+        );
+      }
+      namedDescendantForPosition(r, s) {
+        return (
+          marshalNode(this),
+          null == s && (s = r),
+          unmarshalNode(
+            NodeMethods.namedDescendantForPosition(this.tree, r, s),
+            this.tree,
+          )
+        );
+      }
+      descendantForPosition(r, s) {
+        return (
+          marshalNode(this),
+          null == s && (s = r),
+          unmarshalNode(
+            NodeMethods.descendantForPosition(this.tree, r, s),
+            this.tree,
+          )
+        );
+      }
+      closest(r) {
+        return (
+          marshalNode(this),
+          'string' == typeof r && (r = [r]),
+          unmarshalNode(NodeMethods.closest(this.tree, r), this.tree)
+        );
+      }
+      walk() {
+        marshalNode(this);
+        let r = NodeMethods.walk(this.tree);
+        return (r.tree = this.tree), r;
+      }
+    }
+    /*
+     * Parser
+     */ let { parse, setLanguage } = Parser.prototype,
+      languageSymbol = Symbol('parser.language');
+    (Parser.prototype.setLanguage = function (r) {
+      return (
+        setLanguage.call(this, r),
+        (this[languageSymbol] = r),
+        r.nodeSubclasses || initializeLanguageNodeClasses(r),
+        this
+      );
+    }),
+      (Parser.prototype.getLanguage = function (r) {
+        return this[languageSymbol] || null;
+      }),
+      (Parser.prototype.parse = function (
+        r,
+        s,
+        { bufferSize: i, includedRanges: a } = {},
+      ) {
+        let u,
+          l = r;
+        if ('string' == typeof r) {
+          let s = r;
+          (r = (r, i) => s.slice(r)), (u = getTextFromString);
+        } else u = getTextFromFunction;
+        let p = parse.call(this, r, s, i, a);
+        return (
+          p &&
+            ((p.input = l), (p.getText = u), (p.language = this.getLanguage())),
+          p
+        );
+      });
+    /*
+     * TreeCursor
+     */ let { startPosition, endPosition, currentNode, reset } =
+      TreeCursor.prototype;
+    Object.defineProperties(TreeCursor.prototype, {
+      currentNode: {
+        get() {
+          return unmarshalNode(currentNode.call(this), this.tree);
+        },
+      },
+      startPosition: {
+        get() {
+          return startPosition.call(this), unmarshalPoint();
+        },
+      },
+      endPosition: {
+        get() {
+          return endPosition.call(this), unmarshalPoint();
+        },
+      },
+      nodeText: {
+        get() {
+          return this.tree.getText(this);
+        },
+      },
+    }),
+      (TreeCursor.prototype.reset = function (r) {
+        marshalNode(r), reset.call(this);
+      });
+    /*
+     * Query
+     */ let { _matches, _captures } = Query.prototype,
+      PREDICATE_STEP_TYPE = { CAPTURE: 1, STRING: 2 },
+      ZERO_POINT = { row: 0, column: 0 };
+    /*
+     * Other functions
+     */ function getTextFromString(r) {
+      return this.input.substring(r.startIndex, r.endIndex);
+    }
+    function getTextFromFunction({ startIndex: r, endIndex: s }) {
+      let { input: i } = this,
+        a = '',
+        u = s - r;
+      for (; a.length < u; ) {
+        let s = i(r + a.length);
+        a += s;
+      }
+      return a.substr(0, u);
+    }
+    (Query.prototype._init = function () {
+      /*
+       * Initialize predicate functions
+       * format: [type1, value1, type2, value2, ...]
+       */ let r = this._getPredicates(),
+        s = r.length,
+        i = Array(s),
+        a = Array(s),
+        u = Array(s),
+        l = Array(s),
+        p = 0,
+        o = 2,
+        d = 4;
+      for (let s = 0; s < r.length; s++) {
+        l[s] = [];
+        for (let m = 0; m < r[s].length; m++) {
+          let y = r[s][m],
+            h = y.length / 2;
+          if (y[p] !== PREDICATE_STEP_TYPE.STRING)
+            throw Error('Predicates must begin with a literal value');
+          let f = y[p + 1],
+            c = !0;
+          switch (f) {
+            case 'not-eq?':
+              c = !1;
+            case 'eq?':
+              if (3 !== h)
+                throw Error(
+                  `Wrong number of arguments to \`#eq?\` predicate. Expected 2, got ${
+                    h - 1
+                  }`,
                 );
-              });
-            } else {
-              let r = y[d + 1],
-                i = y[o + 1];
-              l[s].push(function (s) {
-                for (let a of s)
-                  if (a.name === r) return (a.node.text === i) === c;
+              if (y[o] !== PREDICATE_STEP_TYPE.CAPTURE)
+                throw Error(
+                  `First argument of \`#eq?\` predicate must be a capture. Got "${
+                    y[o + 1]
+                  }"`,
+                );
+              if (y[d] === PREDICATE_STEP_TYPE.CAPTURE) {
+                let r = y[o + 1],
+                  i = y[d + 1];
+                l[s].push(function (s) {
+                  let a, u;
+                  for (let l of s)
+                    l.name === r && (a = l.node), l.name === i && (u = l.node);
+                  return (
+                    void 0 === a || void 0 === u || (a.text === u.text) === c
+                  );
+                });
+              } else {
+                let r = y[o + 1],
+                  i = y[d + 1];
+                l[s].push(function (s) {
+                  for (let a of s)
+                    if (a.name === r) return (a.node.text === i) === c;
+                  return !0;
+                });
+              }
+              break;
+            case 'match?':
+              if (3 !== h)
+                throw Error(
+                  `Wrong number of arguments to \`#match?\` predicate. Expected 2, got ${
+                    h - 1
+                  }.`,
+                );
+              if (y[o] !== PREDICATE_STEP_TYPE.CAPTURE)
+                throw Error(
+                  `First argument of \`#match?\` predicate must be a capture. Got "${
+                    y[o + 1]
+                  }".`,
+                );
+              if (y[d] !== PREDICATE_STEP_TYPE.STRING)
+                throw Error(
+                  `Second argument of \`#match?\` predicate must be a string. Got @${
+                    y[d + 1]
+                  }.`,
+                );
+              let g = y[o + 1],
+                D = new RegExp(y[d + 1]);
+              l[s].push(function (r) {
+                for (let s of r) if (s.name === g) return D.test(s.node.text);
                 return !0;
               });
-            }
-            break;
-          case 'match?':
-            if (3 !== h)
-              throw Error(
-                `Wrong number of arguments to \`#match?\` predicate. Expected 2, got ${
-                  h - 1
-                }.`,
-              );
-            if (y[d] !== PREDICATE_STEP_TYPE.CAPTURE)
-              throw Error(
-                `First argument of \`#match?\` predicate must be a capture. Got "${
-                  y[d + 1]
-                }".`,
-              );
-            if (y[o] !== PREDICATE_STEP_TYPE.STRING)
-              throw Error(
-                `Second argument of \`#match?\` predicate must be a string. Got @${
-                  y[o + 1]
-                }.`,
-              );
-            let g = y[d + 1],
-              D = new RegExp(y[o + 1]);
-            l[s].push(function (r) {
-              for (let s of r) if (s.name === g) return D.test(s.node.text);
-              return !0;
-            });
-            break;
-          case 'set!':
-            if (h < 2 || h > 3)
-              throw Error(
-                `Wrong number of arguments to \`#set!\` predicate. Expected 1 or 2. Got ${
-                  h - 1
-                }.`,
-              );
-            if (
-              y.some((r, s) => s % 2 != 1 && r !== PREDICATE_STEP_TYPE.STRING)
-            )
-              throw Error(
-                'Arguments to `#set!` predicate must be a strings.".',
-              );
-            i[s] || (i[s] = {}), (i[s][y[d + 1]] = y[o] ? y[o + 1] : null);
-            break;
-          case 'is?':
-          case 'is-not?':
-            if (h < 2 || h > 3)
-              throw Error(
-                `Wrong number of arguments to \`#${f}\` predicate. Expected 1 or 2. Got ${
-                  h - 1
-                }.`,
-              );
-            if (
-              y.some((r, s) => s % 2 != 1 && r !== PREDICATE_STEP_TYPE.STRING)
-            )
-              throw Error(
-                `Arguments to \`#${f}\` predicate must be a strings.".`,
-              );
-            let b = 'is?' === f ? a : u;
-            b[s] || (b[s] = {}), (b[s][y[d + 1]] = y[o] ? y[o + 1] : null);
-            break;
-          default:
-            throw Error(`Unknown query predicate \`#${y[p + 1]}\``);
+              break;
+            case 'set!':
+              if (h < 2 || h > 3)
+                throw Error(
+                  `Wrong number of arguments to \`#set!\` predicate. Expected 1 or 2. Got ${
+                    h - 1
+                  }.`,
+                );
+              if (
+                y.some((r, s) => s % 2 != 1 && r !== PREDICATE_STEP_TYPE.STRING)
+              )
+                throw Error(
+                  'Arguments to `#set!` predicate must be a strings.".',
+                );
+              i[s] || (i[s] = {}), (i[s][y[o + 1]] = y[d] ? y[d + 1] : null);
+              break;
+            case 'is?':
+            case 'is-not?':
+              if (h < 2 || h > 3)
+                throw Error(
+                  `Wrong number of arguments to \`#${f}\` predicate. Expected 1 or 2. Got ${
+                    h - 1
+                  }.`,
+                );
+              if (
+                y.some((r, s) => s % 2 != 1 && r !== PREDICATE_STEP_TYPE.STRING)
+              )
+                throw Error(
+                  `Arguments to \`#${f}\` predicate must be a strings.".`,
+                );
+              let b = 'is?' === f ? a : u;
+              b[s] || (b[s] = {}), (b[s][y[o + 1]] = y[d] ? y[d + 1] : null);
+              break;
+            default:
+              throw Error(`Unknown query predicate \`#${y[p + 1]}\``);
+          }
         }
       }
-    }
-    (this.predicates = Object.freeze(l)),
-      (this.setProperties = Object.freeze(i)),
-      (this.assertedProperties = Object.freeze(a)),
-      (this.refutedProperties = Object.freeze(u));
-  }),
-    (Query.prototype.matches = function (r, s = ZERO_POINT, i = ZERO_POINT) {
-      marshalNode(r);
-      let [a, u] = _matches.call(
-          this,
-          r.tree,
-          s.row,
-          s.column,
-          i.row,
-          i.column,
-        ),
-        l = unmarshalNodes(u, r.tree),
-        p = [],
-        d = 0,
-        o = 0;
-      for (; d < a.length; ) {
-        let r = a[d++],
-          s = [];
-        for (; d < a.length && 'string' == typeof a[d]; ) {
-          let r = a[d++];
-          s.push({ name: r, node: l[o++] });
-        }
-        if (this.predicates[r].every((r) => r(s))) {
-          let i = { pattern: r, captures: s },
-            a = this.setProperties[r],
-            u = this.assertedProperties[r],
-            l = this.refutedProperties[r];
-          a && (i.setProperties = a),
-            u && (i.assertedProperties = u),
-            l && (i.refutedProperties = l),
-            p.push(i);
-        }
-      }
-      return p;
+      (this.predicates = Object.freeze(l)),
+        (this.setProperties = Object.freeze(i)),
+        (this.assertedProperties = Object.freeze(a)),
+        (this.refutedProperties = Object.freeze(u));
     }),
-    (Query.prototype.captures = function (r, s = ZERO_POINT, i = ZERO_POINT) {
-      marshalNode(r);
-      let [a, u] = _captures.call(
-          this,
-          r.tree,
-          s.row,
-          s.column,
-          i.row,
-          i.column,
-        ),
-        l = unmarshalNodes(u, r.tree),
-        p = [],
-        d = 0,
-        o = 0;
-      for (; d < a.length; ) {
-        let r = a[d++],
-          s = a[d++],
-          i = [];
-        for (; d < a.length && 'string' == typeof a[d]; ) {
-          let r = a[d++];
-          i.push({ name: r, node: l[o++] });
+      (Query.prototype.matches = function (r, s = ZERO_POINT, i = ZERO_POINT) {
+        marshalNode(r);
+        let [a, u] = _matches.call(
+            this,
+            r.tree,
+            s.row,
+            s.column,
+            i.row,
+            i.column,
+          ),
+          l = unmarshalNodes(u, r.tree),
+          p = [],
+          o = 0,
+          d = 0;
+        for (; o < a.length; ) {
+          let r = a[o++],
+            s = [];
+          for (; o < a.length && 'string' == typeof a[o]; ) {
+            let r = a[o++];
+            s.push({ name: r, node: l[d++] });
+          }
+          if (this.predicates[r].every((r) => r(s))) {
+            let i = { pattern: r, captures: s },
+              a = this.setProperties[r],
+              u = this.assertedProperties[r],
+              l = this.refutedProperties[r];
+            a && (i.setProperties = a),
+              u && (i.assertedProperties = u),
+              l && (i.refutedProperties = l),
+              p.push(i);
+          }
         }
-        if (this.predicates[r].every((r) => r(i))) {
-          let a = i[s],
-            u = this.setProperties[r],
-            l = this.assertedProperties[r],
-            d = this.refutedProperties[r];
-          u && (a.setProperties = u),
-            l && (a.assertedProperties = l),
-            d && (a.refutedProperties = d),
-            p.push(a);
+        return p;
+      }),
+      (Query.prototype.captures = function (r, s = ZERO_POINT, i = ZERO_POINT) {
+        marshalNode(r);
+        let [a, u] = _captures.call(
+            this,
+            r.tree,
+            s.row,
+            s.column,
+            i.row,
+            i.column,
+          ),
+          l = unmarshalNodes(u, r.tree),
+          p = [],
+          o = 0,
+          d = 0;
+        for (; o < a.length; ) {
+          let r = a[o++],
+            s = a[o++],
+            i = [];
+          for (; o < a.length && 'string' == typeof a[o]; ) {
+            let r = a[o++];
+            i.push({ name: r, node: l[d++] });
+          }
+          if (this.predicates[r].every((r) => r(i))) {
+            let a = i[s],
+              u = this.setProperties[r],
+              l = this.assertedProperties[r],
+              o = this.refutedProperties[r];
+            u && (a.setProperties = u),
+              l && (a.assertedProperties = l),
+              o && (a.refutedProperties = o),
+              p.push(a);
+          }
         }
+        return p;
+      });
+    let { pointTransferArray } = binding,
+      NODE_FIELD_COUNT = 6,
+      ERROR_TYPE_ID = 65535;
+    function getID(r, s) {
+      let i = BigInt(r[s]),
+        a = BigInt(r[s + 1]);
+      return (a << 32n) + i;
+    }
+    function unmarshalNode(r, s, i = 0, a = null) {
+      let u;
+      /* case 1: node from the tree cache */ if ('object' == typeof r) {
+        let s = r;
+        return s;
       }
-      return p;
-    });
-  let { pointTransferArray } = binding,
-    NODE_FIELD_COUNT = 6,
-    ERROR_TYPE_ID = 65535;
-  function getID(r, s) {
-    let i = BigInt(r[s]),
-      a = BigInt(r[s + 1]);
-    return (a << 32n) + i;
-  }
-  function unmarshalNode(r, s, i = 0, a = null) {
-    let u;
-    /* case 1: node from the tree cache */ if ('object' == typeof r) {
-      let s = r;
-      return s;
+      /* case 2: node being transferred */ let l = r,
+        p = l === ERROR_TYPE_ID ? SyntaxNode : s.language.nodeSubclasses[l],
+        { nodeTransferArray: o } = binding,
+        d = getID(o, i);
+      if (0n === d) return null;
+      if (a && (u = a.get(d))) return u;
+      let m = new p(s);
+      for (let r = 0; r < NODE_FIELD_COUNT; r++) m[r] = o[i + r];
+      return a ? a.set(d, m) : s._cacheNode(m), m;
     }
-    /* case 2: node being transferred */ let l = r,
-      p = l === ERROR_TYPE_ID ? SyntaxNode : s.language.nodeSubclasses[l],
-      { nodeTransferArray: d } = binding,
-      o = getID(d, i);
-    if (0n === o) return null;
-    if (a && (u = a.get(o))) return u;
-    let m = new p(s);
-    for (let r = 0; r < NODE_FIELD_COUNT; r++) m[r] = d[i + r];
-    return a ? a.set(o, m) : s._cacheNode(m), m;
-  }
-  function unmarshalNodes(r, s) {
-    let i = new Map(),
-      a = 0;
-    for (let u = 0, { length: l } = r; u < l; u++) {
-      let l = unmarshalNode(r[u], s, a, i);
-      l !== r[u] && ((r[u] = l), (a += NODE_FIELD_COUNT));
+    function unmarshalNodes(r, s) {
+      let i = new Map(),
+        a = 0;
+      for (let u = 0, { length: l } = r; u < l; u++) {
+        let l = unmarshalNode(r[u], s, a, i);
+        l !== r[u] && ((r[u] = l), (a += NODE_FIELD_COUNT));
+      }
+      return s._cacheNodes(Array.from(i.values())), r;
     }
-    return s._cacheNodes(Array.from(i.values())), r;
-  }
-  function marshalNode(r) {
-    let { nodeTransferArray: s } = binding;
-    for (let i = 0; i < NODE_FIELD_COUNT; i++) s[i] = r[i];
-  }
-  function unmarshalPoint() {
-    return { row: pointTransferArray[0], column: pointTransferArray[1] };
-  }
-  function pointToString(r) {
-    return `{row: ${r.row}, column: ${r.column}}`;
-  }
-  function initializeLanguageNodeClasses(language) {
-    let nodeTypeNamesById = binding.getNodeTypeNamesById(language),
-      nodeFieldNamesById = binding.getNodeFieldNamesById(language),
-      nodeTypeInfo = language.nodeTypeInfo || [],
-      nodeSubclasses = [];
-    for (let id = 0, n = nodeTypeNamesById.length; id < n; id++) {
-      nodeSubclasses[id] = SyntaxNode;
-      let typeName = nodeTypeNamesById[id];
-      if (!typeName) continue;
-      let typeInfo = nodeTypeInfo.find((r) => r.named && r.type === typeName);
-      if (!typeInfo) continue;
-      let fieldNames = [],
-        classBody = '\n';
-      if (typeInfo.fields)
-        for (let fieldName in typeInfo.fields) {
-          let fieldId = nodeFieldNamesById.indexOf(fieldName);
-          if (-1 !== fieldId) {
-            if (typeInfo.fields[fieldName].multiple) {
-              let getterName = camelCase(fieldName) + 'Nodes';
-              fieldNames.push(getterName),
-                (classBody +=
-                  `
+    function marshalNode(r) {
+      let { nodeTransferArray: s } = binding;
+      for (let i = 0; i < NODE_FIELD_COUNT; i++) s[i] = r[i];
+    }
+    function unmarshalPoint() {
+      return { row: pointTransferArray[0], column: pointTransferArray[1] };
+    }
+    function pointToString(r) {
+      return `{row: ${r.row}, column: ${r.column}}`;
+    }
+    function initializeLanguageNodeClasses(language) {
+      let nodeTypeNamesById = binding.getNodeTypeNamesById(language),
+        nodeFieldNamesById = binding.getNodeFieldNamesById(language),
+        nodeTypeInfo = language.nodeTypeInfo || [],
+        nodeSubclasses = [];
+      for (let id = 0, n = nodeTypeNamesById.length; id < n; id++) {
+        nodeSubclasses[id] = SyntaxNode;
+        let typeName = nodeTypeNamesById[id];
+        if (!typeName) continue;
+        let typeInfo = nodeTypeInfo.find((r) => r.named && r.type === typeName);
+        if (!typeInfo) continue;
+        let fieldNames = [],
+          classBody = '\n';
+        if (typeInfo.fields)
+          for (let fieldName in typeInfo.fields) {
+            let fieldId = nodeFieldNamesById.indexOf(fieldName);
+            if (-1 !== fieldId) {
+              if (typeInfo.fields[fieldName].multiple) {
+                let getterName = camelCase(fieldName) + 'Nodes';
+                fieldNames.push(getterName),
+                  (classBody +=
+                    `
             get ${getterName}() {
               marshalNode(this);
               return unmarshalNodes(NodeMethods.childNodesForFieldId(this.tree, ${fieldId}), this.tree);
             }
           `.replace(/\s+/g, ' ') + '\n');
-            } else {
-              let getterName = camelCase(fieldName, !1) + 'Node';
-              fieldNames.push(getterName),
-                (classBody +=
-                  `
+              } else {
+                let getterName = camelCase(fieldName, !1) + 'Node';
+                fieldNames.push(getterName),
+                  (classBody +=
+                    `
             get ${getterName}() {
               marshalNode(this);
               return unmarshalNode(NodeMethods.childNodeForFieldId(this.tree, ${fieldId}), this.tree);
             }
           `.replace(/\s+/g, ' ') + '\n');
+              }
             }
           }
-        }
-      let className = camelCase(typeName, !0) + 'Node',
-        nodeSubclass = eval(
-          `class ${className} extends SyntaxNode {${classBody}}; ${className}`,
-        );
-      (nodeSubclass.prototype.type = typeName),
-        (nodeSubclass.prototype.fields = Object.freeze(fieldNames.sort())),
-        (nodeSubclasses[id] = nodeSubclass);
+        let className = camelCase(typeName, !0) + 'Node',
+          nodeSubclass = eval(
+            `class ${className} extends SyntaxNode {${classBody}}; ${className}`,
+          );
+        (nodeSubclass.prototype.type = typeName),
+          (nodeSubclass.prototype.fields = Object.freeze(fieldNames.sort())),
+          (nodeSubclasses[id] = nodeSubclass);
+      }
+      language.nodeSubclasses = nodeSubclasses;
     }
-    language.nodeSubclasses = nodeSubclasses;
-  }
-  function camelCase(r, s) {
-    return (
-      (r = r.replace(/_(\w)/g, (r, s) => s.toUpperCase())),
-      s && (r = r[0].toUpperCase() + r.slice(1)),
-      r
-    );
-  }
-  (module.exports = Parser),
-    (module.exports.Query = Query),
-    (module.exports.Tree = Tree),
-    (module.exports.SyntaxNode = SyntaxNode),
-    (module.exports.TreeCursor = TreeCursor);
-}),
+    function camelCase(r, s) {
+      return (
+        (r = r.replace(/_(\w)/g, (r, s) => s.toUpperCase())),
+        s && (r = r[0].toUpperCase() + r.slice(1)),
+        r
+      );
+    }
+    (module.exports = Parser),
+      (module.exports.Query = Query),
+      (module.exports.Tree = Tree),
+      (module.exports.SyntaxNode = SyntaxNode),
+      (module.exports.TreeCursor = TreeCursor);
+  }),
   parcelRegister('lJ98e', function (r, s) {
     r.exports = JSON.parse(
       '[{"type":"declaration","named":true,"subtypes":[{"type":"class_declaration","named":true},{"type":"function_declaration","named":true},{"type":"generator_function_declaration","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]},{"type":"expression","named":true,"subtypes":[{"type":"assignment_expression","named":true},{"type":"augmented_assignment_expression","named":true},{"type":"await_expression","named":true},{"type":"binary_expression","named":true},{"type":"glimmer_template","named":true},{"type":"jsx_element","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"new_expression","named":true},{"type":"primary_expression","named":true},{"type":"ternary_expression","named":true},{"type":"unary_expression","named":true},{"type":"update_expression","named":true},{"type":"yield_expression","named":true}]},{"type":"pattern","named":true,"subtypes":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},{"type":"primary_expression","named":true,"subtypes":[{"type":"array","named":true},{"type":"arrow_function","named":true},{"type":"call_expression","named":true},{"type":"class","named":true},{"type":"false","named":true},{"type":"function","named":true},{"type":"generator_function","named":true},{"type":"identifier","named":true},{"type":"import","named":true},{"type":"member_expression","named":true},{"type":"meta_property","named":true},{"type":"null","named":true},{"type":"number","named":true},{"type":"object","named":true},{"type":"parenthesized_expression","named":true},{"type":"regex","named":true},{"type":"string","named":true},{"type":"subscript_expression","named":true},{"type":"super","named":true},{"type":"template_string","named":true},{"type":"this","named":true},{"type":"true","named":true},{"type":"undefined","named":true}]},{"type":"statement","named":true,"subtypes":[{"type":"break_statement","named":true},{"type":"continue_statement","named":true},{"type":"debugger_statement","named":true},{"type":"declaration","named":true},{"type":"do_statement","named":true},{"type":"empty_statement","named":true},{"type":"export_statement","named":true},{"type":"expression_statement","named":true},{"type":"for_in_statement","named":true},{"type":"for_statement","named":true},{"type":"if_statement","named":true},{"type":"import_statement","named":true},{"type":"labeled_statement","named":true},{"type":"return_statement","named":true},{"type":"statement_block","named":true},{"type":"switch_statement","named":true},{"type":"throw_statement","named":true},{"type":"try_statement","named":true},{"type":"while_statement","named":true},{"type":"with_statement","named":true}]},{"type":"arguments","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"expression","named":true},{"type":"spread_element","named":true}]}},{"type":"array_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"arrow_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":false,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"augmented_assignment_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"%=","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+=","named":false},{"type":"-=","named":false},{"type":"/=","named":false},{"type":"<<=","named":false},{"type":">>=","named":false},{"type":">>>=","named":false},{"type":"??=","named":false},{"type":"^=","named":false},{"type":"|=","named":false},{"type":"||=","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"await_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"binary_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"private_property_identifier","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!=","named":false},{"type":"!==","named":false},{"type":"%","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"/","named":false},{"type":"<","named":false},{"type":"<<","named":false},{"type":"<=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>>","named":false},{"type":"??","named":false},{"type":"^","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"|","named":false},{"type":"||","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"break_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"call_expression","named":true,"fields":{"arguments":{"multiple":false,"required":true,"types":[{"type":"arguments","named":true},{"type":"template_string","named":true}]},"function":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]}}},{"type":"catch_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"parameter":{"multiple":false,"required":false,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]}}},{"type":"class","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_body","named":true,"fields":{"member":{"multiple":true,"required":false,"types":[{"type":"class_static_block","named":true},{"type":"field_definition","named":true},{"type":"method_definition","named":true}]},"template":{"multiple":true,"required":false,"types":[{"type":"glimmer_template","named":true}]}}},{"type":"class_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"class_body","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"class_heritage","named":true}]}},{"type":"class_heritage","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"class_static_block","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"computed_property_name","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"continue_statement","named":true,"fields":{"label":{"multiple":false,"required":false,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"debugger_statement","named":true,"fields":{}},{"type":"decorator","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"call_expression","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true}]}},{"type":"do_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"else_clause","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}},{"type":"empty_statement","named":true,"fields":{}},{"type":"export_clause","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"export_specifier","named":true}]}},{"type":"export_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"export_statement","named":true,"fields":{"declaration":{"multiple":false,"required":false,"types":[{"type":"declaration","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"source":{"multiple":false,"required":false,"types":[{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"export_clause","named":true},{"type":"namespace_export","named":true}]}},{"type":"expression_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"field_definition","named":true,"fields":{"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"property":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"finally_clause","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]}}},{"type":"for_in_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"kind":{"multiple":false,"required":false,"types":[{"type":"const","named":false},{"type":"let","named":false},{"type":"var","named":false}]},"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"parenthesized_expression","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"in","named":false},{"type":"of","named":false}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"for_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true}]},"increment":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"initializer":{"multiple":false,"required":true,"types":[{"type":"empty_statement","named":true},{"type":"expression_statement","named":true},{"type":"lexical_declaration","named":true},{"type":"variable_declaration","named":true}]}}},{"type":"formal_parameters","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}},{"type":"function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"generator_function_declaration","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"glimmer_closing_tag","named":true,"fields":{}},{"type":"glimmer_opening_tag","named":true,"fields":{}},{"type":"glimmer_template","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_closing_tag","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"glimmer_opening_tag","named":true}]}}},{"type":"if_statement","named":true,"fields":{"alternative":{"multiple":false,"required":false,"types":[{"type":"else_clause","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]}}},{"type":"import","named":true,"fields":{}},{"type":"import_clause","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true},{"type":"named_imports","named":true},{"type":"namespace_import","named":true}]}},{"type":"import_specifier","named":true,"fields":{"alias":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}}},{"type":"import_statement","named":true,"fields":{"source":{"multiple":false,"required":true,"types":[{"type":"string","named":true}]}},"children":{"multiple":false,"required":false,"types":[{"type":"import_clause","named":true}]}},{"type":"jsx_attribute","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_namespace_name","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]}},{"type":"jsx_closing_element","named":true,"fields":{"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_element","named":true,"fields":{"close_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_closing_element","named":true}]},"open_tag":{"multiple":false,"required":true,"types":[{"type":"jsx_opening_element","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"jsx_element","named":true},{"type":"jsx_expression","named":true},{"type":"jsx_self_closing_element","named":true},{"type":"jsx_text","named":true}]}},{"type":"jsx_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true},{"type":"spread_element","named":true}]}},{"type":"jsx_namespace_name","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"jsx_opening_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":false,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_self_closing_element","named":true,"fields":{"attribute":{"multiple":true,"required":false,"types":[{"type":"jsx_attribute","named":true},{"type":"jsx_expression","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"jsx_namespace_name","named":true},{"type":"member_expression","named":true}]}}},{"type":"jsx_text","named":true,"fields":{}},{"type":"labeled_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"label":{"multiple":false,"required":true,"types":[{"type":"statement_identifier","named":true}]}}},{"type":"lexical_declaration","named":true,"fields":{"kind":{"multiple":false,"required":true,"types":[{"type":"const","named":false},{"type":"let","named":false}]}},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"member_expression","named":true,"fields":{"object":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]},"property":{"multiple":false,"required":false,"types":[{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true}]}},"children":{"multiple":true,"required":false,"types":[{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"property_identifier","named":true}]}},{"type":"meta_property","named":true,"fields":{}},{"type":"method_definition","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"decorator":{"multiple":true,"required":false,"types":[{"type":"decorator","named":true}]},"name":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"parameters":{"multiple":false,"required":true,"types":[{"type":"formal_parameters","named":true}]}}},{"type":"named_imports","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"import_specifier","named":true}]}},{"type":"namespace_export","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true},{"type":"string","named":true}]}},{"type":"namespace_import","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"identifier","named":true}]}},{"type":"new_expression","named":true,"fields":{"arguments":{"multiple":false,"required":false,"types":[{"type":"arguments","named":true}]},"constructor":{"multiple":false,"required":true,"types":[{"type":"new_expression","named":true},{"type":"primary_expression","named":true}]}}},{"type":"object","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"method_definition","named":true},{"type":"pair","named":true},{"type":"shorthand_property_identifier","named":true},{"type":"spread_element","named":true}]}},{"type":"object_assignment_pattern","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"object_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"object_pattern","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"object_assignment_pattern","named":true},{"type":"pair_pattern","named":true},{"type":"rest_pattern","named":true},{"type":"shorthand_property_identifier_pattern","named":true}]}},{"type":"pair","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"pair_pattern","named":true,"fields":{"key":{"multiple":false,"required":true,"types":[{"type":"computed_property_name","named":true},{"type":"number","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"string","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"assignment_pattern","named":true},{"type":"pattern","named":true}]}}},{"type":"parenthesized_expression","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"program","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"hash_bang_line","named":true},{"type":"statement","named":true}]}},{"type":"regex","named":true,"fields":{"flags":{"multiple":false,"required":false,"types":[{"type":"regex_flags","named":true}]},"pattern":{"multiple":false,"required":true,"types":[{"type":"regex_pattern","named":true}]}}},{"type":"rest_pattern","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"member_expression","named":true},{"type":"object_pattern","named":true},{"type":"subscript_expression","named":true},{"type":"undefined","named":true}]}},{"type":"return_statement","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"sequence_expression","named":true,"fields":{"left":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"right":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"spread_element","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}},{"type":"statement_block","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}},{"type":"string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"string_fragment","named":true}]}},{"type":"subscript_expression","named":true,"fields":{"index":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"optional_chain":{"multiple":false,"required":false,"types":[{"type":"optional_chain","named":true}]}}},{"type":"switch_body","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"switch_case","named":true},{"type":"switch_default","named":true}]}},{"type":"switch_case","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}}},{"type":"switch_default","named":true,"fields":{"body":{"multiple":true,"required":false,"types":[{"type":"statement","named":true}]}}},{"type":"switch_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"switch_body","named":true}]},"value":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"template_string","named":true,"fields":{},"children":{"multiple":true,"required":false,"types":[{"type":"escape_sequence","named":true},{"type":"template_substitution","named":true}]}},{"type":"template_substitution","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"ternary_expression","named":true,"fields":{"alternative":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"consequence":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]}}},{"type":"throw_statement","named":true,"fields":{},"children":{"multiple":false,"required":true,"types":[{"type":"expression","named":true},{"type":"sequence_expression","named":true}]}},{"type":"try_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement_block","named":true}]},"finalizer":{"multiple":false,"required":false,"types":[{"type":"finally_clause","named":true}]},"handler":{"multiple":false,"required":false,"types":[{"type":"catch_clause","named":true}]}}},{"type":"unary_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"!","named":false},{"type":"+","named":false},{"type":"-","named":false},{"type":"delete","named":false},{"type":"typeof","named":false},{"type":"void","named":false},{"type":"~","named":false}]}}},{"type":"update_expression","named":true,"fields":{"argument":{"multiple":false,"required":true,"types":[{"type":"expression","named":true}]},"operator":{"multiple":false,"required":true,"types":[{"type":"++","named":false},{"type":"--","named":false}]}}},{"type":"variable_declaration","named":true,"fields":{},"children":{"multiple":true,"required":true,"types":[{"type":"variable_declarator","named":true}]}},{"type":"variable_declarator","named":true,"fields":{"name":{"multiple":false,"required":true,"types":[{"type":"array_pattern","named":true},{"type":"identifier","named":true},{"type":"object_pattern","named":true}]},"value":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}}},{"type":"while_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"condition":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"with_statement","named":true,"fields":{"body":{"multiple":false,"required":true,"types":[{"type":"statement","named":true}]},"object":{"multiple":false,"required":true,"types":[{"type":"parenthesized_expression","named":true}]}}},{"type":"yield_expression","named":true,"fields":{},"children":{"multiple":false,"required":false,"types":[{"type":"expression","named":true}]}},{"type":"!","named":false},{"type":"!=","named":false},{"type":"!==","named":false},{"type":"\\"","named":false},{"type":"${","named":false},{"type":"%","named":false},{"type":"%=","named":false},{"type":"&","named":false},{"type":"&&","named":false},{"type":"&&=","named":false},{"type":"&=","named":false},{"type":"\'","named":false},{"type":"(","named":false},{"type":")","named":false},{"type":"*","named":false},{"type":"**","named":false},{"type":"**=","named":false},{"type":"*=","named":false},{"type":"+","named":false},{"type":"++","named":false},{"type":"+=","named":false},{"type":",","named":false},{"type":"-","named":false},{"type":"--","named":false},{"type":"-=","named":false},{"type":".","named":false},{"type":"...","named":false},{"type":"/","named":false},{"type":"/=","named":false},{"type":"/>","named":false},{"type":":","named":false},{"type":";","named":false},{"type":"<","named":false},{"type":"</","named":false},{"type":"</template>","named":false},{"type":"<<","named":false},{"type":"<<=","named":false},{"type":"<=","named":false},{"type":"<template>","named":false},{"type":"=","named":false},{"type":"==","named":false},{"type":"===","named":false},{"type":"=>","named":false},{"type":">","named":false},{"type":">=","named":false},{"type":">>","named":false},{"type":">>=","named":false},{"type":">>>","named":false},{"type":">>>=","named":false},{"type":"?","named":false},{"type":"??","named":false},{"type":"??=","named":false},{"type":"@","named":false},{"type":"[","named":false},{"type":"]","named":false},{"type":"^","named":false},{"type":"^=","named":false},{"type":"`","named":false},{"type":"as","named":false},{"type":"async","named":false},{"type":"await","named":false},{"type":"break","named":false},{"type":"case","named":false},{"type":"catch","named":false},{"type":"class","named":false},{"type":"comment","named":true},{"type":"const","named":false},{"type":"continue","named":false},{"type":"debugger","named":false},{"type":"default","named":false},{"type":"delete","named":false},{"type":"do","named":false},{"type":"else","named":false},{"type":"escape_sequence","named":true},{"type":"export","named":false},{"type":"extends","named":false},{"type":"false","named":true},{"type":"finally","named":false},{"type":"for","named":false},{"type":"from","named":false},{"type":"function","named":false},{"type":"get","named":false},{"type":"hash_bang_line","named":true},{"type":"identifier","named":true},{"type":"if","named":false},{"type":"import","named":false},{"type":"in","named":false},{"type":"instanceof","named":false},{"type":"let","named":false},{"type":"new","named":false},{"type":"null","named":true},{"type":"number","named":true},{"type":"of","named":false},{"type":"optional_chain","named":true},{"type":"private_property_identifier","named":true},{"type":"property_identifier","named":true},{"type":"regex_flags","named":true},{"type":"regex_pattern","named":true},{"type":"return","named":false},{"type":"set","named":false},{"type":"shorthand_property_identifier","named":true},{"type":"shorthand_property_identifier_pattern","named":true},{"type":"statement_identifier","named":true},{"type":"static","named":false},{"type":"static get","named":false},{"type":"string_fragment","named":true},{"type":"super","named":true},{"type":"switch","named":false},{"type":"target","named":false},{"type":"this","named":true},{"type":"throw","named":false},{"type":"true","named":true},{"type":"try","named":false},{"type":"typeof","named":false},{"type":"undefined","named":true},{"type":"var","named":false},{"type":"void","named":false},{"type":"while","named":false},{"type":"with","named":false},{"type":"yield","named":false},{"type":"{","named":false},{"type":"|","named":false},{"type":"|=","named":false},{"type":"||","named":false},{"type":"||=","named":false},{"type":"}","named":false},{"type":"~","named":false}]',
@@ -708,7 +1303,7 @@ parcelRegister('7ZglJ', function (module, exports) {
   }),
   parcelRegister('4vrNm', function (r, s) {
     $parcel$defineInteropFlag(r.exports),
-      $parcel$export(r.exports, 'default', () => o); // TODO: consolidate on using a helpers file at some point in the future, which
+      $parcel$export(r.exports, 'default', () => d); // TODO: consolidate on using a helpers file at some point in the future, which
     // is the approach currently used to export Parser and applyExtends for ESM:
     var i = parcelRequire('8h0Ra');
     let {
@@ -716,12 +1311,12 @@ parcelRegister('7ZglJ', function (module, exports) {
       cjsPlatformShim: u,
       Parser: l,
       processArgv: p,
-      Yargs: d,
+      Yargs: o,
     } = /*@__PURE__*/ $parcel$interopDefault(i);
-    (d.applyExtends = (r, s, i) => a(r, s, i, u)),
-      (d.hideBin = p.hideBin),
-      (d.Parser = l);
-    var o = d;
+    (o.applyExtends = (r, s, i) => a(r, s, i, u)),
+      (o.hideBin = p.hideBin),
+      (o.Parser = l);
+    var d = o;
   }),
   parcelRegister('8h0Ra', function (r, s) {
     var i = $lAS8A$path.resolve(
@@ -737,44 +1332,44 @@ parcelRegister('7ZglJ', function (module, exports) {
     }
     let u,
       l = [];
-    function p(r, s, i, o) {
-      u = o;
+    function p(r, s, i, d) {
+      u = d;
       let m = {};
       if (Object.prototype.hasOwnProperty.call(r, 'extends')) {
         if ('string' != typeof r.extends) return m;
-        let d = /\.json|\..*rc$/.test(r.extends),
-          o = null;
-        if (d)
-          o = (function (r, s) {
+        let o = /\.json|\..*rc$/.test(r.extends),
+          d = null;
+        if (o)
+          d = (function (r, s) {
             return u.path.resolve(r, s);
           })(s, r.extends);
         else
           try {
-            o = (void 0)(r.extends);
+            d = (void 0)(r.extends);
           } catch (s) {
             return r;
           }
         (function (r) {
           if (l.indexOf(r) > -1)
             throw new a(`Circular extended configurations: '${r}'.`);
-        })(o),
-          l.push(o),
-          (m = d ? JSON.parse(u.readFileSync(o, 'utf8')) : require(r.extends)),
+        })(d),
+          l.push(d),
+          (m = o ? JSON.parse(u.readFileSync(d, 'utf8')) : require(r.extends)),
           delete r.extends,
-          (m = p(m, u.path.dirname(o), i, u));
+          (m = p(m, u.path.dirname(d), i, u));
       }
-      return (l = []), i ? d(m, r) : Object.assign({}, m, r);
+      return (l = []), i ? o(m, r) : Object.assign({}, m, r);
     }
-    function d(r, s) {
+    function o(r, s) {
       let i = {};
       function a(r) {
         return r && 'object' == typeof r && !Array.isArray(r);
       }
       for (let u of (Object.assign(i, r), Object.keys(s)))
-        a(s[u]) && a(i[u]) ? (i[u] = d(r[u], s[u])) : (i[u] = s[u]);
+        a(s[u]) && a(i[u]) ? (i[u] = o(r[u], s[u])) : (i[u] = s[u]);
       return i;
     }
-    function o(r) {
+    function d(r) {
       let s = r.replace(/\s{2,}/g, ' ').split(/\s+(?![^[]*]|[^<]*>)/),
         i = /\.*[\][<>]/g,
         a = s.shift();
@@ -802,13 +1397,13 @@ parcelRegister('7ZglJ', function (module, exports) {
     function y(r, s, i) {
       try {
         let u = 0,
-          [l, p, d] =
+          [l, p, o] =
             'object' == typeof r
               ? [{ demanded: [], optional: [] }, r, s]
-              : [o(`cmd ${r}`), s, i],
+              : [d(`cmd ${r}`), s, i],
           m = [].slice.call(p);
         for (; m.length && void 0 === m[m.length - 1]; ) m.pop();
-        let y = d || m.length;
+        let y = o || m.length;
         if (y < l.demanded.length)
           throw new a(
             `Not enough arguments provided. Expected ${l.demanded.length} but received ${m.length}.`,
@@ -866,20 +1461,20 @@ parcelRegister('7ZglJ', function (module, exports) {
         i
       );
     }
-    function w() {
+    function v() {
       return process.versions.electron && !process.defaultApp ? 0 : 1;
     }
-    function v() {
-      return process.argv[w()];
+    function w() {
+      return process.argv[v()];
     }
-    var q = Object.freeze({
+    var E = Object.freeze({
       __proto__: null,
       hideBin: function (r) {
-        return r.slice(w() + 1);
+        return r.slice(v() + 1);
       },
-      getProcessArgvBin: v,
+      getProcessArgvBin: w,
     });
-    function C(r, s, i, a) {
+    function q(r, s, i, a) {
       if ('a' === i && !a)
         throw TypeError('Private accessor was defined without a getter');
       if ('function' == typeof s ? r !== s || !a : !s.has(r))
@@ -888,7 +1483,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         );
       return 'm' === i ? a : 'a' === i ? a.call(r) : a ? a.value : s.get(r);
     }
-    function E(r, s, i, a, u) {
+    function C(r, s, i, a, u) {
       if ('m' === a) throw TypeError('Private method is not writable');
       if ('a' === a && !u)
         throw TypeError('Private accessor was defined without a setter');
@@ -985,8 +1580,8 @@ parcelRegister('7ZglJ', function (module, exports) {
         return i(r);
       }
     }
-    let A = /(^\*)|(^\$0)/;
-    class O {
+    let O = /(^\*)|(^\$0)/;
+    class A {
       constructor(r, s, i, a) {
         (this.requireCache = new Set()),
           (this.handlers = {}),
@@ -1013,7 +1608,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       }
       addHandler(r, s, i, a, u, l) {
         let p = [],
-          d = (function (r) {
+          o = (function (r) {
             return r ? r.map((r) => ((r.applyBeforeValidation = !1), r)) : [];
           })(u);
         if (((a = a || (() => {})), Array.isArray(r))) {
@@ -1057,12 +1652,12 @@ parcelRegister('7ZglJ', function (module, exports) {
             );
         }
         if ('string' == typeof r) {
-          let u = o(r);
-          p = p.map((r) => o(r).cmd);
+          let u = d(r);
+          p = p.map((r) => d(r).cmd);
           let m = !1,
-            y = [u.cmd].concat(p).filter((r) => !A.test(r) || ((m = !0), !1));
+            y = [u.cmd].concat(p).filter((r) => !O.test(r) || ((m = !0), !1));
           0 === y.length && m && y.push('$0'),
-            m && ((u.cmd = y[0]), (p = y.slice(1)), (r = r.replace(A, u.cmd))),
+            m && ((u.cmd = y[0]), (p = y.slice(1)), (r = r.replace(O, u.cmd))),
             p.forEach((r) => {
               this.aliasMap[r] = u.cmd;
             }),
@@ -1072,7 +1667,7 @@ parcelRegister('7ZglJ', function (module, exports) {
               description: s,
               handler: a,
               builder: i || {},
-              middlewares: d,
+              middlewares: o,
               deprecated: l,
               demanded: u.demanded,
               optional: u.optional,
@@ -1094,16 +1689,16 @@ parcelRegister('7ZglJ', function (module, exports) {
             this.handlers[r] ||
             this.handlers[this.aliasMap[r]] ||
             this.defaultCommand,
-          d = s.getInternalMethods().getContext(),
-          o = d.commands.slice(),
+          o = s.getInternalMethods().getContext(),
+          d = o.commands.slice(),
           m = !r;
-        r && (d.commands.push(r), d.fullCommands.push(p.original));
+        r && (o.commands.push(r), o.fullCommands.push(p.original));
         let y = this.applyBuilderUpdateUsageAndParse(
           m,
           p,
           s,
           i.aliases,
-          o,
+          d,
           a,
           u,
           l,
@@ -1114,7 +1709,7 @@ parcelRegister('7ZglJ', function (module, exports) {
                 m,
                 p,
                 r.innerArgv,
-                d,
+                o,
                 u,
                 r.aliases,
                 s,
@@ -1124,35 +1719,35 @@ parcelRegister('7ZglJ', function (module, exports) {
               m,
               p,
               y.innerArgv,
-              d,
+              o,
               u,
               y.aliases,
               s,
             );
       }
-      applyBuilderUpdateUsageAndParse(r, s, i, a, u, l, p, d) {
-        let o = s.builder,
+      applyBuilderUpdateUsageAndParse(r, s, i, a, u, l, p, o) {
+        let d = s.builder,
           m = i;
-        if (B(o)) {
+        if (M(d)) {
           i.getInternalMethods().getUsageInstance().freeze();
-          let y = o(i.getInternalMethods().reset(a), d);
+          let y = d(i.getInternalMethods().reset(a), o);
           if (c(y))
             return y.then((a) => {
-              var d;
+              var o;
               return (
                 (m =
-                  (d = a) && 'function' == typeof d.getInternalMethods ? a : i),
+                  (o = a) && 'function' == typeof o.getInternalMethods ? a : i),
                 this.parseAndUpdateUsage(r, s, m, u, l, p)
               );
             });
         } else
           (function (r) {
             return 'object' == typeof r;
-          })(o) &&
+          })(d) &&
             (i.getInternalMethods().getUsageInstance().freeze(),
             (m = i.getInternalMethods().reset(a)),
             Object.keys(s.builder).forEach((r) => {
-              m.option(r, o[r]);
+              m.option(r, d[r]);
             }));
         return this.parseAndUpdateUsage(r, s, m, u, l, p);
       }
@@ -1180,15 +1775,15 @@ parcelRegister('7ZglJ', function (module, exports) {
         );
       }
       usageFromParentCommandsCommandHandler(r, s) {
-        let i = A.test(s.original)
-            ? s.original.replace(A, '').trim()
+        let i = O.test(s.original)
+            ? s.original.replace(O, '').trim()
             : s.original,
-          a = r.filter((r) => !A.test(r));
+          a = r.filter((r) => !O.test(r));
         return a.push(i), `$0 ${a.join(' ')}`;
       }
-      handleValidationAndGetResult(r, s, i, a, u, l, p, d) {
+      handleValidationAndGetResult(r, s, i, a, u, l, p, o) {
         if (!l.getInternalMethods().getHasOutput()) {
-          let s = l.getInternalMethods().runValidation(u, d, l.parsed.error, r);
+          let s = l.getInternalMethods().runValidation(u, o, l.parsed.error, r);
           i = k(i, (r) => (s(r), r));
         }
         if (s.handler && !l.getInternalMethods().getHasOutput()) {
@@ -1211,20 +1806,20 @@ parcelRegister('7ZglJ', function (module, exports) {
         return r || (a.commands.pop(), a.fullCommands.pop()), i;
       }
       applyMiddlewareAndGetResult(r, s, i, a, u, l, p) {
-        let d = {};
+        let o = {};
         if (u) return i;
         p.getInternalMethods().getHasOutput() ||
-          (d = this.populatePositionals(s, i, a, p));
-        let o = this.globalMiddleware
+          (o = this.populatePositionals(s, i, a, p));
+        let d = this.globalMiddleware
             .getMiddleware()
             .slice(0)
             .concat(s.middlewares),
-          m = S(i, p, o, !0);
+          m = S(i, p, d, !0);
         return c(m)
           ? m.then((i) =>
-              this.handleValidationAndGetResult(r, s, i, a, l, p, o, d),
+              this.handleValidationAndGetResult(r, s, i, a, l, p, d, o),
             )
-          : this.handleValidationAndGetResult(r, s, m, a, l, p, o, d);
+          : this.handleValidationAndGetResult(r, s, m, a, l, p, d, o);
       }
       populatePositionals(r, s, i, a) {
         s._ = s._.slice(i.commands.length);
@@ -1262,7 +1857,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       }
       cmdToParseOptions(r) {
         let s = { array: [], default: {}, alias: {}, demand: {} },
-          i = o(r);
+          i = d(r);
         return (
           i.demanded.forEach((r) => {
             let [i, ...a] = r.cmd;
@@ -1297,29 +1892,29 @@ parcelRegister('7ZglJ', function (module, exports) {
         )
           return;
         let p = Object.assign({}, u.configuration, { 'populate--': !1 }),
-          d = this.shim.Parser.detailed(
+          o = this.shim.Parser.detailed(
             l,
             Object.assign({}, u, { configuration: p }),
           );
-        if (d.error)
+        if (o.error)
           a.getInternalMethods()
             .getUsageInstance()
-            .fail(d.error.message, d.error);
+            .fail(o.error.message, o.error);
         else {
           let i = Object.keys(s);
           Object.keys(s).forEach((r) => {
-            i.push(...d.aliases[r]);
+            i.push(...o.aliases[r]);
           }),
-            Object.keys(d.argv).forEach((u) => {
+            Object.keys(o.argv).forEach((u) => {
               i.includes(u) &&
-                (s[u] || (s[u] = d.argv[u]),
+                (s[u] || (s[u] = o.argv[u]),
                 !this.isInConfigs(a, u) &&
                 !this.isDefaulted(a, u) &&
                 Object.prototype.hasOwnProperty.call(r, u) &&
-                Object.prototype.hasOwnProperty.call(d.argv, u) &&
-                (Array.isArray(r[u]) || Array.isArray(d.argv[u]))
-                  ? (r[u] = [].concat(r[u], d.argv[u]))
-                  : (r[u] = d.argv[u]));
+                Object.prototype.hasOwnProperty.call(o.argv, u) &&
+                (Array.isArray(r[u]) || Array.isArray(o.argv[u]))
+                  ? (r[u] = [].concat(r[u], o.argv[u]))
+                  : (r[u] = o.argv[u]));
             });
         }
       }
@@ -1345,7 +1940,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       runDefaultBuilderOn(r) {
         if (!this.defaultCommand) return;
         if (this.shouldUpdateUsage(r)) {
-          let s = A.test(this.defaultCommand.original)
+          let s = O.test(this.defaultCommand.original)
             ? this.defaultCommand.original
             : this.defaultCommand.original.replace(/^[^[\]<>]*/, '$0 ');
           r.getInternalMethods()
@@ -1353,7 +1948,7 @@ parcelRegister('7ZglJ', function (module, exports) {
             .usage(s, this.defaultCommand.description);
         }
         let s = this.defaultCommand.builder;
-        if (B(s)) return s(r, !0);
+        if (M(s)) return s(r, !0);
         j(s) ||
           Object.keys(s).forEach((i) => {
             r.option(i, s[i]);
@@ -1412,10 +2007,10 @@ parcelRegister('7ZglJ', function (module, exports) {
         'object' == typeof r && !!r.builder && 'function' == typeof r.handler
       );
     }
-    function B(r) {
+    function M(r) {
       return 'function' == typeof r;
     }
-    function M(r) {
+    function P(r) {
       'undefined' != typeof process &&
         [process.stdout, process.stderr].forEach((s) => {
           let i = s;
@@ -1425,10 +2020,10 @@ parcelRegister('7ZglJ', function (module, exports) {
             i._handle.setBlocking(r);
         });
     }
-    function L(r) {
+    function B(r) {
       return 'boolean' == typeof r;
     }
-    function P(r, s) {
+    function L(r, s) {
       let i;
       let u = s.y18n.__,
         l = {},
@@ -1436,14 +2031,14 @@ parcelRegister('7ZglJ', function (module, exports) {
       l.failFn = function (r) {
         p.push(r);
       };
-      let d = null,
-        o = null,
+      let o = null,
+        d = null,
         m = !0;
       l.showHelpOnFail = function (s = !0, i) {
         let [a, u] = 'string' == typeof s ? [!0, s] : [s, i];
         return (
-          r.getInternalMethods().isGlobalContext() && (o = u),
-          (d = u),
+          r.getInternalMethods().isGlobalContext() && (d = u),
+          (o = u),
           (m = a),
           l
         );
@@ -1452,11 +2047,11 @@ parcelRegister('7ZglJ', function (module, exports) {
       l.fail = function (s, i) {
         let u = r.getInternalMethods().getLoggerInstance();
         if (!p.length) {
-          if ((r.getExitProcess() && M(!0), !y)) {
+          if ((r.getExitProcess() && P(!0), !y)) {
             (y = !0),
               m && (r.showHelp('error'), u.error()),
               (s || i) && u.error(s || i);
-            let a = d || o;
+            let a = o || d;
             a && ((s || i) && u.error(''), u.error(a));
           }
           if (((i = i || new a(s)), r.getExitProcess())) return r.exit(1);
@@ -1465,7 +2060,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         }
         for (let r = p.length - 1; r >= 0; --r) {
           let a = p[r];
-          if (L(a)) {
+          if (B(a)) {
             if (i) throw i;
             if (s) throw Error(s);
           } else a(s, i, l);
@@ -1506,25 +2101,25 @@ parcelRegister('7ZglJ', function (module, exports) {
       l.epilog = (r) => {
         b.push(r);
       };
-      let w,
-        v = !1;
+      let v,
+        w = !1;
       (l.wrap = (r) => {
-        (v = !0), (w = r);
+        (w = !0), (v = r);
       }),
         (l.getWrap = () =>
           s.getEnv('YARGS_DISABLE_WRAP')
             ? null
-            : (v ||
-                ((w = (function () {
+            : (w ||
+                ((v = (function () {
                   let r = 80;
                   return s.process.stdColumns
                     ? Math.min(r, s.process.stdColumns)
                     : r;
                 })()),
-                (v = !0)),
-              w));
-      let q = '__yargsString__:';
-      function C(r, i, a) {
+                (w = !0)),
+              v));
+      let E = '__yargsString__:';
+      function q(r, i, a) {
         let u = 0;
         return (
           Array.isArray(r) || (r = Object.values(r).map((r) => [r])),
@@ -1538,7 +2133,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           u
         );
       }
-      function E(s) {
+      function C(s) {
         return (
           0 > r.getOptions().hiddenOptions.indexOf(s) ||
           r.parsed.argv[r.getOptions().showHiddenOpt]
@@ -1561,7 +2156,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           }
         return `${i}]`;
       }
-      (l.deferY18nLookup = (r) => q + r),
+      (l.deferY18nLookup = (r) => E + r),
         (l.help = function () {
           if (i) return i;
           !(function () {
@@ -1582,39 +2177,39 @@ parcelRegister('7ZglJ', function (module, exports) {
           })();
           let a = r.customScriptName ? r.$0 : s.path.basename(r.$0),
             p = r.getDemandedOptions(),
-            d = r.getDemandedCommands(),
-            o = r.getDeprecatedOptions(),
+            o = r.getDemandedCommands(),
+            d = r.getDeprecatedOptions(),
             m = r.getGroups(),
             y = r.getOptions(),
             x = [];
           x = Object.keys(
             (x = (x = (x = (x = (x = x.concat(Object.keys(D))).concat(
               Object.keys(p),
-            )).concat(Object.keys(d))).concat(Object.keys(y.default))).filter(
-              E,
+            )).concat(Object.keys(o))).concat(Object.keys(y.default))).filter(
+              C,
             )).reduce((r, s) => ('_' !== s && (r[s] = !0), r), {}),
           );
-          let w = l.getWrap(),
-            v = s.cliui({ width: w, wrap: !!w });
+          let v = l.getWrap(),
+            w = s.cliui({ width: v, wrap: !!v });
           if (!f) {
             if (h.length)
               h.forEach((r) => {
-                v.div({ text: `${r[0].replace(/\$0/g, a)}` }),
-                  r[1] && v.div({ text: `${r[1]}`, padding: [1, 0, 0, 0] });
+                w.div({ text: `${r[0].replace(/\$0/g, a)}` }),
+                  r[1] && w.div({ text: `${r[1]}`, padding: [1, 0, 0, 0] });
               }),
-                v.div();
+                w.div();
             else if (g.length) {
               let r = null;
-              (r = d._
+              (r = o._
                 ? `${a} <${u('command')}>
 `
                 : `${a} [${u('command')}]
 `),
-                v.div(`${r}`);
+                w.div(`${r}`);
             }
           }
           if (g.length > 1 || (1 === g.length && !g[0][2])) {
-            v.div(u('Commands:'));
+            w.div(u('Commands:'));
             let s = r.getInternalMethods().getContext(),
               i = s.commands.length ? `${s.commands.join(' ')} ` : '';
             !0 ===
@@ -1624,11 +2219,11 @@ parcelRegister('7ZglJ', function (module, exports) {
             let l = a ? `${a} ` : '';
             g.forEach((r) => {
               let s = `${l}${i}${r[0].replace(/^\$0 ?/, '')}`;
-              v.span(
+              w.span(
                 {
                   text: s,
                   padding: [0, 2, 0, 2],
-                  width: C(g, w, `${a}${i}`) + 4,
+                  width: q(g, v, `${a}${i}`) + 4,
                 },
                 { text: r[1] },
               );
@@ -1642,14 +2237,14 @@ parcelRegister('7ZglJ', function (module, exports) {
                     ? p.push(`[${u('deprecated: %s', r[4])}]`)
                     : p.push(`[${u('deprecated')}]`)),
                 p.length
-                  ? v.div({
+                  ? w.div({
                       text: p.join(' '),
                       padding: [0, 0, 0, 2],
                       align: 'right',
                     })
-                  : v.div();
+                  : w.div();
             }),
-              v.div();
+              w.div();
           }
           let S = (Object.keys(y.alias) || []).concat(
             Object.keys(r.parsed.newAliases) || [],
@@ -1672,12 +2267,12 @@ parcelRegister('7ZglJ', function (module, exports) {
                     i[a].push(r);
                 });
             })(x, y.alias, m, k);
-          let A = (r) => /^--/.test(z(r)),
-            O = Object.keys(m)
+          let O = (r) => /^--/.test(z(r)),
+            A = Object.keys(m)
               .filter((r) => m[r].length > 0)
               .map((r) => ({
                 groupName: r,
-                normalizedKeys: m[r].filter(E).map((r) => {
+                normalizedKeys: m[r].filter(C).map((r) => {
                   if (S.includes(r)) return r;
                   for (let s, i = 0; void 0 !== (s = S[i]); i++)
                     if ((y.alias[s] || []).includes(r)) return s;
@@ -1701,7 +2296,7 @@ parcelRegister('7ZglJ', function (module, exports) {
                               ? '--'
                               : '-') + s,
                       )
-                      .sort((r, s) => (A(r) === A(s) ? 0 : A(r) ? 1 : -1))
+                      .sort((r, s) => (O(r) === O(s) ? 0 : O(r) ? 1 : -1))
                       .join(', ')),
                     s
                   ),
@@ -1710,17 +2305,17 @@ parcelRegister('7ZglJ', function (module, exports) {
                 return { groupName: r, normalizedKeys: s, switches: i };
               });
           if (
-            (O.filter(
+            (A.filter(
               ({ groupName: r }) => r !== l.getPositionalGroupName(),
             ).some(
-              ({ normalizedKeys: r, switches: s }) => !r.every((r) => A(s[r])),
+              ({ normalizedKeys: r, switches: s }) => !r.every((r) => O(s[r])),
             ) &&
-              O.filter(
+              A.filter(
                 ({ groupName: r }) => r !== l.getPositionalGroupName(),
               ).forEach(({ normalizedKeys: r, switches: s }) => {
                 r.forEach((r) => {
                   var i, a;
-                  A(s[r]) &&
+                  O(s[r]) &&
                     (s[r] =
                       ((i = s[r]),
                       (a = 4),
@@ -1729,14 +2324,14 @@ parcelRegister('7ZglJ', function (module, exports) {
                         : { text: i, indentation: a }));
                 });
               }),
-            O.forEach(({ groupName: s, normalizedKeys: i, switches: a }) => {
-              v.div(s),
+            A.forEach(({ groupName: s, normalizedKeys: i, switches: a }) => {
+              w.div(s),
                 i.forEach((s) => {
                   var i;
-                  let d = a[s],
+                  let o = a[s],
                     m = D[s] || '',
                     h = null;
-                  m.includes(q) && (m = u(m.substring(16))),
+                  m.includes(E) && (m = u(m.substring(16))),
                     y.boolean.includes(s) && (h = `[${u('boolean')}]`),
                     y.count.includes(s) && (h = `[${u('count')}]`),
                     y.string.includes(s) && (h = `[${u('string')}]`),
@@ -1744,8 +2339,8 @@ parcelRegister('7ZglJ', function (module, exports) {
                     y.array.includes(s) && (h = `[${u('array')}]`),
                     y.number.includes(s) && (h = `[${u('number')}]`);
                   let f = [
-                    s in o
-                      ? 'string' == typeof (i = o[s])
+                    s in d
+                      ? 'string' == typeof (i = d[s])
                         ? `[${u('deprecated: %s', i)}]`
                         : `[${u('deprecated')}]`
                       : null,
@@ -1760,11 +2355,11 @@ parcelRegister('7ZglJ', function (module, exports) {
                   ]
                     .filter(Boolean)
                     .join(' ');
-                  v.span(
+                  w.span(
                     {
-                      text: z(d),
-                      padding: [0, 2, 0, 2 + T(d)],
-                      width: C(a, w) + 4,
+                      text: z(o),
+                      padding: [0, 2, 0, 2 + T(o)],
+                      width: q(a, v) + 4,
                     },
                     m,
                   );
@@ -1774,32 +2369,32 @@ parcelRegister('7ZglJ', function (module, exports) {
                       'hide-types'
                     ];
                   f && !c
-                    ? v.div({ text: f, padding: [0, 0, 0, 2], align: 'right' })
-                    : v.div();
+                    ? w.div({ text: f, padding: [0, 0, 0, 2], align: 'right' })
+                    : w.div();
                 }),
-                v.div();
+                w.div();
             }),
             c.length &&
-              (v.div(u('Examples:')),
+              (w.div(u('Examples:')),
               c.forEach((r) => {
                 r[0] = r[0].replace(/\$0/g, a);
               }),
               c.forEach((r) => {
                 '' === r[1]
-                  ? v.div({ text: r[0], padding: [0, 2, 0, 2] })
-                  : v.div(
-                      { text: r[0], padding: [0, 2, 0, 2], width: C(c, w) + 4 },
+                  ? w.div({ text: r[0], padding: [0, 2, 0, 2] })
+                  : w.div(
+                      { text: r[0], padding: [0, 2, 0, 2], width: q(c, v) + 4 },
                       { text: r[1] },
                     );
               }),
-              v.div()),
+              w.div()),
             b.length > 0)
           ) {
             let r = b.map((r) => r.replace(/\$0/g, a)).join('\n');
-            v.div(`${r}
+            w.div(`${r}
 `);
           }
-          return v.toString().replace(/\s*$/, '');
+          return w.toString().replace(/\s*$/, '');
         }),
         (l.cacheHelpMessage = function () {
           i = this.help();
@@ -1843,7 +2438,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         }),
         (l.reset = function (r) {
           return (
-            (d = null),
+            (o = null),
             (y = !1),
             (h = []),
             (f = !1),
@@ -1858,7 +2453,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       return (
         (l.freeze = function () {
           k.push({
-            failMessage: d,
+            failMessage: o,
             failureOutput: y,
             usages: h,
             usageDisabled: f,
@@ -1878,7 +2473,7 @@ parcelRegister('7ZglJ', function (module, exports) {
                 (c = [...s.examples, ...c]),
                 (b = [...s.epilogs, ...b]))
               : ({
-                  failMessage: d,
+                  failMessage: o,
                   failureOutput: y,
                   usages: h,
                   usageDisabled: f,
@@ -1928,7 +2523,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         for (let s = 0, i = r.length; s < i; ++s)
           if (u[r[s]] && u[r[s]].builder) {
             let i = u[r[s]].builder;
-            if (B(i)) {
+            if (M(i)) {
               this.indexAfterLastReset = s + 1;
               let r = this.yargs.getInternalMethods().reset();
               return i(r, !0), r.argv;
@@ -1947,7 +2542,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           a[a.length - 1] === i ||
           this.previousArgHasChoices(s) ||
           this.usage.getCommands().forEach((i) => {
-            let a = o(i[0]).cmd;
+            let a = d(i[0]).cmd;
             if (-1 === s.indexOf(a)) {
               if (this.zshShell) {
                 let s = i[1] || '';
@@ -1990,8 +2585,8 @@ parcelRegister('7ZglJ', function (module, exports) {
           ),
           p = u[i._.length - l - 1];
         if (!p) return;
-        let d = this.yargs.getOptions().choices[p] || [];
-        for (let s of d) s.startsWith(a) && r.push(s.replace(/:/g, '\\:'));
+        let o = this.yargs.getOptions().choices[p] || [];
+        for (let s of o) s.startsWith(a) && r.push(s.replace(/:/g, '\\:'));
       }
       getPreviousArgChoices(r) {
         let s;
@@ -2031,7 +2626,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         return !1;
       }
       completeOptionKey(r, s, i, a) {
-        var u, l, p, d, o;
+        var u, l, p, o, d;
         let m = r;
         if (this.zshShell) {
           let s = this.usage.getDescriptions(),
@@ -2048,16 +2643,16 @@ parcelRegister('7ZglJ', function (module, exports) {
                     return 'string' == typeof i && i.length > 0;
                   }),
             a = i ? s[i] : void 0,
-            o =
-              null !== (d = null !== (p = s[r]) && void 0 !== p ? p : a) &&
-              void 0 !== d
-                ? d
+            d =
+              null !== (o = null !== (p = s[r]) && void 0 !== p ? p : a) &&
+              void 0 !== o
+                ? o
                 : '';
-          m = `${r.replace(/:/g, '\\:')}:${o
+          m = `${r.replace(/:/g, '\\:')}:${d
             .replace('__yargsString__:', '')
             .replace(/(\r\n|\n|\r)/gm, ' ')}`;
         }
-        let y = !/^--/.test(i) && ((o = r), /^[^0-9]$/.test(o)) ? '-' : '--';
+        let y = !/^--/.test(i) && ((d = r), /^[^0-9]$/.test(d)) ? '-' : '--';
         s.push(y + m), a && s.push(y + 'no-' + m);
       }
       customCompletion(r, s, i, a) {
@@ -2149,10 +2744,10 @@ parcelRegister('7ZglJ', function (module, exports) {
       W = Symbol('copyDoubleDash'),
       U = Symbol('copyDoubleDash'),
       G = Symbol('deleteFromParserHintObject'),
-      H = Symbol('emitWarning'),
-      V = Symbol('freeze'),
-      Y = Symbol('getDollarZero'),
-      K = Symbol('getParserConfiguration'),
+      V = Symbol('emitWarning'),
+      H = Symbol('freeze'),
+      K = Symbol('getDollarZero'),
+      Y = Symbol('getParserConfiguration'),
       Z = Symbol('getUsageConfiguration'),
       J = Symbol('guessLocale'),
       Q = Symbol('guessVersion'),
@@ -2167,8 +2762,8 @@ parcelRegister('7ZglJ', function (module, exports) {
       eu = Symbol('unfreeze'),
       el = Symbol('validateAsync'),
       ep = Symbol('getCommandInstance'),
-      ed = Symbol('getContext'),
-      eo = Symbol('getHasOutput'),
+      eo = Symbol('getContext'),
+      ed = Symbol('getHasOutput'),
       em = Symbol('getLoggerInstance'),
       ey = Symbol('getParseContext'),
       eh = Symbol('getUsageInstance'),
@@ -2179,17 +2774,17 @@ parcelRegister('7ZglJ', function (module, exports) {
       eD = Symbol('rebase'),
       eb = Symbol('reset'),
       ex = Symbol('runYargsParserAndExecuteCommands'),
-      ew = Symbol('runValidation'),
-      ev = Symbol('setHasOutput'),
-      eq = Symbol('kTrackManuallySetKeys');
-    class eC {
+      ev = Symbol('runValidation'),
+      ew = Symbol('setHasOutput'),
+      eE = Symbol('kTrackManuallySetKeys');
+    class eq {
       constructor(r = [], s, i, a) {
         (this.customScriptName = !1),
           (this.parsed = !1),
-          eB.set(this, void 0),
           eM.set(this, void 0),
-          eL.set(this, { commands: [], fullCommands: [] }),
-          eP.set(this, null),
+          eP.set(this, void 0),
+          eB.set(this, { commands: [], fullCommands: [] }),
+          eL.set(this, null),
           eN.set(this, null),
           eT.set(this, 'show-hidden'),
           ez.set(this, null),
@@ -2199,10 +2794,10 @@ parcelRegister('7ZglJ', function (module, exports) {
           eW.set(this, []),
           eU.set(this, void 0),
           eG.set(this, {}),
-          eH.set(this, !1),
-          eV.set(this, null),
-          eY.set(this, !0),
-          eK.set(this, void 0),
+          eV.set(this, !1),
+          eH.set(this, null),
+          eK.set(this, !0),
+          eY.set(this, void 0),
           eZ.set(this, ''),
           eJ.set(this, void 0),
           eQ.set(this, void 0),
@@ -2221,31 +2816,31 @@ parcelRegister('7ZglJ', function (module, exports) {
           tr.set(this, {}),
           ts.set(this, null),
           ti.set(this, void 0),
-          E(this, e9, a, 'f'),
-          E(this, e6, r, 'f'),
-          E(this, eM, s, 'f'),
-          E(this, eQ, i, 'f'),
-          E(this, eU, new F(this), 'f'),
-          (this.$0 = this[Y]()),
+          C(this, e9, a, 'f'),
+          C(this, e6, r, 'f'),
+          C(this, eP, s, 'f'),
+          C(this, eQ, i, 'f'),
+          C(this, eU, new F(this), 'f'),
+          (this.$0 = this[K]()),
           this[eb](),
-          E(this, eB, C(this, eB, 'f'), 'f'),
-          E(this, tt, C(this, tt, 'f'), 'f'),
-          E(this, ti, C(this, ti, 'f'), 'f'),
-          E(this, eJ, C(this, eJ, 'f'), 'f'),
-          (C(this, eJ, 'f').showHiddenOpt = C(this, eT, 'f')),
-          E(this, eK, this[U](), 'f');
+          C(this, eM, q(this, eM, 'f'), 'f'),
+          C(this, tt, q(this, tt, 'f'), 'f'),
+          C(this, ti, q(this, ti, 'f'), 'f'),
+          C(this, eJ, q(this, eJ, 'f'), 'f'),
+          (q(this, eJ, 'f').showHiddenOpt = q(this, eT, 'f')),
+          C(this, eY, this[U](), 'f');
       }
       addHelpOpt(r, s) {
         return (
           y('[string|boolean] [string]', [r, s], arguments.length),
-          C(this, eV, 'f') &&
-            (this[G](C(this, eV, 'f')), E(this, eV, null, 'f')),
+          q(this, eH, 'f') &&
+            (this[G](q(this, eH, 'f')), C(this, eH, null, 'f')),
           (!1 === r && void 0 === s) ||
-            (E(this, eV, 'string' == typeof r ? r : 'help', 'f'),
-            this.boolean(C(this, eV, 'f')),
+            (C(this, eH, 'string' == typeof r ? r : 'help', 'f'),
+            this.boolean(q(this, eH, 'f')),
             this.describe(
-              C(this, eV, 'f'),
-              s || C(this, tt, 'f').deferY18nLookup('Show help'),
+              q(this, eH, 'f'),
+              s || q(this, tt, 'f').deferY18nLookup('Show help'),
             )),
           this
         );
@@ -2259,14 +2854,14 @@ parcelRegister('7ZglJ', function (module, exports) {
           !1 === r && void 0 === s)
         )
           return this;
-        let i = 'string' == typeof r ? r : C(this, eT, 'f');
+        let i = 'string' == typeof r ? r : q(this, eT, 'f');
         return (
           this.boolean(i),
           this.describe(
             i,
-            s || C(this, tt, 'f').deferY18nLookup('Show hidden options'),
+            s || q(this, tt, 'f').deferY18nLookup('Show hidden options'),
           ),
-          (C(this, eJ, 'f').showHiddenOpt = i),
+          (q(this, eJ, 'f').showHiddenOpt = i),
           this
         );
       }
@@ -2284,7 +2879,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<array|string>', [r], arguments.length),
           this[et]('array', r),
-          this[eq](r),
+          this[eE](r),
           this
         );
       }
@@ -2292,7 +2887,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<array|string>', [r], arguments.length),
           this[et]('boolean', r),
-          this[eq](r),
+          this[eE](r),
           this
         );
       }
@@ -2306,9 +2901,9 @@ parcelRegister('7ZglJ', function (module, exports) {
                 (i) => (
                   i
                     ? ('string' == typeof i || i instanceof Error) &&
-                      C(this, tt, 'f').fail(i.toString(), i)
-                    : C(this, tt, 'f').fail(
-                        C(this, e9, 'f').y18n.__(
+                      q(this, tt, 'f').fail(i.toString(), i)
+                    : q(this, tt, 'f').fail(
+                        q(this, e9, 'f').y18n.__(
                           'Argument check failed: %s',
                           r.toString(),
                         ),
@@ -2316,7 +2911,7 @@ parcelRegister('7ZglJ', function (module, exports) {
                   s
                 ),
                 (r) => (
-                  C(this, tt, 'f').fail(
+                  q(this, tt, 'f').fail(
                     r.message ? r.message : r.toString(),
                     r,
                   ),
@@ -2351,8 +2946,8 @@ parcelRegister('7ZglJ', function (module, exports) {
         }
         if (!s) throw new a('coerce callback must be provided');
         return (
-          (C(this, eJ, 'f').key[r] = !0),
-          C(this, eU, 'f').addCoerceMiddleware((i, u) => {
+          (q(this, eJ, 'f').key[r] = !0),
+          q(this, eU, 'f').addCoerceMiddleware((i, u) => {
             let l;
             return Object.prototype.hasOwnProperty.call(i, r)
               ? k(
@@ -2377,7 +2972,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       conflicts(r, s) {
         return (
           y('<string|object> [string|array]', [r, s], arguments.length),
-          C(this, ti, 'f').conflicts(r, s),
+          q(this, ti, 'f').conflicts(r, s),
           this
         );
       }
@@ -2393,19 +2988,19 @@ parcelRegister('7ZglJ', function (module, exports) {
               this.describe(
                 r,
                 s ||
-                  C(this, tt, 'f').deferY18nLookup('Path to JSON config file'),
+                  q(this, tt, 'f').deferY18nLookup('Path to JSON config file'),
               ),
               (Array.isArray(r) ? r : [r]).forEach((r) => {
-                C(this, eJ, 'f').config[r] = i || !0;
+                q(this, eJ, 'f').config[r] = i || !0;
               }))
             : ((r = p(
                 r,
-                C(this, eM, 'f'),
-                this[K]()['deep-merge-config'] || !1,
-                C(this, e9, 'f'),
+                q(this, eP, 'f'),
+                this[Y]()['deep-merge-config'] || !1,
+                q(this, e9, 'f'),
               )),
-              (C(this, eJ, 'f').configObjects = (
-                C(this, eJ, 'f').configObjects || []
+              (q(this, eJ, 'f').configObjects = (
+                q(this, eJ, 'f').configObjects || []
               ).concat(r))),
           this
         );
@@ -2418,10 +3013,10 @@ parcelRegister('7ZglJ', function (module, exports) {
             arguments.length,
           ),
           'function' == typeof s && ((i = s), (s = void 0)),
-          E(this, eN, r || C(this, eN, 'f') || 'completion', 'f'),
+          C(this, eN, r || q(this, eN, 'f') || 'completion', 'f'),
           s || !1 === s || (s = 'generate completion script'),
-          this.command(C(this, eN, 'f'), s),
-          i && C(this, eP, 'f').registerFunction(i),
+          this.command(q(this, eN, 'f'), s),
+          i && q(this, eL, 'f').registerFunction(i),
           this
         );
       }
@@ -2432,7 +3027,7 @@ parcelRegister('7ZglJ', function (module, exports) {
             [r, s, i, a, u, l],
             arguments.length,
           ),
-          C(this, eB, 'f').addHandler(r, s, i, a, u, l),
+          q(this, eM, 'f').addHandler(r, s, i, a, u, l),
           this
         );
       }
@@ -2441,12 +3036,12 @@ parcelRegister('7ZglJ', function (module, exports) {
       }
       commandDir(r, s) {
         y('<string> [object]', [r, s], arguments.length);
-        let i = C(this, eQ, 'f') || C(this, e9, 'f').require;
+        let i = q(this, eQ, 'f') || q(this, e9, 'f').require;
         return (
-          C(this, eB, 'f').addDirectory(
+          q(this, eM, 'f').addDirectory(
             r,
             i,
-            C(this, e9, 'f').getCallerFile(),
+            q(this, e9, 'f').getCallerFile(),
             s,
           ),
           this
@@ -2456,7 +3051,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<array|string>', [r], arguments.length),
           this[et]('count', r),
-          this[eq](r),
+          this[eE](r),
           this
         );
       }
@@ -2464,12 +3059,12 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<object|string|array> [*] [string]', [r, s, i], arguments.length),
           i &&
-            (D(r, C(this, e9, 'f')),
-            (C(this, eJ, 'f').defaultDescription[r] = i)),
+            (D(r, q(this, e9, 'f')),
+            (q(this, eJ, 'f').defaultDescription[r] = i)),
           'function' == typeof s &&
-            (D(r, C(this, e9, 'f')),
-            C(this, eJ, 'f').defaultDescription[r] ||
-              (C(this, eJ, 'f').defaultDescription[r] = C(
+            (D(r, q(this, e9, 'f')),
+            q(this, eJ, 'f').defaultDescription[r] ||
+              (q(this, eJ, 'f').defaultDescription[r] = q(
                 this,
                 tt,
                 'f',
@@ -2491,7 +3086,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           ),
           'number' != typeof s && ((i = s), (s = 1 / 0)),
           this.global('_', !1),
-          (C(this, eJ, 'f').demandedCommands._ = {
+          (q(this, eJ, 'f').demandedCommands._ = {
             min: r,
             max: s,
             minMsg: i,
@@ -2504,15 +3099,15 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           Array.isArray(s)
             ? (s.forEach((r) => {
-                g(i, !0, C(this, e9, 'f')), this.demandOption(r, i);
+                g(i, !0, q(this, e9, 'f')), this.demandOption(r, i);
               }),
               (s = 1 / 0))
             : 'number' != typeof s && ((i = s), (s = 1 / 0)),
           'number' == typeof r
-            ? (g(i, !0, C(this, e9, 'f')), this.demandCommand(r, s, i, i))
+            ? (g(i, !0, q(this, e9, 'f')), this.demandCommand(r, s, i, i))
             : Array.isArray(r)
             ? r.forEach((r) => {
-                g(i, !0, C(this, e9, 'f')), this.demandOption(r, i);
+                g(i, !0, q(this, e9, 'f')), this.demandOption(r, i);
               })
             : 'string' == typeof i
             ? this.demandOption(r, i)
@@ -2530,7 +3125,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       deprecateOption(r, s) {
         return (
           y('<string> [string|boolean]', [r, s], arguments.length),
-          (C(this, eJ, 'f').deprecatedOptions[r] = s),
+          (q(this, eJ, 'f').deprecatedOptions[r] = s),
           this
         );
       }
@@ -2538,25 +3133,25 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<object|string|array> [string]', [r, s], arguments.length),
           this[ea](r, !0),
-          C(this, tt, 'f').describe(r, s),
+          q(this, tt, 'f').describe(r, s),
           this
         );
       }
       detectLocale(r) {
-        return y('<boolean>', [r], arguments.length), E(this, e$, r, 'f'), this;
+        return y('<boolean>', [r], arguments.length), C(this, e$, r, 'f'), this;
       }
       env(r) {
         return (
           y('[string|boolean]', [r], arguments.length),
           !1 === r
-            ? delete C(this, eJ, 'f').envPrefix
-            : (C(this, eJ, 'f').envPrefix = r || ''),
+            ? delete q(this, eJ, 'f').envPrefix
+            : (q(this, eJ, 'f').envPrefix = r || ''),
           this
         );
       }
       epilogue(r) {
         return (
-          y('<string>', [r], arguments.length), C(this, tt, 'f').epilog(r), this
+          y('<string>', [r], arguments.length), q(this, tt, 'f').epilog(r), this
         );
       }
       epilog(r) {
@@ -2567,17 +3162,17 @@ parcelRegister('7ZglJ', function (module, exports) {
           y('<string|array> [string]', [r, s], arguments.length),
           Array.isArray(r)
             ? r.forEach((r) => this.example(...r))
-            : C(this, tt, 'f').example(r, s),
+            : q(this, tt, 'f').example(r, s),
           this
         );
       }
       exit(r, s) {
-        E(this, eH, !0, 'f'),
-          E(this, ez, s, 'f'),
-          C(this, eR, 'f') && C(this, e9, 'f').process.exit(r);
+        C(this, eV, !0, 'f'),
+          C(this, ez, s, 'f'),
+          q(this, eR, 'f') && q(this, e9, 'f').process.exit(r);
       }
       exitProcess(r = !0) {
-        return y('[boolean]', [r], arguments.length), E(this, eR, r, 'f'), this;
+        return y('[boolean]', [r], arguments.length), C(this, eR, r, 'f'), this;
       }
       fail(r) {
         if (
@@ -2587,7 +3182,7 @@ parcelRegister('7ZglJ', function (module, exports) {
           throw new a(
             "Invalid first argument. Expected function or boolean 'false'",
           );
-        return C(this, tt, 'f').failFn(r), this;
+        return q(this, tt, 'f').failFn(r), this;
       }
       getAliases() {
         return this.parsed ? this.parsed.aliases : {};
@@ -2596,77 +3191,77 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<array> [function]', [r, s], arguments.length),
           s
-            ? C(this, eP, 'f').getCompletion(r, s)
+            ? q(this, eL, 'f').getCompletion(r, s)
             : new Promise((s, i) => {
-                C(this, eP, 'f').getCompletion(r, (r, a) => {
+                q(this, eL, 'f').getCompletion(r, (r, a) => {
                   r ? i(r) : s(a);
                 });
               })
         );
       }
       getDemandedOptions() {
-        return y([], 0), C(this, eJ, 'f').demandedOptions;
+        return y([], 0), q(this, eJ, 'f').demandedOptions;
       }
       getDemandedCommands() {
-        return y([], 0), C(this, eJ, 'f').demandedCommands;
+        return y([], 0), q(this, eJ, 'f').demandedCommands;
       }
       getDeprecatedOptions() {
-        return y([], 0), C(this, eJ, 'f').deprecatedOptions;
+        return y([], 0), q(this, eJ, 'f').deprecatedOptions;
       }
       getDetectLocale() {
-        return C(this, e$, 'f');
+        return q(this, e$, 'f');
       }
       getExitProcess() {
-        return C(this, eR, 'f');
+        return q(this, eR, 'f');
       }
       getGroups() {
-        return Object.assign({}, C(this, eG, 'f'), C(this, e8, 'f'));
+        return Object.assign({}, q(this, eG, 'f'), q(this, e8, 'f'));
       }
       getHelp() {
-        if ((E(this, eH, !0, 'f'), !C(this, tt, 'f').hasCachedHelpMessage())) {
+        if ((C(this, eV, !0, 'f'), !q(this, tt, 'f').hasCachedHelpMessage())) {
           if (!this.parsed) {
-            let r = this[ex](C(this, e6, 'f'), void 0, void 0, 0, !0);
-            if (c(r)) return r.then(() => C(this, tt, 'f').help());
+            let r = this[ex](q(this, e6, 'f'), void 0, void 0, 0, !0);
+            if (c(r)) return r.then(() => q(this, tt, 'f').help());
           }
-          let r = C(this, eB, 'f').runDefaultBuilderOn(this);
-          if (c(r)) return r.then(() => C(this, tt, 'f').help());
+          let r = q(this, eM, 'f').runDefaultBuilderOn(this);
+          if (c(r)) return r.then(() => q(this, tt, 'f').help());
         }
-        return Promise.resolve(C(this, tt, 'f').help());
+        return Promise.resolve(q(this, tt, 'f').help());
       }
       getOptions() {
-        return C(this, eJ, 'f');
+        return q(this, eJ, 'f');
       }
       getStrict() {
-        return C(this, e4, 'f');
+        return q(this, e4, 'f');
       }
       getStrictCommands() {
-        return C(this, e5, 'f');
+        return q(this, e5, 'f');
       }
       getStrictOptions() {
-        return C(this, te, 'f');
+        return q(this, te, 'f');
       }
       global(r, s) {
         return (
           y('<string|array> [boolean]', [r, s], arguments.length),
           (r = [].concat(r)),
           !1 !== s
-            ? (C(this, eJ, 'f').local = C(this, eJ, 'f').local.filter(
+            ? (q(this, eJ, 'f').local = q(this, eJ, 'f').local.filter(
                 (s) => -1 === r.indexOf(s),
               ))
             : r.forEach((r) => {
-                C(this, eJ, 'f').local.includes(r) ||
-                  C(this, eJ, 'f').local.push(r);
+                q(this, eJ, 'f').local.includes(r) ||
+                  q(this, eJ, 'f').local.push(r);
               }),
           this
         );
       }
       group(r, s) {
         y('<string|array> <string>', [r, s], arguments.length);
-        let i = C(this, e8, 'f')[s] || C(this, eG, 'f')[s];
-        C(this, e8, 'f')[s] && delete C(this, e8, 'f')[s];
+        let i = q(this, e8, 'f')[s] || q(this, eG, 'f')[s];
+        q(this, e8, 'f')[s] && delete q(this, e8, 'f')[s];
         let a = {};
         return (
-          (C(this, eG, 'f')[s] = (i || [])
+          (q(this, eG, 'f')[s] = (i || [])
             .concat(r)
             .filter((r) => !a[r] && (a[r] = !0))),
           this
@@ -2675,14 +3270,14 @@ parcelRegister('7ZglJ', function (module, exports) {
       hide(r) {
         return (
           y('<string>', [r], arguments.length),
-          C(this, eJ, 'f').hiddenOptions.push(r),
+          q(this, eJ, 'f').hiddenOptions.push(r),
           this
         );
       }
       implies(r, s) {
         return (
           y('<string|object> [number|string|array]', [r, s], arguments.length),
-          C(this, ti, 'f').implies(r, s),
+          q(this, ti, 'f').implies(r, s),
           this
         );
       }
@@ -2690,12 +3285,12 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('[string]', [r], arguments.length),
           void 0 === r
-            ? (this[J](), C(this, e9, 'f').y18n.getLocale())
-            : (E(this, e$, !1, 'f'), C(this, e9, 'f').y18n.setLocale(r), this)
+            ? (this[J](), q(this, e9, 'f').y18n.getLocale())
+            : (C(this, e$, !1, 'f'), q(this, e9, 'f').y18n.setLocale(r), this)
         );
       }
       middleware(r, s, i) {
-        return C(this, eU, 'f').addMiddleware(r, !!s, i);
+        return q(this, eU, 'f').addMiddleware(r, !!s, i);
       }
       nargs(r, s) {
         return (
@@ -2715,7 +3310,7 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<array|string>', [r], arguments.length),
           this[et]('number', r),
-          this[eq](r),
+          this[eE](r),
           this
         );
       }
@@ -2729,16 +3324,16 @@ parcelRegister('7ZglJ', function (module, exports) {
           });
         else {
           'object' != typeof s && (s = {}),
-            this[eq](r),
-            C(this, ts, 'f') &&
+            this[eE](r),
+            q(this, ts, 'f') &&
               ('version' === r ||
                 'version' === (null == s ? void 0 : s.alias)) &&
-              this[H](
+              this[V](
                 '"version" is a reserved word.\nPlease do one of the following:\n- Disable version with `yargs.version(false)` if using "version" as an option\n- Use the built-in `yargs.version` method instead (if applicable)\n- Use a different option key\nhttps://yargs.js.org/docs/#api-reference-version',
                 void 0,
                 'versionWarning',
               ),
-            (C(this, eJ, 'f').key[r] = !0),
+            (q(this, eJ, 'f').key[r] = !0),
             s.alias && this.alias(r, s.alias);
           let i = s.deprecate || s.deprecated;
           i && this.deprecateOption(r, i);
@@ -2769,10 +3364,10 @@ parcelRegister('7ZglJ', function (module, exports) {
             (s.count || 'count' === s.type) && this.count(r),
             'boolean' == typeof s.global && this.global(r, s.global),
             s.defaultDescription &&
-              (C(this, eJ, 'f').defaultDescription[r] = s.defaultDescription),
+              (q(this, eJ, 'f').defaultDescription[r] = s.defaultDescription),
             s.skipValidation && this.skipValidation(r);
           let u = s.describe || s.description || s.desc,
-            l = C(this, tt, 'f').getDescriptions();
+            l = q(this, tt, 'f').getDescriptions();
           (Object.prototype.hasOwnProperty.call(l, r) &&
             'string' != typeof u) ||
             this.describe(r, u),
@@ -2790,46 +3385,46 @@ parcelRegister('7ZglJ', function (module, exports) {
           [r, s, i],
           arguments.length,
         ),
-          this[V](),
-          void 0 === r && (r = C(this, e6, 'f')),
-          'object' == typeof s && (E(this, e1, s, 'f'), (s = i)),
-          'function' == typeof s && (E(this, e0, s, 'f'), (s = !1)),
-          s || E(this, e6, r, 'f'),
-          C(this, e0, 'f') && E(this, eR, !1, 'f');
+          this[H](),
+          void 0 === r && (r = q(this, e6, 'f')),
+          'object' == typeof s && (C(this, e1, s, 'f'), (s = i)),
+          'function' == typeof s && (C(this, e0, s, 'f'), (s = !1)),
+          s || C(this, e6, r, 'f'),
+          q(this, e0, 'f') && C(this, eR, !1, 'f');
         let a = this[ex](r, !!s),
           u = this.parsed;
         return (
-          C(this, eP, 'f').setParsed(this.parsed),
+          q(this, eL, 'f').setParsed(this.parsed),
           c(a)
             ? a
                 .then(
                   (r) => (
-                    C(this, e0, 'f') &&
-                      C(this, e0, 'f').call(
+                    q(this, e0, 'f') &&
+                      q(this, e0, 'f').call(
                         this,
-                        C(this, ez, 'f'),
+                        q(this, ez, 'f'),
                         r,
-                        C(this, eZ, 'f'),
+                        q(this, eZ, 'f'),
                       ),
                     r
                   ),
                 )
                 .catch((r) => {
                   throw (
-                    (C(this, e0, 'f') &&
-                      C(this, e0, 'f')(r, this.parsed.argv, C(this, eZ, 'f')),
+                    (q(this, e0, 'f') &&
+                      q(this, e0, 'f')(r, this.parsed.argv, q(this, eZ, 'f')),
                     r)
                   );
                 })
                 .finally(() => {
                   this[eu](), (this.parsed = u);
                 })
-            : (C(this, e0, 'f') &&
-                C(this, e0, 'f').call(
+            : (q(this, e0, 'f') &&
+                q(this, e0, 'f').call(
                   this,
-                  C(this, ez, 'f'),
+                  q(this, ez, 'f'),
                   a,
-                  C(this, eZ, 'f'),
+                  q(this, eZ, 'f'),
                 ),
               this[eu](),
               (this.parsed = u),
@@ -2849,23 +3444,23 @@ parcelRegister('7ZglJ', function (module, exports) {
         return u;
       }
       parserConfiguration(r) {
-        return y('<object>', [r], arguments.length), E(this, eX, r, 'f'), this;
+        return y('<object>', [r], arguments.length), C(this, eX, r, 'f'), this;
       }
       pkgConf(r, s) {
         y('<string> [string]', [r, s], arguments.length);
         let i = null,
-          a = this[ee](s || C(this, eM, 'f'));
+          a = this[ee](s || q(this, eP, 'f'));
         return (
           a[r] &&
             'object' == typeof a[r] &&
             ((i = p(
               a[r],
-              s || C(this, eM, 'f'),
-              this[K]()['deep-merge-config'] || !1,
-              C(this, e9, 'f'),
+              s || q(this, eP, 'f'),
+              this[Y]()['deep-merge-config'] || !1,
+              q(this, e9, 'f'),
             )),
-            (C(this, eJ, 'f').configObjects = (
-              C(this, eJ, 'f').configObjects || []
+            (q(this, eJ, 'f').configObjects = (
+              q(this, eJ, 'f').configObjects || []
             ).concat(i))),
           this
         );
@@ -2892,11 +3487,11 @@ parcelRegister('7ZglJ', function (module, exports) {
             !('type' === r && !['string', 'number', 'boolean'].includes(s)) &&
             i.includes(r),
         );
-        let a = C(this, eL, 'f').fullCommands[
-            C(this, eL, 'f').fullCommands.length - 1
+        let a = q(this, eB, 'f').fullCommands[
+            q(this, eB, 'f').fullCommands.length - 1
           ],
           u = a
-            ? C(this, eB, 'f').cmdToParseOptions(a)
+            ? q(this, eM, 'f').cmdToParseOptions(a)
             : { array: [], alias: {}, default: {}, demand: {} };
         return (
           b(u).forEach((i) => {
@@ -2905,12 +3500,12 @@ parcelRegister('7ZglJ', function (module, exports) {
               ? -1 !== a.indexOf(r) && (s[i] = !0)
               : !a[r] || i in s || (s[i] = a[r]);
           }),
-          this.group(r, C(this, tt, 'f').getPositionalGroupName()),
+          this.group(r, q(this, tt, 'f').getPositionalGroupName()),
           this.option(r, s)
         );
       }
       recommendCommands(r = !0) {
-        return y('[boolean]', [r], arguments.length), E(this, e7, r, 'f'), this;
+        return y('[boolean]', [r], arguments.length), C(this, e7, r, 'f'), this;
       }
       required(r, s, i) {
         return this.demand(r, s, i);
@@ -2921,7 +3516,7 @@ parcelRegister('7ZglJ', function (module, exports) {
       requiresArg(r) {
         return (
           y('<array|string|object> [number]', [r], arguments.length),
-          ('string' == typeof r && C(this, eJ, 'f').narg[r]) ||
+          ('string' == typeof r && q(this, eJ, 'f').narg[r]) ||
             this[er](this.requiresArg.bind(this), 'narg', r, NaN),
           this
         );
@@ -2930,10 +3525,10 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('[string] [string]', [r, s], arguments.length),
           (r = r || this.$0),
-          C(this, eK, 'f').log(
-            C(this, eP, 'f').generateCompletionScript(
+          q(this, eY, 'f').log(
+            q(this, eL, 'f').generateCompletionScript(
               r,
-              s || C(this, eN, 'f') || 'completion',
+              s || q(this, eN, 'f') || 'completion',
             ),
           ),
           this
@@ -2942,29 +3537,29 @@ parcelRegister('7ZglJ', function (module, exports) {
       showHelp(r) {
         if (
           (y('[string|function]', [r], arguments.length),
-          E(this, eH, !0, 'f'),
-          !C(this, tt, 'f').hasCachedHelpMessage())
+          C(this, eV, !0, 'f'),
+          !q(this, tt, 'f').hasCachedHelpMessage())
         ) {
           if (!this.parsed) {
-            let s = this[ex](C(this, e6, 'f'), void 0, void 0, 0, !0);
+            let s = this[ex](q(this, e6, 'f'), void 0, void 0, 0, !0);
             if (c(s))
               return (
                 s.then(() => {
-                  C(this, tt, 'f').showHelp(r);
+                  q(this, tt, 'f').showHelp(r);
                 }),
                 this
               );
           }
-          let s = C(this, eB, 'f').runDefaultBuilderOn(this);
+          let s = q(this, eM, 'f').runDefaultBuilderOn(this);
           if (c(s))
             return (
               s.then(() => {
-                C(this, tt, 'f').showHelp(r);
+                q(this, tt, 'f').showHelp(r);
               }),
               this
             );
         }
-        return C(this, tt, 'f').showHelp(r), this;
+        return q(this, tt, 'f').showHelp(r), this;
       }
       scriptName(r) {
         return (this.customScriptName = !0), (this.$0 = r), this;
@@ -2972,14 +3567,14 @@ parcelRegister('7ZglJ', function (module, exports) {
       showHelpOnFail(r, s) {
         return (
           y('[boolean|string] [string]', [r, s], arguments.length),
-          C(this, tt, 'f').showHelpOnFail(r, s),
+          q(this, tt, 'f').showHelpOnFail(r, s),
           this
         );
       }
       showVersion(r) {
         return (
           y('[string|function]', [r], arguments.length),
-          C(this, tt, 'f').showVersion(r),
+          q(this, tt, 'f').showVersion(r),
           this
         );
       }
@@ -2993,21 +3588,21 @@ parcelRegister('7ZglJ', function (module, exports) {
       strict(r) {
         return (
           y('[boolean]', [r], arguments.length),
-          E(this, e4, !1 !== r, 'f'),
+          C(this, e4, !1 !== r, 'f'),
           this
         );
       }
       strictCommands(r) {
         return (
           y('[boolean]', [r], arguments.length),
-          E(this, e5, !1 !== r, 'f'),
+          C(this, e5, !1 !== r, 'f'),
           this
         );
       }
       strictOptions(r) {
         return (
           y('[boolean]', [r], arguments.length),
-          E(this, te, !1 !== r, 'f'),
+          C(this, te, !1 !== r, 'f'),
           this
         );
       }
@@ -3015,12 +3610,12 @@ parcelRegister('7ZglJ', function (module, exports) {
         return (
           y('<array|string>', [r], arguments.length),
           this[et]('string', r),
-          this[eq](r),
+          this[eE](r),
           this
         );
       }
       terminalWidth() {
-        return y([], 0), C(this, e9, 'f').process.stdColumns;
+        return y([], 0), q(this, e9, 'f').process.stdColumns;
       }
       updateLocale(r) {
         return this.updateStrings(r);
@@ -3028,8 +3623,8 @@ parcelRegister('7ZglJ', function (module, exports) {
       updateStrings(r) {
         return (
           y('<object>', [r], arguments.length),
-          E(this, e$, !1, 'f'),
-          C(this, e9, 'f').y18n.updateLocale(r),
+          C(this, e$, !1, 'f'),
+          q(this, e9, 'f').y18n.updateLocale(r),
           this
         );
       }
@@ -3042,25 +3637,25 @@ parcelRegister('7ZglJ', function (module, exports) {
           ),
           void 0 !== s)
         ) {
-          if ((g(r, null, C(this, e9, 'f')), (r || '').match(/^\$0( |$)/)))
+          if ((g(r, null, q(this, e9, 'f')), (r || '').match(/^\$0( |$)/)))
             return this.command(r, s, i, u);
           throw new a(
             '.usage() description must start with $0 if being used as alias for .command()',
           );
         }
-        return C(this, tt, 'f').usage(r), this;
+        return q(this, tt, 'f').usage(r), this;
       }
       usageConfiguration(r) {
-        return y('<object>', [r], arguments.length), E(this, tr, r, 'f'), this;
+        return y('<object>', [r], arguments.length), C(this, tr, r, 'f'), this;
       }
       version(r, s, i) {
         let a = 'version';
         if (
           (y('[boolean|string] [string] [string]', [r, s, i], arguments.length),
-          C(this, ts, 'f') &&
-            (this[G](C(this, ts, 'f')),
-            C(this, tt, 'f').version(void 0),
-            E(this, ts, null, 'f')),
+          q(this, ts, 'f') &&
+            (this[G](q(this, ts, 'f')),
+            q(this, tt, 'f').version(void 0),
+            C(this, ts, null, 'f')),
           0 == arguments.length)
         )
           (i = this[Q]()), (r = a);
@@ -3069,25 +3664,25 @@ parcelRegister('7ZglJ', function (module, exports) {
           (i = r), (r = a);
         } else 2 == arguments.length && ((i = s), (s = void 0));
         return (
-          E(this, ts, 'string' == typeof r ? r : a, 'f'),
-          (s = s || C(this, tt, 'f').deferY18nLookup('Show version number')),
-          C(this, tt, 'f').version(i || void 0),
-          this.boolean(C(this, ts, 'f')),
-          this.describe(C(this, ts, 'f'), s),
+          C(this, ts, 'string' == typeof r ? r : a, 'f'),
+          (s = s || q(this, tt, 'f').deferY18nLookup('Show version number')),
+          q(this, tt, 'f').version(i || void 0),
+          this.boolean(q(this, ts, 'f')),
+          this.describe(q(this, ts, 'f'), s),
           this
         );
       }
       wrap(r) {
         return (
           y('<number|null|undefined>', [r], arguments.length),
-          C(this, tt, 'f').wrap(r),
+          q(this, tt, 'f').wrap(r),
           this
         );
       }
-      [((eB = new WeakMap()),
-      (eM = new WeakMap()),
-      (eL = new WeakMap()),
+      [((eM = new WeakMap()),
       (eP = new WeakMap()),
+      (eB = new WeakMap()),
+      (eL = new WeakMap()),
       (eN = new WeakMap()),
       (eT = new WeakMap()),
       (ez = new WeakMap()),
@@ -3097,10 +3692,10 @@ parcelRegister('7ZglJ', function (module, exports) {
       (eW = new WeakMap()),
       (eU = new WeakMap()),
       (eG = new WeakMap()),
-      (eH = new WeakMap()),
       (eV = new WeakMap()),
-      (eY = new WeakMap()),
+      (eH = new WeakMap()),
       (eK = new WeakMap()),
+      (eY = new WeakMap()),
       (eZ = new WeakMap()),
       (eJ = new WeakMap()),
       (eQ = new WeakMap()),
@@ -3131,102 +3726,102 @@ parcelRegister('7ZglJ', function (module, exports) {
         return {
           log: (...r) => {
             this[ec]() || console.log(...r),
-              E(this, eH, !0, 'f'),
-              C(this, eZ, 'f').length &&
-                E(this, eZ, C(this, eZ, 'f') + '\n', 'f'),
-              E(this, eZ, C(this, eZ, 'f') + r.join(' '), 'f');
+              C(this, eV, !0, 'f'),
+              q(this, eZ, 'f').length &&
+                C(this, eZ, q(this, eZ, 'f') + '\n', 'f'),
+              C(this, eZ, q(this, eZ, 'f') + r.join(' '), 'f');
           },
           error: (...r) => {
             this[ec]() || console.error(...r),
-              E(this, eH, !0, 'f'),
-              C(this, eZ, 'f').length &&
-                E(this, eZ, C(this, eZ, 'f') + '\n', 'f'),
-              E(this, eZ, C(this, eZ, 'f') + r.join(' '), 'f');
+              C(this, eV, !0, 'f'),
+              q(this, eZ, 'f').length &&
+                C(this, eZ, q(this, eZ, 'f') + '\n', 'f'),
+              C(this, eZ, q(this, eZ, 'f') + r.join(' '), 'f');
           },
         };
       }
       [G](r) {
-        b(C(this, eJ, 'f')).forEach((s) => {
+        b(q(this, eJ, 'f')).forEach((s) => {
           if ('configObjects' === s) return;
-          let i = C(this, eJ, 'f')[s];
+          let i = q(this, eJ, 'f')[s];
           Array.isArray(i)
             ? i.includes(r) && i.splice(i.indexOf(r), 1)
             : 'object' == typeof i && delete i[r];
         }),
-          delete C(this, tt, 'f').getDescriptions()[r];
+          delete q(this, tt, 'f').getDescriptions()[r];
       }
-      [H](r, s, i) {
-        C(this, eI, 'f')[i] ||
-          (C(this, e9, 'f').process.emitWarning(r, s),
-          (C(this, eI, 'f')[i] = !0));
+      [V](r, s, i) {
+        q(this, eI, 'f')[i] ||
+          (q(this, e9, 'f').process.emitWarning(r, s),
+          (q(this, eI, 'f')[i] = !0));
       }
-      [V]() {
-        C(this, eW, 'f').push({
-          options: C(this, eJ, 'f'),
-          configObjects: C(this, eJ, 'f').configObjects.slice(0),
-          exitProcess: C(this, eR, 'f'),
-          groups: C(this, eG, 'f'),
-          strict: C(this, e4, 'f'),
-          strictCommands: C(this, e5, 'f'),
-          strictOptions: C(this, te, 'f'),
-          completionCommand: C(this, eN, 'f'),
-          output: C(this, eZ, 'f'),
-          exitError: C(this, ez, 'f'),
-          hasOutput: C(this, eH, 'f'),
+      [H]() {
+        q(this, eW, 'f').push({
+          options: q(this, eJ, 'f'),
+          configObjects: q(this, eJ, 'f').configObjects.slice(0),
+          exitProcess: q(this, eR, 'f'),
+          groups: q(this, eG, 'f'),
+          strict: q(this, e4, 'f'),
+          strictCommands: q(this, e5, 'f'),
+          strictOptions: q(this, te, 'f'),
+          completionCommand: q(this, eN, 'f'),
+          output: q(this, eZ, 'f'),
+          exitError: q(this, ez, 'f'),
+          hasOutput: q(this, eV, 'f'),
           parsed: this.parsed,
-          parseFn: C(this, e0, 'f'),
-          parseContext: C(this, e1, 'f'),
+          parseFn: q(this, e0, 'f'),
+          parseContext: q(this, e1, 'f'),
         }),
-          C(this, tt, 'f').freeze(),
-          C(this, ti, 'f').freeze(),
-          C(this, eB, 'f').freeze(),
-          C(this, eU, 'f').freeze();
+          q(this, tt, 'f').freeze(),
+          q(this, ti, 'f').freeze(),
+          q(this, eM, 'f').freeze(),
+          q(this, eU, 'f').freeze();
       }
-      [Y]() {
+      [K]() {
         let r = '';
         return (
           (r = (
             /\b(node|iojs|electron)(\.exe)?$/.test(
-              C(this, e9, 'f').process.argv()[0],
+              q(this, e9, 'f').process.argv()[0],
             )
-              ? C(this, e9, 'f').process.argv().slice(1, 2)
-              : C(this, e9, 'f').process.argv().slice(0, 1)
+              ? q(this, e9, 'f').process.argv().slice(1, 2)
+              : q(this, e9, 'f').process.argv().slice(0, 1)
           )
             .map((r) => {
-              let s = this[eD](C(this, eM, 'f'), r);
+              let s = this[eD](q(this, eP, 'f'), r);
               return r.match(/^(\/|([a-zA-Z]:)?\\)/) && s.length < r.length
                 ? s
                 : r;
             })
             .join(' ')
             .trim()),
-          C(this, e9, 'f').getEnv('_') &&
-            C(this, e9, 'f').getProcessArgvBin() ===
-              C(this, e9, 'f').getEnv('_') &&
-            (r = C(this, e9, 'f')
+          q(this, e9, 'f').getEnv('_') &&
+            q(this, e9, 'f').getProcessArgvBin() ===
+              q(this, e9, 'f').getEnv('_') &&
+            (r = q(this, e9, 'f')
               .getEnv('_')
               .replace(
-                `${C(this, e9, 'f').path.dirname(
-                  C(this, e9, 'f').process.execPath(),
+                `${q(this, e9, 'f').path.dirname(
+                  q(this, e9, 'f').process.execPath(),
                 )}/`,
                 '',
               )),
           r
         );
       }
-      [K]() {
-        return C(this, eX, 'f');
+      [Y]() {
+        return q(this, eX, 'f');
       }
       [Z]() {
-        return C(this, tr, 'f');
+        return q(this, tr, 'f');
       }
       [J]() {
-        if (!C(this, e$, 'f')) return;
+        if (!q(this, e$, 'f')) return;
         let r =
-          C(this, e9, 'f').getEnv('LC_ALL') ||
-          C(this, e9, 'f').getEnv('LC_MESSAGES') ||
-          C(this, e9, 'f').getEnv('LANG') ||
-          C(this, e9, 'f').getEnv('LANGUAGE') ||
+          q(this, e9, 'f').getEnv('LC_ALL') ||
+          q(this, e9, 'f').getEnv('LC_MESSAGES') ||
+          q(this, e9, 'f').getEnv('LANG') ||
+          q(this, e9, 'f').getEnv('LANGUAGE') ||
           'en_US';
         this.locale(r.replace(/[.:].*/, ''));
       }
@@ -3236,41 +3831,41 @@ parcelRegister('7ZglJ', function (module, exports) {
       [X](r) {
         let s = r['--'] ? r['--'] : r._;
         for (let r, i = 0; void 0 !== (r = s[i]); i++)
-          C(this, e9, 'f').Parser.looksLikeNumber(r) &&
+          q(this, e9, 'f').Parser.looksLikeNumber(r) &&
             Number.isSafeInteger(Math.floor(parseFloat(`${r}`))) &&
             (s[i] = Number(r));
         return r;
       }
       [ee](r) {
         let s = r || '*';
-        if (C(this, e3, 'f')[s]) return C(this, e3, 'f')[s];
+        if (q(this, e3, 'f')[s]) return q(this, e3, 'f')[s];
         let i = {};
         try {
-          let s = r || C(this, e9, 'f').mainFilename;
+          let s = r || q(this, e9, 'f').mainFilename;
           !r &&
-            C(this, e9, 'f').path.extname(s) &&
-            (s = C(this, e9, 'f').path.dirname(s));
-          let a = C(this, e9, 'f').findUp(s, (r, s) =>
+            q(this, e9, 'f').path.extname(s) &&
+            (s = q(this, e9, 'f').path.dirname(s));
+          let a = q(this, e9, 'f').findUp(s, (r, s) =>
             s.includes('package.json') ? 'package.json' : void 0,
           );
-          g(a, void 0, C(this, e9, 'f')),
-            (i = JSON.parse(C(this, e9, 'f').readFileSync(a, 'utf8')));
+          g(a, void 0, q(this, e9, 'f')),
+            (i = JSON.parse(q(this, e9, 'f').readFileSync(a, 'utf8')));
         } catch (r) {}
-        return (C(this, e3, 'f')[s] = i || {}), C(this, e3, 'f')[s];
+        return (q(this, e3, 'f')[s] = i || {}), q(this, e3, 'f')[s];
       }
       [et](r, s) {
         (s = [].concat(s)).forEach((s) => {
-          (s = this[en](s)), C(this, eJ, 'f')[r].push(s);
+          (s = this[en](s)), q(this, eJ, 'f')[r].push(s);
         });
       }
       [er](r, s, i, a) {
         this[ei](r, s, i, a, (r, s, i) => {
-          C(this, eJ, 'f')[r][s] = i;
+          q(this, eJ, 'f')[r][s] = i;
         });
       }
       [es](r, s, i, a) {
         this[ei](r, s, i, a, (r, s, i) => {
-          C(this, eJ, 'f')[r][s] = (C(this, eJ, 'f')[r][s] || []).concat(i);
+          q(this, eJ, 'f')[r][s] = (q(this, eJ, 'f')[r][s] || []).concat(i);
         });
       }
       [ei](r, s, i, a, u) {
@@ -3291,10 +3886,10 @@ parcelRegister('7ZglJ', function (module, exports) {
         return this[er](this[ea].bind(this), 'key', r, s), this;
       }
       [eu]() {
-        var r, s, i, a, u, l, p, d, o, m, y, h;
+        var r, s, i, a, u, l, p, o, d, m, y, h;
         let f;
-        let c = C(this, eW, 'f').pop();
-        g(c, void 0, C(this, e9, 'f')),
+        let c = q(this, eW, 'f').pop();
+        g(c, void 0, q(this, e9, 'f')),
           (r = this),
           (s = this),
           (i = this),
@@ -3302,80 +3897,80 @@ parcelRegister('7ZglJ', function (module, exports) {
           (u = this),
           (l = this),
           (p = this),
-          (d = this),
           (o = this),
+          (d = this),
           (m = this),
           (y = this),
           (h = this),
           ({
             options: {
               set value(e) {
-                E(r, eJ, e, 'f');
+                C(r, eJ, e, 'f');
               },
             }.value,
             configObjects: f,
             exitProcess: {
               set value(t) {
-                E(s, eR, t, 'f');
+                C(s, eR, t, 'f');
               },
             }.value,
             groups: {
               set value(t) {
-                E(i, eG, t, 'f');
+                C(i, eG, t, 'f');
               },
             }.value,
             output: {
               set value(t) {
-                E(a, eZ, t, 'f');
+                C(a, eZ, t, 'f');
               },
             }.value,
             exitError: {
               set value(t) {
-                E(u, ez, t, 'f');
+                C(u, ez, t, 'f');
               },
             }.value,
             hasOutput: {
               set value(t) {
-                E(l, eH, t, 'f');
+                C(l, eV, t, 'f');
               },
             }.value,
             parsed: this.parsed,
             strict: {
               set value(t) {
-                E(p, e4, t, 'f');
+                C(p, e4, t, 'f');
               },
             }.value,
             strictCommands: {
               set value(t) {
-                E(d, e5, t, 'f');
+                C(o, e5, t, 'f');
               },
             }.value,
             strictOptions: {
               set value(t) {
-                E(o, te, t, 'f');
+                C(d, te, t, 'f');
               },
             }.value,
             completionCommand: {
               set value(t) {
-                E(m, eN, t, 'f');
+                C(m, eN, t, 'f');
               },
             }.value,
             parseFn: {
               set value(t) {
-                E(y, e0, t, 'f');
+                C(y, e0, t, 'f');
               },
             }.value,
             parseContext: {
               set value(t) {
-                E(h, e1, t, 'f');
+                C(h, e1, t, 'f');
               },
             }.value,
           } = c),
-          (C(this, eJ, 'f').configObjects = f),
-          C(this, tt, 'f').unfreeze(),
-          C(this, ti, 'f').unfreeze(),
-          C(this, eB, 'f').unfreeze(),
-          C(this, eU, 'f').unfreeze();
+          (q(this, eJ, 'f').configObjects = f),
+          q(this, tt, 'f').unfreeze(),
+          q(this, ti, 'f').unfreeze(),
+          q(this, eM, 'f').unfreeze(),
+          q(this, eU, 'f').unfreeze();
       }
       [el](r, s) {
         return k(s, (s) => (r(s), s));
@@ -3383,11 +3978,11 @@ parcelRegister('7ZglJ', function (module, exports) {
       getInternalMethods() {
         return {
           getCommandInstance: this[ep].bind(this),
-          getContext: this[ed].bind(this),
-          getHasOutput: this[eo].bind(this),
+          getContext: this[eo].bind(this),
+          getHasOutput: this[ed].bind(this),
           getLoggerInstance: this[em].bind(this),
           getParseContext: this[ey].bind(this),
-          getParserConfiguration: this[K].bind(this),
+          getParserConfiguration: this[Y].bind(this),
           getUsageConfiguration: this[Z].bind(this),
           getUsageInstance: this[eh].bind(this),
           getValidationInstance: this[ef].bind(this),
@@ -3395,55 +3990,55 @@ parcelRegister('7ZglJ', function (module, exports) {
           isGlobalContext: this[eg].bind(this),
           postProcess: this[e_].bind(this),
           reset: this[eb].bind(this),
-          runValidation: this[ew].bind(this),
+          runValidation: this[ev].bind(this),
           runYargsParserAndExecuteCommands: this[ex].bind(this),
-          setHasOutput: this[ev].bind(this),
+          setHasOutput: this[ew].bind(this),
         };
       }
       [ep]() {
-        return C(this, eB, 'f');
-      }
-      [ed]() {
-        return C(this, eL, 'f');
+        return q(this, eM, 'f');
       }
       [eo]() {
-        return C(this, eH, 'f');
+        return q(this, eB, 'f');
+      }
+      [ed]() {
+        return q(this, eV, 'f');
       }
       [em]() {
-        return C(this, eK, 'f');
+        return q(this, eY, 'f');
       }
       [ey]() {
-        return C(this, e1, 'f') || {};
+        return q(this, e1, 'f') || {};
       }
       [eh]() {
-        return C(this, tt, 'f');
+        return q(this, tt, 'f');
       }
       [ef]() {
-        return C(this, ti, 'f');
+        return q(this, ti, 'f');
       }
       [ec]() {
-        return !!C(this, e0, 'f');
+        return !!q(this, e0, 'f');
       }
       [eg]() {
-        return C(this, eY, 'f');
+        return q(this, eK, 'f');
       }
       [e_](r, s, i, a) {
         return (
           i ||
             c(r) ||
             (s || (r = this[W](r)),
-            (this[K]()['parse-positional-numbers'] ||
-              void 0 === this[K]()['parse-positional-numbers']) &&
+            (this[Y]()['parse-positional-numbers'] ||
+              void 0 === this[Y]()['parse-positional-numbers']) &&
               (r = this[X](r)),
-            a && (r = S(r, this, C(this, eU, 'f').getMiddleware(), !1))),
+            a && (r = S(r, this, q(this, eU, 'f').getMiddleware(), !1))),
           r
         );
       }
       [eb](r = {}) {
-        E(this, eJ, C(this, eJ, 'f') || {}, 'f');
+        C(this, eJ, q(this, eJ, 'f') || {}, 'f');
         let s = {};
-        (s.local = C(this, eJ, 'f').local || []),
-          (s.configObjects = C(this, eJ, 'f').configObjects || []);
+        (s.local = q(this, eJ, 'f').local || []),
+          (s.configObjects = q(this, eJ, 'f').configObjects || []);
         let i = {};
         return (
           s.local.forEach((s) => {
@@ -3453,13 +4048,13 @@ parcelRegister('7ZglJ', function (module, exports) {
               });
           }),
           Object.assign(
-            C(this, e8, 'f'),
-            Object.keys(C(this, eG, 'f')).reduce((r, s) => {
-              let a = C(this, eG, 'f')[s].filter((r) => !(r in i));
+            q(this, e8, 'f'),
+            Object.keys(q(this, eG, 'f')).reduce((r, s) => {
+              let a = q(this, eG, 'f')[s].filter((r) => !(r in i));
               return a.length > 0 && (r[s] = a), r;
             }, {}),
           ),
-          E(this, eG, {}, 'f'),
+          C(this, eG, {}, 'f'),
           [
             'array',
             'boolean',
@@ -3470,7 +4065,7 @@ parcelRegister('7ZglJ', function (module, exports) {
             'number',
             'hiddenOptions',
           ].forEach((r) => {
-            s[r] = (C(this, eJ, 'f')[r] || []).filter((r) => !i[r]);
+            s[r] = (q(this, eJ, 'f')[r] || []).filter((r) => !i[r]);
           }),
           [
             'narg',
@@ -3484,23 +4079,23 @@ parcelRegister('7ZglJ', function (module, exports) {
             'demandedCommands',
             'deprecatedOptions',
           ].forEach((r) => {
-            s[r] = x(C(this, eJ, 'f')[r], (r) => !i[r]);
+            s[r] = x(q(this, eJ, 'f')[r], (r) => !i[r]);
           }),
-          (s.envPrefix = C(this, eJ, 'f').envPrefix),
-          E(this, eJ, s, 'f'),
-          E(
+          (s.envPrefix = q(this, eJ, 'f').envPrefix),
+          C(this, eJ, s, 'f'),
+          C(
             this,
             tt,
-            C(this, tt, 'f')
-              ? C(this, tt, 'f').reset(i)
-              : P(this, C(this, e9, 'f')),
+            q(this, tt, 'f')
+              ? q(this, tt, 'f').reset(i)
+              : L(this, q(this, e9, 'f')),
             'f',
           ),
-          E(
+          C(
             this,
             ti,
-            C(this, ti, 'f')
-              ? C(this, ti, 'f').reset(i)
+            q(this, ti, 'f')
+              ? q(this, ti, 'f').reset(i)
               : (function (r, s, i) {
                   let a = i.y18n.__,
                     u = i.y18n.__n,
@@ -3588,7 +4183,7 @@ ${r.join('\n')}`
                           );
                         }
                       },
-                      unknownArguments: function (i, a, p, d, o = !0) {
+                      unknownArguments: function (i, a, p, o, d = !0) {
                         var m;
                         let y = r
                             .getInternalMethods()
@@ -3607,12 +4202,12 @@ ${r.join('\n')}`
                               l.isValidAndSomeAliasIsNotNew(s, a) ||
                               h.push(s);
                           }),
-                          o &&
-                            (f.commands.length > 0 || y.length > 0 || d) &&
+                          d &&
+                            (f.commands.length > 0 || y.length > 0 || o) &&
                             i._.slice(f.commands.length).forEach((r) => {
                               y.includes('' + r) || h.push('' + r);
                             }),
-                          o)
+                          d)
                         ) {
                           let s =
                               (null === (m = r.getDemandedCommands()._) ||
@@ -3692,9 +4287,9 @@ ${r.join('\n')}`
                         });
                         let p = Object.keys(l);
                         if (!p.length) return;
-                        let d = a('Invalid values:');
+                        let o = a('Invalid values:');
                         p.forEach((r) => {
-                          d += `
+                          o += `
   ${a(
     'Argument: %s, Given: %s, Choices: %s',
     r,
@@ -3702,11 +4297,11 @@ ${r.join('\n')}`
     s.stringifiedValues(u.choices[r]),
   )}`;
                         }),
-                          s.fail(d);
+                          s.fail(o);
                       },
                     },
                     p = {};
-                  function d(r, s) {
+                  function o(r, s) {
                     let i = Number(s);
                     return (
                       'number' == typeof (s = isNaN(i) ? s : i)
@@ -3745,8 +4340,8 @@ ${r.join('\n')}`
                           (p[s] || []).forEach((s) => {
                             let u = a,
                               l = s;
-                            (u = d(r, u)),
-                              (s = d(r, s)),
+                            (u = o(r, u)),
+                              (s = o(r, s)),
                               u && !s && i.push(` ${a} -> ${l}`);
                           });
                         }),
@@ -3760,7 +4355,7 @@ ${r.join('\n')}`
                           s.fail(r);
                       }
                     });
-                  let o = {};
+                  let d = {};
                   (l.conflicts = function (s, i) {
                     y(
                       '<string|object> [array|string]',
@@ -3772,16 +4367,16 @@ ${r.join('\n')}`
                             l.conflicts(r, s[r]);
                           })
                         : (r.global(s),
-                          o[s] || (o[s] = []),
+                          d[s] || (d[s] = []),
                           Array.isArray(i)
                             ? i.forEach((r) => l.conflicts(s, r))
-                            : o[s].push(i));
+                            : d[s].push(i));
                   }),
-                    (l.getConflicting = () => o),
+                    (l.getConflicting = () => d),
                     (l.conflicting = function (u) {
                       Object.keys(u).forEach((r) => {
-                        o[r] &&
-                          o[r].forEach((i) => {
+                        d[r] &&
+                          d[r].forEach((i) => {
                             i &&
                               void 0 !== u[r] &&
                               void 0 !== u[i] &&
@@ -3797,8 +4392,8 @@ ${r.join('\n')}`
                         r.getInternalMethods().getParserConfiguration()[
                           'strip-dashed'
                         ] &&
-                          Object.keys(o).forEach((r) => {
-                            o[r].forEach((l) => {
+                          Object.keys(d).forEach((r) => {
+                            d[r].forEach((l) => {
                               l &&
                                 void 0 !== u[i.Parser.camelCase(r)] &&
                                 void 0 !== u[i.Parser.camelCase(l)] &&
@@ -3824,98 +4419,98 @@ ${r.join('\n')}`
                     }),
                     (l.reset = function (r) {
                       return (
-                        (p = x(p, (s) => !r[s])), (o = x(o, (s) => !r[s])), l
+                        (p = x(p, (s) => !r[s])), (d = x(d, (s) => !r[s])), l
                       );
                     });
                   let m = [];
                   return (
                     (l.freeze = function () {
-                      m.push({ implied: p, conflicting: o });
+                      m.push({ implied: p, conflicting: d });
                     }),
                     (l.unfreeze = function () {
                       let r = m.pop();
-                      g(r, void 0, i), ({ implied: p, conflicting: o } = r);
+                      g(r, void 0, i), ({ implied: p, conflicting: d } = r);
                     }),
                     l
                   );
-                })(this, C(this, tt, 'f'), C(this, e9, 'f')),
+                })(this, q(this, tt, 'f'), q(this, e9, 'f')),
             'f',
           ),
-          E(
+          C(
             this,
-            eB,
-            C(this, eB, 'f')
-              ? C(this, eB, 'f').reset()
+            eM,
+            q(this, eM, 'f')
+              ? q(this, eM, 'f').reset()
               : (function (r, s, i, a) {
-                  return new O(r, s, i, a);
+                  return new A(r, s, i, a);
                 })(
-                  C(this, tt, 'f'),
-                  C(this, ti, 'f'),
-                  C(this, eU, 'f'),
-                  C(this, e9, 'f'),
+                  q(this, tt, 'f'),
+                  q(this, ti, 'f'),
+                  q(this, eU, 'f'),
+                  q(this, e9, 'f'),
                 ),
             'f',
           ),
-          C(this, eP, 'f') ||
-            E(
+          q(this, eL, 'f') ||
+            C(
               this,
-              eP,
+              eL,
               (function (r, s, i, a) {
                 return new $(r, s, i, a);
-              })(this, C(this, tt, 'f'), C(this, eB, 'f'), C(this, e9, 'f')),
+              })(this, q(this, tt, 'f'), q(this, eM, 'f'), q(this, e9, 'f')),
               'f',
             ),
-          C(this, eU, 'f').reset(),
-          E(this, eN, null, 'f'),
-          E(this, eZ, '', 'f'),
-          E(this, ez, null, 'f'),
-          E(this, eH, !1, 'f'),
+          q(this, eU, 'f').reset(),
+          C(this, eN, null, 'f'),
+          C(this, eZ, '', 'f'),
+          C(this, ez, null, 'f'),
+          C(this, eV, !1, 'f'),
           (this.parsed = !1),
           this
         );
       }
       [eD](r, s) {
-        return C(this, e9, 'f').path.relative(r, s);
+        return q(this, e9, 'f').path.relative(r, s);
       }
       [ex](r, s, i, u = 0, l = !1) {
         let p,
-          d = !!i || l;
-        (r = r || C(this, e6, 'f')),
-          (C(this, eJ, 'f').__ = C(this, e9, 'f').y18n.__),
-          (C(this, eJ, 'f').configuration = this[K]());
-        let o = !!C(this, eJ, 'f').configuration['populate--'],
-          m = Object.assign({}, C(this, eJ, 'f').configuration, {
+          o = !!i || l;
+        (r = r || q(this, e6, 'f')),
+          (q(this, eJ, 'f').__ = q(this, e9, 'f').y18n.__),
+          (q(this, eJ, 'f').configuration = this[Y]());
+        let d = !!q(this, eJ, 'f').configuration['populate--'],
+          m = Object.assign({}, q(this, eJ, 'f').configuration, {
             'populate--': !0,
           }),
-          y = C(this, e9, 'f').Parser.detailed(
+          y = q(this, e9, 'f').Parser.detailed(
             r,
-            Object.assign({}, C(this, eJ, 'f'), {
+            Object.assign({}, q(this, eJ, 'f'), {
               configuration: { 'parse-positional-numbers': !1, ...m },
             }),
           ),
-          h = Object.assign(y.argv, C(this, e1, 'f')),
+          h = Object.assign(y.argv, q(this, e1, 'f')),
           f = y.aliases,
           g = !1,
           D = !1;
         Object.keys(h).forEach((r) => {
-          r === C(this, eV, 'f') && h[r]
+          r === q(this, eH, 'f') && h[r]
             ? (g = !0)
-            : r === C(this, ts, 'f') && h[r] && (D = !0);
+            : r === q(this, ts, 'f') && h[r] && (D = !0);
         }),
           (h.$0 = this.$0),
           (this.parsed = y),
-          0 === u && C(this, tt, 'f').clearCachedHelpMessage();
+          0 === u && q(this, tt, 'f').clearCachedHelpMessage();
         try {
-          if ((this[J](), s)) return this[e_](h, o, !!i, !1);
-          C(this, eV, 'f') &&
-            [C(this, eV, 'f')]
-              .concat(f[C(this, eV, 'f')] || [])
+          if ((this[J](), s)) return this[e_](h, d, !!i, !1);
+          q(this, eH, 'f') &&
+            [q(this, eH, 'f')]
+              .concat(f[q(this, eH, 'f')] || [])
               .filter((r) => r.length > 1)
               .includes('' + h._[h._.length - 1]) &&
             (h._.pop(), (g = !0)),
-            E(this, eY, !1, 'f');
-          let m = C(this, eB, 'f').getCommands(),
-            b = C(this, eP, 'f').completionKey in h,
+            C(this, eK, !1, 'f');
+          let m = q(this, eM, 'f').getCommands(),
+            b = q(this, eL, 'f').completionKey in h,
             x = g || b || l;
           if (h._.length) {
             if (m.length) {
@@ -3923,9 +4518,9 @@ ${r.join('\n')}`
               for (let s, a = u || 0; void 0 !== h._[a]; a++) {
                 if (
                   ((s = String(h._[a])),
-                  m.includes(s) && s !== C(this, eN, 'f'))
+                  m.includes(s) && s !== q(this, eN, 'f'))
                 ) {
-                  let r = C(this, eB, 'f').runCommand(
+                  let r = q(this, eM, 'f').runCommand(
                     s,
                     this,
                     y,
@@ -3933,28 +4528,28 @@ ${r.join('\n')}`
                     l,
                     g || D || l,
                   );
-                  return this[e_](r, o, !!i, !1);
+                  return this[e_](r, d, !!i, !1);
                 }
-                if (!r && s !== C(this, eN, 'f')) {
+                if (!r && s !== q(this, eN, 'f')) {
                   r = s;
                   break;
                 }
               }
-              !C(this, eB, 'f').hasDefaultCommand() &&
-                C(this, e7, 'f') &&
+              !q(this, eM, 'f').hasDefaultCommand() &&
+                q(this, e7, 'f') &&
                 r &&
                 !x &&
-                C(this, ti, 'f').recommendCommands(r, m);
+                q(this, ti, 'f').recommendCommands(r, m);
             }
-            C(this, eN, 'f') &&
-              h._.includes(C(this, eN, 'f')) &&
+            q(this, eN, 'f') &&
+              h._.includes(q(this, eN, 'f')) &&
               !b &&
-              (C(this, eR, 'f') && M(!0),
+              (q(this, eR, 'f') && P(!0),
               this.showCompletionScript(),
               this.exit(0));
           }
-          if (C(this, eB, 'f').hasDefaultCommand() && !x) {
-            let r = C(this, eB, 'f').runCommand(
+          if (q(this, eM, 'f').hasDefaultCommand() && !x) {
+            let r = q(this, eM, 'f').runCommand(
               null,
               this,
               y,
@@ -3962,94 +4557,94 @@ ${r.join('\n')}`
               l,
               g || D || l,
             );
-            return this[e_](r, o, !!i, !1);
+            return this[e_](r, d, !!i, !1);
           }
           if (b) {
-            C(this, eR, 'f') && M(!0);
+            q(this, eR, 'f') && P(!0);
             let s = (r = [].concat(r)).slice(
-              r.indexOf(`--${C(this, eP, 'f').completionKey}`) + 1,
+              r.indexOf(`--${q(this, eL, 'f').completionKey}`) + 1,
             );
             return (
-              C(this, eP, 'f').getCompletion(s, (r, s) => {
+              q(this, eL, 'f').getCompletion(s, (r, s) => {
                 if (r) throw new a(r.message);
                 (s || []).forEach((r) => {
-                  C(this, eK, 'f').log(r);
+                  q(this, eY, 'f').log(r);
                 }),
                   this.exit(0);
               }),
-              this[e_](h, !o, !!i, !1)
+              this[e_](h, !d, !!i, !1)
             );
           }
           if (
-            (C(this, eH, 'f') ||
+            (q(this, eV, 'f') ||
               (g
-                ? (C(this, eR, 'f') && M(!0),
-                  (d = !0),
+                ? (q(this, eR, 'f') && P(!0),
+                  (o = !0),
                   this.showHelp('log'),
                   this.exit(0))
                 : D &&
-                  (C(this, eR, 'f') && M(!0),
-                  (d = !0),
-                  C(this, tt, 'f').showVersion('log'),
+                  (q(this, eR, 'f') && P(!0),
+                  (o = !0),
+                  q(this, tt, 'f').showVersion('log'),
                   this.exit(0))),
-            !d &&
-              C(this, eJ, 'f').skipValidation.length > 0 &&
-              (d = Object.keys(h).some(
+            !o &&
+              q(this, eJ, 'f').skipValidation.length > 0 &&
+              (o = Object.keys(h).some(
                 (r) =>
-                  C(this, eJ, 'f').skipValidation.indexOf(r) >= 0 &&
+                  q(this, eJ, 'f').skipValidation.indexOf(r) >= 0 &&
                   !0 === h[r],
               )),
-            !d)
+            !o)
           ) {
             if (y.error) throw new a(y.error.message);
             if (!b) {
-              let r = this[ew](f, {}, y.error);
-              i || (p = S(h, this, C(this, eU, 'f').getMiddleware(), !0)),
+              let r = this[ev](f, {}, y.error);
+              i || (p = S(h, this, q(this, eU, 'f').getMiddleware(), !0)),
                 (p = this[el](r, null != p ? p : h)),
                 c(p) &&
                   !i &&
                   (p = p.then(() =>
-                    S(h, this, C(this, eU, 'f').getMiddleware(), !1),
+                    S(h, this, q(this, eU, 'f').getMiddleware(), !1),
                   ));
             }
           }
         } catch (r) {
           if (!(r instanceof a)) throw r;
-          C(this, tt, 'f').fail(r.message, r);
+          q(this, tt, 'f').fail(r.message, r);
         }
-        return this[e_](null != p ? p : h, o, !!i, !0);
+        return this[e_](null != p ? p : h, d, !!i, !0);
       }
-      [ew](r, s, i, u) {
+      [ev](r, s, i, u) {
         let l = { ...this.getDemandedOptions() };
         return (p) => {
           if (i) throw new a(i.message);
-          C(this, ti, 'f').nonOptionCount(p),
-            C(this, ti, 'f').requiredArguments(p, l);
-          let d = !1;
-          C(this, e5, 'f') && (d = C(this, ti, 'f').unknownCommands(p)),
-            C(this, e4, 'f') && !d
-              ? C(this, ti, 'f').unknownArguments(p, r, s, !!u)
-              : C(this, te, 'f') &&
-                C(this, ti, 'f').unknownArguments(p, r, {}, !1, !1),
-            C(this, ti, 'f').limitedChoices(p),
-            C(this, ti, 'f').implications(p),
-            C(this, ti, 'f').conflicting(p);
+          q(this, ti, 'f').nonOptionCount(p),
+            q(this, ti, 'f').requiredArguments(p, l);
+          let o = !1;
+          q(this, e5, 'f') && (o = q(this, ti, 'f').unknownCommands(p)),
+            q(this, e4, 'f') && !o
+              ? q(this, ti, 'f').unknownArguments(p, r, s, !!u)
+              : q(this, te, 'f') &&
+                q(this, ti, 'f').unknownArguments(p, r, {}, !1, !1),
+            q(this, ti, 'f').limitedChoices(p),
+            q(this, ti, 'f').implications(p),
+            q(this, ti, 'f').conflicting(p);
         };
       }
-      [ev]() {
-        E(this, eH, !0, 'f');
+      [ew]() {
+        C(this, eV, !0, 'f');
       }
-      [eq](r) {
-        if ('string' == typeof r) C(this, eJ, 'f').key[r] = !0;
-        else for (let s of r) C(this, eJ, 'f').key[s] = !0;
+      [eE](r) {
+        if ('string' == typeof r) q(this, eJ, 'f').key[r] = !0;
+        else for (let s of r) q(this, eJ, 'f').key[s] = !0;
       }
     }
-    var eE = $lAS8A$fs.readFileSync,
+    var eC = $lAS8A$fs.readFileSync,
       eF = $lAS8A$util.inspect,
       eS = $lAS8A$path.resolve,
       ek = parcelRequire('dO3sI'),
-      eA = parcelRequire('fSvkZ'),
-      eO = {
+      eO = parcelRequire('fSvkZ'),
+      eA = {
         assert: {
           notStrictEqual: $lAS8A$assert.notStrictEqual,
           strictEqual: $lAS8A$assert.strictEqual,
@@ -4058,10 +4653,10 @@ ${r.join('\n')}`
         findUp: parcelRequire('bPjAF'),
         getEnv: (r) => process.env[r],
         getCallerFile: parcelRequire('6K3QD'),
-        getProcessArgvBin: v,
+        getProcessArgvBin: w,
         inspect: eF,
         mainFilename: ((ta = void (tn = void 0)), process.cwd()),
-        Parser: eA,
+        Parser: eO,
         path: $lAS8A$path,
         process: {
           argv: () => process.argv,
@@ -4075,7 +4670,7 @@ ${r.join('\n')}`
           stdColumns:
             void 0 !== process.stdout.columns ? process.stdout.columns : null,
         },
-        readFileSync: eE,
+        readFileSync: eC,
         require: void 0,
         requireDirectory: parcelRequire('fAYck'),
         stringWidth: parcelRequire('e3oci'),
@@ -4096,10 +4691,10 @@ ${r.join('\n')}`
       throw Error(
         `yargs supports a minimum Node.js version of ${ej}. Read our version support policy: https://github.com/yargs/yargs#supported-nodejs-versions`,
       );
-    var eB,
-      eM,
-      eL,
+    var eM,
       eP,
+      eB,
+      eL,
       eN,
       eT,
       ez,
@@ -4109,10 +4704,10 @@ ${r.join('\n')}`
       eW,
       eU,
       eG,
-      eH,
       eV,
-      eY,
+      eH,
       eK,
+      eY,
       eZ,
       eJ,
       eQ,
@@ -4135,14 +4730,14 @@ ${r.join('\n')}`
       ta,
       tu,
       tl,
-      eA = parcelRequire('fSvkZ'),
+      eO = parcelRequire('fSvkZ'),
       tp = {
         applyExtends: p,
-        cjsPlatformShim: eO,
+        cjsPlatformShim: eA,
         Yargs:
-          ((tl = eO),
+          ((tl = eA),
           (r = [], s = tl.process.cwd(), i) => {
-            let a = new eC(r, s, i, tl);
+            let a = new eq(r, s, i, tl);
             return (
               Object.defineProperty(a, 'argv', {
                 get: () => a.parse(),
@@ -4156,9 +4751,9 @@ ${r.join('\n')}`
         argsert: y,
         isPromise: c,
         objFilter: x,
-        parseCommand: o,
-        Parser: eA,
-        processArgv: q,
+        parseCommand: d,
+        Parser: eO,
+        processArgv: E,
         YError: a,
       };
     r.exports = tp;
@@ -4225,9 +4820,9 @@ ${r.join('\n')}`
             }))
           : l(); // if a %d placeholder is provided, add quantity
         // to the arguments expanded by util.format.
-        let d = [p];
+        let o = [p];
         return (
-          ~p.indexOf('%d') && d.push(u), i.format.apply(i.format, d.concat(r))
+          ~p.indexOf('%d') && o.push(u), i.format.apply(i.format, o.concat(r))
         );
       }
       setLocale(r) {
@@ -4262,8 +4857,8 @@ ${r.join('\n')}`
           u = s.locale,
           l = s.cb,
           p = this._resolveLocaleFile(a, u),
-          d = JSON.stringify(this.cache[u], null, 2);
-        i.fs.writeFile(p, d, 'utf-8', function (s) {
+          o = JSON.stringify(this.cache[u], null, 2);
+        i.fs.writeFile(p, o, 'utf-8', function (s) {
           r.writeQueue.shift(),
             r.writeQueue.length > 0 && r._processWriteQueue(),
             l(s);
@@ -4331,11 +4926,11 @@ ${r.join('\n')}`
       l = parcelRequire('fHyZx'),
       p = parcelRequire('5Dq1N'); // See https://github.com/yargs/yargs-parser#supported-nodejs-versions for our
     // version support policy. The YARGS_MIN_NODE_VERSION is used for testing only.
-    let d =
+    let o =
         process && process.env && process.env.YARGS_MIN_NODE_VERSION
           ? Number(process.env.YARGS_MIN_NODE_VERSION)
           : 12,
-      o =
+      d =
         null !==
           (a =
             null === (i = null == process ? void 0 : process.versions) ||
@@ -4347,11 +4942,11 @@ ${r.join('\n')}`
             void 0 === u
           ? void 0
           : u.slice(1);
-    if (o) {
-      let r = Number(o.match(/^([^.]+)/)[1]);
-      if (r < d)
+    if (d) {
+      let r = Number(d.match(/^([^.]+)/)[1]);
+      if (r < o)
         throw Error(
-          `yargs parser supports a minimum Node.js version of ${d}. Read our version support policy: https://github.com/yargs/yargs-parser#supported-nodejs-versions`,
+          `yargs parser supports a minimum Node.js version of ${o}. Read our version support policy: https://github.com/yargs/yargs-parser#supported-nodejs-versions`,
         );
     } // Creates a yargs-parser instance using Node.js standard libraries:
     let m = process ? process.env : {},
@@ -4465,7 +5060,7 @@ ${r.join('\n')}`
           ),
           h = (0, a.tokenizeArgString)(r),
           f = 'string' == typeof r,
-          c = d(Object.assign(Object.create(null), p.alias)),
+          c = o(Object.assign(Object.create(null), p.alias)),
           g = Object.assign(
             {
               'boolean-negation': !0,
@@ -4492,11 +5087,11 @@ ${r.join('\n')}`
           D = Object.assign(Object.create(null), p.default),
           b = p.configObjects || [],
           x = p.envPrefix,
-          w = g['populate--'],
-          v = w ? '--' : '_',
+          v = g['populate--'],
+          w = v ? '--' : '_',
+          E = Object.create(null),
           q = Object.create(null),
-          C = Object.create(null),
-          E = p.__ || i.format,
+          C = p.__ || i.format,
           F = {
             aliases: Object.create(null),
             arrays: Object.create(null),
@@ -4588,52 +5183,52 @@ ${r.join('\n')}`
               D[s] = D[r];
             });
           });
-        let A = null;
+        let O = null;
         eu();
-        let O = [],
+        let A = [],
           j = Object.assign(Object.create(null), { _: [] }),
-          B = {};
+          M = {};
         for (let r = 0; r < h.length; r++) {
           let s, i, a, u, l, p;
-          let d = h[r],
-            o = d.replace(/^-{3,}/, '---'); // any unknown option (except for end-of-options, "--")
-          if ('--' !== d && /^-/.test(d) && et(d)) M(d);
-          else if (o.match(/^---+(=|$)/)) {
+          let o = h[r],
+            d = o.replace(/^-{3,}/, '---'); // any unknown option (except for end-of-options, "--")
+          if ('--' !== o && /^-/.test(o) && et(o)) P(o);
+          else if (d.match(/^---+(=|$)/)) {
             // options without key name are invalid.
-            M(d);
+            P(o);
             continue; // -- separated by =
           } else if (
-            d.match(/^--.+=/) ||
-            (!g['short-option-groups'] && d.match(/^-.+=/))
+            o.match(/^--.+=/) ||
+            (!g['short-option-groups'] && o.match(/^-.+=/))
           )
             // arrays format = '--f=a b c'
             null !== // Using [\s\S] instead of . because js doesn't support the
               // 'dotall' regex modifier. See:
               // http://stackoverflow.com/a/1068308/13216
-              (u = d.match(/^--?([^=]+)=([\s\S]*)$/)) &&
+              (u = o.match(/^--?([^=]+)=([\s\S]*)$/)) &&
               Array.isArray(u) &&
               u.length >= 3 &&
               (J(u[1], F.arrays)
-                ? (r = P(r, u[1], h, u[2]))
-                : !1 !== J(u[1], F.nargs)
                 ? (r = L(r, u[1], h, u[2]))
+                : !1 !== J(u[1], F.nargs)
+                ? (r = B(r, u[1], h, u[2]))
                 : N(u[1], u[2], !0));
-          else if (d.match(k) && g['boolean-negation'])
-            null !== (u = d.match(k)) &&
+          else if (o.match(k) && g['boolean-negation'])
+            null !== (u = o.match(k)) &&
               Array.isArray(u) &&
               u.length >= 2 &&
               N((i = u[1]), !!J(i, F.arrays) && [!1]);
           else if (
-            d.match(/^--.+/) ||
-            (!g['short-option-groups'] && d.match(/^-[^-]+/))
+            o.match(/^--.+/) ||
+            (!g['short-option-groups'] && o.match(/^-[^-]+/))
           )
-            null !== (u = d.match(/^--?(.+)/)) &&
+            null !== (u = o.match(/^--?(.+)/)) &&
               Array.isArray(u) &&
               u.length >= 2 &&
               (J((i = u[1]), F.arrays)
-                ? (r = P(r, i, h))
-                : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
                 ? (r = L(r, i, h))
+                : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
+                ? (r = B(r, i, h))
                 : void 0 !== (l = h[r + 1]) &&
                   (!l.match(/^-/) || l.match(S)) &&
                   !J(i, F.bools) &&
@@ -4642,29 +5237,29 @@ ${r.join('\n')}`
                 : /^(true|false)$/.test(l)
                 ? (N(i, l), r++)
                 : N(i, es(i)));
-          else if (d.match(/^-.\..+=/))
-            null !== (u = d.match(/^-([^=]+)=([\s\S]*)$/)) &&
+          else if (o.match(/^-.\..+=/))
+            null !== (u = o.match(/^-([^=]+)=([\s\S]*)$/)) &&
               Array.isArray(u) &&
               u.length >= 3 &&
               N(u[1], u[2]);
-          else if (d.match(/^-.\..+/) && !d.match(S))
+          else if (o.match(/^-.\..+/) && !o.match(S))
             (l = h[r + 1]),
-              null !== (u = d.match(/^-(.\..+)/)) &&
+              null !== (u = o.match(/^-(.\..+)/)) &&
                 Array.isArray(u) &&
                 u.length >= 2 &&
                 ((i = u[1]),
                 void 0 === l || l.match(/^-/) || J(i, F.bools) || J(i, F.counts)
                   ? N(i, es(i))
                   : (N(i, l), r++));
-          else if (d.match(/^-[^-]+/) && !d.match(S)) {
-            (a = d.slice(1, -1).split('')), (s = !1);
+          else if (o.match(/^-[^-]+/) && !o.match(S)) {
+            (a = o.slice(1, -1).split('')), (s = !1);
             for (let u = 0; u < a.length; u++) {
-              if (((l = d.slice(u + 2)), a[u + 1] && '=' === a[u + 1])) {
-                (p = d.slice(u + 3)),
+              if (((l = o.slice(u + 2)), a[u + 1] && '=' === a[u + 1])) {
+                (p = o.slice(u + 3)),
                   J((i = a[u]), F.arrays)
-                    ? (r = P(r, i, h, p))
-                    : !1 !== J(i, F.nargs)
                     ? (r = L(r, i, h, p))
+                    : !1 !== J(i, F.nargs)
+                    ? (r = B(r, i, h, p))
                     : N(i, p),
                   (s = !0);
                 break;
@@ -4684,13 +5279,13 @@ ${r.join('\n')}`
               }
               N(a[u], es(a[u]));
             }
-            (i = d.slice(-1)[0]),
+            (i = o.slice(-1)[0]),
               !s &&
                 '-' !== i &&
                 (J(i, F.arrays)
-                  ? (r = P(r, i, h))
-                  : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
                   ? (r = L(r, i, h))
+                  : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
+                  ? (r = B(r, i, h))
                   : void 0 !== (l = h[r + 1]) &&
                     (!/^(-|--)[^-]/.test(l) || l.match(S)) &&
                     !J(i, F.bools) &&
@@ -4700,29 +5295,29 @@ ${r.join('\n')}`
                   ? (N(i, l), r++)
                   : N(i, es(i)));
           } else if (
-            d.match(/^-[0-9]$/) &&
-            d.match(S) &&
-            J(d.slice(1), F.bools)
+            o.match(/^-[0-9]$/) &&
+            o.match(S) &&
+            J(o.slice(1), F.bools)
           )
             N(
               // single-digit boolean alias, e.g: xargs -0
-              (i = d.slice(1)),
+              (i = o.slice(1)),
               es(i),
             );
-          else if ('--' === d) {
-            O = h.slice(r + 1);
+          else if ('--' === o) {
+            A = h.slice(r + 1);
             break;
           } else if (g['halt-at-non-option']) {
-            O = h.slice(r);
+            A = h.slice(r);
             break;
-          } else M(d);
+          } else P(o);
         } // Push argument into positional array, applying numeric coercion:
-        function M(r) {
+        function P(r) {
           let s = $('_', r);
           ('string' == typeof s || 'number' == typeof s) && j._.push(s);
         } // how many arguments should we consume, based
         // on the nargs option?
-        function L(r, s, i, a) {
+        function B(r, s, i, a) {
           let u;
           let l = J(s, F.nargs);
           if (
@@ -4731,14 +5326,14 @@ ${r.join('\n')}`
             (l = 'number' != typeof l || isNaN(l) ? 1 : l)
           )
             return (
-              ea(a) || (A = Error(E('Argument unexpected for: %s', s))),
+              ea(a) || (O = Error(C('Argument unexpected for: %s', s))),
               N(s, es(s)),
               r
             );
           let p = ea(a) ? 0 : 1;
           if (g['nargs-eats-options'])
             i.length - (r + 1) + p < l &&
-              (A = Error(E('Not enough arguments following: %s', s))),
+              (O = Error(C('Not enough arguments following: %s', s))),
               (p = l);
           else {
             // nargs will not consume flag arguments, e.g., -abc, --foo,
@@ -4750,16 +5345,16 @@ ${r.join('\n')}`
               u++
             )
               p++;
-            p < l && (A = Error(E('Not enough arguments following: %s', s)));
+            p < l && (O = Error(C('Not enough arguments following: %s', s)));
           }
-          let d = Math.min(p, l);
-          for (!ea(a) && d > 0 && (N(s, a), d--), u = r + 1; u < d + r + 1; u++)
+          let o = Math.min(p, l);
+          for (!ea(a) && o > 0 && (N(s, a), o--), u = r + 1; u < o + r + 1; u++)
             N(s, i[u]);
-          return r + d;
+          return r + o;
         } // if an option is an array, eat all non-hyphenated arguments
         // following it... YUM!
         // e.g., --foo apple banana cat becomes ["apple", "banana", "cat"]
-        function P(r, s, i, a) {
+        function L(r, s, i, a) {
           let u = [],
             l = a || i[r + 1],
             p = J(s, F.nargs);
@@ -4785,7 +5380,7 @@ ${r.join('\n')}`
           return (
             'number' == typeof p &&
               ((p && u.length < p) || (isNaN(p) && 0 === u.length)) &&
-              (A = Error(E('Not enough arguments following: %s', s))),
+              (O = Error(C('Not enough arguments following: %s', s))),
             N(s, u),
             r
           );
@@ -4803,11 +5398,11 @@ ${r.join('\n')}`
           let u = z(r, s, a),
             p = r.split('.'); // Set normalize getter and setter when key is in 'normalize' but isn't an array
           if (
-            (K(j, p, u),
+            (Y(j, p, u),
             F.aliases[r] &&
               F.aliases[r].forEach(function (r) {
                 let s = r.split('.');
-                K(j, s, u);
+                Y(j, s, u);
               }),
             p.length > 1 &&
               g['dot-notation'] &&
@@ -4816,13 +5411,13 @@ ${r.join('\n')}`
                   a = [].concat(p);
                 a.shift(),
                   (i = i.concat(a)),
-                  (F.aliases[r] || []).includes(i.join('.')) || K(j, i, u);
+                  (F.aliases[r] || []).includes(i.join('.')) || Y(j, i, u);
               }),
             J(r, F.normalize) && !J(r, F.arrays))
           ) {
             let a = [r].concat(F.aliases[r] || []);
             a.forEach(function (r) {
-              Object.defineProperty(B, r, {
+              Object.defineProperty(M, r, {
                 enumerable: !0,
                 get: () => s,
                 set(r) {
@@ -4834,7 +5429,7 @@ ${r.join('\n')}`
         }
         function T(r, s) {
           (F.aliases[r] && F.aliases[r].length) ||
-            ((F.aliases[r] = [s]), (q[s] = !0)),
+            ((F.aliases[r] = [s]), (E[s] = !0)),
             (F.aliases[s] && F.aliases[s].length) || T(s, r);
         }
         function z(r, s, a) {
@@ -4848,7 +5443,7 @@ ${r.join('\n')}`
               })
             : $(r, s);
           return (
-            J(r, F.counts) && (ea(u) || 'boolean' == typeof u) && (u = o()),
+            J(r, F.counts) && (ea(u) || 'boolean' == typeof u) && (u = d()),
             J(r, F.normalize) &&
               J(r, F.arrays) &&
               (u = Array.isArray(s)
@@ -4872,7 +5467,7 @@ ${r.join('\n')}`
         function I(r) {
           let s = Object.create(null); // expand defaults/aliases, in-case any happen to reference
           // the config.json file.
-          V(s, F.aliases, D),
+          H(s, F.aliases, D),
             Object.keys(F.configs).forEach(function (a) {
               let u = r[a] || s[a];
               if (u)
@@ -4887,7 +5482,7 @@ ${r.join('\n')}`
                       r = s;
                     }
                     if (r instanceof Error) {
-                      A = r;
+                      O = r;
                       return;
                     }
                   } else r = i.require(s);
@@ -4896,8 +5491,8 @@ ${r.join('\n')}`
                   // Deno will receive a PermissionDenied error if an attempt is
                   // made to load config without the --allow-read flag:
                   'PermissionDenied' === s.name
-                    ? (A = s)
-                    : r[a] && (A = Error(E('Invalid JSON config file: %s', u)));
+                    ? (O = s)
+                    : r[a] && (O = Error(C('Invalid JSON config file: %s', u)));
                 }
             });
         } // set args from config object.
@@ -4913,7 +5508,7 @@ ${r.join('\n')}`
             !Array.isArray(a) &&
             g['dot-notation']
               ? R(a, u)
-              : (!Y(j, u.split('.')) ||
+              : (!K(j, u.split('.')) ||
                   (J(u, F.arrays) && g['combine-arrays'])) &&
                 N(u, a);
           });
@@ -4937,7 +5532,7 @@ ${r.join('\n')}`
                 );
               });
               ((s && F.configs[p.join('.')]) || !s) &&
-                !Y(r, p) &&
+                !K(r, p) &&
                 N(p.join('.'), u[i]);
             }
           });
@@ -4953,11 +5548,11 @@ ${r.join('\n')}`
                   i.add(s), (r[s] = u);
                 });
               } catch (r) {
-                A = r;
+                O = r;
               }
           });
         }
-        function H(r) {
+        function V(r) {
           return (
             F.keys.forEach((s) => {
               // don't set placeholder keys for dot notation options 'foo.bar'.
@@ -4966,17 +5561,17 @@ ${r.join('\n')}`
             r
           );
         }
-        function V(r, s, i, a = !1) {
+        function H(r, s, i, a = !1) {
           Object.keys(i).forEach(function (u) {
-            Y(r, u.split('.')) ||
-              (K(r, u.split('.'), i[u]),
-              a && (C[u] = !0),
+            K(r, u.split('.')) ||
+              (Y(r, u.split('.'), i[u]),
+              a && (q[u] = !0),
               (s[u] || []).forEach(function (s) {
-                Y(r, s.split('.')) || K(r, s.split('.'), i[u]);
+                K(r, s.split('.')) || Y(r, s.split('.'), i[u]);
               }));
           });
         }
-        function Y(r, s) {
+        function K(r, s) {
           let i = r;
           g['dot-notation'] || (s = [s.join('.')]),
             s.slice(0, -1).forEach(function (r) {
@@ -4985,7 +5580,7 @@ ${r.join('\n')}`
           let a = s[s.length - 1];
           return 'object' == typeof i && a in i;
         }
-        function K(r, s, i) {
+        function Y(r, s, i) {
           let a = r;
           g['dot-notation'] || (s = [s.join('.')]),
             s.slice(0, -1).forEach(function (r) {
@@ -5002,26 +5597,26 @@ ${r.join('\n')}`
           let u = m(s[s.length - 1]),
             l = J(s.join('.'), F.arrays),
             p = Array.isArray(i),
-            d = g['duplicate-arguments-array'];
-          !d &&
+            o = g['duplicate-arguments-array'];
+          !o &&
             J(u, F.nargs) &&
-            ((d = !0),
+            ((o = !0),
             ((!ea(a[u]) && 1 === F.nargs[u]) ||
               (Array.isArray(a[u]) && a[u].length === F.nargs[u])) &&
               (a[u] = void 0)),
-            i === o()
-              ? (a[u] = o(a[u]))
+            i === d()
+              ? (a[u] = d(a[u]))
               : Array.isArray(a[u])
-              ? d && l && p
+              ? o && l && p
                 ? (a[u] = g['flatten-duplicate-arrays']
                     ? a[u].concat(i)
                     : (Array.isArray(a[u][0]) ? a[u] : [a[u]]).concat([i]))
-                : d || !!l != !!p
+                : o || !!l != !!p
                 ? (a[u] = a[u].concat([i]))
                 : (a[u] = i)
               : void 0 === a[u] && l
               ? (a[u] = p ? i : [i])
-              : d && !(void 0 === a[u] || J(u, F.counts) || J(u, F.bools))
+              : o && !(void 0 === a[u] || J(u, F.counts) || J(u, F.bools))
               ? (a[u] = [a[u], i])
               : (a[u] = i);
         } // extend the aliases list with inferred aliases.
@@ -5038,7 +5633,7 @@ ${r.join('\n')}`
                     let i = (0, l.camelCase)(s);
                     i !== r &&
                       -1 === F.aliases[r].indexOf(i) &&
-                      (F.aliases[r].push(i), (q[i] = !0));
+                      (F.aliases[r].push(i), (E[i] = !0));
                   }
                 }), // For "--optionName", also set argv['option-name']
                 F.aliases[r].concat(r).forEach(function (s) {
@@ -5050,7 +5645,7 @@ ${r.join('\n')}`
                     let i = (0, l.decamelize)(s, '-');
                     i !== r &&
                       -1 === F.aliases[r].indexOf(i) &&
-                      (F.aliases[r].push(i), (q[i] = !0));
+                      (F.aliases[r].push(i), (E[i] = !0));
                   }
                 }),
                 F.aliases[r].forEach(function (s) {
@@ -5151,16 +5746,16 @@ ${r.join('\n')}`
           // count keys should not be set as array/narg
           Object.keys(F.counts).find((r) =>
             J(r, F.arrays)
-              ? ((A = Error(
-                  E(
+              ? ((O = Error(
+                  C(
                     'Invalid configuration: %s, opts.count excludes opts.array.',
                     r,
                   ),
                 )),
                 !0)
               : !!J(r, F.nargs) &&
-                ((A = Error(
-                  E(
+                ((O = Error(
+                  C(
                     'Invalid configuration: %s, opts.count excludes opts.narg.',
                     r,
                   ),
@@ -5179,15 +5774,15 @@ ${r.join('\n')}`
           U(j, !1),
           I(j),
           W(),
-          V(j, F.aliases, D, !0),
+          H(j, F.aliases, D, !0),
           G(j),
-          g['set-placeholder-key'] && H(j), // for any counts either not in args or without an explicit default, set to 0
+          g['set-placeholder-key'] && V(j), // for any counts either not in args or without an explicit default, set to 0
           Object.keys(F.counts).forEach(function (r) {
-            Y(j, r.split('.')) || N(r, 0);
+            K(j, r.split('.')) || N(r, 0);
           }),
-          w && O.length && (j[v] = []),
-          O.forEach(function (r) {
-            j[v].push(r);
+          v && A.length && (j[w] = []),
+          A.forEach(function (r) {
+            j[w].push(r);
           }),
           g['camel-case-expansion'] &&
             g['strip-dashed'] &&
@@ -5210,17 +5805,17 @@ ${r.join('\n')}`
             }),
           {
             aliases: Object.assign({}, F.aliases),
-            argv: Object.assign(B, j),
+            argv: Object.assign(M, j),
             configuration: g,
-            defaulted: Object.assign({}, C),
-            error: A,
-            newAliases: Object.assign({}, q),
+            defaulted: Object.assign({}, q),
+            error: O,
+            newAliases: Object.assign({}, E),
           }
         );
       }
     } // if any aliases reference each other, we should
     // merge them together.
-    function d(r) {
+    function o(r) {
       let s = [],
         i = Object.create(null),
         a = !0; // combine arrays until zero changes are
@@ -5261,7 +5856,7 @@ ${r.join('\n')}`
     } // this function should only be called when a count is given as an arg
     // it is NOT called to set a default value
     // thus we can start the count at 1 instead of 0
-    function o(r) {
+    function d(r) {
       return void 0 !== r ? r + 1 : 1;
     } // TODO(bcoe): in the next major version of yargs, switch to
     // Object.create(null) for dot notation:
@@ -5332,8 +5927,8 @@ ${r.join('\n')}`
       u = 0,
       l = 1,
       p = 2,
-      d = 3;
-    class o {
+      o = 3;
+    class d {
       constructor(r) {
         var s;
         (this.width = r.width),
@@ -5414,7 +6009,7 @@ ${r.join('\n')}`
       rowToString(r, s) {
         return (
           this.rasterize(r).forEach((u, p) => {
-            let o = '';
+            let d = '';
             u.forEach((u, y) => {
               let { width: h } = r[y],
                 f = this.negatePadding(r[y]),
@@ -5431,14 +6026,14 @@ ${r.join('\n')}`
                     (c += ' '.repeat((h || 0) - i.stringWidth(c) - 1));
               } // apply border and padding to string.
               let g = r[y].padding || [0, 0, 0, 0];
-              g[d] && (o += ' '.repeat(g[d])),
-                (o += m(r[y], c, '| ') + c + m(r[y], c, ' |')),
-                g[l] && (o += ' '.repeat(g[l])),
+              g[o] && (d += ' '.repeat(g[o])),
+                (d += m(r[y], c, '| ') + c + m(r[y], c, ' |')),
+                g[l] && (d += ' '.repeat(g[l])),
                 0 === p &&
                   s.length > 0 &&
-                  (o = this.renderInline(o, s[s.length - 1]));
+                  (d = this.renderInline(d, s[s.length - 1]));
             }), // remove trailing whitespace.
-              s.push({ text: o.replace(/ +$/, ''), span: r.span });
+              s.push({ text: d.replace(/ +$/, ''), span: r.span });
           }),
           s
         );
@@ -5465,9 +6060,9 @@ ${r.join('\n')}`
         return (
           // word wrap all columns, and create
           // a data-structure that is easy to rasterize.
-          r.forEach((r, d) => {
+          r.forEach((r, o) => {
             // leave room for left and right padding.
-            (r.width = l[d]),
+            (r.width = l[o]),
               (s = this.wrap
                 ? i
                     .wrap(r.text, this.negatePadding(r), { hard: !0 })
@@ -5482,7 +6077,7 @@ ${r.join('\n')}`
               s.forEach((r, s) => {
                 a[s] || a.push([]);
                 let i = a[s];
-                for (let r = 0; r < d; r++) void 0 === i[r] && i.push('');
+                for (let r = 0; r < o; r++) void 0 === i[r] && i.push('');
                 i.push(r);
               });
           }),
@@ -5492,7 +6087,7 @@ ${r.join('\n')}`
       negatePadding(r) {
         let s = r.width || 0;
         return (
-          r.padding && (s -= (r.padding[d] || 0) + (r.padding[l] || 0)),
+          r.padding && (s -= (r.padding[o] || 0) + (r.padding[l] || 0)),
           r.border && (s -= 4),
           s
         );
@@ -5520,7 +6115,7 @@ ${r.join('\n')}`
     // a column, based on padding preferences.
     function y(r) {
       let s = r.padding || [],
-        i = 1 + (s[d] || 0) + (s[l] || 0);
+        i = 1 + (s[o] || 0) + (s[l] || 0);
       return r.border ? i + 4 : i;
     }
     function h() {
@@ -5546,7 +6141,7 @@ ${r.join('\n')}`
     function g(r, s) {
       return (
         (i = s),
-        new o({
+        new d({
           width: (null == r ? void 0 : r.width) || h(),
           wrap: null == r ? void 0 : r.wrap,
         })
@@ -5644,12 +6239,12 @@ ${r.join('\n')}`
         !(i.exclude && 'function' == typeof i.exclude && i.exclude(r, s))
       );
     }
-    function d(r, s, o) {
+    function o(r, s, d) {
       var m = {};
-      for (var y in (s && !o && 'string' != typeof s && ((o = s), (s = null)), // default options
-      (o = o || {}),
+      for (var y in (s && !d && 'string' != typeof s && ((d = s), (s = null)), // default options
+      (d = d || {}),
       l))
-        void 0 === o[y] && (o[y] = l[y]);
+        void 0 === d[y] && (d[y] = l[y]);
       return (
         // if no path was passed in, assume the equivelant of __dirname from caller
         // otherwise, resolve path relative to the equivalent of __dirname
@@ -5659,21 +6254,21 @@ ${r.join('\n')}`
             l,
             y,
             h = i(s, a);
-          $lAS8A$fs.statSync(h).isDirectory() && o.recurse
+          $lAS8A$fs.statSync(h).isDirectory() && d.recurse
             ? Object.keys(
                 // this node is a directory; recurse
-                (u = d(r, h, o)),
-              ).length && (m[o.rename(a, h, a)] = u)
+                (u = o(r, h, d)),
+              ).length && (m[d.rename(a, h, a)] = u)
             : h !== r.filename &&
-              p(h, a, o) && // hash node key shouldn't include file extension
+              p(h, a, d) && // hash node key shouldn't include file extension
               ((l = a.substring(0, a.lastIndexOf('.'))),
               (y = r.require(h)),
-              (m[o.rename(l, h, a)] = o.visit(y, h, a) || y));
+              (m[d.rename(l, h, a)] = d.visit(y, h, a) || y));
         }),
         m
       );
     }
-    (r.exports = d), (r.exports.defaults = l);
+    (r.exports = o), (r.exports.defaults = l);
   }),
   parcelRegister('e3oci', function (r, s) {
     var i = parcelRequire('cIG6g'),
@@ -5737,9 +6332,38 @@ ${r.join('\n')}`
     };
   });
 const $5882dae597e6a3e6$export$e506a1d27d1eaa20 = {
-    maxConcurrentOpenIssues: 1,
-    mutationsToTestInOneRun: 5,
+  maxConcurrentOpenIssues: 1,
+  mutationsToTestInOneRun: 5,
+};
+var $2ff1e7ce012dea94$exports = {};
+Object.defineProperty($2ff1e7ce012dea94$exports, '__esModule', { value: !0 }),
+  ($2ff1e7ce012dea94$exports.makeValidator =
+    $2ff1e7ce012dea94$exports.makeExactValidator =
+      void 0);
+var $d6FMZ = parcelRequire('d6FMZ');
+$d6FMZ.__exportStar(parcelRequire('NgcaU'), $2ff1e7ce012dea94$exports),
+  $d6FMZ.__exportStar(parcelRequire('2uUOe'), $2ff1e7ce012dea94$exports),
+  $d6FMZ.__exportStar(parcelRequire('2EPDb'), $2ff1e7ce012dea94$exports),
+  $d6FMZ.__exportStar(parcelRequire('kXeZK'), $2ff1e7ce012dea94$exports),
+  $d6FMZ.__exportStar(parcelRequire('jFlhF'), $2ff1e7ce012dea94$exports),
+  $d6FMZ.__exportStar(parcelRequire('cFG7F'), $2ff1e7ce012dea94$exports);
+var $dPRJz = parcelRequire('dPRJz');
+Object.defineProperty($2ff1e7ce012dea94$exports, 'makeExactValidator', {
+  enumerable: !0,
+  get: function () {
+    return $dPRJz.makeExactValidator;
   },
+}),
+  Object.defineProperty($2ff1e7ce012dea94$exports, 'makeValidator', {
+    enumerable: !0,
+    get: function () {
+      return $dPRJz.makeValidator;
+    },
+  });
+const $6f0a9769018b6b38$export$a7b6bc01c63cdfc3 = (0,
+  $2ff1e7ce012dea94$exports.cleanEnv)(process.env, {
+    CREATE_ISSUES: (0, $2ff1e7ce012dea94$exports.bool)({ default: !1 }),
+  }),
   $e9e004a6c8c18eec$var$mutationFile =
     process.env.MUTATION_FILE || 'mutations.json',
   $e9e004a6c8c18eec$export$f441c743ab9c3137 = (r) => {
@@ -5762,18 +6386,6 @@ const $5882dae597e6a3e6$export$e506a1d27d1eaa20 = {
         : {}
     );
   },
-  $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
-    new Promise((s) => {
-      console.log('execute', r),
-        (0, $lAS8A$nodechild_process.exec)(r, (r, i) => {
-          if (r) {
-            console.log(`error: ${r.message}`), // console.debug(stderr)
-              s(!1);
-            return;
-          } // console.debug(`stdout: ${stdout}`);
-          console.log('script executed succesfully'), s(i);
-        });
-    }),
   $fc6ee8671cb7f178$export$b443de428723626 = (r) =>
     `Mutation location: "${r.fileName}:${r.index}"
 
@@ -5786,87 +6398,133 @@ Mutated code:
 \`\`\`
 ${r.mutatedStatement}
 \`\`\`
-`.replaceAll('"', "'"),
-  $b4cdcea8ae887f2b$var$CREATE_ISSUES = 'true' === process.env.CREATE_ISSUES,
-  $b4cdcea8ae887f2b$export$8837f4fc672e936d = async () => {
-    if ($b4cdcea8ae887f2b$var$CREATE_ISSUES) {
-      let r = await $843443657aee08fb$export$9087f1a05b437404(
-        'gh issue list --state open',
-      ); // Todo: return objects here instead of just strings
-      return r.split('\n').filter((r) => r.includes('Mutation survived'));
-    }
-    {
-      let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
-      return Object.values(r)
-        .filter(({ issueCreated: r }) => !!r)
-        .map(({ issueCreated: r }) => r);
-    }
-  },
-  $b4cdcea8ae887f2b$export$8360e631d277ea4d = async (r) => {
-    $b4cdcea8ae887f2b$var$CREATE_ISSUES &&
-      (await $843443657aee08fb$export$9087f1a05b437404(`gh issue close ${r}`));
-  },
-  $b4cdcea8ae887f2b$export$185802fd694ee1f5 = async (r) => {
+`.replaceAll('"', "'");
+class $ecc1242f72bc1b12$export$4f22f74eddb7716a {
+  list = async () => {
+    throw Error('method not implemented');
+  };
+  close = async () => {
+    throw Error('method not implemented');
+  };
+  create = async () => {
+    throw Error('method not implemented');
+  };
+  update = async () => {
+    throw Error('method not implemented');
+  };
+}
+class $a011d9334cfe1916$export$9d95ff2f76dfd3e2 extends $ecc1242f72bc1b12$export$4f22f74eddb7716a {
+  list = async () => {
+    let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
+    return Object.values(r)
+      .filter(({ issueCreated: r }) => !!r)
+      .map(({ issueCreated: r }) => r);
+  };
+  close = async (r) => {
+    console.log('closing dummy issue', r);
+  };
+  create = async (r) => {
+    console.log('creating issue for', r);
+    let s = `Dummy issue ${r.id}`;
+    return s.replaceAll('\n', '');
+  };
+  update = async (r, s) => {
+    console.log(
+      'updating dummy issue',
+      s,
+      'with',
+      $fc6ee8671cb7f178$export$b443de428723626(r),
+    );
+  };
+}
+const $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
+  new Promise((s) => {
+    console.log('execute', r),
+      (0, $lAS8A$nodechild_process.exec)(r, (r, i) => {
+        if (r) {
+          console.log(`error: ${r.message}`), // console.debug(stderr)
+            s(!1);
+          return;
+        } // console.debug(`stdout: ${stdout}`);
+        console.log('script executed succesfully'), s(i);
+      });
+  });
+class $3f1f167695743145$export$d33938e6c96be8b7 extends $ecc1242f72bc1b12$export$4f22f74eddb7716a {
+  list = async () => {
+    let r = await $843443657aee08fb$export$9087f1a05b437404(
+      'gh issue list --state open',
+    ); // Todo: return objects here instead of just strings
+    return r.split('\n').filter((r) => r.includes('Mutation survived'));
+  };
+  close = async (r) => {
+    await $843443657aee08fb$export$9087f1a05b437404(`gh issue close ${r}`);
+  };
+  create = async (r) => {
     console.log('creating issue for', r);
     let s = $fc6ee8671cb7f178$export$b443de428723626(r),
       i = '.tmp-issue-body';
     $parcel$interopDefault($lAS8A$nodefs).writeFileSync(i, s);
-    let a = $b4cdcea8ae887f2b$var$CREATE_ISSUES
-      ? await $843443657aee08fb$export$9087f1a05b437404(
-          `gh issue create --title "Mutation survived in ${r.fileName} (${r.id})" --body-file "${i}" --assignee gvdp`,
-        )
-      : `Dummy issue ${r.id}`;
+    let a = await $843443657aee08fb$export$9087f1a05b437404(
+      `gh issue create --title "Mutation survived in ${r.fileName} (${r.id})" --body-file "${i}" --assignee gvdp`,
+    );
     return (
       $parcel$interopDefault($lAS8A$nodefs).rmSync(i), a.replaceAll('\n', '')
     );
-  },
-  $b4cdcea8ae887f2b$export$722fbec263ad908a = async (r, s) => {
-    if ($b4cdcea8ae887f2b$var$CREATE_ISSUES) {
-      let i = $fc6ee8671cb7f178$export$b443de428723626(r),
-        a = '.tmp-issue-body';
-      $parcel$interopDefault($lAS8A$nodefs).writeFileSync(a, i),
-        await $843443657aee08fb$export$9087f1a05b437404(
-          `gh issue edit ${s} --body-file ${a}`,
-        ),
-        $parcel$interopDefault($lAS8A$nodefs).rmSync(a);
-    }
-  },
+  };
+  update = async (r, s) => {
+    let i = $fc6ee8671cb7f178$export$b443de428723626(r),
+      a = '.tmp-issue-body';
+    $parcel$interopDefault($lAS8A$nodefs).writeFileSync(a, i),
+      await $843443657aee08fb$export$9087f1a05b437404(
+        `gh issue edit ${s} --body-file ${a}`,
+      ),
+      $parcel$interopDefault($lAS8A$nodefs).rmSync(a);
+  };
+}
+const $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c = () =>
+    $6f0a9769018b6b38$export$a7b6bc01c63cdfc3.CREATE_ISSUES
+      ? new $3f1f167695743145$export$d33938e6c96be8b7()
+      : new $a011d9334cfe1916$export$9d95ff2f76dfd3e2(),
   $3c760160715c7dbd$var$closeObsoleteIssues = async (r) => {
-    let s = await $b4cdcea8ae887f2b$export$8837f4fc672e936d();
-    /* eslint-disable no-await-in-loop */ for (let i of (console.log(
+    let s = $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c(),
+      i = await s.list();
+    /* eslint-disable no-await-in-loop */ for (let a of (console.log(
       'existingIssues',
-      s,
+      i,
     ),
-    s)) {
-      let s = Object.keys(r).some((r) => i.includes(r));
-      console.log(i, s);
-      let a = i.split('	')[0];
-      s ||
+    i)) {
+      let i = Object.keys(r).some((r) => a.includes(r));
+      console.log(a, i);
+      let u = a.split('	')[0];
+      i ||
         (console.log(
           'issue has key which does not exist as mutation, deleting',
         ),
-        await $b4cdcea8ae887f2b$export$8360e631d277ea4d(a)); // Todo: remove these from mutations json too?
+        await s.close(u)); // Todo: remove these from mutations json too?
     }
     /* eslint-enable no-await-in-loop */ return r;
   },
   $3c760160715c7dbd$var$closeIssuesWithKilledMutations = async (r) => {
-    /* eslint-disable no-await-in-loop */ for (let s of Object.values(r).filter(
+    let s = $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c();
+    /* eslint-disable no-await-in-loop */ for (let i of Object.values(r).filter(
       ({ issueCreated: r, mutationSurvived: s }) => !!r && !s,
     )) {
-      console.log('mutation was killed, closing related issue', s);
-      let r = s.issueCreated.replaceAll('\n', '').split('/').pop();
-      await $b4cdcea8ae887f2b$export$8360e631d277ea4d(r), delete s.issueCreated;
+      console.log('mutation was killed, closing related issue', i),
+        console.log('client', s);
+      let r = i.issueCreated.replaceAll('\n', '').split('/').pop();
+      await s.close(r), delete i.issueCreated;
     }
     /* eslint-enable no-await-in-loop */ return r;
   },
   $3c760160715c7dbd$var$updateExistingIssueBodies = async (r) => {
-    let s = await $b4cdcea8ae887f2b$export$8837f4fc672e936d();
-    /* eslint-disable no-await-in-loop */ for (let i of s) {
-      let s = i.split('	')[0],
-        a = Object.keys(r).find((r) => i.includes(r));
-      console.log(`issue ${s} exists for mutation`, r[a]),
+    let s = $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c(),
+      i = await s.list();
+    /* eslint-disable no-await-in-loop */ for (let a of i) {
+      let i = a.split('	')[0],
+        u = Object.keys(r).find((r) => a.includes(r));
+      console.log(`issue ${i} exists for mutation`, r[u]),
         console.log('updating issue with latest form of body'),
-        await $b4cdcea8ae887f2b$export$722fbec263ad908a(r[a], s);
+        await s.update(r[u], i);
     }
     /* eslint-enable no-await-in-loop */ return r;
   },
@@ -5877,22 +6535,30 @@ ${r.mutatedStatement}
     (r = await $3c760160715c7dbd$var$createIssuesForSurvivingMutations(r))
   ),
   $3c760160715c7dbd$var$createIssuesForSurvivingMutations = async (r) => {
+    let s = $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c();
     console.log('processing mutation results, creating issues if needed');
-    let s = await $b4cdcea8ae887f2b$export$8837f4fc672e936d(),
-      i = 0;
-    for (let a of Object.values(r).filter(({ mutationSurvived: r }) => r)) {
+    let i = await s.list(),
+      a = 0;
+    for (let u of Object.values(r).filter(({ mutationSurvived: r }) => r)) {
       if (
-        s + i >=
+        i + a >=
         $5882dae597e6a3e6$export$e506a1d27d1eaa20.maxConcurrentOpenIssues
-      )
+      ) {
+        console.log(
+          'max number of issues created, exiting',
+          i,
+          a,
+          $5882dae597e6a3e6$export$e506a1d27d1eaa20.maxConcurrentOpenIssues,
+        );
         break;
-      if (a.issueCreated) {
-        console.log('issue', a.issueCreated, 'already exists');
+      }
+      if (u.issueCreated) {
+        console.log('issue', u.issueCreated, 'already exists');
         continue;
       }
-      let u = await $b4cdcea8ae887f2b$export$185802fd694ee1f5(a);
-      if (((r[a.id] = { ...a, issueCreated: u }), u))
-        i++, console.log('created issue', u);
+      let l = await s.create(u);
+      if (((r[u.id] = { ...u, issueCreated: l }), l))
+        a++, console.log('created issue', l);
       else throw Error('Creating issue failed');
     }
     /* eslint-enable no-await-in-loop */ return r;
@@ -5954,22 +6620,22 @@ function $1ccc9e6c62835c92$var$range(r, s, i) {
     u,
     l,
     p,
-    d,
-    o = i.indexOf(r),
-    m = i.indexOf(s, o + 1),
-    y = o;
-  if (o >= 0 && m > 0) {
-    if (r === s) return [o, m];
-    for (a = [], l = i.length; y >= 0 && !d; )
-      y == o
-        ? (a.push(y), (o = i.indexOf(r, y + 1)))
+    o,
+    d = i.indexOf(r),
+    m = i.indexOf(s, d + 1),
+    y = d;
+  if (d >= 0 && m > 0) {
+    if (r === s) return [d, m];
+    for (a = [], l = i.length; y >= 0 && !o; )
+      y == d
+        ? (a.push(y), (d = i.indexOf(r, y + 1)))
         : 1 == a.length
-        ? (d = [a.pop(), m])
+        ? (o = [a.pop(), m])
         : ((u = a.pop()) < l && ((l = u), (p = m)), (m = i.indexOf(s, y + 1))),
-        (y = o < m && o >= 0 ? o : m);
-    a.length && (d = [l, p]);
+        (y = d < m && d >= 0 ? d : m);
+    a.length && (o = [l, p]);
   }
-  return d;
+  return o;
 }
 ($1ccc9e6c62835c92$exports = $1ccc9e6c62835c92$var$balanced),
   ($1ccc9e6c62835c92$var$balanced.range = $1ccc9e6c62835c92$var$range),
@@ -6020,9 +6686,9 @@ function $a4e150a2e58d0435$var$parseCommaParts(r) {
     l = i.post,
     p = a.split(',');
   p[p.length - 1] += '{' + u + '}';
-  var d = $a4e150a2e58d0435$var$parseCommaParts(l);
+  var o = $a4e150a2e58d0435$var$parseCommaParts(l);
   return (
-    l.length && ((p[p.length - 1] += d.shift()), p.push.apply(p, d)),
+    l.length && ((p[p.length - 1] += o.shift()), p.push.apply(p, o)),
     s.push.apply(s, p),
     s
   );
@@ -6056,13 +6722,13 @@ function $a4e150a2e58d0435$var$expand(r, s) {
     l = a.post.length ? $a4e150a2e58d0435$var$expand(a.post, !1) : [''];
   if (/\$$/.test(a.pre))
     for (var p = 0; p < l.length; p++) {
-      var d = u + '{' + a.body + '}' + l[p];
-      i.push(d);
+      var o = u + '{' + a.body + '}' + l[p];
+      i.push(o);
     }
   else {
-    var o = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(a.body),
+    var d = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(a.body),
       m = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(a.body),
-      y = o || m,
+      y = d || m,
       h = a.body.indexOf(',') >= 0;
     if (!y && !h)
       return (
@@ -6092,18 +6758,18 @@ function $a4e150a2e58d0435$var$expand(r, s) {
         D = $a4e150a2e58d0435$var$numeric(f[0]),
         b = $a4e150a2e58d0435$var$numeric(f[1]),
         x = Math.max(f[0].length, f[1].length),
-        w = 3 == f.length ? Math.abs($a4e150a2e58d0435$var$numeric(f[2])) : 1,
-        v = $a4e150a2e58d0435$var$lte;
-      b < D && ((w *= -1), (v = $a4e150a2e58d0435$var$gte));
-      var q = f.some($a4e150a2e58d0435$var$isPadded);
+        v = 3 == f.length ? Math.abs($a4e150a2e58d0435$var$numeric(f[2])) : 1,
+        w = $a4e150a2e58d0435$var$lte;
+      b < D && ((v *= -1), (w = $a4e150a2e58d0435$var$gte));
+      var E = f.some($a4e150a2e58d0435$var$isPadded);
       c = [];
-      for (var C = D; v(C, b); C += w) {
-        if (m) '\\' === (g = String.fromCharCode(C)) && (g = '');
-        else if (((g = String(C)), q)) {
-          var E = x - g.length;
-          if (E > 0) {
-            var F = Array(E + 1).join('0');
-            g = C < 0 ? '-' + F + g.slice(1) : F + g;
+      for (var q = D; w(q, b); q += v) {
+        if (m) '\\' === (g = String.fromCharCode(q)) && (g = '');
+        else if (((g = String(q)), E)) {
+          var C = x - g.length;
+          if (C > 0) {
+            var F = Array(C + 1).join('0');
+            g = q < 0 ? '-' + F + g.slice(1) : F + g;
           }
         }
         c.push(g);
@@ -6115,8 +6781,8 @@ function $a4e150a2e58d0435$var$expand(r, s) {
     }
     for (var S = 0; S < c.length; S++)
       for (var p = 0; p < l.length; p++) {
-        var d = u + c[S] + l[p];
-        (!s || y || d) && i.push(d);
+        var o = u + c[S] + l[p];
+        (!s || y || o) && i.push(o);
       }
   }
   return i;
@@ -6155,8 +6821,8 @@ const $b7d2acb1d73fcfed$var$MAX_PATTERN_LENGTH = 65536,
       u = [],
       l = i + 1,
       p = !1,
-      d = !1,
       o = !1,
+      d = !1,
       m = !1,
       y = i,
       h = '';
@@ -6166,29 +6832,29 @@ const $b7d2acb1d73fcfed$var$MAX_PATTERN_LENGTH = 65536,
         (m = !0), l++;
         continue;
       }
-      if (']' === s && p && !o) {
+      if (']' === s && p && !d) {
         y = l + 1;
         break;
       }
-      if (((p = !0), '\\' === s && !o)) {
-        (o = !0), l++;
+      if (((p = !0), '\\' === s && !d)) {
+        (d = !0), l++;
         continue;
       }
-      if ('[' === s && !o) {
+      if ('[' === s && !d) {
         // either a posix class, a collation equivalent, or just a [
-        for (let [s, [p, o, m]] of Object.entries(
+        for (let [s, [p, d, m]] of Object.entries(
           $b599bb745ce670d5$var$posixClasses,
         ))
           if (r.startsWith(s, l)) {
             // invalid, [a-[] is fine, but not [a-[:alpha]]
             if (h) return ['$.', !1, r.length - i, !0];
-            (l += s.length), m ? u.push(p) : a.push(p), (d = d || o);
+            (l += s.length), m ? u.push(p) : a.push(p), (o = o || d);
             continue e;
           }
       }
       if (
         // now it's just a normal character, effectively
-        ((o = !1), h)
+        ((d = !1), h)
       ) {
         s > h
           ? a.push(
@@ -6228,7 +6894,7 @@ const $b7d2acb1d73fcfed$var$MAX_PATTERN_LENGTH = 65536,
         '[' + (m ? '^' : '') + $b599bb745ce670d5$var$rangesToString(a) + ']',
       c = '[' + (m ? '' : '^') + $b599bb745ce670d5$var$rangesToString(u) + ']',
       g = a.length && u.length ? '(' + f + '|' + c + ')' : a.length ? f : c;
-    return [g, d, y - i, !0];
+    return [g, o, y - i, !0];
   },
   $66d0fd54a52323e4$export$e8bacd2802a88316 = (
     r,
@@ -6265,7 +6931,7 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
   #l;
   #p; // set to true if it's an extglob with no children
   // (which really means one child of '')
-  #d = !1;
+  #o = !1;
   constructor(r, s, i = {}) {
     (this.type = r),
       r && (this.#t = !0),
@@ -6290,7 +6956,7 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
           this.type + '(' + this.#s.map((r) => String(r)).join('|') + ')')
       : (this.#p = this.#s.map((r) => String(r)).join(''));
   }
-  #o() {
+  #d() {
     let r;
     /* c8 ignore start */ if (this !== this.#e)
       throw Error('should only call on root');
@@ -6379,72 +7045,72 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
     let u = !1,
       l = !1,
       p = -1,
-      d = !1;
+      o = !1;
     if (null === s.type) {
       // outside of a extglob, append until we find a start
-      let o = i,
+      let d = i,
         m = '';
-      for (; o < r.length; ) {
-        let i = r.charAt(o++); // still accumulate escapes at this point, but we do ignore
+      for (; d < r.length; ) {
+        let i = r.charAt(d++); // still accumulate escapes at this point, but we do ignore
         // starts that are escaped
         if (u || '\\' === i) {
           (u = !u), (m += i);
           continue;
         }
         if (l) {
-          o === p + 1
-            ? ('^' === i || '!' === i) && (d = !0)
-            : ']' !== i || (o === p + 2 && d) || (l = !1),
+          d === p + 1
+            ? ('^' === i || '!' === i) && (o = !0)
+            : ']' !== i || (d === p + 2 && o) || (l = !1),
             (m += i);
           continue;
         }
         if ('[' === i) {
-          (l = !0), (p = o), (d = !1), (m += i);
+          (l = !0), (p = d), (o = !1), (m += i);
           continue;
         }
         if (
           !a.noext &&
           $b8e27f7a13af296b$var$isExtglobType(i) &&
-          '(' === r.charAt(o)
+          '(' === r.charAt(d)
         ) {
           s.push(m), (m = '');
           let u = new $b8e27f7a13af296b$export$f65a2bad84928952(i, s);
-          (o = $b8e27f7a13af296b$export$f65a2bad84928952.#m(r, u, o, a)),
+          (d = $b8e27f7a13af296b$export$f65a2bad84928952.#m(r, u, d, a)),
             s.push(u);
           continue;
         }
         m += i;
       }
-      return s.push(m), o;
+      return s.push(m), d;
     } // some kind of extglob, pos is at the (
     // find the next | or )
-    let o = i + 1,
+    let d = i + 1,
       m = new $b8e27f7a13af296b$export$f65a2bad84928952(null, s),
       y = [],
       h = '';
-    for (; o < r.length; ) {
-      let i = r.charAt(o++); // still accumulate escapes at this point, but we do ignore
+    for (; d < r.length; ) {
+      let i = r.charAt(d++); // still accumulate escapes at this point, but we do ignore
       // starts that are escaped
       if (u || '\\' === i) {
         (u = !u), (h += i);
         continue;
       }
       if (l) {
-        o === p + 1
-          ? ('^' === i || '!' === i) && (d = !0)
-          : ']' !== i || (o === p + 2 && d) || (l = !1),
+        d === p + 1
+          ? ('^' === i || '!' === i) && (o = !0)
+          : ']' !== i || (d === p + 2 && o) || (l = !1),
           (h += i);
         continue;
       }
       if ('[' === i) {
-        (l = !0), (p = o), (d = !1), (h += i);
+        (l = !0), (p = d), (o = !1), (h += i);
         continue;
       }
-      if ($b8e27f7a13af296b$var$isExtglobType(i) && '(' === r.charAt(o)) {
+      if ($b8e27f7a13af296b$var$isExtglobType(i) && '(' === r.charAt(d)) {
         m.push(h), (h = '');
         let s = new $b8e27f7a13af296b$export$f65a2bad84928952(i, m);
         m.push(s),
-          (o = $b8e27f7a13af296b$export$f65a2bad84928952.#m(r, s, o, a));
+          (d = $b8e27f7a13af296b$export$f65a2bad84928952.#m(r, s, d, a));
         continue;
       }
       if ('|' === i) {
@@ -6456,11 +7122,11 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
       }
       if (')' === i)
         return (
-          '' === h && 0 === s.#s.length && (s.#d = !0),
+          '' === h && 0 === s.#s.length && (s.#o = !0),
           m.push(h),
           (h = ''),
           s.push(...y, m),
-          o
+          d
         );
       h += i;
     }
@@ -6468,7 +7134,7 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
       // unfinished extglob
       // if we got here, it was a malformed extglob! not an extglob, but
       // maybe something else in there.
-      (s.type = null), (s.#t = void 0), (s.#s = [r.substring(i - 1)]), o
+      (s.type = null), (s.#t = void 0), (s.#s = [r.substring(i - 1)]), d
     );
   }
   static fromGlob(r, s = {}) {
@@ -6560,7 +7226,7 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
   // is ^(?!\.), we can just prepend (?!\.) to the pattern (either root
   // or start or whatever) and prepend ^ or / at the Regexp construction.
   toRegExpSource() {
-    if ((this.#e === this && this.#o(), !this.type)) {
+    if ((this.#e === this && this.#d(), !this.type)) {
       let r = this.isStart() && this.isEnd(),
         s = this.#s
           .map((s) => {
@@ -6627,7 +7293,7 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
       );
     } // an empty !() is exactly equivalent to a starNoEmpty
     let i = '';
-    if ('!' === this.type && this.#d)
+    if ('!' === this.type && this.#o)
       i =
         (this.isStart() && !this.#l.dot
           ? $b8e27f7a13af296b$var$startNoDot
@@ -6658,35 +7324,35 @@ class $b8e27f7a13af296b$export$f65a2bad84928952 {
       u = '',
       l = !1;
     for (let p = 0; p < r.length; p++) {
-      let d = r.charAt(p);
+      let o = r.charAt(p);
       if (a) {
         (a = !1),
-          (u += ($b8e27f7a13af296b$var$reSpecials.has(d) ? '\\' : '') + d);
+          (u += ($b8e27f7a13af296b$var$reSpecials.has(o) ? '\\' : '') + o);
         continue;
       }
-      if ('\\' === d) {
+      if ('\\' === o) {
         p === r.length - 1 ? (u += '\\\\') : (a = !0);
         continue;
       }
-      if ('[' === d) {
-        let [i, a, d, o] = $b599bb745ce670d5$export$542081d93172af(r, p);
-        if (d) {
-          (u += i), (l = l || a), (p += d - 1), (s = s || o);
+      if ('[' === o) {
+        let [i, a, o, d] = $b599bb745ce670d5$export$542081d93172af(r, p);
+        if (o) {
+          (u += i), (l = l || a), (p += o - 1), (s = s || d);
           continue;
         }
       }
-      if ('*' === d) {
+      if ('*' === o) {
         i && '*' === r
           ? (u += $b8e27f7a13af296b$var$starNoEmpty)
           : (u += $b8e27f7a13af296b$var$star),
           (s = !0);
         continue;
       }
-      if ('?' === d) {
+      if ('?' === o) {
         (u += $b8e27f7a13af296b$var$qmark), (s = !0);
         continue;
       }
-      u += $b8e27f7a13af296b$var$regExpEscape(d);
+      u += $b8e27f7a13af296b$var$regExpEscape(o);
     }
     return [u, $66d0fd54a52323e4$export$e8bacd2802a88316(r), !!s, l];
   }
@@ -7076,21 +7742,21 @@ class $9504914e0907baa9$export$cdceb28afdae3ea9 {
           u > a && i.splice(a + 1, u - a);
           let l = i[a + 1],
             p = i[a + 2],
-            d = i[a + 3];
+            o = i[a + 3];
           if (
             '..' !== l ||
             !p ||
             '.' === p ||
             '..' === p ||
-            !d ||
-            '.' === d ||
-            '..' === d
+            !o ||
+            '.' === o ||
+            '..' === o
           )
             continue;
           (s = !0), // edit parts in place, and push the new one
             i.splice(a, 1);
-          let o = i.slice(0);
-          (o[a] = '**'), r.push(o), a--;
+          let d = i.slice(0);
+          (d[a] = '**'), r.push(d), a--;
         } // <pre>/<e>/<rest> -> <pre>/<rest>
         if (!this.preserveMultipleSlashes) {
           for (let r = 1; r < i.length - 1; r++) {
@@ -7211,8 +7877,8 @@ class $9504914e0907baa9$export$cdceb28afdae3ea9 {
       this.debug('matchOne', this, { file: r, pattern: s }),
       this.debug('matchOne', r.length, s.length);
     for (
-      var l = 0, p = 0, d = r.length, o = s.length;
-      l < d && p < o;
+      var l = 0, p = 0, o = r.length, d = s.length;
+      l < o && p < d;
       l++, p++
     ) {
       let u;
@@ -7248,14 +7914,14 @@ class $9504914e0907baa9$export$cdceb28afdae3ea9 {
         //       - matchOne(c, c) yes, hit
         var h = l,
           f = p + 1;
-        if (f === o) {
+        if (f === d) {
           // a ** at the end will just swallow the rest.
           // We have found a match.
           // however, it will not swallow /.x, unless
           // options.dot is set.
           // . and .. are *never* matched by **, for explosively
           // exponential reasons.
-          for (this.debug('** at the end'); l < d; l++)
+          for (this.debug('** at the end'); l < o; l++)
             if (
               '.' === r[l] ||
               '..' === r[l] ||
@@ -7264,14 +7930,14 @@ class $9504914e0907baa9$export$cdceb28afdae3ea9 {
               return !1;
           return !0;
         } // ok, let's see if we can swallow whatever we can.
-        for (; h < d; ) {
+        for (; h < o; ) {
           var c = r[h]; // XXX remove this slice.  Just pass the start index.
           if (
             (this.debug('\nglobstar while', r, h, s, f, c),
             this.matchOne(r.slice(h), s.slice(f), i))
           )
             // found a match.
-            return this.debug('globstar found match!', h, d, c), !0; // can't swallow "." or ".." ever.
+            return this.debug('globstar found match!', h, o, c), !0; // can't swallow "." or ".." ever.
           // can only swallow ".foo" when explicitly asked.
           if ('.' === c || '..' === c || (!a.dot && '.' === c.charAt(0))) {
             this.debug('dot detected!', r, h, s, f);
@@ -7282,7 +7948,7 @@ class $9504914e0907baa9$export$cdceb28afdae3ea9 {
         // However, in partial mode, we can't say this is necessarily over.
         /* c8 ignore start */ if (
           i && // ran out of file
-          (this.debug('\n>>> no match, partial?', r, h, s, f), h === d)
+          (this.debug('\n>>> no match, partial?', r, h, s, f), h === o)
         )
           return !0;
         /* c8 ignore stop */ return !1;
@@ -7305,18 +7971,18 @@ class $9504914e0907baa9$export$cdceb28afdae3ea9 {
     // simply not be reached yet.
     // However, a/b/ should still satisfy a/*
     // now either we fell off the end of the pattern, or we're done.
-    if (l === d && p === o)
+    if (l === o && p === d)
       // an exact hit!
       return !0;
-    if (l === d)
+    if (l === o)
       // this is ok if we're doing the match as part of
       // a glob fs traversal.
       return i;
-    if (p === o)
+    if (p === d)
       // this is only acceptable if we're on the very last
       // empty segment of a file with a trailing slash.
       // a/* should match a/b/
-      return l === d - 1 && '' === r[l];
+      return l === o - 1 && '' === r[l];
     throw Error('wtf?'); /* c8 ignore stop */
   }
   braceExpand() {
@@ -7459,10 +8125,10 @@ class $9504914e0907baa9$export$cdceb28afdae3ea9 {
     if (!l) for (let r = a.length - 2; !l && r >= 0; r--) l = a[r];
     for (let r = 0; r < u.length; r++) {
       let p = u[r],
-        d = a;
-      i.matchBase && 1 === p.length && (d = [l]);
-      let o = this.matchOne(d, p, s);
-      if (o) {
+        o = a;
+      i.matchBase && 1 === p.length && (o = [l]);
+      let d = this.matchOne(o, p, s);
+      if (d) {
         if (i.flipNegate) return !0;
         return !this.negate;
       }
@@ -7645,21 +8311,21 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ ignoreFetchAbort; // computed properties
   #b;
   #x;
-  #w;
   #v;
+  #w;
+  #E;
   #q;
   #C;
-  #E;
   #F;
   #S;
   #k;
-  #A;
   #O;
+  #A;
   #j;
-  #B;
   #M;
-  #L;
   #P;
+  #B;
+  #L;
   /**
    * Do not call this method unless you need to inspect the
    * inner workings of the cache.  If anything returned by this
@@ -7672,13 +8338,13 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     return {
       // properties
       starts: r.#j,
-      ttls: r.#B,
-      sizes: r.#O,
-      keyMap: r.#w,
-      keyList: r.#v,
-      valList: r.#q,
-      next: r.#C,
-      prev: r.#E,
+      ttls: r.#M,
+      sizes: r.#A,
+      keyMap: r.#v,
+      keyList: r.#w,
+      valList: r.#E,
+      next: r.#q,
+      prev: r.#C,
       get head() {
         return r.#F;
       },
@@ -7737,8 +8403,8 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       ttlAutopurge: u,
       updateAgeOnGet: l,
       updateAgeOnHas: p,
-      allowStale: d,
-      dispose: o,
+      allowStale: o,
+      dispose: d,
       disposeAfter: m,
       noDisposeOnSet: y,
       noUpdateTTL: h,
@@ -7748,14 +8414,14 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       fetchMethod: D,
       noDeleteOnFetchRejection: b,
       noDeleteOnStaleGet: x,
-      allowStaleOnFetchRejection: w,
-      allowStaleOnFetchAbort: v,
-      ignoreFetchAbort: q,
+      allowStaleOnFetchRejection: v,
+      allowStaleOnFetchAbort: w,
+      ignoreFetchAbort: E,
     } = r;
     if (0 !== s && !$0ba643acd0b443bc$var$isPosInt(s))
       throw TypeError('max option must be a nonnegative integer');
-    let C = s ? $0ba643acd0b443bc$var$getUintArray(s) : Array;
-    if (!C) throw Error('invalid max value: ' + s);
+    let q = s ? $0ba643acd0b443bc$var$getUintArray(s) : Array;
+    if (!q) throw Error('invalid max value: ' + s);
     if (
       ((this.#f = s),
       (this.#c = f),
@@ -7774,29 +8440,29 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       throw TypeError('fetchMethod must be a function if specified'); // NB: maxEntrySize is set to maxSize if it's set
     if (
       ((this.#D = D),
-      (this.#L = !!D),
-      (this.#w = new Map()),
-      (this.#v = Array(s).fill(void 0)),
-      (this.#q = Array(s).fill(void 0)),
-      (this.#C = new C(s)),
-      (this.#E = new C(s)),
+      (this.#B = !!D),
+      (this.#v = new Map()),
+      (this.#w = Array(s).fill(void 0)),
+      (this.#E = Array(s).fill(void 0)),
+      (this.#q = new q(s)),
+      (this.#C = new q(s)),
       (this.#F = 0),
       (this.#S = 0),
       (this.#k = $0ba643acd0b443bc$var$Stack.create(s)),
       (this.#b = 0),
       (this.#x = 0),
-      'function' == typeof o && (this.#g = o),
+      'function' == typeof d && (this.#g = d),
       'function' == typeof m
-        ? ((this.#_ = m), (this.#A = []))
-        : ((this.#_ = void 0), (this.#A = void 0)),
-      (this.#M = !!this.#g),
-      (this.#P = !!this.#_),
+        ? ((this.#_ = m), (this.#O = []))
+        : ((this.#_ = void 0), (this.#O = void 0)),
+      (this.#P = !!this.#g),
+      (this.#L = !!this.#_),
       (this.noDisposeOnSet = !!y),
       (this.noUpdateTTL = !!h),
       (this.noDeleteOnFetchRejection = !!b),
-      (this.allowStaleOnFetchRejection = !!w),
-      (this.allowStaleOnFetchAbort = !!v),
-      (this.ignoreFetchAbort = !!q),
+      (this.allowStaleOnFetchRejection = !!v),
+      (this.allowStaleOnFetchAbort = !!w),
+      (this.ignoreFetchAbort = !!E),
       0 !== this.maxEntrySize)
     ) {
       if (0 !== this.#c && !$0ba643acd0b443bc$var$isPosInt(this.#c))
@@ -7806,7 +8472,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       this.#W();
     }
     if (
-      ((this.allowStale = !!d),
+      ((this.allowStale = !!o),
       (this.noDeleteOnStaleGet = !!x),
       (this.updateAgeOnGet = !!l),
       (this.updateAgeOnHas = !!p),
@@ -7840,34 +8506,34 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
   /**
    * Return the remaining TTL time for a given entry key
    */ getRemainingTTL(r) {
-    return this.#w.has(r) ? 1 / 0 : 0;
+    return this.#v.has(r) ? 1 / 0 : 0;
   }
   #U() {
     let r = new $0ba643acd0b443bc$var$ZeroArray(this.#f),
       s = new $0ba643acd0b443bc$var$ZeroArray(this.#f);
-    (this.#B = r),
+    (this.#M = r),
       (this.#j = s),
       (this.#G = (i, a, u = $0ba643acd0b443bc$var$perf.now()) => {
         if (
           ((s[i] = 0 !== a ? u : 0), (r[i] = a), 0 !== a && this.ttlAutopurge)
         ) {
           let r = setTimeout(() => {
-            this.#R(i) && this.delete(this.#v[i]);
+            this.#R(i) && this.delete(this.#w[i]);
           }, a + 1); // unref() not supported on all platforms
           /* c8 ignore start */ r.unref && r.unref(); /* c8 ignore stop */
         }
       }),
-      (this.#H = (i) => {
+      (this.#V = (i) => {
         s[i] = 0 !== r[i] ? $0ba643acd0b443bc$var$perf.now() : 0;
       }),
-      (this.#V = (u, l) => {
+      (this.#H = (u, l) => {
         if (r[l]) {
           let p = r[l],
-            d = s[l];
+            o = s[l];
           (u.ttl = p),
-            (u.start = d),
+            (u.start = o),
             (u.now = i || a()),
-            (u.remainingTTL = u.now + p - d);
+            (u.remainingTTL = u.now + p - o);
         }
       }); // debounce calls to perf.now() to 1s so we're not hitting
     // that costly call repeatedly.
@@ -7882,7 +8548,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         return r;
       };
     (this.getRemainingTTL = (u) => {
-      let l = this.#w.get(u);
+      let l = this.#v.get(u);
       return void 0 === l
         ? 0
         : 0 === r[l] || 0 === s[l]
@@ -7891,18 +8557,18 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     }),
       (this.#R = (u) => 0 !== r[u] && 0 !== s[u] && (i || a()) - s[u] > r[u]);
   } // conditionally set private methods related to TTL
-  #H = () => {};
   #V = () => {};
+  #H = () => {};
   #G = () => {};
   /* c8 ignore stop */ #R = () => !1;
   #W() {
     let r = new $0ba643acd0b443bc$var$ZeroArray(this.#f);
     (this.#x = 0),
-      (this.#O = r),
-      (this.#Y = (s) => {
+      (this.#A = r),
+      (this.#K = (s) => {
         (this.#x -= r[s]), (r[s] = 0);
       }),
-      (this.#K = (r, s, i, a) => {
+      (this.#Y = (r, s, i, a) => {
         // provisionally accept background fetches.
         // actual value size will be checked when they return.
         if (this.#N(s)) return 0;
@@ -7930,9 +8596,9 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
           a && ((a.entrySize = i), (a.totalCalculatedSize = this.#x));
       });
   }
-  #Y = (r) => {};
+  #K = (r) => {};
   #Z = (r, s, i) => {};
-  #K = (r, s, i, a) => {
+  #Y = (r, s, i, a) => {
     if (i || a)
       throw TypeError(
         'cannot set size without setting maxSize or maxEntrySize on cache',
@@ -7946,7 +8612,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         this.#Q(s) && ((r || !this.#R(s)) && (yield s), s !== this.#F);
 
       )
-        s = this.#E[s];
+        s = this.#C[s];
   }
   *#I({ allowStale: r = this.allowStale } = {}) {
     if (this.#b)
@@ -7955,20 +8621,20 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         this.#Q(s) && ((r || !this.#R(s)) && (yield s), s !== this.#S);
 
       )
-        s = this.#C[s];
+        s = this.#q[s];
   }
   #Q(r) {
-    return void 0 !== r && this.#w.get(this.#v[r]) === r;
+    return void 0 !== r && this.#v.get(this.#w[r]) === r;
   }
   /**
    * Return a generator yielding `[key, value]` pairs,
    * in order from most recently used to least recently used.
    */ *entries() {
     for (let r of this.#$())
-      void 0 === this.#q[r] ||
-        void 0 === this.#v[r] ||
-        this.#N(this.#q[r]) ||
-        (yield [this.#v[r], this.#q[r]]);
+      void 0 === this.#E[r] ||
+        void 0 === this.#w[r] ||
+        this.#N(this.#E[r]) ||
+        (yield [this.#w[r], this.#E[r]]);
   }
   /**
    * Inverse order version of {@link LRUCache.entries}
@@ -7977,18 +8643,18 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * in order from least recently used to most recently used.
    */ *rentries() {
     for (let r of this.#I())
-      void 0 === this.#q[r] ||
-        void 0 === this.#v[r] ||
-        this.#N(this.#q[r]) ||
-        (yield [this.#v[r], this.#q[r]]);
+      void 0 === this.#E[r] ||
+        void 0 === this.#w[r] ||
+        this.#N(this.#E[r]) ||
+        (yield [this.#w[r], this.#E[r]]);
   }
   /**
    * Return a generator yielding the keys in the cache,
    * in order from most recently used to least recently used.
    */ *keys() {
     for (let r of this.#$()) {
-      let s = this.#v[r];
-      void 0 === s || this.#N(this.#q[r]) || (yield s);
+      let s = this.#w[r];
+      void 0 === s || this.#N(this.#E[r]) || (yield s);
     }
   }
   /**
@@ -7998,8 +8664,8 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * in order from least recently used to most recently used.
    */ *rkeys() {
     for (let r of this.#I()) {
-      let s = this.#v[r];
-      void 0 === s || this.#N(this.#q[r]) || (yield s);
+      let s = this.#w[r];
+      void 0 === s || this.#N(this.#E[r]) || (yield s);
     }
   }
   /**
@@ -8007,8 +8673,8 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * in order from most recently used to least recently used.
    */ *values() {
     for (let r of this.#$()) {
-      let s = this.#q[r];
-      void 0 === s || this.#N(this.#q[r]) || (yield this.#q[r]);
+      let s = this.#E[r];
+      void 0 === s || this.#N(this.#E[r]) || (yield this.#E[r]);
     }
   }
   /**
@@ -8018,8 +8684,8 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * in order from least recently used to most recently used.
    */ *rvalues() {
     for (let r of this.#I()) {
-      let s = this.#q[r];
-      void 0 === s || this.#N(this.#q[r]) || (yield this.#q[r]);
+      let s = this.#E[r];
+      void 0 === s || this.#N(this.#E[r]) || (yield this.#E[r]);
     }
   }
   /**
@@ -8033,10 +8699,10 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * similar to Array.find().  fn is called as fn(value, key, cache).
    */ find(r, s = {}) {
     for (let i of this.#$()) {
-      let a = this.#q[i],
+      let a = this.#E[i],
         u = this.#N(a) ? a.__staleWhileFetching : a;
-      if (void 0 !== u && r(u, this.#v[i], this))
-        return this.get(this.#v[i], s);
+      if (void 0 !== u && r(u, this.#w[i], this))
+        return this.get(this.#w[i], s);
     }
   }
   /**
@@ -8046,9 +8712,9 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * Does not iterate over stale values.
    */ forEach(r, s = this) {
     for (let i of this.#$()) {
-      let a = this.#q[i],
+      let a = this.#E[i],
         u = this.#N(a) ? a.__staleWhileFetching : a;
-      void 0 !== u && r.call(s, u, this.#v[i], this);
+      void 0 !== u && r.call(s, u, this.#w[i], this);
     }
   }
   /**
@@ -8056,9 +8722,9 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * reverse order.  (ie, less recently used items are iterated over first.)
    */ rforEach(r, s = this) {
     for (let i of this.#I()) {
-      let a = this.#q[i],
+      let a = this.#E[i],
         u = this.#N(a) ? a.__staleWhileFetching : a;
-      void 0 !== u && r.call(s, u, this.#v[i], this);
+      void 0 !== u && r.call(s, u, this.#w[i], this);
     }
   }
   /**
@@ -8067,7 +8733,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ purgeStale() {
     let r = !1;
     for (let s of this.#I({ allowStale: !0 }))
-      this.#R(s) && (this.delete(this.#v[s]), (r = !0));
+      this.#R(s) && (this.delete(this.#w[s]), (r = !0));
     return r;
   }
   /**
@@ -8076,18 +8742,18 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ dump() {
     let r = [];
     for (let s of this.#$({ allowStale: !0 })) {
-      let i = this.#v[s],
-        a = this.#q[s],
+      let i = this.#w[s],
+        a = this.#E[s],
         u = this.#N(a) ? a.__staleWhileFetching : a;
       if (void 0 === u || void 0 === i) continue;
       let l = { value: u };
-      if (this.#B && this.#j) {
-        l.ttl = this.#B[s]; // always dump the start relative to a portable timestamp
+      if (this.#M && this.#j) {
+        l.ttl = this.#M[s]; // always dump the start relative to a portable timestamp
         // it's ok for this to be a bit slow, it's a rare operation.
         let r = $0ba643acd0b443bc$var$perf.now() - this.#j[s];
         l.start = Math.floor(Date.now() - r);
       }
-      this.#O && (l.size = this.#O[s]), r.unshift([i, l]);
+      this.#A && (l.size = this.#A[s]), r.unshift([i, l]);
     }
     return r;
   }
@@ -8122,18 +8788,18 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         start: u,
         noDisposeOnSet: l = this.noDisposeOnSet,
         sizeCalculation: p = this.sizeCalculation,
-        status: d,
+        status: o,
       } = i,
-      { noUpdateTTL: o = this.noUpdateTTL } = i,
-      m = this.#K(r, s, i.size || 0, p); // if the item doesn't fit, don't do anything
+      { noUpdateTTL: d = this.noUpdateTTL } = i,
+      m = this.#Y(r, s, i.size || 0, p); // if the item doesn't fit, don't do anything
     // NB: maxEntrySize set to maxSize by default
     if (this.maxEntrySize && m > this.maxEntrySize)
       return (
-        d && ((d.set = 'miss'), (d.maxEntrySizeExceeded = !0)), // have to delete, in case something is there already.
+        o && ((o.set = 'miss'), (o.maxEntrySizeExceeded = !0)), // have to delete, in case something is there already.
         this.delete(r),
         this
       );
-    let y = 0 === this.#b ? void 0 : this.#w.get(r);
+    let y = 0 === this.#b ? void 0 : this.#v.get(r);
     if (void 0 === y)
       // addition
       (y =
@@ -8144,45 +8810,45 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
           : this.#b === this.#f
           ? this.#J(!1)
           : this.#b),
-        (this.#v[y] = r),
-        (this.#q[y] = s),
-        this.#w.set(r, y),
-        (this.#C[this.#S] = y),
-        (this.#E[y] = this.#S),
+        (this.#w[y] = r),
+        (this.#E[y] = s),
+        this.#v.set(r, y),
+        (this.#q[this.#S] = y),
+        (this.#C[y] = this.#S),
         (this.#S = y),
         this.#b++,
-        this.#Z(y, m, d),
-        d && (d.set = 'add'),
-        (o = !1);
+        this.#Z(y, m, o),
+        o && (o.set = 'add'),
+        (d = !1);
     else {
       // update
       this.#z(y);
-      let i = this.#q[y];
+      let i = this.#E[y];
       if (s !== i) {
         if (
-          (this.#L && this.#N(i)
+          (this.#B && this.#N(i)
             ? i.__abortController.abort(Error('replaced'))
             : !l &&
-              (this.#M && this.#g?.(i, r, 'set'),
-              this.#P && this.#A?.push([i, r, 'set'])),
-          this.#Y(y),
-          this.#Z(y, m, d),
-          (this.#q[y] = s),
-          d)
+              (this.#P && this.#g?.(i, r, 'set'),
+              this.#L && this.#O?.push([i, r, 'set'])),
+          this.#K(y),
+          this.#Z(y, m, o),
+          (this.#E[y] = s),
+          o)
         ) {
-          d.set = 'replace';
+          o.set = 'replace';
           let r = i && this.#N(i) ? i.__staleWhileFetching : i;
-          void 0 !== r && (d.oldValue = r);
+          void 0 !== r && (o.oldValue = r);
         }
-      } else d && (d.set = 'update');
+      } else o && (o.set = 'update');
     }
     if (
-      (0 === a || this.#B || this.#U(),
-      this.#B && (o || this.#G(y, a, u), d && this.#V(d, y)),
-      !l && this.#P && this.#A)
+      (0 === a || this.#M || this.#U(),
+      this.#M && (d || this.#G(y, a, u), o && this.#H(o, y)),
+      !l && this.#L && this.#O)
     ) {
       let r;
-      let s = this.#A;
+      let s = this.#O;
       for (; (r = s?.shift()); ) this.#_?.(...r);
     }
     return this;
@@ -8193,35 +8859,35 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ pop() {
     try {
       for (; this.#b; ) {
-        let r = this.#q[this.#F];
+        let r = this.#E[this.#F];
         if ((this.#J(!0), this.#N(r))) {
           if (r.__staleWhileFetching) return r.__staleWhileFetching;
         } else if (void 0 !== r) return r;
       }
     } finally {
-      if (this.#P && this.#A) {
+      if (this.#L && this.#O) {
         let r;
-        let s = this.#A;
+        let s = this.#O;
         for (; (r = s?.shift()); ) this.#_?.(...r);
       }
     }
   }
   #J(r) {
     let s = this.#F,
-      i = this.#v[s],
-      a = this.#q[s];
+      i = this.#w[s],
+      a = this.#E[s];
     return (
-      this.#L && this.#N(a)
+      this.#B && this.#N(a)
         ? a.__abortController.abort(Error('evicted'))
-        : (this.#M || this.#P) &&
-          (this.#M && this.#g?.(a, i, 'evict'),
-          this.#P && this.#A?.push([a, i, 'evict'])),
-      this.#Y(s),
-      r && ((this.#v[s] = void 0), (this.#q[s] = void 0), this.#k.push(s)),
+        : (this.#P || this.#L) &&
+          (this.#P && this.#g?.(a, i, 'evict'),
+          this.#L && this.#O?.push([a, i, 'evict'])),
+      this.#K(s),
+      r && ((this.#w[s] = void 0), (this.#E[s] = void 0), this.#k.push(s)),
       1 === this.#b
         ? ((this.#F = this.#S = 0), (this.#k.length = 0))
-        : (this.#F = this.#C[s]),
-      this.#w.delete(i),
+        : (this.#F = this.#q[s]),
+      this.#v.delete(i),
       this.#b--,
       s
     );
@@ -8235,13 +8901,13 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * {@link LRUCache.OptionsBase.updateAgeOnHas} is set.
    */ has(r, s = {}) {
     let { updateAgeOnHas: i = this.updateAgeOnHas, status: a } = s,
-      u = this.#w.get(r);
+      u = this.#v.get(r);
     if (void 0 !== u) {
-      let r = this.#q[u];
+      let r = this.#E[u];
       if (this.#N(r) && void 0 === r.__staleWhileFetching) return !1;
       if (!this.#R(u))
-        return i && this.#H(u), a && ((a.has = 'hit'), this.#V(a, u)), !0;
-      a && ((a.has = 'stale'), this.#V(a, u));
+        return i && this.#V(u), a && ((a.has = 'hit'), this.#H(a, u)), !0;
+      a && ((a.has = 'stale'), this.#H(a, u));
     } else a && (a.has = 'miss');
     return !1;
   }
@@ -8253,41 +8919,41 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * {@link LRUCache.OptionsBase.allowStale} is set.
    */ peek(r, s = {}) {
     let { allowStale: i = this.allowStale } = s,
-      a = this.#w.get(r);
+      a = this.#v.get(r);
     if (void 0 !== a && (i || !this.#R(a))) {
-      let r = this.#q[a]; // either stale and allowed, or forcing a refresh of non-stale value
+      let r = this.#E[a]; // either stale and allowed, or forcing a refresh of non-stale value
       return this.#N(r) ? r.__staleWhileFetching : r;
     }
   }
   #T(r, s, i, a) {
-    let u = void 0 === s ? void 0 : this.#q[s];
+    let u = void 0 === s ? void 0 : this.#E[s];
     if (this.#N(u)) return u;
     let l = new $0ba643acd0b443bc$var$AC(),
       { signal: p } = i; // when/if our AC signals, then stop listening to theirs.
     p?.addEventListener('abort', () => l.abort(p.reason), { signal: l.signal });
-    let d = { signal: l.signal, options: i, context: a },
-      o = (a, u = !1) => {
+    let o = { signal: l.signal, options: i, context: a },
+      d = (a, u = !1) => {
         let { aborted: p } = l.signal,
-          o = i.ignoreFetchAbort && void 0 !== a;
+          d = i.ignoreFetchAbort && void 0 !== a;
         if (
           (i.status &&
             (p && !u
               ? ((i.status.fetchAborted = !0),
                 (i.status.fetchError = l.signal.reason),
-                o && (i.status.fetchAbortIgnored = !0))
+                d && (i.status.fetchAbortIgnored = !0))
               : (i.status.fetchResolved = !0)),
-          p && !o && !u)
+          p && !d && !u)
         )
           return y(l.signal.reason); // either we didn't abort, and are still here, or we did, and ignored
         let m = f;
         return (
-          this.#q[s] === f &&
+          this.#E[s] === f &&
             (void 0 === a
               ? m.__staleWhileFetching
-                ? (this.#q[s] = m.__staleWhileFetching)
+                ? (this.#E[s] = m.__staleWhileFetching)
                 : this.delete(r)
               : (i.status && (i.status.fetchUpdated = !0),
-                this.set(r, a, d.options))),
+                this.set(r, a, o.options))),
           a
         );
       },
@@ -8298,21 +8964,21 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       y = (a) => {
         let { aborted: u } = l.signal,
           p = u && i.allowStaleOnFetchAbort,
-          d = p || i.allowStaleOnFetchRejection,
-          o = d || i.noDeleteOnFetchRejection,
+          o = p || i.allowStaleOnFetchRejection,
+          d = o || i.noDeleteOnFetchRejection,
           m = f;
-        if (this.#q[s] === f) {
+        if (this.#E[s] === f) {
           // if we allow stale on fetch rejections, then we need to ensure that
           // the stale value is not removed from the cache when the fetch fails.
-          let i = !o || void 0 === m.__staleWhileFetching;
+          let i = !d || void 0 === m.__staleWhileFetching;
           i
             ? this.delete(r)
             : p || // since we are done with the promise at this point.
               // leave it untouched if we're still waiting for an
               // aborted background fetch that hasn't yet returned.
-              (this.#q[s] = m.__staleWhileFetching);
+              (this.#E[s] = m.__staleWhileFetching);
         }
-        if (d)
+        if (o)
           return (
             i.status &&
               void 0 !== m.__staleWhileFetching &&
@@ -8322,17 +8988,17 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         if (m.__returned === m) throw a;
       },
       h = (s, a) => {
-        let p = this.#D?.(r, u, d);
+        let p = this.#D?.(r, u, o);
         p && p instanceof Promise && p.then((r) => s(r), a), // ignored, we go until we finish, regardless.
           // defer check until we are actually aborting,
           // so fetchMethod can override.
           l.signal.addEventListener('abort', () => {
             (!i.ignoreFetchAbort || i.allowStaleOnFetchAbort) &&
-              (s(), i.allowStaleOnFetchAbort && (s = (r) => o(r, !0)));
+              (s(), i.allowStaleOnFetchAbort && (s = (r) => d(r, !0)));
           });
       };
     i.status && (i.status.fetchDispatched = !0);
-    let f = new Promise(h).then(o, m),
+    let f = new Promise(h).then(d, m),
       c = Object.assign(f, {
         __abortController: l,
         __staleWhileFetching: u,
@@ -8340,14 +9006,14 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       });
     return (
       void 0 === s // internal, don't expose status.
-        ? (this.set(r, c, { ...d.options, status: void 0 }),
-          (s = this.#w.get(r)))
-        : (this.#q[s] = c),
+        ? (this.set(r, c, { ...o.options, status: void 0 }),
+          (s = this.#v.get(r)))
+        : (this.#E[s] = c),
       c
     );
   }
   #N(r) {
-    if (!this.#L) return !1;
+    if (!this.#B) return !1;
     let s = r;
     return (
       !!s &&
@@ -8363,8 +9029,8 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       noDeleteOnStaleGet: u = this.noDeleteOnStaleGet,
       ttl: l = this.ttl,
       noDisposeOnSet: p = this.noDisposeOnSet,
-      size: d = 0,
-      sizeCalculation: o = this.sizeCalculation,
+      size: o = 0,
+      sizeCalculation: d = this.sizeCalculation,
       noUpdateTTL: m = this.noUpdateTTL,
       noDeleteOnFetchRejection: y = this.noDeleteOnFetchRejection,
       allowStaleOnFetchRejection: h = this.allowStaleOnFetchRejection,
@@ -8375,7 +9041,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       status: b,
       signal: x,
     } = s;
-    if (!this.#L)
+    if (!this.#B)
       return (
         b && (b.fetch = 'get'),
         this.get(r, {
@@ -8385,14 +9051,14 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
           status: b,
         })
       );
-    let w = {
+    let v = {
         allowStale: i,
         updateAgeOnGet: a,
         noDeleteOnStaleGet: u,
         ttl: l,
         noDisposeOnSet: p,
-        size: d,
-        sizeCalculation: o,
+        size: o,
+        sizeCalculation: d,
         noUpdateTTL: m,
         noDeleteOnFetchRejection: y,
         allowStaleOnFetchRejection: h,
@@ -8401,15 +9067,15 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         status: b,
         signal: x,
       },
-      v = this.#w.get(r);
-    if (void 0 === v) {
+      w = this.#v.get(r);
+    if (void 0 === w) {
       b && (b.fetch = 'miss');
-      let s = this.#T(r, v, w, g);
+      let s = this.#T(r, w, v, g);
       return (s.__returned = s);
     }
     {
       // in cache, maybe already fetching
-      let s = this.#q[v];
+      let s = this.#E[w];
       if (this.#N(s)) {
         let r = i && void 0 !== s.__staleWhileFetching;
         return (
@@ -8418,24 +9084,24 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         );
       } // if we force a refresh, that means do NOT serve the cached value,
       // unless we are already in the process of refreshing the cache.
-      let u = this.#R(v);
+      let u = this.#R(w);
       if (!D && !u)
         return (
           b && (b.fetch = 'hit'),
-          this.#z(v),
-          a && this.#H(v),
-          b && this.#V(b, v),
+          this.#z(w),
+          a && this.#V(w),
+          b && this.#H(b, w),
           s
         ); // ok, it is stale or a forced refresh, and not already fetching.
       // refresh the cache.
-      let l = this.#T(r, v, w, g),
+      let l = this.#T(r, w, v, g),
         p = void 0 !== l.__staleWhileFetching,
-        d = p && i;
+        o = p && i;
       return (
         b &&
           ((b.fetch = u ? 'stale' : 'refresh'),
-          d && u && (b.returnedStale = !0)),
-        d ? l.__staleWhileFetching : (l.__returned = l)
+          o && u && (b.returnedStale = !0)),
+        o ? l.__staleWhileFetching : (l.__returned = l)
       );
     }
   }
@@ -8451,12 +9117,12 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         noDeleteOnStaleGet: u = this.noDeleteOnStaleGet,
         status: l,
       } = s,
-      p = this.#w.get(r);
+      p = this.#v.get(r);
     if (void 0 !== p) {
-      let s = this.#q[p],
-        d = this.#N(s);
-      return (l && this.#V(l, p), this.#R(p)) // delete only if not an in-flight background fetch
-        ? (l && (l.get = 'stale'), d)
+      let s = this.#E[p],
+        o = this.#N(s);
+      return (l && this.#H(l, p), this.#R(p)) // delete only if not an in-flight background fetch
+        ? (l && (l.get = 'stale'), o)
           ? (l &&
               i &&
               void 0 !== s.__staleWhileFetching &&
@@ -8469,14 +9135,14 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         // If it's not stale, and fetching, AND has a __staleWhileFetching
         // value, then that means the user fetched with {forceRefresh:true},
         // so it's safe to return that value.
-        (l && (l.get = 'hit'), d)
+        (l && (l.get = 'hit'), o)
         ? s.__staleWhileFetching
-        : (this.#z(p), a && this.#H(p), s);
+        : (this.#z(p), a && this.#V(p), s);
     }
     l && (l.get = 'miss');
   }
   #X(r, s) {
-    (this.#E[s] = r), (this.#C[r] = s);
+    (this.#C[s] = r), (this.#q[r] = s);
   }
   #z(r) {
     // if tail already, nothing to do
@@ -8488,7 +9154,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     // next[tail] = index
     // tail = index
     r !== this.#S &&
-      (r === this.#F ? (this.#F = this.#C[r]) : this.#X(this.#E[r], this.#C[r]),
+      (r === this.#F ? (this.#F = this.#q[r]) : this.#X(this.#C[r], this.#q[r]),
       this.#X(this.#S, r),
       (this.#S = r));
   }
@@ -8498,34 +9164,34 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ delete(r) {
     let s = !1;
     if (0 !== this.#b) {
-      let i = this.#w.get(r);
+      let i = this.#v.get(r);
       if (void 0 !== i) {
         if (((s = !0), 1 === this.#b)) this.clear();
         else {
-          this.#Y(i);
-          let s = this.#q[i];
+          this.#K(i);
+          let s = this.#E[i];
           this.#N(s)
             ? s.__abortController.abort(Error('deleted'))
-            : (this.#M || this.#P) &&
-              (this.#M && this.#g?.(s, r, 'delete'),
-              this.#P && this.#A?.push([s, r, 'delete'])),
-            this.#w.delete(r),
-            (this.#v[i] = void 0),
-            (this.#q[i] = void 0),
+            : (this.#P || this.#L) &&
+              (this.#P && this.#g?.(s, r, 'delete'),
+              this.#L && this.#O?.push([s, r, 'delete'])),
+            this.#v.delete(r),
+            (this.#w[i] = void 0),
+            (this.#E[i] = void 0),
             i === this.#S
-              ? (this.#S = this.#E[i])
+              ? (this.#S = this.#C[i])
               : i === this.#F
-              ? (this.#F = this.#C[i])
-              : ((this.#C[this.#E[i]] = this.#C[i]),
-                (this.#E[this.#C[i]] = this.#E[i])),
+              ? (this.#F = this.#q[i])
+              : ((this.#q[this.#C[i]] = this.#q[i]),
+                (this.#C[this.#q[i]] = this.#C[i])),
             this.#b--,
             this.#k.push(i);
         }
       }
     }
-    if (this.#P && this.#A?.length) {
+    if (this.#L && this.#O?.length) {
       let r;
-      let s = this.#A;
+      let s = this.#O;
       for (; (r = s?.shift()); ) this.#_?.(...r);
     }
     return s;
@@ -8534,29 +9200,29 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    * Clear the cache entirely, throwing away all values.
    */ clear() {
     for (let r of this.#I({ allowStale: !0 })) {
-      let s = this.#q[r];
+      let s = this.#E[r];
       if (this.#N(s)) s.__abortController.abort(Error('deleted'));
       else {
-        let i = this.#v[r];
-        this.#M && this.#g?.(s, i, 'delete'),
-          this.#P && this.#A?.push([s, i, 'delete']);
+        let i = this.#w[r];
+        this.#P && this.#g?.(s, i, 'delete'),
+          this.#L && this.#O?.push([s, i, 'delete']);
       }
     }
     if (
-      (this.#w.clear(),
-      this.#q.fill(void 0),
-      this.#v.fill(void 0),
-      this.#B && this.#j && (this.#B.fill(0), this.#j.fill(0)),
-      this.#O && this.#O.fill(0),
+      (this.#v.clear(),
+      this.#E.fill(void 0),
+      this.#w.fill(void 0),
+      this.#M && this.#j && (this.#M.fill(0), this.#j.fill(0)),
+      this.#A && this.#A.fill(0),
       (this.#F = 0),
       (this.#S = 0),
       (this.#k.length = 0),
       (this.#x = 0),
       (this.#b = 0),
-      this.#P && this.#A)
+      this.#L && this.#O)
     ) {
       let r;
-      let s = this.#A;
+      let s = this.#O;
       for (; (r = s?.shift()); ) this.#_?.(...r);
     }
   }
@@ -9104,32 +9770,32 @@ class $778896a249522b2c$export$b58754842f4821b1 extends $parcel$interopDefault(
           u = null,
           l = (r) => {
             this.removeListener('data', p),
-              this.removeListener('end', d),
-              this.removeListener($778896a249522b2c$var$DESTROYED, o),
+              this.removeListener('end', o),
+              this.removeListener($778896a249522b2c$var$DESTROYED, d),
               s(),
               u(r);
           },
           p = (r) => {
             this.removeListener('error', l),
-              this.removeListener('end', d),
-              this.removeListener($778896a249522b2c$var$DESTROYED, o),
+              this.removeListener('end', o),
+              this.removeListener($778896a249522b2c$var$DESTROYED, d),
               this.pause(),
               a({ value: r, done: !!this[$778896a249522b2c$var$EOF] });
           },
-          d = () => {
+          o = () => {
             this.removeListener('error', l),
               this.removeListener('data', p),
-              this.removeListener($778896a249522b2c$var$DESTROYED, o),
+              this.removeListener($778896a249522b2c$var$DESTROYED, d),
               s(),
               a({ done: !0 });
           },
-          o = () => l(Error('stream destroyed'));
+          d = () => l(Error('stream destroyed'));
         return new Promise((r, s) => {
           (u = s),
             (a = r),
-            this.once($778896a249522b2c$var$DESTROYED, o),
+            this.once($778896a249522b2c$var$DESTROYED, d),
             this.once('error', l),
-            this.once('end', d),
+            this.once('end', o),
             this.once('data', p);
         });
       };
@@ -9360,13 +10026,13 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
   get blocks() {
     return this.#ep;
   }
-  #ed;
-  get atimeMs() {
-    return this.#ed;
-  }
   #eo;
-  get mtimeMs() {
+  get atimeMs() {
     return this.#eo;
+  }
+  #ed;
+  get mtimeMs() {
+    return this.#ed;
   }
   #em;
   get ctimeMs() {
@@ -9396,11 +10062,11 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
   #eD;
   #eb;
   #ex;
-  #ew;
   #ev;
+  #ew;
+  #eE;
   #eq;
   #eC;
-  #eE;
   #eF;
   /**
    * Do not create new Path objects directly.  They should always be accessed
@@ -9412,14 +10078,14 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       (this.#e_ = u
         ? $8d9d6d4e26577f88$var$normalizeNocase(r)
         : $8d9d6d4e26577f88$var$normalize(r)),
-      (this.#eq = s & $8d9d6d4e26577f88$var$TYPEMASK),
+      (this.#eE = s & $8d9d6d4e26577f88$var$TYPEMASK),
       (this.nocase = u),
       (this.roots = a),
       (this.root = i || this),
-      (this.#eC = l),
+      (this.#eq = l),
       (this.#eb = p.fullpath),
-      (this.#ew = p.relative),
-      (this.#ev = p.relativePosix),
+      (this.#ev = p.relative),
+      (this.#ew = p.relativePosix),
       (this.parent = p.parent),
       this.parent
         ? (this.#ee = this.parent.#ee)
@@ -9439,7 +10105,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
   /**
    * @internal
    */ childrenCache() {
-    return this.#eC;
+    return this.#eq;
   }
   /**
    * Get the Path object referenced by the string path, resolved from this Path
@@ -9464,12 +10130,12 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    *
    * @internal
    */ children() {
-    let r = this.#eC.get(this);
+    let r = this.#eq.get(this);
     if (r) return r;
     let s = Object.assign([], { provisional: 0 });
     return (
-      this.#eC.set(this, s),
-      (this.#eq &= ~$8d9d6d4e26577f88$var$READDIR_CALLED),
+      this.#eq.set(this, s),
+      (this.#eE &= ~$8d9d6d4e26577f88$var$READDIR_CALLED),
       s
     );
   }
@@ -9503,7 +10169,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
         fullpath: l,
       });
     return (
-      this.canReaddir() || (p.#eq |= $8d9d6d4e26577f88$var$ENOENT), // don't have to update provisional, because if we have real children,
+      this.canReaddir() || (p.#eE |= $8d9d6d4e26577f88$var$ENOENT), // don't have to update provisional, because if we have real children,
       // then provisional is set to children.length, otherwise a lower number
       i.push(p),
       p
@@ -9513,13 +10179,13 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    * The relative path from the cwd. If it does not share an ancestor with
    * the cwd, then this ends up being equivalent to the fullpath()
    */ relative() {
-    if (void 0 !== this.#ew) return this.#ew;
+    if (void 0 !== this.#ev) return this.#ev;
     let r = this.name,
       s = this.parent;
-    if (!s) return (this.#ew = this.name);
+    if (!s) return (this.#ev = this.name);
     let i = s.relative(),
       a = i + (i && s.parent ? this.sep : '') + r;
-    return (this.#ew = a);
+    return (this.#ev = a);
   }
   /**
    * The relative path from the cwd, using / as the path separator.
@@ -9528,13 +10194,13 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    * On posix systems, this is identical to relative().
    */ relativePosix() {
     if ('/' === this.sep) return this.relative();
-    if (void 0 !== this.#ev) return this.#ev;
+    if (void 0 !== this.#ew) return this.#ew;
     let r = this.name,
       s = this.parent;
-    if (!s) return (this.#ev = this.fullpathPosix());
+    if (!s) return (this.#ew = this.fullpathPosix());
     let i = s.relativePosix(),
       a = i + (i && s.parent ? '/' : '') + r;
-    return (this.#ev = a);
+    return (this.#ew = a);
   }
   /**
    * The fully resolved path string for this Path entry
@@ -9572,56 +10238,56 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    * link, or whether it has child entries.
    */ isUnknown() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$UNKNOWN
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$UNKNOWN
     );
   }
   /**
    * Is the Path a regular file?
    */ isFile() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFREG
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFREG
     );
   }
   /**
    * Is the Path a directory?
    */ isDirectory() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFDIR
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFDIR
     );
   }
   /**
    * Is the path a character device?
    */ isCharacterDevice() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFCHR
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFCHR
     );
   }
   /**
    * Is the path a block device?
    */ isBlockDevice() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFBLK
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFBLK
     );
   }
   /**
    * Is the path a FIFO pipe?
    */ isFIFO() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFIFO
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFIFO
     );
   }
   /**
    * Is the path a socket?
    */ isSocket() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFSOCK
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFSOCK
     );
   }
   /**
    * Is the path a symbolic link?
    */ isSymbolicLink() {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFLNK) === $8d9d6d4e26577f88$var$IFLNK
+      (this.#eE & $8d9d6d4e26577f88$var$IFLNK) === $8d9d6d4e26577f88$var$IFLNK
     );
   }
   /**
@@ -9631,7 +10297,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    * Does not read the filesystem, so an undefined result *could* simply
    * mean that we haven't called lstat on it.
    */ lstatCached() {
-    return this.#eq & $8d9d6d4e26577f88$var$LSTAT_CALLED ? this : void 0;
+    return this.#eE & $8d9d6d4e26577f88$var$LSTAT_CALLED ? this : void 0;
   }
   /**
    * Return the cached link target if the entry has been the subject of a
@@ -9641,7 +10307,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    * don't have any cached data. Only use it if you are very sure that a
    * readlink() has been called at some point.
    */ readlinkCached() {
-    return this.#eE;
+    return this.#eC;
   }
   /**
    * Returns the cached realpath target if the entry has been the subject
@@ -9671,28 +10337,28 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    * Returns false if the path is known to not be a symlink, if a previous
    * readlink failed, or if the entry does not exist.
    */ canReadlink() {
-    if (this.#eE) return !0;
+    if (this.#eC) return !0;
     if (!this.parent) return !1; // cases where it cannot possibly succeed
-    let r = this.#eq & $8d9d6d4e26577f88$var$IFMT;
+    let r = this.#eE & $8d9d6d4e26577f88$var$IFMT;
     return !(
       (r !== $8d9d6d4e26577f88$var$UNKNOWN &&
         r !== $8d9d6d4e26577f88$var$IFLNK) ||
-      this.#eq & $8d9d6d4e26577f88$var$ENOREADLINK ||
-      this.#eq & $8d9d6d4e26577f88$var$ENOENT
+      this.#eE & $8d9d6d4e26577f88$var$ENOREADLINK ||
+      this.#eE & $8d9d6d4e26577f88$var$ENOENT
     );
   }
   /**
    * Return true if readdir has previously been successfully called on this
    * path, indicating that cachedReaddir() is likely valid.
    */ calledReaddir() {
-    return !!(this.#eq & $8d9d6d4e26577f88$var$READDIR_CALLED);
+    return !!(this.#eE & $8d9d6d4e26577f88$var$READDIR_CALLED);
   }
   /**
    * Returns true if the path is known to not exist. That is, a previous lstat
    * or readdir failed to verify its existence when that would have been
    * expected, or a parent entry was marked either enoent or enotdir.
    */ isENOENT() {
-    return !!(this.#eq & $8d9d6d4e26577f88$var$ENOENT);
+    return !!(this.#eE & $8d9d6d4e26577f88$var$ENOENT);
   }
   /**
    * Return true if the path is a match for the given path name.  This handles
@@ -9717,13 +10383,13 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    *
    * Result is cached, and thus may be outdated if the filesystem is mutated.
    */ async readlink() {
-    let r = this.#eE;
+    let r = this.#eC;
     if (r) return r;
     if (this.canReadlink() && this.parent)
       /* c8 ignore stop */ try {
         let r = await this.#ee.promises.readlink(this.fullpath()),
           s = this.parent.resolve(r);
-        if (s) return (this.#eE = s);
+        if (s) return (this.#eC = s);
       } catch (r) {
         this.#ek(r.code);
         return;
@@ -9732,75 +10398,75 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
   /**
    * Synchronous {@link PathBase.readlink}
    */ readlinkSync() {
-    let r = this.#eE;
+    let r = this.#eC;
     if (r) return r;
     if (this.canReadlink() && this.parent)
       /* c8 ignore stop */ try {
         let r = this.#ee.readlinkSync(this.fullpath()),
           s = this.parent.resolve(r);
-        if (s) return (this.#eE = s);
+        if (s) return (this.#eC = s);
       } catch (r) {
         this.#ek(r.code);
         return;
       }
   }
-  #eA(r) {
+  #eO(r) {
     // succeeded, mark readdir called bit
-    this.#eq |= $8d9d6d4e26577f88$var$READDIR_CALLED; // mark all remaining provisional children as ENOENT
-    for (let s = r.provisional; s < r.length; s++) r[s].#eO();
+    this.#eE |= $8d9d6d4e26577f88$var$READDIR_CALLED; // mark all remaining provisional children as ENOENT
+    for (let s = r.provisional; s < r.length; s++) r[s].#eA();
   }
-  #eO() {
+  #eA() {
     // mark as UNKNOWN and ENOENT
-    this.#eq & $8d9d6d4e26577f88$var$ENOENT ||
-      ((this.#eq =
-        (this.#eq | $8d9d6d4e26577f88$var$ENOENT) &
+    this.#eE & $8d9d6d4e26577f88$var$ENOENT ||
+      ((this.#eE =
+        (this.#eE | $8d9d6d4e26577f88$var$ENOENT) &
         $8d9d6d4e26577f88$var$IFMT_UNKNOWN),
       this.#ej());
   }
   #ej() {
     // all children are provisional and do not exist
     let r = this.children();
-    for (let s of ((r.provisional = 0), r)) s.#eO();
+    for (let s of ((r.provisional = 0), r)) s.#eA();
   }
-  #eB() {
-    (this.#eq |= $8d9d6d4e26577f88$var$ENOREALPATH), this.#eM();
-  } // save the information when we know the entry is not a dir
   #eM() {
+    (this.#eE |= $8d9d6d4e26577f88$var$ENOREALPATH), this.#eP();
+  } // save the information when we know the entry is not a dir
+  #eP() {
     // entry is not a directory, so any children can't exist.
     // this *should* be impossible, since any children created
     // after it's been marked ENOTDIR should be marked ENOENT,
     // so it won't even get to this point.
-    /* c8 ignore start */ if (this.#eq & $8d9d6d4e26577f88$var$ENOTDIR) return;
-    /* c8 ignore stop */ let r = this.#eq;
+    /* c8 ignore start */ if (this.#eE & $8d9d6d4e26577f88$var$ENOTDIR) return;
+    /* c8 ignore stop */ let r = this.#eE;
     (r & $8d9d6d4e26577f88$var$IFMT) === $8d9d6d4e26577f88$var$IFDIR &&
       (r &= $8d9d6d4e26577f88$var$IFMT_UNKNOWN),
-      (this.#eq = r | $8d9d6d4e26577f88$var$ENOTDIR),
+      (this.#eE = r | $8d9d6d4e26577f88$var$ENOTDIR),
       this.#ej();
   }
-  #eL(r = '') {
+  #eB(r = '') {
     // markENOTDIR and markENOENT also set provisional=0
     'ENOTDIR' === r || 'EPERM' === r
-      ? this.#eM()
+      ? this.#eP()
       : 'ENOENT' === r
-      ? this.#eO()
+      ? this.#eA()
       : (this.children().provisional = 0);
   }
-  #eP(r = '') {
+  #eL(r = '') {
     // Windows just raises ENOENT in this case, disable for win CI
     /* c8 ignore start */ if ('ENOTDIR' === r) {
       // already know it has a parent by this point
       let r = this.parent;
-      r.#eM();
-    } else 'ENOENT' === r && /* c8 ignore stop */ this.#eO();
+      r.#eP();
+    } else 'ENOENT' === r && /* c8 ignore stop */ this.#eA();
   }
   #ek(r = '') {
-    let s = this.#eq;
+    let s = this.#eE;
     (s |= $8d9d6d4e26577f88$var$ENOREADLINK),
       'ENOENT' === r && (s |= $8d9d6d4e26577f88$var$ENOENT),
       ('EINVAL' === r || 'UNKNOWN' === r) && // all IFMT bits.
         (s &= $8d9d6d4e26577f88$var$IFMT_UNKNOWN),
-      (this.#eq = s),
-      'ENOTDIR' === r && this.parent && this.parent.#eM(); /* c8 ignore stop */
+      (this.#eE = s),
+      'ENOTDIR' === r && this.parent && this.parent.#eP(); /* c8 ignore stop */
   }
   #eN(r, s) {
     return this.#eT(r, s) || this.#ez(r, s);
@@ -9809,12 +10475,12 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
     // alloc new entry at head, so it's never provisional
     let i = $8d9d6d4e26577f88$var$entToType(r),
       a = this.newChild(r.name, i, { parent: this }),
-      u = a.#eq & $8d9d6d4e26577f88$var$IFMT;
+      u = a.#eE & $8d9d6d4e26577f88$var$IFMT;
     return (
       u !== $8d9d6d4e26577f88$var$IFDIR &&
         u !== $8d9d6d4e26577f88$var$IFLNK &&
         u !== $8d9d6d4e26577f88$var$UNKNOWN &&
-        (a.#eq |= $8d9d6d4e26577f88$var$ENOTDIR),
+        (a.#eE |= $8d9d6d4e26577f88$var$ENOTDIR),
       s.unshift(a),
       s.provisional++,
       a
@@ -9833,8 +10499,8 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
     let u = s.name;
     return (
       // retain any other flags, but set ifmt from dirent
-      (s.#eq =
-        (s.#eq & $8d9d6d4e26577f88$var$IFMT_UNKNOWN) |
+      (s.#eE =
+        (s.#eE & $8d9d6d4e26577f88$var$IFMT_UNKNOWN) |
         $8d9d6d4e26577f88$var$entToType(r)),
       u !== r.name && (s.name = r.name),
       i !== a.provisional &&
@@ -9858,21 +10524,21 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
    * Results are cached, and thus may be out of date if the filesystem is
    * mutated.
    */ async lstat() {
-    if ((this.#eq & $8d9d6d4e26577f88$var$ENOENT) == 0)
+    if ((this.#eE & $8d9d6d4e26577f88$var$ENOENT) == 0)
       try {
         return this.#eI(await this.#ee.promises.lstat(this.fullpath())), this;
       } catch (r) {
-        this.#eP(r.code);
+        this.#eL(r.code);
       }
   }
   /**
    * synchronous {@link PathBase.lstat}
    */ lstatSync() {
-    if ((this.#eq & $8d9d6d4e26577f88$var$ENOENT) == 0)
+    if ((this.#eE & $8d9d6d4e26577f88$var$ENOENT) == 0)
       try {
         return this.#eI(this.#ee.lstatSync(this.fullpath())), this;
       } catch (r) {
-        this.#eP(r.code);
+        this.#eL(r.code);
       }
   }
   #eI(r) {
@@ -9883,8 +10549,8 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       birthtimeMs: u,
       blksize: l,
       blocks: p,
-      ctime: d,
-      ctimeMs: o,
+      ctime: o,
+      ctimeMs: d,
       dev: m,
       gid: y,
       ino: h,
@@ -9894,35 +10560,35 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       nlink: D,
       rdev: b,
       size: x,
-      uid: w,
+      uid: v,
     } = r;
     (this.#eh = s),
-      (this.#ed = i),
+      (this.#eo = i),
       (this.#eg = a),
       (this.#ey = u),
       (this.#eu = l),
       (this.#ep = p),
-      (this.#ec = d),
-      (this.#em = o),
+      (this.#ec = o),
+      (this.#em = d),
       (this.#et = m),
       (this.#en = y),
       (this.#el = h),
       (this.#er = f),
       (this.#ef = c),
-      (this.#eo = g),
+      (this.#ed = g),
       (this.#es = D),
       (this.#ea = b),
       (this.#b = x),
-      (this.#ei = w);
-    let v = $8d9d6d4e26577f88$var$entToType(r); // retain any other flags, but set the ifmt
-    (this.#eq =
-      (this.#eq & $8d9d6d4e26577f88$var$IFMT_UNKNOWN) |
-      v |
+      (this.#ei = v);
+    let w = $8d9d6d4e26577f88$var$entToType(r); // retain any other flags, but set the ifmt
+    (this.#eE =
+      (this.#eE & $8d9d6d4e26577f88$var$IFMT_UNKNOWN) |
+      w |
       $8d9d6d4e26577f88$var$LSTAT_CALLED),
-      v !== $8d9d6d4e26577f88$var$UNKNOWN &&
-        v !== $8d9d6d4e26577f88$var$IFDIR &&
-        v !== $8d9d6d4e26577f88$var$IFLNK &&
-        (this.#eq |= $8d9d6d4e26577f88$var$ENOTDIR);
+      w !== $8d9d6d4e26577f88$var$UNKNOWN &&
+        w !== $8d9d6d4e26577f88$var$IFDIR &&
+        w !== $8d9d6d4e26577f88$var$IFLNK &&
+        (this.#eE |= $8d9d6d4e26577f88$var$ENOTDIR);
   }
   #eR = [];
   #eW = !1;
@@ -9966,12 +10632,12 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
     // de-provisionalize any provisional children.
     let a = this.fullpath();
     this.#ee.readdir(a, { withFileTypes: !0 }, (r, s) => {
-      if (r) this.#eL(r.code), (i.provisional = 0);
+      if (r) this.#eB(r.code), (i.provisional = 0);
       else {
         // if we didn't get an error, we always get entries.
         //@ts-ignore
         for (let r of s) this.#eN(r, i);
-        this.#eA(i);
+        this.#eO(i);
       }
       this.#eU(i.slice(0, i.provisional));
     });
@@ -9998,9 +10664,9 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       try {
         for (let i of await this.#ee.promises.readdir(s, { withFileTypes: !0 }))
           this.#eN(i, r);
-        this.#eA(r);
+        this.#eO(r);
       } catch (s) {
-        this.#eL(s.code), (r.provisional = 0);
+        this.#eB(s.code), (r.provisional = 0);
       }
       (this.#eG = void 0), i();
     }
@@ -10017,15 +10683,15 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
     try {
       for (let i of this.#ee.readdirSync(s, { withFileTypes: !0 }))
         this.#eN(i, r);
-      this.#eA(r);
+      this.#eO(r);
     } catch (s) {
-      this.#eL(s.code), (r.provisional = 0);
+      this.#eB(s.code), (r.provisional = 0);
     }
     return r.slice(0, r.provisional);
   }
   canReaddir() {
-    if (this.#eq & $8d9d6d4e26577f88$var$ENOCHILD) return !1;
-    let r = $8d9d6d4e26577f88$var$IFMT & this.#eq;
+    if (this.#eE & $8d9d6d4e26577f88$var$ENOCHILD) return !1;
+    let r = $8d9d6d4e26577f88$var$IFMT & this.#eE;
     return (
       r === $8d9d6d4e26577f88$var$UNKNOWN ||
       r === $8d9d6d4e26577f88$var$IFDIR ||
@@ -10034,9 +10700,9 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
   }
   shouldWalk(r, s) {
     return (
-      (this.#eq & $8d9d6d4e26577f88$var$IFDIR) ===
+      (this.#eE & $8d9d6d4e26577f88$var$IFDIR) ===
         $8d9d6d4e26577f88$var$IFDIR &&
-      !(this.#eq & $8d9d6d4e26577f88$var$ENOCHILD) &&
+      !(this.#eE & $8d9d6d4e26577f88$var$ENOCHILD) &&
       !r.has(this) &&
       (!s || s(this))
     );
@@ -10056,14 +10722,14 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
         ($8d9d6d4e26577f88$var$ENOREALPATH |
           $8d9d6d4e26577f88$var$ENOREADLINK |
           $8d9d6d4e26577f88$var$ENOENT) &
-        this.#eq
+        this.#eE
       )
     )
       try {
         let r = await this.#ee.promises.realpath(this.fullpath());
         return (this.#eF = this.resolve(r));
       } catch (r) {
-        this.#eB();
+        this.#eM();
       }
   }
   /**
@@ -10075,14 +10741,14 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
         ($8d9d6d4e26577f88$var$ENOREALPATH |
           $8d9d6d4e26577f88$var$ENOREADLINK |
           $8d9d6d4e26577f88$var$ENOENT) &
-        this.#eq
+        this.#eE
       )
     )
       try {
         let r = this.#ee.realpathSync(this.fullpath());
         return (this.#eF = this.resolve(r));
       } catch (r) {
-        this.#eB();
+        this.#eM();
       }
   }
 }
@@ -10199,9 +10865,9 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
   /**
    * The Path entry corresponding to this PathScurry's current working directory.
    */ cwd;
-  #eH;
   #eV;
-  #eC;
+  #eH;
+  #eq;
   /**
    * Perform path comparisons case-insensitively.
    *
@@ -10231,30 +10897,30 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
     let p = s.resolve(r);
     (this.roots = Object.create(null)),
       (this.rootPath = this.parseRootPath(p)),
-      (this.#eH = new $8d9d6d4e26577f88$export$f7b701b00235eba8()),
       (this.#eV = new $8d9d6d4e26577f88$export$f7b701b00235eba8()),
-      (this.#eC = new $8d9d6d4e26577f88$export$b3c20b4c0ffb92d(u));
-    let d = p.substring(this.rootPath.length).split(i);
-    /* c8 ignore start */ if ((1 !== d.length || d[0] || d.pop(), void 0 === a))
+      (this.#eH = new $8d9d6d4e26577f88$export$f7b701b00235eba8()),
+      (this.#eq = new $8d9d6d4e26577f88$export$b3c20b4c0ffb92d(u));
+    let o = p.substring(this.rootPath.length).split(i);
+    /* c8 ignore start */ if ((1 !== o.length || o[0] || o.pop(), void 0 === a))
       throw TypeError('must provide nocase setting to PathScurryBase ctor');
     /* c8 ignore stop */ (this.nocase = a),
       (this.root = this.newRoot(this.#ee)),
       (this.roots[this.rootPath] = this.root);
-    let o = this.root,
-      m = d.length - 1,
+    let d = this.root,
+      m = o.length - 1,
       y = s.sep,
       h = this.rootPath,
       f = !1;
-    for (let r of d) {
+    for (let r of o) {
       let s = m--;
-      (o = o.child(r, {
+      (d = d.child(r, {
         relative: Array(s).fill('..').join(y),
         relativePosix: Array(s).fill('..').join('/'),
         fullpath: (h += (f ? '' : y) + r),
       })),
         (f = !0);
     }
-    this.cwd = o;
+    this.cwd = d;
   }
   /**
    * Get the depth of a provided path, string, or the cwd
@@ -10267,7 +10933,7 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
    *
    * @internal
    */ childrenCache() {
-    return this.#eC;
+    return this.#eq;
   }
   /**
    * Resolve one or more path strings to a resolved string
@@ -10286,10 +10952,10 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
       if (a && '.' !== a && ((s = s ? `${a}/${s}` : a), this.isAbsolute(a)))
         break;
     }
-    let i = this.#eH.get(s);
+    let i = this.#eV.get(s);
     if (void 0 !== i) return i;
     let a = this.cwd.resolve(s).fullpath();
-    return this.#eH.set(s, a), a;
+    return this.#eV.set(s, a), a;
   }
   /**
    * Resolve one or more path strings to a resolved string, returning
@@ -10310,10 +10976,10 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
       if (a && '.' !== a && ((s = s ? `${a}/${s}` : a), this.isAbsolute(a)))
         break;
     }
-    let i = this.#eV.get(s);
+    let i = this.#eH.get(s);
     if (void 0 !== i) return i;
     let a = this.cwd.resolve(s).fullpathPosix();
-    return this.#eV.set(s, a), a;
+    return this.#eH.set(s, a), a;
   }
   /**
    * find the relative path from the cwd to the supplied path string or entry
@@ -10425,9 +11091,9 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
     let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
       p = [];
     (!u || u(r)) && p.push(i ? r : r.fullpath());
-    let d = new Set(),
-      o = (r, s) => {
-        d.add(r),
+    let o = new Set(),
+      d = (r, s) => {
+        o.add(r),
           r.readdirCB((r, m) => {
             /* c8 ignore start */ if (r) return s(r);
             /* c8 ignore stop */ let y = m.length;
@@ -10441,15 +11107,15 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
                   ? r
                       .realpath()
                       .then((r) => (r?.isUnknown() ? r.lstat() : r))
-                      .then((r) => (r?.shouldWalk(d, l) ? o(r, h) : h()))
-                  : r.shouldWalk(d, l)
-                  ? o(r, h)
+                      .then((r) => (r?.shouldWalk(o, l) ? d(r, h) : h()))
+                  : r.shouldWalk(o, l)
+                  ? d(r, h)
                   : h();
           }, !0);
       },
       m = r;
     return new Promise((r, s) => {
-      o(m, (i) => {
+      d(m, (i) => {
         /* c8 ignore start */ if (i) return s(i);
         /* c8 ignore stop */ r(p);
       });
@@ -10463,8 +11129,8 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
     let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
       p = [];
     (!u || u(r)) && p.push(i ? r : r.fullpath());
-    let d = new Set([r]);
-    for (let r of d) {
+    let o = new Set([r]);
+    for (let r of o) {
       let s = r.readdirSync();
       for (let r of s) {
         (!u || u(r)) && p.push(i ? r : r.fullpath());
@@ -10473,7 +11139,7 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
           if (!(a && (s = r.realpathSync()))) continue;
           s.isUnknown() && s.lstatSync();
         }
-        s.shouldWalk(d, l) && d.add(s);
+        s.shouldWalk(o, l) && o.add(s);
       }
     }
     return p;
@@ -10534,18 +11200,18 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
     let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
       p = new $778896a249522b2c$export$b58754842f4821b1({ objectMode: !0 });
     (!u || u(r)) && p.write(i ? r : r.fullpath());
-    let d = new Set(),
-      o = [r],
+    let o = new Set(),
+      d = [r],
       m = 0,
       y = () => {
         let r = !1;
         for (; !r; ) {
-          let s = o.shift();
+          let s = d.shift();
           if (!s) {
             0 === m && p.end();
             return;
           }
-          m++, d.add(s);
+          m++, o.add(s);
           let h = (s, c, g = !1) => {
               /* c8 ignore start */ if (s) return p.emit('error', s);
               /* c8 ignore stop */ if (a && !g) {
@@ -10566,7 +11232,7 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
                 s && (!u || u(s)) && !p.write(i ? s : s.fullpath()) && (r = !0);
               for (let r of (m--, c)) {
                 let s = r.realpathCached() || r;
-                s.shouldWalk(d, l) && o.push(s);
+                s.shouldWalk(o, l) && d.push(s);
               }
               r && !p.flowing ? p.once('drain', y) : f || y();
             },
@@ -10583,19 +11249,19 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
         ((s = r), (r = this.cwd));
     let { withFileTypes: i = !0, follow: a = !1, filter: u, walkFilter: l } = s,
       p = new $778896a249522b2c$export$b58754842f4821b1({ objectMode: !0 }),
-      d = new Set();
+      o = new Set();
     (!u || u(r)) && p.write(i ? r : r.fullpath());
-    let o = [r],
+    let d = [r],
       m = 0,
       y = () => {
         let r = !1;
         for (; !r; ) {
-          let s = o.shift();
+          let s = d.shift();
           if (!s) {
             0 === m && p.end();
             return;
           }
-          m++, d.add(s);
+          m++, o.add(s);
           let y = s.readdirSync();
           for (let s of y)
             (!u || u(s)) && !p.write(i ? s : s.fullpath()) && (r = !0);
@@ -10605,7 +11271,7 @@ class $8d9d6d4e26577f88$export$8fbe38ce532e888d {
               if (!(a && (s = r.realpathSync()))) continue;
               s.isUnknown() && s.lstatSync();
             }
-            s.shouldWalk(d, l) && o.push(s);
+            s.shouldWalk(o, l) && d.push(s);
           }
         }
         r && !p.flowing && p.once('drain', y);
@@ -10697,8 +11363,8 @@ const $8d9d6d4e26577f88$export$da03c98b1969becc =
   $ce10647fc4eff56d$var$isPatternList = (r) => r.length >= 1,
   $ce10647fc4eff56d$var$isGlobList = (r) => r.length >= 1;
 class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
-  #eY;
   #eK;
+  #eY;
   #eZ;
   length;
   #eJ;
@@ -10718,8 +11384,8 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
     if (((this.length = r.length), i < 0 || i >= this.length))
       throw TypeError('index out of range'); // normalize root entries of absolute patterns on initial creation.
     if (
-      ((this.#eY = r),
-      (this.#eK = s),
+      ((this.#eK = r),
+      (this.#eY = s),
       (this.#eZ = i),
       (this.#eJ = a),
       0 === this.#eZ)
@@ -10734,47 +11400,47 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
       // / => ['/']
       if (this.isUNC()) {
         // '' / '' / 'host' / 'share'
-        let [r, s, i, a, ...u] = this.#eY,
-          [l, p, d, o, ...m] = this.#eK;
+        let [r, s, i, a, ...u] = this.#eK,
+          [l, p, o, d, ...m] = this.#eY;
         '' === u[0] && // ends in /
           (u.shift(), m.shift());
         let y = [r, s, i, a, ''].join('/'),
-          h = [l, p, d, o, ''].join('/');
-        (this.#eY = [y, ...u]),
-          (this.#eK = [h, ...m]),
-          (this.length = this.#eY.length);
+          h = [l, p, o, d, ''].join('/');
+        (this.#eK = [y, ...u]),
+          (this.#eY = [h, ...m]),
+          (this.length = this.#eK.length);
       } else if (this.isDrive() || this.isAbsolute()) {
-        let [r, ...s] = this.#eY,
-          [i, ...a] = this.#eK;
+        let [r, ...s] = this.#eK,
+          [i, ...a] = this.#eY;
         '' === s[0] && // ends in /
           (s.shift(), a.shift());
         let u = r + '/',
           l = i + '/';
-        (this.#eY = [u, ...s]),
-          (this.#eK = [l, ...a]),
-          (this.length = this.#eY.length);
+        (this.#eK = [u, ...s]),
+          (this.#eY = [l, ...a]),
+          (this.length = this.#eK.length);
       }
     }
   }
   /**
    * The first entry in the parsed list of patterns
    */ pattern() {
-    return this.#eY[this.#eZ];
+    return this.#eK[this.#eZ];
   }
   /**
    * true of if pattern() returns a string
    */ isString() {
-    return 'string' == typeof this.#eY[this.#eZ];
+    return 'string' == typeof this.#eK[this.#eZ];
   }
   /**
    * true of if pattern() returns GLOBSTAR
    */ isGlobstar() {
-    return this.#eY[this.#eZ] === $9504914e0907baa9$export$6c01ffe652e570ac;
+    return this.#eK[this.#eZ] === $9504914e0907baa9$export$6c01ffe652e570ac;
   }
   /**
    * true if pattern() returns a regexp
    */ isRegExp() {
-    return this.#eY[this.#eZ] instanceof RegExp;
+    return this.#eK[this.#eZ] instanceof RegExp;
   }
   /**
    * The /-joined set of glob parts that make up this pattern
@@ -10783,9 +11449,9 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
       this.#eX ||
       (0 === this.#eZ
         ? this.isAbsolute()
-          ? this.#eK[0] + this.#eK.slice(1).join('/')
-          : this.#eK.join('/')
-        : this.#eK.slice(this.#eZ).join('/')));
+          ? this.#eY[0] + this.#eY.slice(1).join('/')
+          : this.#eY.join('/')
+        : this.#eY.slice(this.#eZ).join('/')));
   }
   /**
    * true if there are more pattern parts after this one
@@ -10799,8 +11465,8 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
       ? this.#eQ
       : this.hasMore()
       ? ((this.#eQ = new $ce10647fc4eff56d$export$47606a6ae3eaed8e(
-          this.#eY,
           this.#eK,
+          this.#eY,
           this.#eZ + 1,
           this.#eJ,
         )),
@@ -10813,7 +11479,7 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
   /**
    * true if the pattern represents a //unc/path/ on windows
    */ isUNC() {
-    let r = this.#eY;
+    let r = this.#eK;
     return void 0 !== this.#e1
       ? this.#e1
       : (this.#e1 =
@@ -10833,7 +11499,7 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
   /**
    * True if the pattern starts with a drive letter on Windows
    */ isDrive() {
-    let r = this.#eY;
+    let r = this.#eK;
     return void 0 !== this.#e0
       ? this.#e0
       : (this.#e0 =
@@ -10848,7 +11514,7 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
   /**
    * True if the pattern is rooted on an absolute path
    */ isAbsolute() {
-    let r = this.#eY;
+    let r = this.#eK;
     return void 0 !== this.#e2
       ? this.#e2
       : (this.#e2 =
@@ -10857,7 +11523,7 @@ class $ce10647fc4eff56d$export$47606a6ae3eaed8e {
   /**
    * consume the root of the pattern, and return it
    */ root() {
-    let r = this.#eY[0];
+    let r = this.#eK[0];
     return 'string' == typeof r && this.isAbsolute() && 0 === this.#eZ ? r : '';
   }
   /**
@@ -11419,32 +12085,32 @@ class $d87721876557517a$var$Minipass extends $parcel$interopDefault(
           u = null,
           l = (r) => {
             this.removeListener('data', p),
-              this.removeListener('end', d),
-              this.removeListener($d87721876557517a$var$DESTROYED, o),
+              this.removeListener('end', o),
+              this.removeListener($d87721876557517a$var$DESTROYED, d),
               s(),
               u(r);
           },
           p = (r) => {
             this.removeListener('error', l),
-              this.removeListener('end', d),
-              this.removeListener($d87721876557517a$var$DESTROYED, o),
+              this.removeListener('end', o),
+              this.removeListener($d87721876557517a$var$DESTROYED, d),
               this.pause(),
               a({ value: r, done: !!this[$d87721876557517a$var$EOF] });
           },
-          d = () => {
+          o = () => {
             this.removeListener('error', l),
               this.removeListener('data', p),
-              this.removeListener($d87721876557517a$var$DESTROYED, o),
+              this.removeListener($d87721876557517a$var$DESTROYED, d),
               s(),
               a({ done: !0 });
           },
-          o = () => l(Error('stream destroyed'));
+          d = () => l(Error('stream destroyed'));
         return new Promise((r, s) => {
           (u = s),
             (a = r),
-            this.once($d87721876557517a$var$DESTROYED, o),
+            this.once($d87721876557517a$var$DESTROYED, d),
             this.once('error', l),
-            this.once('end', d),
+            this.once('end', o),
             this.once('data', p);
         });
       };
@@ -11565,12 +12231,12 @@ class $e1867f6d0c8f1059$export$e92c65af050aed9a {
         let i = r.set[s],
           a = r.globParts[s],
           u = new $ce10647fc4eff56d$export$47606a6ae3eaed8e(i, a, 0, l),
-          d = new $9504914e0907baa9$export$cdceb28afdae3ea9(u.globString(), p),
-          o = '**' === a[a.length - 1],
+          o = new $9504914e0907baa9$export$cdceb28afdae3ea9(u.globString(), p),
+          d = '**' === a[a.length - 1],
           m = u.isAbsolute();
-        m ? this.absolute.push(d) : this.relative.push(d),
-          o &&
-            (m ? this.absoluteChildren.push(d) : this.relativeChildren.push(d));
+        m ? this.absolute.push(o) : this.relative.push(o),
+          d &&
+            (m ? this.absoluteChildren.push(o) : this.relativeChildren.push(o));
       }
     }
   }
@@ -12365,9 +13031,8 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
       .typescript,
   },
   $40b3014b023950ef$var$getParserForFile = (r) => {
-    let s = r.split('.')[r.split('.').length - 1];
-    console.log('getting parser for', r, s);
-    let i = $40b3014b023950ef$var$parsersForFileExtension[s];
+    let s = r.split('.')[r.split('.').length - 1],
+      i = $40b3014b023950ef$var$parsersForFileExtension[s];
     if (!i) throw Error(`No parser available for .${s} file`);
     return i;
   },
@@ -12384,11 +13049,11 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
     let u = $40b3014b023950ef$var$mutationTypes[r.type],
       l = a.nodeText,
       p = a.nodeText.replace(u.stringToReplace, u.replacement),
-      d = s.replace(l, p); // console.log('mutated source code', mutatedStatement);
-    return { mutatedStatement: p, mutatedSourceCode: d, originalStatement: l };
+      o = s.replace(l, p);
+    return { mutatedStatement: p, mutatedSourceCode: o, originalStatement: l };
   },
   $40b3014b023950ef$export$3de0d8a7e2a67195 = (r, s) => {
-    console.log('identifyng mutations in', s), // Console.debug(sourceCode);
+    console.log('identifyng mutations in', s),
       $40b3014b023950ef$var$parser.setLanguage(
         $40b3014b023950ef$var$getParserForFile(s),
       );
@@ -12396,17 +13061,11 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
       a = [],
       u = i.walk();
     u.gotoFirstChild();
-    let l = 0;
     do {
-      // Console.debug(
-      //   `cursor content: \n -----  ${cursor.currentNode.type} ${cursor.currentNode.startIndex}-${cursor.currentNode.endIndex} \n `,
-      //   cursor.nodeText,
-      //   " \n ----- \n "
-      // );
       let r = Object.entries($40b3014b023950ef$var$mutationTypes).find(
         ([r, { nodeType: s, stringToReplace: i }]) =>
           u.currentNode.type === s && u.nodeText.includes(i),
-      ); // Console.log('found mutationType', mutationType);
+      );
       if (r) {
         let s = {
             type: r[0],
@@ -12414,20 +13073,14 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
             index: u.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
           },
           i = $40b3014b023950ef$var$getMutationHash(s);
-        a.push({ id: i, ...s }), // Mutations[`${id}`] = {
-          //   id,
-          //   ...mutationInfo,
-          // };
-          console.log('identified mutation', s);
-      } // Todo: log which nodes dont match a defined type so the mutationTypes can be expanded
-      // Console.debug("children ", cursor.currentNode.childCount);
-      // console.debug("next sibling ", !!cursor.currentNode.nextSibling);
+        a.push({ id: i, ...s }), console.log('identified mutation', s);
+      } // todo: log which nodes dont match a defined type so the mutationTypes can be expanded
       if (u.gotoFirstChild() || u.gotoNextSibling()) continue;
       do u.gotoParent();
       while (!u.currentNode.nextSibling && u.currentNode !== i.rootNode);
-      u.gotoNextSibling(), l++;
+      u.gotoNextSibling();
     } while (u.currentNode !== i.rootNode);
-    return console.debug('loop took', l, 'iterations found mutations', a), a;
+    return a.length > 0 && console.log('found', a.length, 'mutations'), a;
   },
   $40b3014b023950ef$var$getMutationHash = (r) =>
     $parcel$interopDefault($lAS8A$nodecrypto)
@@ -12486,10 +13139,9 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
     let s = $40b3014b023950ef$export$1283ae2e4f9683cc(r);
     console.log('merging old and new mutations');
     let i = $e9e004a6c8c18eec$export$9c1a4d5435a29982(),
-      a = { ...s, ...i };
-    console.log('mutations after merge', a);
-    let u = Object.keys(i).filter((r) => !Object.keys(s).includes(r));
-    for (let r of (console.log('old mutations', u), u)) delete a[r];
+      a = { ...s, ...i },
+      u = Object.keys(i).filter((r) => !Object.keys(s).includes(r));
+    for (let r of u) console.log('deleting mutation', r.fileName), delete a[r];
     return (
       $e9e004a6c8c18eec$export$f441c743ab9c3137(a),
       console.log('mutations found', a),
@@ -12497,28 +13149,34 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
     );
   },
   $465c34e80e257774$var$runMutations = async (r) => {
-    let s = Object.values(r).filter(({ issueCreated: r }) => !!r);
-    for (let i of s) {
-      // todo: run this in a separate step or a different schedule?
-      /* eslint-disable no-await-in-loop */ let s =
-        await $40b3014b023950ef$export$662128ae2b41f8c4(i);
-      r[`${s.id}`] = s; /* eslint-enable no-await-in-loop */
-    }
-    $e9e004a6c8c18eec$export$f441c743ab9c3137(r);
-    let i = Object.values(r)
+    $465c34e80e257774$var$retestMutations(r);
+    let s = Object.values(r)
       .filter(({ mutationTested: r }) => !r)
       .slice(
         0,
         $5882dae597e6a3e6$export$e506a1d27d1eaa20.mutationsToTestInOneRun,
       );
-    for (let s of i) {
-      /* eslint-disable no-await-in-loop */ let i =
-        await $40b3014b023950ef$export$662128ae2b41f8c4(s);
-      r[`${i.id}`] = i; /* eslint-enable no-await-in-loop */
+    for (let i of s) {
+      /* eslint-disable no-await-in-loop */ let s =
+        await $40b3014b023950ef$export$662128ae2b41f8c4(i);
+      r[`${s.id}`] = s; /* eslint-enable no-await-in-loop */
     }
     return $e9e004a6c8c18eec$export$f441c743ab9c3137(r), r;
   },
-  $465c34e80e257774$var$createIssues = async (r) => {
+  $465c34e80e257774$var$retestMutations = async (r) => {
+    let s = Object.values(r).filter(({ issueCreated: r }) => !!r);
+    for (let i of (console.log(
+      'retesting mutations for existing issues',
+      s.length,
+    ),
+    s)) {
+      /* eslint-disable no-await-in-loop */ let s =
+        await $40b3014b023950ef$export$662128ae2b41f8c4(i);
+      r[`${s.id}`] = s; /* eslint-enable no-await-in-loop */
+    }
+    return $e9e004a6c8c18eec$export$f441c743ab9c3137(r), r;
+  },
+  $465c34e80e257774$var$updateIssuesAccordingToMutationState = async (r) => {
     let s = await $3c760160715c7dbd$export$771976587873f9a3(r);
     $e9e004a6c8c18eec$export$f441c743ab9c3137(s);
   },
@@ -12529,7 +13187,7 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
       return;
     }
     (r = await $465c34e80e257774$var$runMutations(r)),
-      await $465c34e80e257774$var$createIssues(r);
+      await $465c34e80e257774$var$updateIssuesAccordingToMutationState(r);
   };
 $255fb41b132aa566$export$6f4ae1207c703045
   .command(
@@ -12550,12 +13208,23 @@ $255fb41b132aa566$export$6f4ae1207c703045
     },
   )
   .command(
-    'create-issues',
-    'run test for every mutation and create issues',
+    'retest-mutations',
+    'run tests for mutations of created issues',
     () => {},
     () => {
       let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
-      $465c34e80e257774$var$createIssues(r);
+      $465c34e80e257774$var$updateIssuesAccordingToMutationState(
+        (r = $465c34e80e257774$var$retestMutations(r)),
+      );
+    },
+  )
+  .command(
+    'create-issues',
+    'create new issues according to the current mutation state',
+    () => {},
+    () => {
+      let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
+      $465c34e80e257774$var$updateIssuesAccordingToMutationState(r);
     },
   )
   .command(
