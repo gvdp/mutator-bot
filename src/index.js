@@ -5,7 +5,7 @@ import { runMutationForFile } from './mutating/mutate.js';
 import { getMutationState, saveMutationState } from './state/state.js';
 import { argv } from './args.js';
 import { config } from './config.js';
-import { runMutationFinding } from './mutating/find-mutations.js';
+import { runMutationFinding } from './mutating/run.js';
 
 const runMutations = async (mutations) => {
   retestMutations(mutations);

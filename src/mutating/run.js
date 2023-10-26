@@ -8,7 +8,7 @@ export const runMutationFinding = async () => {
 
   if (sourceFiles.length === 0) {
     console.log('no files to mutate');
-    return;
+    return {};
   }
 
   const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);

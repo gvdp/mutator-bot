@@ -99,6 +99,7 @@
       "unicorn/prefer-top-level-await": "off",
       "operator-linebreak": "off",
       "quotes": "off",
+      "curly": "off",
       "padding-line-between-statements": "off"
     }
   },
