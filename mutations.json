@@ -7,7 +7,8 @@
     "index": 313,
     "mutationTested": true,
     "mutatedStatement": "export const runMutationFinding = async () => {\n  console.log('starting mutation process');\n  const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    console.log('no files to mutate');\n    return {};\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);\n\n  console.log('merging old and new mutations');\n  const existingMutationState = getMutationState();\n\n  const mutations = {\n    ...mutationsForCurrentSourceFiles,\n    ...existingMutationState,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    console.log('deleting mutation', oldMutation.fileName);\n    delete mutations[oldMutation];\n  }\n\n  saveMutationState(mutations);\n\n  console.log('mutations found', mutations);\n  return mutations;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": true,
+    "issueCreated": true
   },
   "46d0b0c1110153e7308c4a1aa2e30680": {
     "id": "46d0b0c1110153e7308c4a1aa2e30680",
