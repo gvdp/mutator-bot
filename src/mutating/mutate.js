@@ -79,7 +79,7 @@ export const identifyMutations = (sourceCode, fileName) => {
       const id = getMutationHash(mutationInfo);
 
       mutations.push({ id, ...mutationInfo });
-      console.log('identified mutation', mutationInfo);
+      console.log('identified mutation', id, mutationInfo);
     }
     // todo: log which nodes dont match a defined type so the mutationTypes can be expanded
 
