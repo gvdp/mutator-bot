@@ -67,6 +67,8 @@ const updateExistingIssueBodies = async (mutations) => {
       `issue ${issueKey} exists for mutation`,
       mutations[mutationKey],
     );
+    // todo: add issueCreated property here with correct link
+    mutations[mutationKey].issueCreated = true;
     console.log('updating issue with latest form of body');
     await client.update(mutations[mutationKey], issueKey);
   }
