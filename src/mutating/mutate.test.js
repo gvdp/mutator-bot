@@ -2,8 +2,9 @@ import { identifyMutations, mutateSourceFile } from './mutate.js';
 /* global it, expect */
 
 const EXPECTED_MUTATION = {
-  id: 'bfc02cd572db0fb838bd1d8a8b29238a',
+  id: '27df495aced54d359ba79dedcbf71604',
   index: 10,
+  fileName: 'test.js',
   text: '1 === 2',
   type: 'binary_===',
 };

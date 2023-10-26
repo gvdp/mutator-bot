@@ -73,6 +73,7 @@ export const identifyMutations = (sourceCode, fileName) => {
       const mutationInfo = {
         type: mutationType[0],
         text: cursor.nodeText,
+        fileName,
         index: cursor.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
       };
 

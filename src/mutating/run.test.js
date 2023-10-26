@@ -25,9 +25,9 @@ describe('Run Mutation Finding', () => {
         text: '1 === 2',
         type: 'binary_===',
       },
-      bfc02cd572db0fb838bd1d8a8b29238a: {
+      '5b8d26595627c631b6860b6a2947a5d9': {
         fileName: 'source-file.js',
-        id: 'bfc02cd572db0fb838bd1d8a8b29238a',
+        id: '5b8d26595627c631b6860b6a2947a5d9',
         index: 10,
         mutationTested: true,
         text: '1 === 2',
@@ -41,20 +41,20 @@ describe('Run Mutation Finding', () => {
     });
 
     const expected = {
-      bfc02cd572db0fb838bd1d8a8b29238a: {
-        fileName: 'source-file.js',
-        id: 'bfc02cd572db0fb838bd1d8a8b29238a',
-        index: 10,
-        mutationTested: true,
-        text: '1 === 2',
-        type: 'binary_===',
-      },
-      f14016805e1d2ff5b447e466fdfeae04: {
+      '3cfa7ef50c367dad04dfd3cd5e7b97ed': {
         fileName: 'other-file.js',
-        id: 'f14016805e1d2ff5b447e466fdfeae04',
+        id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
         index: 10,
         mutationTested: false,
         text: '1 === 3',
+        type: 'binary_===',
+      },
+      '5b8d26595627c631b6860b6a2947a5d9': {
+        fileName: 'source-file.js',
+        id: '5b8d26595627c631b6860b6a2947a5d9',
+        index: 10,
+        mutationTested: true,
+        text: '1 === 2',
         type: 'binary_===',
       },
     };
