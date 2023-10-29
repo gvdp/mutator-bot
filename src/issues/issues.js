@@ -39,7 +39,7 @@ const closeIssuesWithKilledMutations = async (mutations) => {
   )) {
     console.log('mutation was killed, closing related issue', mutation);
     console.log('client', client);
-    const issueKey = mutation.includes('\n')
+    const issueKey = `${mutation.issueCreated}`.includes('\n')
       ? mutation.issueCreated.replaceAll('\n', '').split('/').pop()
       : mutation.issueCreated;
 
