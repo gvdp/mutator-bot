@@ -9,6 +9,7 @@ jest.mock('../../environment');
 
 describe('client', () => {
   it('should get dummyClient by default', () => {
+    env.CREATE_ISSUES = false;
     expect(getClient()).toBeInstanceOf(DummyIssueClient);
   });
 
