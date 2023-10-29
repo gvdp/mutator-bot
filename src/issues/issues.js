@@ -39,10 +39,9 @@ const closeIssuesWithKilledMutations = async (mutations) => {
   )) {
     console.log('mutation was killed, closing related issue', mutation);
     console.log('client', client);
-    const issueKey = mutation.issueCreated
-      .replaceAll('\n', '')
-      .split('/')
-      .pop();
+    const issueKey = mutation.includes('\n')
+      ? mutation.issueCreated.replaceAll('\n', '').split('/').pop()
+      : mutation.issueCreated;
 
     await client.close(issueKey);
     delete mutation.issueCreated;
@@ -69,7 +68,7 @@ const updateExistingIssueBodies = async (mutations) => {
       mutations[mutationKey],
     );
     // todo: add issueCreated property here with correct link
-    mutations[mutationKey].issueCreated = true;
+    mutations[mutationKey].issueCreated = issueKey;
     console.log('updating issue with latest form of body');
     await client.update(mutations[mutationKey], issueKey);
   }
