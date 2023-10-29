@@ -9,13 +9,15 @@ jest.mock('../state/state');
 
 describe('Run Mutation Finding', () => {
   it('should not run when there are no source files', async () => {
-    getSourceFiles.mockReturnValue([]);
+    getSourceFiles.mockReturnValue(Promise.resolve([]));
 
     expect(await runMutationFinding()).toEqual({});
   });
 
   it('should return and save mutation state for all files', async () => {
-    getSourceFiles.mockReturnValue(['source-file.js', 'other-file.js']);
+    getSourceFiles.mockReturnValue(
+      Promise.resolve(['source-file.js', 'other-file.js']),
+    );
     getMutationState.mockReturnValue({
       someId: {
         fileName: 'source-file.js',
