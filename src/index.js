@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 
 import { updateIssuesForMutations } from './issues/issues.js';
-import { runMutationForFile } from './mutating/mutate.js';
+import {
+  runMutationForFile,
+  verifyTestSucceedsWithoutMutation,
+} from './mutating/mutate.js';
 import { getMutationState, saveMutationState } from './state/state.js';
 import { argv } from './args.js';
 import { config } from './config.js';
 import { runMutationFinding } from './mutating/run.js';
 
 const runMutations = async (mutations) => {
-  retestMutations(mutations);
-
   const mutationsToTest = Object.values(mutations)
     .filter(({ mutationTested }) => !mutationTested)
     .slice(0, config.mutationsToTestInOneRun);
@@ -71,21 +72,25 @@ argv
   )
   .command(
     'run-mutations',
-    'run test for every mutation and create issues',
+    'run test for every mutation',
     () => {},
-    () => {
+    async () => {
+      await verifyTestSucceedsWithoutMutation();
+
       const mutations = getMutationState();
-      runMutations(mutations);
+      await runMutations(mutations);
     },
   )
   .command(
     'retest-mutations',
     'run tests for mutations of created issues',
     () => {},
-    () => {
+    async () => {
+      await verifyTestSucceedsWithoutMutation();
+
       let mutations = getMutationState();
-      mutations = retestMutations(mutations);
-      updateIssuesAccordingToMutationState(mutations);
+      mutations = await retestMutations(mutations);
+      await updateIssuesAccordingToMutationState(mutations);
     },
   )
   .command(

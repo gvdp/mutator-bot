@@ -6,6 +6,8 @@ import TreeSitterTypescript from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute.js';
 import { getCodeFromFile } from '../util/files.js';
 
+const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
+
 const parser = new Parser();
 parser.setLanguage(JavaScript);
 
@@ -24,9 +26,6 @@ const getParserForFile = (fileName) => {
 
   return parser;
 };
-
-// Todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
-const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
 
 export const mutateSourceFile = (mutation, sourceCode) => {
   console.log('mutating', mutation);
@@ -115,6 +114,13 @@ const getMutationHash = (mutation) =>
       `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
     )
     .digest('hex');
+
+export const verifyTestSucceedsWithoutMutation = async () => {
+  const testSucceeded = await executeScript(TEST_COMMAND);
+  if (!testSucceeded) {
+    throw new Error('Test suite fails before starting mutations.');
+  }
+};
 
 export const runMutationForFile = async (mutation) => {
   console.log('running mutation', mutation);

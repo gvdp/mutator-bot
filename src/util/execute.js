@@ -5,7 +5,7 @@ export const executeScript = async (script) =>
     console.log('execute', script);
     exec(script, (error, stdout) => {
       if (error) {
-        console.log(`error: ${error.message}`);
+        console.debug(`error: ${error.message}`);
         // console.debug(stderr)
         resolve(false);
         return;

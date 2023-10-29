@@ -56,6 +56,7 @@ const updateExistingIssueBodies = async (mutations) => {
   const client = getClient();
 
   const existingIssues = await client.list();
+  console.log('existingIssues', existingIssues);
   /* eslint-disable no-await-in-loop */
   for (const issue of existingIssues) {
     const issueKey = issue.split('\t')[0];
