@@ -8,9 +8,6 @@ import { getCodeFromFile } from '../util/files.js';
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
 
-const parser = new Parser();
-parser.setLanguage(JavaScript);
-
 const parsersForFileExtension = {
   js: JavaScript,
   ts: TreeSitterTypescript.typescript,
@@ -28,6 +25,9 @@ const getParserForFile = (fileName) => {
 };
 
 export const mutateSourceFile = (mutation, sourceCode) => {
+  const parser = new Parser();
+  // parser.setLanguage(JavaScript);
+
   console.log('mutating', mutation);
 
   // Todo: is this costly? If so group files by type and only switch when necessary
@@ -53,6 +53,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
 
 export const identifyMutations = (sourceCode, fileName) => {
   console.log('identifyng mutations in', fileName);
+  const parser = new Parser();
 
   parser.setLanguage(getParserForFile(fileName));
 

@@ -7,6 +7,14 @@ import { runMutationFinding } from './run.js';
 jest.mock('../util/files');
 jest.mock('../state/state');
 
+// const MUT = {
+//   id: 'someId',
+//   index: 10,
+//   mutationTested: false,
+//   text: '1 === 2',
+//   type: 'binary_===',
+// };
+
 describe('Run Mutation Finding', () => {
   it('should not run when there are no source files', async () => {
     getSourceFiles.mockReturnValue(Promise.resolve([]));
@@ -63,4 +71,24 @@ describe('Run Mutation Finding', () => {
     expect(await runMutationFinding()).toEqual(expected);
     expect(saveMutationState).toHaveBeenCalledWith(expected);
   });
+
+  // it('should delete old mutations that are not present in current source files', async () => {
+  //   const sourceFiles = ['source-file.js', 'other-file.js'];
+  //   const mutationsForCurrentSourceFiles = { 'source-mutation': MUT };
+  //   const existingMutationState = {
+  //     'existing-mutation': MUT,
+  //     'old-mutation': MUT,
+  //   };
+
+  //   getSourceFiles.mockReturnValue(Promise.resolve(sourceFiles));
+  //   getMutationState.mockReturnValue(existingMutationState);
+
+  //   const expectedMutations = {
+  //     ...mutationsForCurrentSourceFiles,
+  //   };
+
+  //   expect(await runMutationFinding()).toEqual(expectedMutations);
+  //   expect(saveMutationState).toHaveBeenCalledWith(expectedMutations);
+  //   expect(console.log).toHaveBeenCalledWith('deleting mutation', 'old-mutation.js');
+  // });
 });
