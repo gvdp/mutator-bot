@@ -6442,7 +6442,7 @@ const $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
     console.log('execute', r),
       (0, $lAS8A$nodechild_process.exec)(r, (r, i) => {
         if (r) {
-          console.log(`error: ${r.message}`), // console.debug(stderr)
+          console.debug(`error: ${r.message}`), // console.debug(stderr)
             s(!1);
           return;
         } // console.debug(`stdout: ${stdout}`);
@@ -6511,7 +6511,9 @@ const $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c = () =>
     )) {
       console.log('mutation was killed, closing related issue', i),
         console.log('client', s);
-      let r = i.issueCreated.replaceAll('\n', '').split('/').pop();
+      let r = `${i.issueCreated}`.includes('\n')
+        ? i.issueCreated.replaceAll('\n', '').split('/').pop()
+        : i.issueCreated;
       await s.close(r), delete i.issueCreated;
     }
     /* eslint-enable no-await-in-loop */ return r;
@@ -6519,10 +6521,15 @@ const $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c = () =>
   $3c760160715c7dbd$var$updateExistingIssueBodies = async (r) => {
     let s = $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c(),
       i = await s.list();
-    /* eslint-disable no-await-in-loop */ for (let a of i) {
+    /* eslint-disable no-await-in-loop */ for (let a of (console.log(
+      'existingIssues',
+      i,
+    ),
+    i)) {
       let i = a.split('	')[0],
         u = Object.keys(r).find((r) => a.includes(r));
-      console.log(`issue ${i} exists for mutation`, r[u]),
+      console.log(`issue ${i} exists for mutation`, r[u]), // todo: add issueCreated property here with correct link
+        (r[u].issueCreated = i),
         console.log('updating issue with latest form of body'),
         await s.update(r[u], i);
     }
@@ -13020,13 +13027,9 @@ const $4d0a9ab86b8e6f75$var$sourceGlob =
   },
   $4d0a9ab86b8e6f75$export$5f54b0fc788e33ee = (r) =>
     $parcel$interopDefault($lAS8A$nodefs).readFileSync(r, 'utf8'),
-  $40b3014b023950ef$var$parser = new /*@__PURE__*/ ($parcel$interopDefault(
-    $7ZglJ,
-  ))();
-$40b3014b023950ef$var$parser.setLanguage(
-  /*@__PURE__*/ $parcel$interopDefault($6c37920ac612d144$exports),
-);
-const $40b3014b023950ef$var$parsersForFileExtension = {
+  $40b3014b023950ef$var$TEST_COMMAND =
+    process.env.TEST_COMMAND || 'pnpm test:mutation',
+  $40b3014b023950ef$var$parsersForFileExtension = {
     js: /*@__PURE__*/ $parcel$interopDefault($6c37920ac612d144$exports),
     ts: /*@__PURE__*/ $parcel$interopDefault($1ff909ba7d7c401e$exports)
       .typescript,
@@ -13037,57 +13040,60 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
     if (!i) throw Error(`No parser available for .${s} file`);
     return i;
   },
-  $40b3014b023950ef$var$TEST_COMMAND =
-    process.env.TEST_COMMAND || 'pnpm test:mutation',
   $40b3014b023950ef$export$94d46e3680b411b6 = (r, s) => {
+    let i = new /*@__PURE__*/ ($parcel$interopDefault($7ZglJ))(); // parser.setLanguage(JavaScript);
     console.log('mutating', r), // Todo: is this costly? If so group files by type and only switch when necessary
-      $40b3014b023950ef$var$parser.setLanguage(
-        $40b3014b023950ef$var$getParserForFile(r.fileName),
-      );
-    let i = $40b3014b023950ef$var$parser.parse(s),
-      a = i.rootNode.walk();
-    a.reset(i.rootNode), a.gotoFirstChildForIndex(r.index);
-    let u = $40b3014b023950ef$var$mutationTypes[r.type],
-      l = a.nodeText,
-      p = a.nodeText.replace(u.stringToReplace, u.replacement),
-      o = s.replace(l, p);
-    return { mutatedStatement: p, mutatedSourceCode: o, originalStatement: l };
+      i.setLanguage($40b3014b023950ef$var$getParserForFile(r.fileName));
+    let a = i.parse(s),
+      u = a.rootNode.walk();
+    u.reset(a.rootNode), u.gotoFirstChildForIndex(r.index);
+    let l = $40b3014b023950ef$var$mutationTypes[r.type],
+      p = u.nodeText,
+      o = u.nodeText.replace(l.stringToReplace, l.replacement),
+      d = s.replace(p, o);
+    return { mutatedStatement: o, mutatedSourceCode: d, originalStatement: p };
   },
   $40b3014b023950ef$export$3de0d8a7e2a67195 = (r, s) => {
-    console.log('identifyng mutations in', s),
-      $40b3014b023950ef$var$parser.setLanguage(
-        $40b3014b023950ef$var$getParserForFile(s),
-      );
-    let i = $40b3014b023950ef$var$parser.parse(r),
-      a = [],
-      u = i.walk();
-    u.gotoFirstChild();
+    console.log('identifyng mutations in', s);
+    let i = new /*@__PURE__*/ ($parcel$interopDefault($7ZglJ))();
+    i.setLanguage($40b3014b023950ef$var$getParserForFile(s));
+    let a = i.parse(r),
+      u = [],
+      l = a.walk();
+    l.gotoFirstChild();
     do {
       let r = Object.entries($40b3014b023950ef$var$mutationTypes).find(
         ([r, { nodeType: s, stringToReplace: i }]) =>
-          u.currentNode.type === s && u.nodeText.includes(i),
+          l.currentNode.type === s && l.nodeText.includes(i),
       );
       if (r) {
-        let s = {
+        let i = {
             type: r[0],
-            text: u.nodeText,
-            index: u.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
+            text: l.nodeText,
+            fileName: s,
+            index: l.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
           },
-          i = $40b3014b023950ef$var$getMutationHash(s);
-        a.push({ id: i, ...s }), console.log('identified mutation', s);
+          a = $40b3014b023950ef$var$getMutationHash(i);
+        u.push({ id: a, ...i }), console.log('identified mutation', a, i);
       } // todo: log which nodes dont match a defined type so the mutationTypes can be expanded
-      if (u.gotoFirstChild() || u.gotoNextSibling()) continue;
-      do u.gotoParent();
-      while (!u.currentNode.nextSibling && u.currentNode !== i.rootNode);
-      u.gotoNextSibling();
-    } while (u.currentNode !== i.rootNode);
-    return a.length > 0 && console.log('found', a.length, 'mutations'), a;
+      if (l.gotoFirstChild() || l.gotoNextSibling()) continue;
+      do l.gotoParent();
+      while (!l.currentNode.nextSibling && l.currentNode !== a.rootNode);
+      l.gotoNextSibling();
+    } while (l.currentNode !== a.rootNode);
+    return u.length > 0 && console.log('found', u.length, 'mutations'), u;
   },
   $40b3014b023950ef$var$getMutationHash = (r) =>
     $parcel$interopDefault($lAS8A$nodecrypto)
       .createHash('md5')
       .update(`${r.index}-${r.fileName}-${r.type}-${r.text}`)
       .digest('hex'),
+  $40b3014b023950ef$export$26c618fa7603baeb = async () => {
+    let r = await $843443657aee08fb$export$9087f1a05b437404(
+      $40b3014b023950ef$var$TEST_COMMAND,
+    );
+    if (!r) throw Error('Test suite fails before starting mutations.');
+  },
   $40b3014b023950ef$export$662128ae2b41f8c4 = async (r) => {
     console.log('running mutation', r);
     let { fileName: s } = r,
@@ -13130,13 +13136,10 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
   $255fb41b132aa566$export$6f4ae1207c703045 = parcelRequire('4vrNm')(
     process.argv.slice(2),
   ),
-  $ffbf4b949a9f214b$export$561d21ed72838c55 = async () => {
+  $ff701aaa9b40ad2e$export$561d21ed72838c55 = async () => {
     console.log('starting mutation process');
     let r = await $4d0a9ab86b8e6f75$export$f6d34475a0e8221d();
-    if (0 === r.length) {
-      console.log('no files to mutate');
-      return;
-    }
+    if (0 === r.length) return console.log('no files to mutate'), {};
     let s = $40b3014b023950ef$export$1283ae2e4f9683cc(r);
     console.log('merging old and new mutations');
     let i = $e9e004a6c8c18eec$export$9c1a4d5435a29982(),
@@ -13150,7 +13153,6 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
     );
   },
   $465c34e80e257774$var$runMutations = async (r) => {
-    $465c34e80e257774$var$retestMutations(r);
     let s = Object.values(r)
       .filter(({ mutationTested: r }) => !r)
       .slice(
@@ -13182,7 +13184,7 @@ const $40b3014b023950ef$var$parsersForFileExtension = {
     $e9e004a6c8c18eec$export$f441c743ab9c3137(s);
   },
   $465c34e80e257774$var$runEntireProcess = async () => {
-    let r = await $ffbf4b949a9f214b$export$561d21ed72838c55();
+    let r = await $ff701aaa9b40ad2e$export$561d21ed72838c55();
     if (!Object.values(r)) {
       console.log('no mutations, exiting');
       return;
@@ -13196,27 +13198,28 @@ $255fb41b132aa566$export$6f4ae1207c703045
     'find mutations and save in state',
     () => {},
     () => {
-      $ffbf4b949a9f214b$export$561d21ed72838c55();
+      $ff701aaa9b40ad2e$export$561d21ed72838c55();
     },
   )
   .command(
     'run-mutations',
-    'run test for every mutation and create issues',
+    'run test for every mutation',
     () => {},
-    () => {
+    async () => {
+      await $40b3014b023950ef$export$26c618fa7603baeb();
       let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
-      $465c34e80e257774$var$runMutations(r);
+      await $465c34e80e257774$var$runMutations(r);
     },
   )
   .command(
     'retest-mutations',
     'run tests for mutations of created issues',
     () => {},
-    () => {
+    async () => {
+      await $40b3014b023950ef$export$26c618fa7603baeb();
       let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
-      $465c34e80e257774$var$updateIssuesAccordingToMutationState(
-        (r = $465c34e80e257774$var$retestMutations(r)),
-      );
+      (r = await $465c34e80e257774$var$retestMutations(r)),
+        await $465c34e80e257774$var$updateIssuesAccordingToMutationState(r);
     },
   )
   .command(

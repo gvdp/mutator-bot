@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.13.0](https://github.com/gvdp/mutator-bot/compare/v1.12.0...v1.13.0) (2023-10-30)
+
+### Features
+
+- make sure test command works before running mutations ([cc0d92e](https://github.com/gvdp/mutator-bot/commit/cc0d92e2bb3d9478a6dbebc6f8d8619ca6a20fff))
+
+### Bug Fixes
+
+- add filename to mutation hash ([a822cd5](https://github.com/gvdp/mutator-bot/commit/a822cd5baa0b74bec1b6004ce04b23a820e5a3d1))
+- set issueCreated when it already exists ([da4b793](https://github.com/gvdp/mutator-bot/commit/da4b7931898841fd0b8658d4aefcae3d3770e2f5))
+
 ## [1.12.0](https://github.com/gvdp/mutator-bot/compare/v1.11.0...v1.12.0) (2023-10-24)
 
 ### Features

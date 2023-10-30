@@ -114,7 +114,7 @@ const $3934d3142b5b4a8a$export$9087f1a05b437404 = async (script) =>
     console.log('execute', script);
     (0, $1VQao$nodechild_process.exec)(script, (error, stdout) => {
       if (error) {
-        console.log(`error: ${error.message}`);
+        console.debug(`error: ${error.message}`);
         // console.debug(stderr)
         resolve(false);
         return;
@@ -199,10 +199,9 @@ const $a9bc2c5dd0130bf9$var$closeIssuesWithKilledMutations = async (
   )) {
     console.log('mutation was killed, closing related issue', mutation);
     console.log('client', client);
-    const issueKey = mutation.issueCreated
-      .replaceAll('\n', '')
-      .split('/')
-      .pop();
+    const issueKey = `${mutation.issueCreated}`.includes('\n')
+      ? mutation.issueCreated.replaceAll('\n', '').split('/').pop()
+      : mutation.issueCreated;
     await client.close(issueKey);
     delete mutation.issueCreated;
   }
@@ -211,6 +210,7 @@ const $a9bc2c5dd0130bf9$var$closeIssuesWithKilledMutations = async (
 const $a9bc2c5dd0130bf9$var$updateExistingIssueBodies = async (mutations) => {
   const client = (0, $ac7a2594218a4739$export$6bb76d6eba7e258c)();
   const existingIssues = await client.list();
+  console.log('existingIssues', existingIssues);
   /* eslint-disable no-await-in-loop */ for (const issue of existingIssues) {
     const issueKey = issue.split('	')[0];
     const mutationKey = Object.keys(mutations).find((mutationKey) =>
@@ -220,6 +220,8 @@ const $a9bc2c5dd0130bf9$var$updateExistingIssueBodies = async (mutations) => {
       `issue ${issueKey} exists for mutation`,
       mutations[mutationKey],
     );
+    // todo: add issueCreated property here with correct link
+    mutations[mutationKey].issueCreated = issueKey;
     console.log('updating issue with latest form of body');
     await client.update(mutations[mutationKey], issueKey);
   }
@@ -291,11 +293,8 @@ const $cf2c678c4ee8deb0$export$f6d34475a0e8221d = async () => {
 const $cf2c678c4ee8deb0$export$5f54b0fc788e33ee = (fileName) =>
   (0, $parcel$interopDefault($1VQao$nodefs)).readFileSync(fileName, 'utf8');
 
-const $915d127f439c2950$var$parser = new (0,
-$parcel$interopDefault($1VQao$treesitter))();
-$915d127f439c2950$var$parser.setLanguage(
-  (0, $parcel$interopDefault($1VQao$treesitterjavascript)),
-);
+const $915d127f439c2950$var$TEST_COMMAND =
+  process.env.TEST_COMMAND || 'pnpm test:mutation';
 const $915d127f439c2950$var$parsersForFileExtension = {
   js: (0, $parcel$interopDefault($1VQao$treesitterjavascript)),
   ts: (0, $parcel$interopDefault($1VQao$treesittertypescript)).typescript,
@@ -307,16 +306,13 @@ const $915d127f439c2950$var$getParserForFile = (fileName) => {
   if (!parser) throw new Error(`No parser available for .${extension} file`);
   return parser;
 };
-// Todo: make sure this command actually works in the target repo, if it fails anyway all mutations will be automatically killed
-const $915d127f439c2950$var$TEST_COMMAND =
-  process.env.TEST_COMMAND || 'pnpm test:mutation';
 const $915d127f439c2950$export$94d46e3680b411b6 = (mutation, sourceCode) => {
+  const parser = new (0, $parcel$interopDefault($1VQao$treesitter))();
+  // parser.setLanguage(JavaScript);
   console.log('mutating', mutation);
   // Todo: is this costly? If so group files by type and only switch when necessary
-  $915d127f439c2950$var$parser.setLanguage(
-    $915d127f439c2950$var$getParserForFile(mutation.fileName),
-  );
-  const tree = $915d127f439c2950$var$parser.parse(sourceCode);
+  parser.setLanguage($915d127f439c2950$var$getParserForFile(mutation.fileName));
+  const tree = parser.parse(sourceCode);
   const cursor = tree.rootNode.walk();
   cursor.reset(tree.rootNode);
   cursor.gotoFirstChildForIndex(mutation.index);
@@ -338,10 +334,9 @@ const $915d127f439c2950$export$94d46e3680b411b6 = (mutation, sourceCode) => {
 };
 const $915d127f439c2950$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
   console.log('identifyng mutations in', fileName);
-  $915d127f439c2950$var$parser.setLanguage(
-    $915d127f439c2950$var$getParserForFile(fileName),
-  );
-  const tree = $915d127f439c2950$var$parser.parse(sourceCode);
+  const parser = new (0, $parcel$interopDefault($1VQao$treesitter))();
+  parser.setLanguage($915d127f439c2950$var$getParserForFile(fileName));
+  const tree = parser.parse(sourceCode);
   const mutations = [];
   const cursor = tree.walk();
   cursor.gotoFirstChild();
@@ -357,6 +352,7 @@ const $915d127f439c2950$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
       const mutationInfo = {
         type: mutationType[0],
         text: cursor.nodeText,
+        fileName: fileName,
         index: cursor.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
       };
       const id = $915d127f439c2950$var$getMutationHash(mutationInfo);
@@ -364,7 +360,7 @@ const $915d127f439c2950$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
         id: id,
         ...mutationInfo,
       });
-      console.log('identified mutation', mutationInfo);
+      console.log('identified mutation', id, mutationInfo);
     }
     // todo: log which nodes dont match a defined type so the mutationTypes can be expanded
     if (cursor.gotoFirstChild()) continue;
@@ -386,6 +382,13 @@ const $915d127f439c2950$var$getMutationHash = (mutation) =>
       `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
     )
     .digest('hex');
+const $915d127f439c2950$export$26c618fa7603baeb = async () => {
+  const testSucceeded = await (0, $3934d3142b5b4a8a$export$9087f1a05b437404)(
+    $915d127f439c2950$var$TEST_COMMAND,
+  );
+  if (!testSucceeded)
+    throw new Error('Test suite fails before starting mutations.');
+};
 const $915d127f439c2950$export$662128ae2b41f8c4 = async (mutation) => {
   console.log('running mutation', mutation);
   const { fileName: fileName } = mutation;
@@ -458,12 +461,12 @@ const $240f89bd1f1a35e5$export$6f4ae1207c703045 = $1VQao$yargsyargs(
 ); // module.exports = { argv };
 // export argv;
 
-const $57f0f3b8b6f4d413$export$561d21ed72838c55 = async () => {
+const $ca3becd347c71825$export$561d21ed72838c55 = async () => {
   console.log('starting mutation process');
   const sourceFiles = await (0, $cf2c678c4ee8deb0$export$f6d34475a0e8221d)();
   if (sourceFiles.length === 0) {
     console.log('no files to mutate');
-    return;
+    return {};
   }
   const mutationsForCurrentSourceFiles = (0,
   $915d127f439c2950$export$1283ae2e4f9683cc)(sourceFiles);
@@ -488,7 +491,6 @@ const $57f0f3b8b6f4d413$export$561d21ed72838c55 = async () => {
 };
 
 const $79cde1a07367512c$var$runMutations = async (mutations) => {
-  $79cde1a07367512c$var$retestMutations(mutations);
   const mutationsToTest = Object.values(mutations)
     .filter(({ mutationTested: mutationTested }) => !mutationTested)
     .slice(
@@ -526,7 +528,7 @@ const $79cde1a07367512c$var$updateIssuesAccordingToMutationState = async (
   (0, $8192de2eae5023fd$export$f441c743ab9c3137)(mutationsWithCorrectIssues);
 };
 const $79cde1a07367512c$var$runEntireProcess = async () => {
-  let mutations = await (0, $57f0f3b8b6f4d413$export$561d21ed72838c55)();
+  let mutations = await (0, $ca3becd347c71825$export$561d21ed72838c55)();
   if (!Object.values(mutations)) {
     console.log('no mutations, exiting');
     return;
@@ -540,29 +542,34 @@ const $79cde1a07367512c$var$runEntireProcess = async () => {
     'find mutations and save in state',
     () => {},
     () => {
-      (0, $57f0f3b8b6f4d413$export$561d21ed72838c55)();
+      (0, $ca3becd347c71825$export$561d21ed72838c55)();
     },
   )
   .command(
     'run-mutations',
-    'run test for every mutation and create issues',
+    'run test for every mutation',
     () => {},
-    () => {
+    async () => {
+      await (0, $915d127f439c2950$export$26c618fa7603baeb)();
       const mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      $79cde1a07367512c$var$runMutations(mutations);
+      await $79cde1a07367512c$var$runMutations(mutations);
     },
   )
   .command(
     'retest-mutations',
     'run tests for mutations of created issues',
     () => {},
-    () => {
+    async () => {
+      await (0, $915d127f439c2950$export$26c618fa7603baeb)();
       let mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      mutations = $79cde1a07367512c$var$retestMutations(mutations);
-      $79cde1a07367512c$var$updateIssuesAccordingToMutationState(mutations);
+      mutations = await $79cde1a07367512c$var$retestMutations(mutations);
+      await $79cde1a07367512c$var$updateIssuesAccordingToMutationState(
+        mutations,
+      );
     },
   )
   .command(
+    //  todo: this should maybe be named update ? Or have separate command for closing obsolete issues
     'create-issues',
     'create new issues according to the current mutation state',
     () => {},
