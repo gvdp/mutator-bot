@@ -94,6 +94,7 @@ argv
     },
   )
   .command(
+    //  todo: this should maybe be named update ? Or have separate command for closing obsolete issues
     'create-issues',
     'create new issues according to the current mutation state',
     () => {},
