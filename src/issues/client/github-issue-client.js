@@ -6,13 +6,14 @@ import { BaseClient } from './base-client.js';
 export class GithubIssueClient extends BaseClient {
   list = async () => {
     const issueList = await executeScript('gh issue list --state open');
-    // Todo: return objects here instead of just strings
+    // todo: return objects here instead of just strings
     return issueList
       .split('\n')
       .filter((issue) => issue.includes('Mutation survived'));
   };
 
   close = async (issueKey) => {
+    // todo: add comment to explain why the issue was closed
     await executeScript(`gh issue close ${issueKey}`);
   };
 
