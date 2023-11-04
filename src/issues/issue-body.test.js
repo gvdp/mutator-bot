@@ -1,5 +1,5 @@
 import { getIssueBody } from './issue-body.js';
-// Todo; these globals should be defined centrally, also shoule be consistently test or it
+// todo; these globals should be defined centrally, also shoule be consistently test or it
 
 /* global test, expect */
 
@@ -17,10 +17,13 @@ const MUTATION = {
 };
 
 test('should transform mutation into readable issue body', () => {
-  // Todo: make a matcher here which ignores white space
-  expect(getIssueBody(MUTATION)).toEqual(`Mutation location: 'test/source.js:10'
+  // todo: make or use a matcher here which smartly ignores white space
+  expect(getIssueBody(MUTATION).replaceAll('  ', '')).toEqual(
+    `Mutation location: 'test/source.js:10'
 
-Original statement: 
+
+
+  Original statement: 
 \`\`\`
 val === 3
 \`\`\`
@@ -29,5 +32,6 @@ Mutated code:
 \`\`\`
 const isThree = (val) => {\n  return val !== 3;\n};
 \`\`\`
-`);
+`.replaceAll('  ', ''),
+  );
 });

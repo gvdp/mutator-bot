@@ -1,8 +1,16 @@
-// Todo: add the complete source file? Or at least some more context?
-// todo: correctly add code formatting
-// todo: add a link to the source code on gh / glab / whatever?
+const repoUrl = 'https://github.com/gvdp/mutator-bot';
+const sha = process.env.GITHUB_SHA;
+
 export const getIssueBody = (mutation) =>
   `Mutation location: "${mutation.fileName}:${mutation.line}"
+
+${
+  sha && repoUrl
+    ? `${repoUrl}/blob/${sha}/${mutation.fileName}#L${mutation.line}-L${
+        mutation.line + 5
+      }`
+    : ''
+}
 
 Original statement: 
 \`\`\`
