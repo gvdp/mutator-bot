@@ -19,7 +19,7 @@ export const runMutationFinding = async (existingMutationState) => {
 
   const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);
 
-  if (env.SAVE_UNMATCHED === true) {
+  if (env.SAVE_UNMATCHED) {
     const unmatchedNodes = getUnmatchedNodesForFiles(sourceFiles);
 
     fs.writeFileSync(

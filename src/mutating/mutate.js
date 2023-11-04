@@ -128,6 +128,7 @@ const getMutationHash = (mutation) =>
     .digest('hex');
 
 export const verifyTestSucceedsWithoutMutation = async () => {
+  console.log('verifying test suite execution');
   const testSucceeded = await executeScript(TEST_COMMAND);
   if (!testSucceeded) {
     throw new Error('Test suite fails before starting mutations.');
@@ -152,6 +153,7 @@ export const runMutationForFile = async (mutation) => {
 
   console.log('running tests for mutation', mutation);
   const testSucceeded = await executeScript(TEST_COMMAND);
+  console.log('testSucceeded', testSucceeded);
   mutation.mutationTested = true;
   mutation.mutatedStatement = mutatedStatement;
   // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
