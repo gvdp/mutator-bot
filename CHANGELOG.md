@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.14.0](https://github.com/gvdp/mutator-bot/compare/v1.13.0...v1.14.0) (2023-11-04)
+
+### Features
+
+- add line number instead of index to mutation body ([8c6c844](https://github.com/gvdp/mutator-bot/commit/8c6c8446d614ca4edc4a991b32841cd564fa1c50))
+- add mutation for not equals ([4b3a46b](https://github.com/gvdp/mutator-bot/commit/4b3a46b8d418f21a5ee7ed222a300d6249bee570))
+- add saving of unmatched nodes ([c25c54e](https://github.com/gvdp/mutator-bot/commit/c25c54eeda1dc9d4c76bc1c7371ed48963aa513d))
+- add sourcefile snippet to github issue ([4bdc41c](https://github.com/gvdp/mutator-bot/commit/4bdc41c9411d212336862a04e162ac6f73bf2a1b))
+- add sourcefile snippet to github issue ([283dcb0](https://github.com/gvdp/mutator-bot/commit/283dcb0019ed509d7e99d419104a66f72c17a8e2))
+- add timeout to exec to break off infinite loops ([dea16ba](https://github.com/gvdp/mutator-bot/commit/dea16ba363bd743bdd7975fefae945d61008017b))
+- include line number ([856d0fc](https://github.com/gvdp/mutator-bot/commit/856d0fca63a73df8a7ab009ca65248139700c0ca))
+- make commands more consistent ([9df89a7](https://github.com/gvdp/mutator-bot/commit/9df89a7643add39f47abc5889bd7f565a168465a))
+- make commands more strict ([b2d8e2b](https://github.com/gvdp/mutator-bot/commit/b2d8e2b5b4b74266132318af3b3e40606b811eb5))
+- make repo url not hardcoded ([c9e13d5](https://github.com/gvdp/mutator-bot/commit/c9e13d5d5c95ecffd769c1022fddbcb530a6da91))
+
+### Bug Fixes
+
+- correct default file glob ([a838f9d](https://github.com/gvdp/mutator-bot/commit/a838f9db950c6c31e61e2a166677358f00d50f2d))
+
 ## [1.13.0](https://github.com/gvdp/mutator-bot/compare/v1.12.0...v1.13.0) (2023-10-30)
 
 ### Features

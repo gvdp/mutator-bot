@@ -641,13 +641,13 @@ PERFORMANCE OF THIS SOFTWARE.
     };
     r.exports.makeStructuredValidator = p;
   }),
-  parcelRegister('7ZglJ', function (module, exports) {
+  parcelRegister('ujPjD', function (module, exports) {
     let binding;
     try {
-      binding = $5d0ae98f5f68393c$import$2428ce144e00060f;
+      binding = $05b22e9ed0e1d7a5$import$fed5df4a3b4d1e1;
     } catch (e) {
       try {
-        binding = $5d0ae98f5f68393c$import$432489d1259e2a80;
+        binding = $05b22e9ed0e1d7a5$import$79e0d0fc4cfffc2a;
       } catch (_) {
         throw e;
       }
@@ -656,22 +656,36 @@ PERFORMANCE OF THIS SOFTWARE.
       { rootNode, edit } = Tree.prototype;
     Object.defineProperty(Tree.prototype, 'rootNode', {
       get() {
-        return unmarshalNode(rootNode.call(this), this);
-      },
+        /*
+      Due to a race condition arising from Jest's worker pool, "this"
+      has no knowledge of the native extension if the extension has not
+      yet loaded when multiple Jest tests are being run simultaneously.
+      If the extension has correctly loaded, "this" should be an instance 
+      of the class whose prototype we are acting on (in this case, Tree).
+      Furthermore, the race condition sometimes results in the function in 
+      question being undefined even when the context is correct, so we also 
+      perform a null function check.
+    */ if (this instanceof Tree && rootNode)
+          return unmarshalNode(rootNode.call(this), this);
+      }, // Jest worker pool may attempt to override property due to race condition,
+      // we don't want to error on this
+      configurable: !0,
     }),
       (Tree.prototype.edit = function (r) {
-        edit.call(
-          this,
-          r.startPosition.row,
-          r.startPosition.column,
-          r.oldEndPosition.row,
-          r.oldEndPosition.column,
-          r.newEndPosition.row,
-          r.newEndPosition.column,
-          r.startIndex,
-          r.oldEndIndex,
-          r.newEndIndex,
-        );
+        this instanceof Tree &&
+          edit &&
+          edit.call(
+            this,
+            r.startPosition.row,
+            r.startPosition.column,
+            r.oldEndPosition.row,
+            r.oldEndPosition.column,
+            r.newEndPosition.row,
+            r.newEndPosition.column,
+            r.startIndex,
+            r.oldEndIndex,
+            r.newEndIndex,
+          );
       }),
       (Tree.prototype.walk = function () {
         return this.rootNode.walk();
@@ -908,7 +922,7 @@ PERFORMANCE OF THIS SOFTWARE.
       languageSymbol = Symbol('parser.language');
     (Parser.prototype.setLanguage = function (r) {
       return (
-        setLanguage.call(this, r),
+        this instanceof Parser && setLanguage && setLanguage.call(this, r),
         (this[languageSymbol] = r),
         r.nodeSubclasses || initializeLanguageNodeClasses(r),
         this
@@ -928,7 +942,10 @@ PERFORMANCE OF THIS SOFTWARE.
           let s = r;
           (r = (r, i) => s.slice(r)), (u = getTextFromString);
         } else u = getTextFromFunction;
-        let p = parse.call(this, r, s, i, a);
+        let p =
+          this instanceof Parser && parse
+            ? parse.call(this, r, s, i, a)
+            : void 0;
         return (
           p &&
             ((p.input = l), (p.getText = u), (p.language = this.getLanguage())),
@@ -942,27 +959,34 @@ PERFORMANCE OF THIS SOFTWARE.
     Object.defineProperties(TreeCursor.prototype, {
       currentNode: {
         get() {
-          return unmarshalNode(currentNode.call(this), this.tree);
+          if (this instanceof TreeCursor && currentNode)
+            return unmarshalNode(currentNode.call(this), this.tree);
         },
+        configurable: !0,
       },
       startPosition: {
         get() {
-          return startPosition.call(this), unmarshalPoint();
+          if (this instanceof TreeCursor && startPosition)
+            return startPosition.call(this), unmarshalPoint();
         },
+        configurable: !0,
       },
       endPosition: {
         get() {
-          return endPosition.call(this), unmarshalPoint();
+          if (this instanceof TreeCursor && endPosition)
+            return endPosition.call(this), unmarshalPoint();
         },
+        configurable: !0,
       },
       nodeText: {
         get() {
           return this.tree.getText(this);
         },
+        configurable: !0,
       },
     }),
       (TreeCursor.prototype.reset = function (r) {
-        marshalNode(r), reset.call(this);
+        marshalNode(r), this instanceof TreeCursor && reset && reset.call(this);
       });
     /*
      * Query
@@ -1214,6 +1238,8 @@ PERFORMANCE OF THIS SOFTWARE.
       return s._cacheNodes(Array.from(i.values())), r;
     }
     function marshalNode(r) {
+      if (!(r.tree instanceof Tree))
+        throw TypeError('SyntaxNode must belong to a Tree');
       let { nodeTransferArray: s } = binding;
       for (let i = 0; i < NODE_FIELD_COUNT; i++) s[i] = r[i];
     }
@@ -2023,7 +2049,7 @@ PERFORMANCE OF THIS SOFTWARE.
     function B(r) {
       return 'boolean' == typeof r;
     }
-    function L(r, s) {
+    function N(r, s) {
       let i;
       let u = s.y18n.__,
         l = {},
@@ -2319,7 +2345,7 @@ PERFORMANCE OF THIS SOFTWARE.
                     (s[r] =
                       ((i = s[r]),
                       (a = 4),
-                      N(i)
+                      L(i)
                         ? { text: i.text, indentation: i.indentation + a }
                         : { text: i, indentation: a }));
                 });
@@ -2486,14 +2512,14 @@ PERFORMANCE OF THIS SOFTWARE.
         l
       );
     }
-    function N(r) {
+    function L(r) {
       return 'object' == typeof r;
     }
     function T(r) {
-      return N(r) ? r.indentation : 0;
+      return L(r) ? r.indentation : 0;
     }
     function z(r) {
-      return N(r) ? r.text : r;
+      return L(r) ? r.text : r;
     }
     class $ {
       constructor(r, s, i, a) {
@@ -2784,8 +2810,8 @@ PERFORMANCE OF THIS SOFTWARE.
           eM.set(this, void 0),
           eP.set(this, void 0),
           eB.set(this, { commands: [], fullCommands: [] }),
-          eL.set(this, null),
           eN.set(this, null),
+          eL.set(this, null),
           eT.set(this, 'show-hidden'),
           ez.set(this, null),
           e$.set(this, !0),
@@ -3013,10 +3039,10 @@ PERFORMANCE OF THIS SOFTWARE.
             arguments.length,
           ),
           'function' == typeof s && ((i = s), (s = void 0)),
-          C(this, eN, r || q(this, eN, 'f') || 'completion', 'f'),
+          C(this, eL, r || q(this, eL, 'f') || 'completion', 'f'),
           s || !1 === s || (s = 'generate completion script'),
-          this.command(q(this, eN, 'f'), s),
-          i && q(this, eL, 'f').registerFunction(i),
+          this.command(q(this, eL, 'f'), s),
+          i && q(this, eN, 'f').registerFunction(i),
           this
         );
       }
@@ -3191,9 +3217,9 @@ PERFORMANCE OF THIS SOFTWARE.
         return (
           y('<array> [function]', [r, s], arguments.length),
           s
-            ? q(this, eL, 'f').getCompletion(r, s)
+            ? q(this, eN, 'f').getCompletion(r, s)
             : new Promise((s, i) => {
-                q(this, eL, 'f').getCompletion(r, (r, a) => {
+                q(this, eN, 'f').getCompletion(r, (r, a) => {
                   r ? i(r) : s(a);
                 });
               })
@@ -3394,7 +3420,7 @@ PERFORMANCE OF THIS SOFTWARE.
         let a = this[ex](r, !!s),
           u = this.parsed;
         return (
-          q(this, eL, 'f').setParsed(this.parsed),
+          q(this, eN, 'f').setParsed(this.parsed),
           c(a)
             ? a
                 .then(
@@ -3526,9 +3552,9 @@ PERFORMANCE OF THIS SOFTWARE.
           y('[string] [string]', [r, s], arguments.length),
           (r = r || this.$0),
           q(this, eY, 'f').log(
-            q(this, eL, 'f').generateCompletionScript(
+            q(this, eN, 'f').generateCompletionScript(
               r,
-              s || q(this, eN, 'f') || 'completion',
+              s || q(this, eL, 'f') || 'completion',
             ),
           ),
           this
@@ -3682,8 +3708,8 @@ PERFORMANCE OF THIS SOFTWARE.
       [((eM = new WeakMap()),
       (eP = new WeakMap()),
       (eB = new WeakMap()),
-      (eL = new WeakMap()),
       (eN = new WeakMap()),
+      (eL = new WeakMap()),
       (eT = new WeakMap()),
       (ez = new WeakMap()),
       (e$ = new WeakMap()),
@@ -3764,7 +3790,7 @@ PERFORMANCE OF THIS SOFTWARE.
           strict: q(this, e4, 'f'),
           strictCommands: q(this, e5, 'f'),
           strictOptions: q(this, te, 'f'),
-          completionCommand: q(this, eN, 'f'),
+          completionCommand: q(this, eL, 'f'),
           output: q(this, eZ, 'f'),
           exitError: q(this, ez, 'f'),
           hasOutput: q(this, eV, 'f'),
@@ -3952,7 +3978,7 @@ PERFORMANCE OF THIS SOFTWARE.
             }.value,
             completionCommand: {
               set value(t) {
-                C(m, eN, t, 'f');
+                C(m, eL, t, 'f');
               },
             }.value,
             parseFn: {
@@ -4088,7 +4114,7 @@ PERFORMANCE OF THIS SOFTWARE.
             tt,
             q(this, tt, 'f')
               ? q(this, tt, 'f').reset(i)
-              : L(this, q(this, e9, 'f')),
+              : N(this, q(this, e9, 'f')),
             'f',
           ),
           C(
@@ -4451,17 +4477,17 @@ ${r.join('\n')}`
                 ),
             'f',
           ),
-          q(this, eL, 'f') ||
+          q(this, eN, 'f') ||
             C(
               this,
-              eL,
+              eN,
               (function (r, s, i, a) {
                 return new $(r, s, i, a);
               })(this, q(this, tt, 'f'), q(this, eM, 'f'), q(this, e9, 'f')),
               'f',
             ),
           q(this, eU, 'f').reset(),
-          C(this, eN, null, 'f'),
+          C(this, eL, null, 'f'),
           C(this, eZ, '', 'f'),
           C(this, ez, null, 'f'),
           C(this, eV, !1, 'f'),
@@ -4510,7 +4536,7 @@ ${r.join('\n')}`
             (h._.pop(), (g = !0)),
             C(this, eK, !1, 'f');
           let m = q(this, eM, 'f').getCommands(),
-            b = q(this, eL, 'f').completionKey in h,
+            b = q(this, eN, 'f').completionKey in h,
             x = g || b || l;
           if (h._.length) {
             if (m.length) {
@@ -4518,7 +4544,7 @@ ${r.join('\n')}`
               for (let s, a = u || 0; void 0 !== h._[a]; a++) {
                 if (
                   ((s = String(h._[a])),
-                  m.includes(s) && s !== q(this, eN, 'f'))
+                  m.includes(s) && s !== q(this, eL, 'f'))
                 ) {
                   let r = q(this, eM, 'f').runCommand(
                     s,
@@ -4530,7 +4556,7 @@ ${r.join('\n')}`
                   );
                   return this[e_](r, d, !!i, !1);
                 }
-                if (!r && s !== q(this, eN, 'f')) {
+                if (!r && s !== q(this, eL, 'f')) {
                   r = s;
                   break;
                 }
@@ -4541,8 +4567,8 @@ ${r.join('\n')}`
                 !x &&
                 q(this, ti, 'f').recommendCommands(r, m);
             }
-            q(this, eN, 'f') &&
-              h._.includes(q(this, eN, 'f')) &&
+            q(this, eL, 'f') &&
+              h._.includes(q(this, eL, 'f')) &&
               !b &&
               (q(this, eR, 'f') && P(!0),
               this.showCompletionScript(),
@@ -4562,10 +4588,10 @@ ${r.join('\n')}`
           if (b) {
             q(this, eR, 'f') && P(!0);
             let s = (r = [].concat(r)).slice(
-              r.indexOf(`--${q(this, eL, 'f').completionKey}`) + 1,
+              r.indexOf(`--${q(this, eN, 'f').completionKey}`) + 1,
             );
             return (
-              q(this, eL, 'f').getCompletion(s, (r, s) => {
+              q(this, eN, 'f').getCompletion(s, (r, s) => {
                 if (r) throw new a(r.message);
                 (s || []).forEach((r) => {
                   q(this, eY, 'f').log(r);
@@ -4694,8 +4720,8 @@ ${r.join('\n')}`
     var eM,
       eP,
       eB,
-      eL,
       eN,
+      eL,
       eT,
       ez,
       e$,
@@ -5209,15 +5235,15 @@ ${r.join('\n')}`
               Array.isArray(u) &&
               u.length >= 3 &&
               (J(u[1], F.arrays)
-                ? (r = L(r, u[1], h, u[2]))
+                ? (r = N(r, u[1], h, u[2]))
                 : !1 !== J(u[1], F.nargs)
                 ? (r = B(r, u[1], h, u[2]))
-                : N(u[1], u[2], !0));
+                : L(u[1], u[2], !0));
           else if (o.match(k) && g['boolean-negation'])
             null !== (u = o.match(k)) &&
               Array.isArray(u) &&
               u.length >= 2 &&
-              N((i = u[1]), !!J(i, F.arrays) && [!1]);
+              L((i = u[1]), !!J(i, F.arrays) && [!1]);
           else if (
             o.match(/^--.+/) ||
             (!g['short-option-groups'] && o.match(/^-[^-]+/))
@@ -5226,22 +5252,22 @@ ${r.join('\n')}`
               Array.isArray(u) &&
               u.length >= 2 &&
               (J((i = u[1]), F.arrays)
-                ? (r = L(r, i, h))
+                ? (r = N(r, i, h))
                 : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
                 ? (r = B(r, i, h))
                 : void 0 !== (l = h[r + 1]) &&
                   (!l.match(/^-/) || l.match(S)) &&
                   !J(i, F.bools) &&
                   !J(i, F.counts)
-                ? (N(i, l), r++)
+                ? (L(i, l), r++)
                 : /^(true|false)$/.test(l)
-                ? (N(i, l), r++)
-                : N(i, es(i)));
+                ? (L(i, l), r++)
+                : L(i, es(i)));
           else if (o.match(/^-.\..+=/))
             null !== (u = o.match(/^-([^=]+)=([\s\S]*)$/)) &&
               Array.isArray(u) &&
               u.length >= 3 &&
-              N(u[1], u[2]);
+              L(u[1], u[2]);
           else if (o.match(/^-.\..+/) && !o.match(S))
             (l = h[r + 1]),
               null !== (u = o.match(/^-(.\..+)/)) &&
@@ -5249,23 +5275,23 @@ ${r.join('\n')}`
                 u.length >= 2 &&
                 ((i = u[1]),
                 void 0 === l || l.match(/^-/) || J(i, F.bools) || J(i, F.counts)
-                  ? N(i, es(i))
-                  : (N(i, l), r++));
+                  ? L(i, es(i))
+                  : (L(i, l), r++));
           else if (o.match(/^-[^-]+/) && !o.match(S)) {
             (a = o.slice(1, -1).split('')), (s = !1);
             for (let u = 0; u < a.length; u++) {
               if (((l = o.slice(u + 2)), a[u + 1] && '=' === a[u + 1])) {
                 (p = o.slice(u + 3)),
                   J((i = a[u]), F.arrays)
-                    ? (r = L(r, i, h, p))
+                    ? (r = N(r, i, h, p))
                     : !1 !== J(i, F.nargs)
                     ? (r = B(r, i, h, p))
-                    : N(i, p),
+                    : L(i, p),
                   (s = !0);
                 break;
               }
               if ('-' === l) {
-                N(a[u], l);
+                L(a[u], l);
                 continue;
               } // current letter is an alphabetic character and next value is a number
               if (
@@ -5274,32 +5300,32 @@ ${r.join('\n')}`
                   !1 === J(l, F.bools)) ||
                 (a[u + 1] && a[u + 1].match(/\W/))
               ) {
-                N(a[u], l), (s = !0);
+                L(a[u], l), (s = !0);
                 break;
               }
-              N(a[u], es(a[u]));
+              L(a[u], es(a[u]));
             }
             (i = o.slice(-1)[0]),
               !s &&
                 '-' !== i &&
                 (J(i, F.arrays)
-                  ? (r = L(r, i, h))
+                  ? (r = N(r, i, h))
                   : !1 !== J(i, F.nargs) // should be truthy even if: flags.nargs[key] === 0
                   ? (r = B(r, i, h))
                   : void 0 !== (l = h[r + 1]) &&
                     (!/^(-|--)[^-]/.test(l) || l.match(S)) &&
                     !J(i, F.bools) &&
                     !J(i, F.counts)
-                  ? (N(i, l), r++)
+                  ? (L(i, l), r++)
                   : /^(true|false)$/.test(l)
-                  ? (N(i, l), r++)
-                  : N(i, es(i)));
+                  ? (L(i, l), r++)
+                  : L(i, es(i)));
           } else if (
             o.match(/^-[0-9]$/) &&
             o.match(S) &&
             J(o.slice(1), F.bools)
           )
-            N(
+            L(
               // single-digit boolean alias, e.g: xargs -0
               (i = o.slice(1)),
               es(i),
@@ -5327,7 +5353,7 @@ ${r.join('\n')}`
           )
             return (
               ea(a) || (O = Error(C('Argument unexpected for: %s', s))),
-              N(s, es(s)),
+              L(s, es(s)),
               r
             );
           let p = ea(a) ? 0 : 1;
@@ -5348,13 +5374,13 @@ ${r.join('\n')}`
             p < l && (O = Error(C('Not enough arguments following: %s', s)));
           }
           let o = Math.min(p, l);
-          for (!ea(a) && o > 0 && (N(s, a), o--), u = r + 1; u < o + r + 1; u++)
-            N(s, i[u]);
+          for (!ea(a) && o > 0 && (L(s, a), o--), u = r + 1; u < o + r + 1; u++)
+            L(s, i[u]);
           return r + o;
         } // if an option is an array, eat all non-hyphenated arguments
         // following it... YUM!
         // e.g., --foo apple banana cat becomes ["apple", "banana", "cat"]
-        function L(r, s, i, a) {
+        function N(r, s, i, a) {
           let u = [],
             l = a || i[r + 1],
             p = J(s, F.nargs);
@@ -5381,11 +5407,11 @@ ${r.join('\n')}`
             'number' == typeof p &&
               ((p && u.length < p) || (isNaN(p) && 0 === u.length)) &&
               (O = Error(C('Not enough arguments following: %s', s))),
-            N(s, u),
+            L(s, u),
             r
           );
         }
-        function N(r, s, a = f) {
+        function L(r, s, a = f) {
           if (/-/.test(r) && g['camel-case-expansion']) {
             let s = r
               .split('.')
@@ -5510,7 +5536,7 @@ ${r.join('\n')}`
               ? R(a, u)
               : (!K(j, u.split('.')) ||
                   (J(u, F.arrays) && g['combine-arrays'])) &&
-                N(u, a);
+                L(u, a);
           });
         } // set all config objects passed in opts
         function W() {
@@ -5533,7 +5559,7 @@ ${r.join('\n')}`
               });
               ((s && F.configs[p.join('.')]) || !s) &&
                 !K(r, p) &&
-                N(p.join('.'), u[i]);
+                L(p.join('.'), u[i]);
             }
           });
         }
@@ -5778,7 +5804,7 @@ ${r.join('\n')}`
           G(j),
           g['set-placeholder-key'] && V(j), // for any counts either not in args or without an explicit default, set to 0
           Object.keys(F.counts).forEach(function (r) {
-            K(j, r.split('.')) || N(r, 0);
+            K(j, r.split('.')) || L(r, 0);
           }),
           v && A.length && (j[w] = []),
           A.forEach(function (r) {
@@ -6331,10 +6357,13 @@ ${r.join('\n')}`
       return /\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62(?:\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67|\uDB40\uDC73\uDB40\uDC63\uDB40\uDC74|\uDB40\uDC77\uDB40\uDC6C\uDB40\uDC73)\uDB40\uDC7F|\uD83D\uDC68(?:\uD83C\uDFFC\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68\uD83C\uDFFB|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFF\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFE])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFE\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFD])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFD\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFC])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\u200D(?:\u2764\uFE0F\u200D(?:\uD83D\uDC8B\u200D)?\uD83D\uDC68|(?:\uD83D[\uDC68\uDC69])\u200D(?:\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67]))|\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67])|(?:\uD83D[\uDC68\uDC69])\u200D(?:\uD83D[\uDC66\uDC67])|[\u2695\u2696\u2708]\uFE0F|\uD83D[\uDC66\uDC67]|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|(?:\uD83C\uDFFB\u200D[\u2695\u2696\u2708]|\uD83C\uDFFF\u200D[\u2695\u2696\u2708]|\uD83C\uDFFE\u200D[\u2695\u2696\u2708]|\uD83C\uDFFD\u200D[\u2695\u2696\u2708]|\uD83C\uDFFC\u200D[\u2695\u2696\u2708])\uFE0F|\uD83C\uDFFB\u200D(?:\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C[\uDFFB-\uDFFF])|(?:\uD83E\uDDD1\uD83C\uDFFB\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFC\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)\uD83C\uDFFB|\uD83E\uDDD1(?:\uD83C\uDFFF\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1(?:\uD83C[\uDFFB-\uDFFF])|\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1)|(?:\uD83E\uDDD1\uD83C\uDFFE\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFF\u200D\uD83E\uDD1D\u200D(?:\uD83D[\uDC68\uDC69]))(?:\uD83C[\uDFFB-\uDFFE])|(?:\uD83E\uDDD1\uD83C\uDFFC\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFD\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)(?:\uD83C[\uDFFB\uDFFC])|\uD83D\uDC69(?:\uD83C\uDFFE\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB-\uDFFD\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFC\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFD-\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFB\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFC-\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFD\u200D(?:\uD83E\uDD1D\u200D\uD83D\uDC68(?:\uD83C[\uDFFB\uDFFC\uDFFE\uDFFF])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\u200D(?:\u2764\uFE0F\u200D(?:\uD83D\uDC8B\u200D(?:\uD83D[\uDC68\uDC69])|\uD83D[\uDC68\uDC69])|\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD])|\uD83C\uDFFF\u200D(?:\uD83C[\uDF3E\uDF73\uDF93\uDFA4\uDFA8\uDFEB\uDFED]|\uD83D[\uDCBB\uDCBC\uDD27\uDD2C\uDE80\uDE92]|\uD83E[\uDDAF-\uDDB3\uDDBC\uDDBD]))|\uD83D\uDC69\u200D\uD83D\uDC69\u200D(?:\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67]))|(?:\uD83E\uDDD1\uD83C\uDFFD\u200D\uD83E\uDD1D\u200D\uD83E\uDDD1|\uD83D\uDC69\uD83C\uDFFE\u200D\uD83E\uDD1D\u200D\uD83D\uDC69)(?:\uD83C[\uDFFB-\uDFFD])|\uD83D\uDC69\u200D\uD83D\uDC66\u200D\uD83D\uDC66|\uD83D\uDC69\u200D\uD83D\uDC69\u200D(?:\uD83D[\uDC66\uDC67])|(?:\uD83D\uDC41\uFE0F\u200D\uD83D\uDDE8|\uD83D\uDC69(?:\uD83C\uDFFF\u200D[\u2695\u2696\u2708]|\uD83C\uDFFE\u200D[\u2695\u2696\u2708]|\uD83C\uDFFC\u200D[\u2695\u2696\u2708]|\uD83C\uDFFB\u200D[\u2695\u2696\u2708]|\uD83C\uDFFD\u200D[\u2695\u2696\u2708]|\u200D[\u2695\u2696\u2708])|(?:(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)\uFE0F|\uD83D\uDC6F|\uD83E[\uDD3C\uDDDE\uDDDF])\u200D[\u2640\u2642]|(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)(?:\uD83C[\uDFFB-\uDFFF])\u200D[\u2640\u2642]|(?:\uD83C[\uDFC3\uDFC4\uDFCA]|\uD83D[\uDC6E\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4-\uDEB6]|\uD83E[\uDD26\uDD37-\uDD39\uDD3D\uDD3E\uDDB8\uDDB9\uDDCD-\uDDCF\uDDD6-\uDDDD])(?:(?:\uD83C[\uDFFB-\uDFFF])\u200D[\u2640\u2642]|\u200D[\u2640\u2642])|\uD83C\uDFF4\u200D\u2620)\uFE0F|\uD83D\uDC69\u200D\uD83D\uDC67\u200D(?:\uD83D[\uDC66\uDC67])|\uD83C\uDFF3\uFE0F\u200D\uD83C\uDF08|\uD83D\uDC15\u200D\uD83E\uDDBA|\uD83D\uDC69\u200D\uD83D\uDC66|\uD83D\uDC69\u200D\uD83D\uDC67|\uD83C\uDDFD\uD83C\uDDF0|\uD83C\uDDF4\uD83C\uDDF2|\uD83C\uDDF6\uD83C\uDDE6|[#\*0-9]\uFE0F\u20E3|\uD83C\uDDE7(?:\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEF\uDDF1-\uDDF4\uDDF6-\uDDF9\uDDFB\uDDFC\uDDFE\uDDFF])|\uD83C\uDDF9(?:\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDED\uDDEF-\uDDF4\uDDF7\uDDF9\uDDFB\uDDFC\uDDFF])|\uD83C\uDDEA(?:\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDED\uDDF7-\uDDFA])|\uD83E\uDDD1(?:\uD83C[\uDFFB-\uDFFF])|\uD83C\uDDF7(?:\uD83C[\uDDEA\uDDF4\uDDF8\uDDFA\uDDFC])|\uD83D\uDC69(?:\uD83C[\uDFFB-\uDFFF])|\uD83C\uDDF2(?:\uD83C[\uDDE6\uDDE8-\uDDED\uDDF0-\uDDFF])|\uD83C\uDDE6(?:\uD83C[\uDDE8-\uDDEC\uDDEE\uDDF1\uDDF2\uDDF4\uDDF6-\uDDFA\uDDFC\uDDFD\uDDFF])|\uD83C\uDDF0(?:\uD83C[\uDDEA\uDDEC-\uDDEE\uDDF2\uDDF3\uDDF5\uDDF7\uDDFC\uDDFE\uDDFF])|\uD83C\uDDED(?:\uD83C[\uDDF0\uDDF2\uDDF3\uDDF7\uDDF9\uDDFA])|\uD83C\uDDE9(?:\uD83C[\uDDEA\uDDEC\uDDEF\uDDF0\uDDF2\uDDF4\uDDFF])|\uD83C\uDDFE(?:\uD83C[\uDDEA\uDDF9])|\uD83C\uDDEC(?:\uD83C[\uDDE6\uDDE7\uDDE9-\uDDEE\uDDF1-\uDDF3\uDDF5-\uDDFA\uDDFC\uDDFE])|\uD83C\uDDF8(?:\uD83C[\uDDE6-\uDDEA\uDDEC-\uDDF4\uDDF7-\uDDF9\uDDFB\uDDFD-\uDDFF])|\uD83C\uDDEB(?:\uD83C[\uDDEE-\uDDF0\uDDF2\uDDF4\uDDF7])|\uD83C\uDDF5(?:\uD83C[\uDDE6\uDDEA-\uDDED\uDDF0-\uDDF3\uDDF7-\uDDF9\uDDFC\uDDFE])|\uD83C\uDDFB(?:\uD83C[\uDDE6\uDDE8\uDDEA\uDDEC\uDDEE\uDDF3\uDDFA])|\uD83C\uDDF3(?:\uD83C[\uDDE6\uDDE8\uDDEA-\uDDEC\uDDEE\uDDF1\uDDF4\uDDF5\uDDF7\uDDFA\uDDFF])|\uD83C\uDDE8(?:\uD83C[\uDDE6\uDDE8\uDDE9\uDDEB-\uDDEE\uDDF0-\uDDF5\uDDF7\uDDFA-\uDDFF])|\uD83C\uDDF1(?:\uD83C[\uDDE6-\uDDE8\uDDEE\uDDF0\uDDF7-\uDDFB\uDDFE])|\uD83C\uDDFF(?:\uD83C[\uDDE6\uDDF2\uDDFC])|\uD83C\uDDFC(?:\uD83C[\uDDEB\uDDF8])|\uD83C\uDDFA(?:\uD83C[\uDDE6\uDDEC\uDDF2\uDDF3\uDDF8\uDDFE\uDDFF])|\uD83C\uDDEE(?:\uD83C[\uDDE8-\uDDEA\uDDF1-\uDDF4\uDDF6-\uDDF9])|\uD83C\uDDEF(?:\uD83C[\uDDEA\uDDF2\uDDF4\uDDF5])|(?:\uD83C[\uDFC3\uDFC4\uDFCA]|\uD83D[\uDC6E\uDC71\uDC73\uDC77\uDC81\uDC82\uDC86\uDC87\uDE45-\uDE47\uDE4B\uDE4D\uDE4E\uDEA3\uDEB4-\uDEB6]|\uD83E[\uDD26\uDD37-\uDD39\uDD3D\uDD3E\uDDB8\uDDB9\uDDCD-\uDDCF\uDDD6-\uDDDD])(?:\uD83C[\uDFFB-\uDFFF])|(?:\u26F9|\uD83C[\uDFCB\uDFCC]|\uD83D\uDD75)(?:\uD83C[\uDFFB-\uDFFF])|(?:[\u261D\u270A-\u270D]|\uD83C[\uDF85\uDFC2\uDFC7]|\uD83D[\uDC42\uDC43\uDC46-\uDC50\uDC66\uDC67\uDC6B-\uDC6D\uDC70\uDC72\uDC74-\uDC76\uDC78\uDC7C\uDC83\uDC85\uDCAA\uDD74\uDD7A\uDD90\uDD95\uDD96\uDE4C\uDE4F\uDEC0\uDECC]|\uD83E[\uDD0F\uDD18-\uDD1C\uDD1E\uDD1F\uDD30-\uDD36\uDDB5\uDDB6\uDDBB\uDDD2-\uDDD5])(?:\uD83C[\uDFFB-\uDFFF])|(?:[\u231A\u231B\u23E9-\u23EC\u23F0\u23F3\u25FD\u25FE\u2614\u2615\u2648-\u2653\u267F\u2693\u26A1\u26AA\u26AB\u26BD\u26BE\u26C4\u26C5\u26CE\u26D4\u26EA\u26F2\u26F3\u26F5\u26FA\u26FD\u2705\u270A\u270B\u2728\u274C\u274E\u2753-\u2755\u2757\u2795-\u2797\u27B0\u27BF\u2B1B\u2B1C\u2B50\u2B55]|\uD83C[\uDC04\uDCCF\uDD8E\uDD91-\uDD9A\uDDE6-\uDDFF\uDE01\uDE1A\uDE2F\uDE32-\uDE36\uDE38-\uDE3A\uDE50\uDE51\uDF00-\uDF20\uDF2D-\uDF35\uDF37-\uDF7C\uDF7E-\uDF93\uDFA0-\uDFCA\uDFCF-\uDFD3\uDFE0-\uDFF0\uDFF4\uDFF8-\uDFFF]|\uD83D[\uDC00-\uDC3E\uDC40\uDC42-\uDCFC\uDCFF-\uDD3D\uDD4B-\uDD4E\uDD50-\uDD67\uDD7A\uDD95\uDD96\uDDA4\uDDFB-\uDE4F\uDE80-\uDEC5\uDECC\uDED0-\uDED2\uDED5\uDEEB\uDEEC\uDEF4-\uDEFA\uDFE0-\uDFEB]|\uD83E[\uDD0D-\uDD3A\uDD3C-\uDD45\uDD47-\uDD71\uDD73-\uDD76\uDD7A-\uDDA2\uDDA5-\uDDAA\uDDAE-\uDDCA\uDDCD-\uDDFF\uDE70-\uDE73\uDE78-\uDE7A\uDE80-\uDE82\uDE90-\uDE95])|(?:[#\*0-9\xA9\xAE\u203C\u2049\u2122\u2139\u2194-\u2199\u21A9\u21AA\u231A\u231B\u2328\u23CF\u23E9-\u23F3\u23F8-\u23FA\u24C2\u25AA\u25AB\u25B6\u25C0\u25FB-\u25FE\u2600-\u2604\u260E\u2611\u2614\u2615\u2618\u261D\u2620\u2622\u2623\u2626\u262A\u262E\u262F\u2638-\u263A\u2640\u2642\u2648-\u2653\u265F\u2660\u2663\u2665\u2666\u2668\u267B\u267E\u267F\u2692-\u2697\u2699\u269B\u269C\u26A0\u26A1\u26AA\u26AB\u26B0\u26B1\u26BD\u26BE\u26C4\u26C5\u26C8\u26CE\u26CF\u26D1\u26D3\u26D4\u26E9\u26EA\u26F0-\u26F5\u26F7-\u26FA\u26FD\u2702\u2705\u2708-\u270D\u270F\u2712\u2714\u2716\u271D\u2721\u2728\u2733\u2734\u2744\u2747\u274C\u274E\u2753-\u2755\u2757\u2763\u2764\u2795-\u2797\u27A1\u27B0\u27BF\u2934\u2935\u2B05-\u2B07\u2B1B\u2B1C\u2B50\u2B55\u3030\u303D\u3297\u3299]|\uD83C[\uDC04\uDCCF\uDD70\uDD71\uDD7E\uDD7F\uDD8E\uDD91-\uDD9A\uDDE6-\uDDFF\uDE01\uDE02\uDE1A\uDE2F\uDE32-\uDE3A\uDE50\uDE51\uDF00-\uDF21\uDF24-\uDF93\uDF96\uDF97\uDF99-\uDF9B\uDF9E-\uDFF0\uDFF3-\uDFF5\uDFF7-\uDFFF]|\uD83D[\uDC00-\uDCFD\uDCFF-\uDD3D\uDD49-\uDD4E\uDD50-\uDD67\uDD6F\uDD70\uDD73-\uDD7A\uDD87\uDD8A-\uDD8D\uDD90\uDD95\uDD96\uDDA4\uDDA5\uDDA8\uDDB1\uDDB2\uDDBC\uDDC2-\uDDC4\uDDD1-\uDDD3\uDDDC-\uDDDE\uDDE1\uDDE3\uDDE8\uDDEF\uDDF3\uDDFA-\uDE4F\uDE80-\uDEC5\uDECB-\uDED2\uDED5\uDEE0-\uDEE5\uDEE9\uDEEB\uDEEC\uDEF0\uDEF3-\uDEFA\uDFE0-\uDFEB]|\uD83E[\uDD0D-\uDD3A\uDD3C-\uDD45\uDD47-\uDD71\uDD73-\uDD76\uDD7A-\uDDA2\uDDA5-\uDDAA\uDDAE-\uDDCA\uDDCD-\uDDFF\uDE70-\uDE73\uDE78-\uDE7A\uDE80-\uDE82\uDE90-\uDE95])\uFE0F|(?:[\u261D\u26F9\u270A-\u270D]|\uD83C[\uDF85\uDFC2-\uDFC4\uDFC7\uDFCA-\uDFCC]|\uD83D[\uDC42\uDC43\uDC46-\uDC50\uDC66-\uDC78\uDC7C\uDC81-\uDC83\uDC85-\uDC87\uDC8F\uDC91\uDCAA\uDD74\uDD75\uDD7A\uDD90\uDD95\uDD96\uDE45-\uDE47\uDE4B-\uDE4F\uDEA3\uDEB4-\uDEB6\uDEC0\uDECC]|\uD83E[\uDD0F\uDD18-\uDD1F\uDD26\uDD30-\uDD39\uDD3C-\uDD3E\uDDB5\uDDB6\uDDB8\uDDB9\uDDBB\uDDCD-\uDDCF\uDDD1-\uDDDD])/g;
     };
   });
-const $5882dae597e6a3e6$export$e506a1d27d1eaa20 = {
-  maxConcurrentOpenIssues: 1,
-  mutationsToTestInOneRun: 5,
-};
+const $255fb41b132aa566$export$6f4ae1207c703045 = parcelRequire('4vrNm')(
+    process.argv.slice(2),
+  ),
+  $5882dae597e6a3e6$export$e506a1d27d1eaa20 = {
+    maxConcurrentOpenIssues: 1,
+    mutationsToTestInOneRun: 5,
+  }; // module.exports = { argv };
 var $2ff1e7ce012dea94$exports = {};
 Object.defineProperty($2ff1e7ce012dea94$exports, '__esModule', { value: !0 }),
   ($2ff1e7ce012dea94$exports.makeValidator =
@@ -6363,6 +6392,10 @@ Object.defineProperty($2ff1e7ce012dea94$exports, 'makeExactValidator', {
 const $6f0a9769018b6b38$export$a7b6bc01c63cdfc3 = (0,
   $2ff1e7ce012dea94$exports.cleanEnv)(process.env, {
     CREATE_ISSUES: (0, $2ff1e7ce012dea94$exports.bool)({ default: !1 }),
+    SAVE_UNMATCHED: (0, $2ff1e7ce012dea94$exports.bool)({ default: !1 }),
+    FILE_GLOB: (0, $2ff1e7ce012dea94$exports.str)({
+      default: '**/test/!(*.test)+(.js|.ts)',
+    }),
   }),
   $e9e004a6c8c18eec$var$mutationFile =
     process.env.MUTATION_FILE || 'mutations.json',
@@ -6386,8 +6419,10 @@ const $6f0a9769018b6b38$export$a7b6bc01c63cdfc3 = (0,
         : {}
     );
   },
-  $fc6ee8671cb7f178$export$b443de428723626 = (r) =>
-    `Mutation location: "${r.fileName}:${r.index}"
+  $fc6ee8671cb7f178$export$b443de428723626 = (r, { sha: s, repoUrl: i }) =>
+    `Mutation location: "${r.fileName}:${r.line}"
+
+${s && i ? `${i}/blob/${s}/${r.fileName}#L${r.line}-L${r.line + 5}` : ''}
 
 Original statement: 
 \`\`\`
@@ -6433,14 +6468,15 @@ class $a011d9334cfe1916$export$9d95ff2f76dfd3e2 extends $ecc1242f72bc1b12$export
       'updating dummy issue',
       s,
       'with',
-      $fc6ee8671cb7f178$export$b443de428723626(r),
+      $fc6ee8671cb7f178$export$b443de428723626(r, {}),
     );
   };
 }
 const $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
-  new Promise((s) => {
-    console.log('execute', r),
-      (0, $lAS8A$nodechild_process.exec)(r, (r, i) => {
+    new Promise((s) => {
+      console.log('execute', r);
+      let i = 6e4;
+      (0, $lAS8A$nodechild_process.exec)(r, { timeout: Number(i) }, (r, i) => {
         if (r) {
           console.debug(`error: ${r.message}`), // console.debug(stderr)
             s(!1);
@@ -6448,20 +6484,27 @@ const $843443657aee08fb$export$9087f1a05b437404 = async (r) =>
         } // console.debug(`stdout: ${stdout}`);
         console.log('script executed succesfully'), s(i);
       });
-  });
+    }),
+  $3f1f167695743145$var$repoUrl =
+    'https://github.com/' + process.env.GITHUB_REPOSITORY,
+  $3f1f167695743145$var$sha = process.env.GITHUB_SHA;
 class $3f1f167695743145$export$d33938e6c96be8b7 extends $ecc1242f72bc1b12$export$4f22f74eddb7716a {
   list = async () => {
     let r = await $843443657aee08fb$export$9087f1a05b437404(
       'gh issue list --state open',
-    ); // Todo: return objects here instead of just strings
+    ); // todo: return objects here instead of just strings
     return r.split('\n').filter((r) => r.includes('Mutation survived'));
   };
   close = async (r) => {
+    // todo: add comment to explain why the issue was closed
     await $843443657aee08fb$export$9087f1a05b437404(`gh issue close ${r}`);
   };
   create = async (r) => {
     console.log('creating issue for', r);
-    let s = $fc6ee8671cb7f178$export$b443de428723626(r),
+    let s = $fc6ee8671cb7f178$export$b443de428723626(r, {
+        repoUrl: $3f1f167695743145$var$repoUrl,
+        sha: $3f1f167695743145$var$sha,
+      }),
       i = '.tmp-issue-body';
     $parcel$interopDefault($lAS8A$nodefs).writeFileSync(i, s);
     let a = await $843443657aee08fb$export$9087f1a05b437404(
@@ -6472,7 +6515,10 @@ class $3f1f167695743145$export$d33938e6c96be8b7 extends $ecc1242f72bc1b12$export
     );
   };
   update = async (r, s) => {
-    let i = $fc6ee8671cb7f178$export$b443de428723626(r),
+    let i = $fc6ee8671cb7f178$export$b443de428723626(r, {
+        repoUrl: $3f1f167695743145$var$repoUrl,
+        sha: $3f1f167695743145$var$sha,
+      }),
       a = '.tmp-issue-body';
     $parcel$interopDefault($lAS8A$nodefs).writeFileSync(a, i),
       await $843443657aee08fb$export$9087f1a05b437404(
@@ -6535,9 +6581,13 @@ const $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c = () =>
     }
     /* eslint-enable no-await-in-loop */ return r;
   },
+  $3c760160715c7dbd$export$3c85b955ff043bc2 = async function (r) {
+    return $3c760160715c7dbd$var$closeObsoleteIssues(
+      (r = await $3c760160715c7dbd$var$closeIssuesWithKilledMutations(r)),
+    );
+  },
   $3c760160715c7dbd$export$771976587873f9a3 = async (r) => (
-    (r = await $3c760160715c7dbd$var$closeIssuesWithKilledMutations(r)),
-    (r = await $3c760160715c7dbd$var$closeObsoleteIssues(r)),
+    (r = await $3c760160715c7dbd$export$3c85b955ff043bc2(r)),
     (r = await $3c760160715c7dbd$var$updateExistingIssueBodies(r)),
     (r = await $3c760160715c7dbd$var$createIssuesForSurvivingMutations(r))
   ),
@@ -6571,7 +6621,7 @@ const $0ef1f2f3baecd7c3$export$6bb76d6eba7e258c = () =>
     }
     /* eslint-enable no-await-in-loop */ return r;
   };
-var $7ZglJ = parcelRequire('7ZglJ'),
+var $ujPjD = parcelRequire('ujPjD'),
   $6c37920ac612d144$exports = {};
 try {
   $6c37920ac612d144$exports = $6c37920ac612d144$import$94967be42bd1940a;
@@ -8333,7 +8383,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
   #M;
   #P;
   #B;
-  #L;
+  #N;
   /**
    * Do not call this method unless you need to inspect the
    * inner workings of the cache.  If anything returned by this
@@ -8360,7 +8410,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         return r.#S;
       },
       free: r.#k, // methods
-      isBackgroundFetch: (s) => r.#N(s),
+      isBackgroundFetch: (s) => r.#L(s),
       backgroundFetch: (s, i, a, u) => r.#T(s, i, a, u),
       moveToTail: (s) => r.#z(s),
       indexes: (s) => r.#$(s),
@@ -8464,7 +8514,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         ? ((this.#_ = m), (this.#O = []))
         : ((this.#_ = void 0), (this.#O = void 0)),
       (this.#P = !!this.#g),
-      (this.#L = !!this.#_),
+      (this.#N = !!this.#_),
       (this.noDisposeOnSet = !!y),
       (this.noUpdateTTL = !!h),
       (this.noDeleteOnFetchRejection = !!b),
@@ -8579,7 +8629,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       (this.#Y = (r, s, i, a) => {
         // provisionally accept background fetches.
         // actual value size will be checked when they return.
-        if (this.#N(s)) return 0;
+        if (this.#L(s)) return 0;
         if (!$0ba643acd0b443bc$var$isPosInt(i)) {
           if (a) {
             if ('function' != typeof a)
@@ -8641,7 +8691,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     for (let r of this.#$())
       void 0 === this.#E[r] ||
         void 0 === this.#w[r] ||
-        this.#N(this.#E[r]) ||
+        this.#L(this.#E[r]) ||
         (yield [this.#w[r], this.#E[r]]);
   }
   /**
@@ -8653,7 +8703,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     for (let r of this.#I())
       void 0 === this.#E[r] ||
         void 0 === this.#w[r] ||
-        this.#N(this.#E[r]) ||
+        this.#L(this.#E[r]) ||
         (yield [this.#w[r], this.#E[r]]);
   }
   /**
@@ -8662,7 +8712,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ *keys() {
     for (let r of this.#$()) {
       let s = this.#w[r];
-      void 0 === s || this.#N(this.#E[r]) || (yield s);
+      void 0 === s || this.#L(this.#E[r]) || (yield s);
     }
   }
   /**
@@ -8673,7 +8723,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ *rkeys() {
     for (let r of this.#I()) {
       let s = this.#w[r];
-      void 0 === s || this.#N(this.#E[r]) || (yield s);
+      void 0 === s || this.#L(this.#E[r]) || (yield s);
     }
   }
   /**
@@ -8682,7 +8732,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ *values() {
     for (let r of this.#$()) {
       let s = this.#E[r];
-      void 0 === s || this.#N(this.#E[r]) || (yield this.#E[r]);
+      void 0 === s || this.#L(this.#E[r]) || (yield this.#E[r]);
     }
   }
   /**
@@ -8693,7 +8743,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ *rvalues() {
     for (let r of this.#I()) {
       let s = this.#E[r];
-      void 0 === s || this.#N(this.#E[r]) || (yield this.#E[r]);
+      void 0 === s || this.#L(this.#E[r]) || (yield this.#E[r]);
     }
   }
   /**
@@ -8708,7 +8758,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ find(r, s = {}) {
     for (let i of this.#$()) {
       let a = this.#E[i],
-        u = this.#N(a) ? a.__staleWhileFetching : a;
+        u = this.#L(a) ? a.__staleWhileFetching : a;
       if (void 0 !== u && r(u, this.#w[i], this))
         return this.get(this.#w[i], s);
     }
@@ -8721,7 +8771,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ forEach(r, s = this) {
     for (let i of this.#$()) {
       let a = this.#E[i],
-        u = this.#N(a) ? a.__staleWhileFetching : a;
+        u = this.#L(a) ? a.__staleWhileFetching : a;
       void 0 !== u && r.call(s, u, this.#w[i], this);
     }
   }
@@ -8731,7 +8781,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ rforEach(r, s = this) {
     for (let i of this.#I()) {
       let a = this.#E[i],
-        u = this.#N(a) ? a.__staleWhileFetching : a;
+        u = this.#L(a) ? a.__staleWhileFetching : a;
       void 0 !== u && r.call(s, u, this.#w[i], this);
     }
   }
@@ -8752,7 +8802,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     for (let s of this.#$({ allowStale: !0 })) {
       let i = this.#w[s],
         a = this.#E[s],
-        u = this.#N(a) ? a.__staleWhileFetching : a;
+        u = this.#L(a) ? a.__staleWhileFetching : a;
       if (void 0 === u || void 0 === i) continue;
       let l = { value: u };
       if (this.#M && this.#j) {
@@ -8834,18 +8884,18 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       let i = this.#E[y];
       if (s !== i) {
         if (
-          (this.#B && this.#N(i)
+          (this.#B && this.#L(i)
             ? i.__abortController.abort(Error('replaced'))
             : !l &&
               (this.#P && this.#g?.(i, r, 'set'),
-              this.#L && this.#O?.push([i, r, 'set'])),
+              this.#N && this.#O?.push([i, r, 'set'])),
           this.#K(y),
           this.#Z(y, m, o),
           (this.#E[y] = s),
           o)
         ) {
           o.set = 'replace';
-          let r = i && this.#N(i) ? i.__staleWhileFetching : i;
+          let r = i && this.#L(i) ? i.__staleWhileFetching : i;
           void 0 !== r && (o.oldValue = r);
         }
       } else o && (o.set = 'update');
@@ -8853,7 +8903,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     if (
       (0 === a || this.#M || this.#U(),
       this.#M && (d || this.#G(y, a, u), o && this.#H(o, y)),
-      !l && this.#L && this.#O)
+      !l && this.#N && this.#O)
     ) {
       let r;
       let s = this.#O;
@@ -8868,12 +8918,12 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     try {
       for (; this.#b; ) {
         let r = this.#E[this.#F];
-        if ((this.#J(!0), this.#N(r))) {
+        if ((this.#J(!0), this.#L(r))) {
           if (r.__staleWhileFetching) return r.__staleWhileFetching;
         } else if (void 0 !== r) return r;
       }
     } finally {
-      if (this.#L && this.#O) {
+      if (this.#N && this.#O) {
         let r;
         let s = this.#O;
         for (; (r = s?.shift()); ) this.#_?.(...r);
@@ -8885,11 +8935,11 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       i = this.#w[s],
       a = this.#E[s];
     return (
-      this.#B && this.#N(a)
+      this.#B && this.#L(a)
         ? a.__abortController.abort(Error('evicted'))
-        : (this.#P || this.#L) &&
+        : (this.#P || this.#N) &&
           (this.#P && this.#g?.(a, i, 'evict'),
-          this.#L && this.#O?.push([a, i, 'evict'])),
+          this.#N && this.#O?.push([a, i, 'evict'])),
       this.#K(s),
       r && ((this.#w[s] = void 0), (this.#E[s] = void 0), this.#k.push(s)),
       1 === this.#b
@@ -8912,7 +8962,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       u = this.#v.get(r);
     if (void 0 !== u) {
       let r = this.#E[u];
-      if (this.#N(r) && void 0 === r.__staleWhileFetching) return !1;
+      if (this.#L(r) && void 0 === r.__staleWhileFetching) return !1;
       if (!this.#R(u))
         return i && this.#V(u), a && ((a.has = 'hit'), this.#H(a, u)), !0;
       a && ((a.has = 'stale'), this.#H(a, u));
@@ -8930,12 +8980,12 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       a = this.#v.get(r);
     if (void 0 !== a && (i || !this.#R(a))) {
       let r = this.#E[a]; // either stale and allowed, or forcing a refresh of non-stale value
-      return this.#N(r) ? r.__staleWhileFetching : r;
+      return this.#L(r) ? r.__staleWhileFetching : r;
     }
   }
   #T(r, s, i, a) {
     let u = void 0 === s ? void 0 : this.#E[s];
-    if (this.#N(u)) return u;
+    if (this.#L(u)) return u;
     let l = new $0ba643acd0b443bc$var$AC(),
       { signal: p } = i; // when/if our AC signals, then stop listening to theirs.
     p?.addEventListener('abort', () => l.abort(p.reason), { signal: l.signal });
@@ -9020,7 +9070,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       c
     );
   }
-  #N(r) {
+  #L(r) {
     if (!this.#B) return !1;
     let s = r;
     return (
@@ -9084,7 +9134,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
     {
       // in cache, maybe already fetching
       let s = this.#E[w];
-      if (this.#N(s)) {
+      if (this.#L(s)) {
         let r = i && void 0 !== s.__staleWhileFetching;
         return (
           b && ((b.fetch = 'inflight'), r && (b.returnedStale = !0)),
@@ -9128,7 +9178,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       p = this.#v.get(r);
     if (void 0 !== p) {
       let s = this.#E[p],
-        o = this.#N(s);
+        o = this.#L(s);
       return (l && this.#H(l, p), this.#R(p)) // delete only if not an in-flight background fetch
         ? (l && (l.get = 'stale'), o)
           ? (l &&
@@ -9178,11 +9228,11 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         else {
           this.#K(i);
           let s = this.#E[i];
-          this.#N(s)
+          this.#L(s)
             ? s.__abortController.abort(Error('deleted'))
-            : (this.#P || this.#L) &&
+            : (this.#P || this.#N) &&
               (this.#P && this.#g?.(s, r, 'delete'),
-              this.#L && this.#O?.push([s, r, 'delete'])),
+              this.#N && this.#O?.push([s, r, 'delete'])),
             this.#v.delete(r),
             (this.#w[i] = void 0),
             (this.#E[i] = void 0),
@@ -9197,7 +9247,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
         }
       }
     }
-    if (this.#L && this.#O?.length) {
+    if (this.#N && this.#O?.length) {
       let r;
       let s = this.#O;
       for (; (r = s?.shift()); ) this.#_?.(...r);
@@ -9209,11 +9259,11 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
    */ clear() {
     for (let r of this.#I({ allowStale: !0 })) {
       let s = this.#E[r];
-      if (this.#N(s)) s.__abortController.abort(Error('deleted'));
+      if (this.#L(s)) s.__abortController.abort(Error('deleted'));
       else {
         let i = this.#w[r];
         this.#P && this.#g?.(s, i, 'delete'),
-          this.#L && this.#O?.push([s, i, 'delete']);
+          this.#N && this.#O?.push([s, i, 'delete']);
       }
     }
     if (
@@ -9227,7 +9277,7 @@ class $0ba643acd0b443bc$export$182500e6725aad9a {
       (this.#k.length = 0),
       (this.#x = 0),
       (this.#b = 0),
-      this.#L && this.#O)
+      this.#N && this.#O)
     ) {
       let r;
       let s = this.#O;
@@ -10459,7 +10509,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       ? this.#eA()
       : (this.children().provisional = 0);
   }
-  #eL(r = '') {
+  #eN(r = '') {
     // Windows just raises ENOENT in this case, disable for win CI
     /* c8 ignore start */ if ('ENOTDIR' === r) {
       // already know it has a parent by this point
@@ -10476,7 +10526,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       (this.#eE = s),
       'ENOTDIR' === r && this.parent && this.parent.#eP(); /* c8 ignore stop */
   }
-  #eN(r, s) {
+  #eL(r, s) {
     return this.#eT(r, s) || this.#ez(r, s);
   }
   #ez(r, s) {
@@ -10536,7 +10586,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       try {
         return this.#eI(await this.#ee.promises.lstat(this.fullpath())), this;
       } catch (r) {
-        this.#eL(r.code);
+        this.#eN(r.code);
       }
   }
   /**
@@ -10546,7 +10596,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       try {
         return this.#eI(this.#ee.lstatSync(this.fullpath())), this;
       } catch (r) {
-        this.#eL(r.code);
+        this.#eN(r.code);
       }
   }
   #eI(r) {
@@ -10644,7 +10694,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       else {
         // if we didn't get an error, we always get entries.
         //@ts-ignore
-        for (let r of s) this.#eN(r, i);
+        for (let r of s) this.#eL(r, i);
         this.#eO(i);
       }
       this.#eU(i.slice(0, i.provisional));
@@ -10671,7 +10721,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
       /* c8 ignore stop */ this.#eG = new Promise((r) => (i = r));
       try {
         for (let i of await this.#ee.promises.readdir(s, { withFileTypes: !0 }))
-          this.#eN(i, r);
+          this.#eL(i, r);
         this.#eO(r);
       } catch (s) {
         this.#eB(s.code), (r.provisional = 0);
@@ -10690,7 +10740,7 @@ class $8d9d6d4e26577f88$export$c621ee89e184566e {
     let s = this.fullpath();
     try {
       for (let i of this.#ee.readdirSync(s, { withFileTypes: !0 }))
-        this.#eN(i, r);
+        this.#eL(i, r);
       this.#eO(r);
     } catch (s) {
       this.#eB(s.code), (r.provisional = 0);
@@ -13016,11 +13066,9 @@ var /* c8 ignore stop */ $bb20e35d6fff9371$export$2e2bcd8739ae039 =
       escape: $e5347651fcac73e1$export$4e7f196112fea3c5,
       unescape: $66d0fd54a52323e4$export$e8bacd2802a88316,
     });
-const $4d0a9ab86b8e6f75$var$sourceGlob =
-    process.env.FILE_GLOB || '**/test/*!(*.test).+(js|ts)',
-  $4d0a9ab86b8e6f75$export$f6d34475a0e8221d = async () => {
+const $4d0a9ab86b8e6f75$export$f6d34475a0e8221d = async () => {
     let r = await $bb20e35d6fff9371$export$2e2bcd8739ae039(
-      $4d0a9ab86b8e6f75$var$sourceGlob,
+      $6f0a9769018b6b38$export$a7b6bc01c63cdfc3.FILE_GLOB,
       { ignore: 'node_modules/**' },
     );
     return console.log('sourceFiles', r), r;
@@ -13041,8 +13089,8 @@ const $4d0a9ab86b8e6f75$var$sourceGlob =
     return i;
   },
   $40b3014b023950ef$export$94d46e3680b411b6 = (r, s) => {
-    let i = new /*@__PURE__*/ ($parcel$interopDefault($7ZglJ))(); // parser.setLanguage(JavaScript);
-    console.log('mutating', r), // Todo: is this costly? If so group files by type and only switch when necessary
+    let i = new /*@__PURE__*/ ($parcel$interopDefault($ujPjD))();
+    console.log('mutating', r),
       i.setLanguage($40b3014b023950ef$var$getParserForFile(r.fileName));
     let a = i.parse(s),
       u = a.rootNode.walk();
@@ -13055,33 +13103,43 @@ const $4d0a9ab86b8e6f75$var$sourceGlob =
   },
   $40b3014b023950ef$export$3de0d8a7e2a67195 = (r, s) => {
     console.log('identifyng mutations in', s);
-    let i = new /*@__PURE__*/ ($parcel$interopDefault($7ZglJ))();
+    let i = new /*@__PURE__*/ ($parcel$interopDefault($ujPjD))();
     i.setLanguage($40b3014b023950ef$var$getParserForFile(s));
     let a = i.parse(r),
       u = [],
       l = a.walk();
     l.gotoFirstChild();
+    let p = [];
     do {
       let r = Object.entries($40b3014b023950ef$var$mutationTypes).find(
         ([r, { nodeType: s, stringToReplace: i }]) =>
           l.currentNode.type === s && l.nodeText.includes(i),
       );
       if (r) {
+        console.log('cursor.currentNode', l.currentNode.startPosition.row);
         let i = {
             type: r[0],
             text: l.nodeText,
             fileName: s,
-            index: l.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here
+            line: l.currentNode.startPosition.row,
+            index: l.currentNode.startIndex, // todo: This is an index in the sourceTree, would also be good to have a lineNumber here
           },
           a = $40b3014b023950ef$var$getMutationHash(i);
         u.push({ id: a, ...i }), console.log('identified mutation', a, i);
-      } // todo: log which nodes dont match a defined type so the mutationTypes can be expanded
+      } //   'no mutation found for node',
+      //   cursor.currentNode.type,
+      //   cursor.nodeText,
+      // );
+      else p.push({ type: l.currentNode.type, text: l.nodeText });
       if (l.gotoFirstChild() || l.gotoNextSibling()) continue;
       do l.gotoParent();
       while (!l.currentNode.nextSibling && l.currentNode !== a.rootNode);
       l.gotoNextSibling();
     } while (l.currentNode !== a.rootNode);
-    return u.length > 0 && console.log('found', u.length, 'mutations'), u;
+    return (
+      u.length > 0 && console.log('found', u.length, 'mutations'),
+      { mutations: u, unMatchedNodes: p }
+    );
   },
   $40b3014b023950ef$var$getMutationHash = (r) =>
     $parcel$interopDefault($lAS8A$nodecrypto)
@@ -13089,6 +13147,7 @@ const $4d0a9ab86b8e6f75$var$sourceGlob =
       .update(`${r.index}-${r.fileName}-${r.type}-${r.text}`)
       .digest('hex'),
   $40b3014b023950ef$export$26c618fa7603baeb = async () => {
+    console.log('verifying test suite execution');
     let r = await $843443657aee08fb$export$9087f1a05b437404(
       $40b3014b023950ef$var$TEST_COMMAND,
     );
@@ -13106,7 +13165,8 @@ const $4d0a9ab86b8e6f75$var$sourceGlob =
     let l = await $843443657aee08fb$export$9087f1a05b437404(
       $40b3014b023950ef$var$TEST_COMMAND,
     );
-    return ((r.mutationTested = !0),
+    return (console.log('testSucceeded', l),
+    (r.mutationTested = !0),
     (r.mutatedStatement = a),
     $parcel$interopDefault($lAS8A$nodefs).writeFileSync(s, i),
     l)
@@ -13121,38 +13181,65 @@ const $4d0a9ab86b8e6f75$var$sourceGlob =
       stringToReplace: '===',
       replacement: '!==',
     },
+    'binary_!==': {
+      nodeType: 'binary_expression',
+      stringToReplace: '!==',
+      replacement: '===',
+    },
   },
   $40b3014b023950ef$export$1283ae2e4f9683cc = (r) =>
     r.reduce((r, s) => {
       let i = $4d0a9ab86b8e6f75$export$5f54b0fc788e33ee(s),
-        a = $40b3014b023950ef$export$3de0d8a7e2a67195(i, s).map((r) => ({
-          ...r,
-          fileName: s,
-          mutationTested: !1,
-        })),
-        u = Object.fromEntries(a.map((r) => [r.id, r]));
-      return { ...r, ...u };
+        a = $40b3014b023950ef$export$3de0d8a7e2a67195(i, s),
+        u = a.mutations.map((r) => ({ ...r, fileName: s })),
+        l = Object.fromEntries(u.map((r) => [r.id, r]));
+      return { ...r, ...l };
     }, {}),
-  $255fb41b132aa566$export$6f4ae1207c703045 = parcelRequire('4vrNm')(
-    process.argv.slice(2),
-  ),
-  $ff701aaa9b40ad2e$export$561d21ed72838c55 = async () => {
+  $40b3014b023950ef$export$8f1c8fedf5c76701 = (r) =>
+    r.reduce((r, s) => {
+      let i = $4d0a9ab86b8e6f75$export$5f54b0fc788e33ee(s),
+        a = $40b3014b023950ef$export$3de0d8a7e2a67195(i, s);
+      return (
+        console.log('pushing to unmatched', r.length, a.unMatchedNodes.length),
+        [...r, ...a.unMatchedNodes]
+      );
+    }, []),
+  $ff701aaa9b40ad2e$export$561d21ed72838c55 = async (r) => {
     console.log('starting mutation process');
-    let r = await $4d0a9ab86b8e6f75$export$f6d34475a0e8221d();
-    if (0 === r.length) return console.log('no files to mutate'), {};
-    let s = $40b3014b023950ef$export$1283ae2e4f9683cc(r);
+    let s = await $4d0a9ab86b8e6f75$export$f6d34475a0e8221d();
+    if (0 === s.length) return console.log('no files to mutate'), {};
+    let i = $40b3014b023950ef$export$1283ae2e4f9683cc(s);
+    if ($6f0a9769018b6b38$export$a7b6bc01c63cdfc3.SAVE_UNMATCHED) {
+      let r = $40b3014b023950ef$export$8f1c8fedf5c76701(s);
+      $parcel$interopDefault($lAS8A$nodefs).writeFileSync(
+        'unmatchedNodes.json',
+        JSON.stringify(r, null, 2),
+      );
+    }
     console.log('merging old and new mutations');
-    let i = $e9e004a6c8c18eec$export$9c1a4d5435a29982(),
-      a = { ...s, ...i },
-      u = Object.keys(i).filter((r) => !Object.keys(s).includes(r));
-    for (let r of u) console.log('deleting mutation', r.fileName), delete a[r];
-    return (
-      $e9e004a6c8c18eec$export$f441c743ab9c3137(a),
-      console.log('mutations found', a),
-      a
-    );
+    let a = Object.keys(r).reduce(
+        (s, a) => ({ ...s, [a]: { ...r[a], ...i[a] } }),
+        {},
+      ),
+      u = { ...i, ...a },
+      l = Object.keys(r).filter((r) => !Object.keys(i).includes(r));
+    for (let r of l) console.log('deleting mutation', r.fileName), delete u[r];
+    return console.log('mutations found', u), u;
   },
-  $465c34e80e257774$var$runMutations = async (r) => {
+  $ff701aaa9b40ad2e$export$58d13a3ed55d1ad9 = async (r) => {
+    let s = Object.values(r).filter(({ issueCreated: r }) => !!r);
+    for (let i of (console.log(
+      'retesting mutations for existing issues',
+      s.length,
+    ),
+    s)) {
+      /* eslint-disable no-await-in-loop */ let s =
+        await $40b3014b023950ef$export$662128ae2b41f8c4(i);
+      r[`${s.id}`] = s; /* eslint-enable no-await-in-loop */
+    }
+    return r;
+  },
+  $ff701aaa9b40ad2e$export$2e248ed605318639 = async (r) => {
     let s = Object.values(r)
       .filter(({ mutationTested: r }) => !r)
       .slice(
@@ -13164,41 +13251,18 @@ const $4d0a9ab86b8e6f75$var$sourceGlob =
         await $40b3014b023950ef$export$662128ae2b41f8c4(i);
       r[`${s.id}`] = s; /* eslint-enable no-await-in-loop */
     }
-    return $e9e004a6c8c18eec$export$f441c743ab9c3137(r), r;
-  },
-  $465c34e80e257774$var$retestMutations = async (r) => {
-    let s = Object.values(r).filter(({ issueCreated: r }) => !!r);
-    for (let i of (console.log(
-      'retesting mutations for existing issues',
-      s.length,
-    ),
-    s)) {
-      /* eslint-disable no-await-in-loop */ let s =
-        await $40b3014b023950ef$export$662128ae2b41f8c4(i);
-      r[`${s.id}`] = s; /* eslint-enable no-await-in-loop */
-    }
-    return $e9e004a6c8c18eec$export$f441c743ab9c3137(r), r;
-  },
-  $465c34e80e257774$var$updateIssuesAccordingToMutationState = async (r) => {
-    let s = await $3c760160715c7dbd$export$771976587873f9a3(r);
-    $e9e004a6c8c18eec$export$f441c743ab9c3137(s);
-  },
-  $465c34e80e257774$var$runEntireProcess = async () => {
-    let r = await $ff701aaa9b40ad2e$export$561d21ed72838c55();
-    if (!Object.values(r)) {
-      console.log('no mutations, exiting');
-      return;
-    }
-    (r = await $465c34e80e257774$var$runMutations(r)),
-      await $465c34e80e257774$var$updateIssuesAccordingToMutationState(r);
+    return r;
   };
 $255fb41b132aa566$export$6f4ae1207c703045
   .command(
     'find-mutations',
     'find mutations and save in state',
     () => {},
-    () => {
-      $ff701aaa9b40ad2e$export$561d21ed72838c55();
+    async () => {
+      let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
+      $e9e004a6c8c18eec$export$f441c743ab9c3137(
+        (r = await $ff701aaa9b40ad2e$export$561d21ed72838c55(r)),
+      );
     },
   )
   .command(
@@ -13208,7 +13272,9 @@ $255fb41b132aa566$export$6f4ae1207c703045
     async () => {
       await $40b3014b023950ef$export$26c618fa7603baeb();
       let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
-      await $465c34e80e257774$var$runMutations(r);
+      $e9e004a6c8c18eec$export$f441c743ab9c3137(
+        (r = await $ff701aaa9b40ad2e$export$2e248ed605318639(r)),
+      );
     },
   )
   .command(
@@ -13218,27 +13284,54 @@ $255fb41b132aa566$export$6f4ae1207c703045
     async () => {
       await $40b3014b023950ef$export$26c618fa7603baeb();
       let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
-      (r = await $465c34e80e257774$var$retestMutations(r)),
-        await $465c34e80e257774$var$updateIssuesAccordingToMutationState(r);
+      $e9e004a6c8c18eec$export$f441c743ab9c3137(
+        (r = await $ff701aaa9b40ad2e$export$58d13a3ed55d1ad9(r)),
+      );
     },
   )
   .command(
-    'create-issues',
-    'create new issues according to the current mutation state',
+    'update-issues',
+    'update or create new issues according to the current mutation state',
     () => {},
-    () => {
+    async () => {
+      console.log('updating issues');
       let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
-      $465c34e80e257774$var$updateIssuesAccordingToMutationState(r);
+      $e9e004a6c8c18eec$export$f441c743ab9c3137(
+        (r = await $3c760160715c7dbd$export$771976587873f9a3(r)),
+      );
+    },
+  )
+  .command(
+    'close-issues',
+    'close issues which are no longer relevant',
+    () => {},
+    async () => {
+      let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
+      $e9e004a6c8c18eec$export$f441c743ab9c3137(
+        (r = await $3c760160715c7dbd$export$3c85b955ff043bc2(r)),
+      );
     },
   )
   .command(
     'all',
     'do both at once',
     () => {},
-    () => {
-      $465c34e80e257774$var$runEntireProcess();
+    async () => {
+      let r = $e9e004a6c8c18eec$export$9c1a4d5435a29982();
+      if (
+        !Object.values((r = await $ff701aaa9b40ad2e$export$561d21ed72838c55(r)))
+      ) {
+        console.log('no mutations, exiting');
+        return;
+      }
+      (r = await $ff701aaa9b40ad2e$export$2e248ed605318639(r)),
+        $e9e004a6c8c18eec$export$f441c743ab9c3137(
+          (r = await $3c760160715c7dbd$export$771976587873f9a3(r)),
+        );
     },
   )
+  .demandCommand(1, 'You need at least one command before moving on')
+  .strict()
   .parse(); //# sourceMappingURL=index.js.map
 
 //# sourceMappingURL=index.js.map
