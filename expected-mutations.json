@@ -1,34 +1,33 @@
 {
-  "d954d0b047f673ffab5a36060d579da1": {
-    "id": "d954d0b047f673ffab5a36060d579da1",
+  "96f56b5ccaad0596e5df71f652cb4aec": {
+    "id": "96f56b5ccaad0596e5df71f652cb4aec",
     "type": "binary_===",
     "text": "val === 3",
-    "index": 36,
     "fileName": "test/source.js",
+    "index": 36,
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
     "mutationSurvived": false
   },
-  "2ed580765cd3c966075716811ba7b41b": {
-    "id": "2ed580765cd3c966075716811ba7b41b",
+  "9f76460a853d6210c2b603df0f83434b": {
+    "id": "9f76460a853d6210c2b603df0f83434b",
     "type": "binary_===",
     "text": "val === 4",
-    "index": 86,
     "fileName": "test/source.js",
+    "index": 86,
     "mutationTested": true,
     "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
     "mutationSurvived": true,
-    "issueCreated": "Dummy issue 2ed580765cd3c966075716811ba7b41b"
+    "issueCreated": "Dummy issue 9f76460a853d6210c2b603df0f83434b"
   },
-  "41c19c5c111a50ae90899b1f110fd966": {
-    "id": "41c19c5c111a50ae90899b1f110fd966",
+  "16b5cbad3a316d028d92a53a527b1b3a": {
+    "id": "16b5cbad3a316d028d92a53a527b1b3a",
     "type": "binary_===",
     "text": "val === 5",
-    "index": 136,
     "fileName": "test/source.js",
+    "index": 136,
     "mutationTested": true,
     "mutatedStatement": "const isFive = (val) => {\n  return val !== 5;\n};",
-    "mutationSurvived": true,
-    "issueCreated": "Dummy issue 41c19c5c111a50ae90899b1f110fd966"
+    "mutationSurvived": true
   }
 }

@@ -77,10 +77,13 @@ const updateExistingIssueBodies = async (mutations) => {
   return mutations;
 };
 
-export const updateIssuesForMutations = async (mutations) => {
+export const closeIssues = async function (mutations) {
   mutations = await closeIssuesWithKilledMutations(mutations);
 
-  mutations = await closeObsoleteIssues(mutations);
+  return closeObsoleteIssues(mutations);
+};
+export const updateIssuesForMutations = async (mutations) => {
+  mutations = await closeIssues(mutations);
 
   mutations = await updateExistingIssueBodies(mutations);
 
