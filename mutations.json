@@ -16,7 +16,10 @@
     "text": "env.SAVE_UNMATCHED === true",
     "fileName": "src/mutating/run.js",
     "line": 21,
-    "index": 591
+    "index": 591,
+    "mutationTested": true,
+    "mutatedStatement": "export const runMutationFinding = async (existingMutationState) => {\n  console.log('starting mutation process');\n  const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    console.log('no files to mutate');\n    return {};\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);\n\n  if (env.SAVE_UNMATCHED === true) {\n    const unmatchedNodes = getUnmatchedNodesForFiles(sourceFiles);\n\n    fs.writeFileSync(\n      'unmatchedNodes.json',\n      JSON.stringify(unmatchedNodes, null, 2),\n    );\n  }\n\n  console.log('merging old and new mutations');\n\n  const mergedExisting = Object.keys(existingMutationState).reduce(\n    (mergedExisting, existingKey) => ({\n      ...mergedExisting,\n      [existingKey]: {\n        ...existingMutationState[existingKey],\n        ...mutationsForCurrentSourceFiles[existingKey],\n      },\n    }),\n    {},\n  );\n\n  const mutations = {\n    ...mutationsForCurrentSourceFiles,\n    ...mergedExisting,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    console.log('deleting mutation', oldMutation.fileName);\n    delete mutations[oldMutation];\n  }\n\n  console.log('mutations found', mutations);\n  return mutations;\n};",
+    "mutationSurvived": false
   },
   "5c79cfe1ec37bbad7aacd04c0a30b1ea": {
     "id": "5c79cfe1ec37bbad7aacd04c0a30b1ea",
