@@ -30,9 +30,20 @@ export const runMutationFinding = async (existingMutationState) => {
 
   console.log('merging old and new mutations');
 
+  const mergedExisting = Object.keys(existingMutationState).reduce(
+    (mergedExisting, existingKey) => ({
+      ...mergedExisting,
+      [existingKey]: {
+        ...existingMutationState[existingKey],
+        ...mutationsForCurrentSourceFiles[existingKey],
+      },
+    }),
+    {},
+  );
+
   const mutations = {
     ...mutationsForCurrentSourceFiles,
-    ...existingMutationState,
+    ...mergedExisting,
   };
 
   const oldMutations = Object.keys(existingMutationState).filter(

@@ -26,11 +26,9 @@ const getParserForFile = (fileName) => {
 
 export const mutateSourceFile = (mutation, sourceCode) => {
   const parser = new Parser();
-  // parser.setLanguage(JavaScript);
 
   console.log('mutating', mutation);
 
-  // Todo: is this costly? If so group files by type and only switch when necessary
   parser.setLanguage(getParserForFile(mutation.fileName));
 
   const tree = parser.parse(sourceCode);
@@ -44,6 +42,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
     mutationType.stringToReplace,
     mutationType.replacement,
   );
+  // could this be done by tree-sitter itself instead of a js find-replace? Probably the same outcome
   const mutatedSourceCode = sourceCode.replace(
     originalStatement,
     mutatedStatement,
@@ -71,10 +70,12 @@ export const identifyMutations = (sourceCode, fileName) => {
     );
 
     if (mutationType) {
+      console.log('cursor.currentNode', cursor.currentNode.startPosition.row);
       const mutationInfo = {
         type: mutationType[0],
         text: cursor.nodeText,
         fileName,
+        line: cursor.currentNode.startPosition.row,
         index: cursor.currentNode.startIndex, // todo: This is an index in the sourceTree, would also be good to have a lineNumber here
       };
 
@@ -182,7 +183,6 @@ export const getMutationsForFiles = (sourceFiles) =>
     const mutations = identified.mutations.map((mut) => ({
       ...mut,
       fileName,
-      mutationTested: false,
     }));
 
     const newMutationMap = Object.fromEntries(

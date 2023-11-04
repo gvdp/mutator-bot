@@ -11,7 +11,7 @@
   ],
   "scripts": {
     "start": "MUTATION_FILE=test-mutations.json nodemon --exec babel-node src/index.js all",
-    "start:find": "MUTATION_FILE=test-mutations.json nodemon --exec babel-node src/index.js find-mutations",
+    "start:find": "MUTATION_FILE=test-mutations.json SAVE_UNMATCHED=true nodemon --exec babel-node src/index.js find-mutations",
     "start:run": "MUTATION_FILE=test-mutations.json nodemon --exec babel-node src/index.js run-mutations",
     "mutate": "node src/index.js",
     "mutate:build": "node dist/index.cjs find-mutations",
@@ -94,6 +94,7 @@
       "arrow-parens": "off",
       "object-curly-spacing": "off",
       "unicorn/no-array-reduce": "off",
+      "unicorn/prefer-object-from-entries": "off",
       "no-warning-commen¬ts": "off",
       "no-else-return": "off",
       "capitalized-comments": "off",

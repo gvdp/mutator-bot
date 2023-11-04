@@ -7,7 +7,8 @@
     "index": 36,
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
-    "mutationSurvived": false
+    "mutationSurvived": false,
+    "line": 1
   },
   "9f76460a853d6210c2b603df0f83434b": {
     "id": "9f76460a853d6210c2b603df0f83434b",
@@ -18,7 +19,8 @@
     "mutationTested": true,
     "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
     "mutationSurvived": true,
-    "issueCreated": "Dummy issue 9f76460a853d6210c2b603df0f83434b"
+    "issueCreated": "Dummy issue 9f76460a853d6210c2b603df0f83434b",
+    "line": 5
   },
   "16b5cbad3a316d028d92a53a527b1b3a": {
     "id": "16b5cbad3a316d028d92a53a527b1b3a",
@@ -28,6 +30,7 @@
     "index": 136,
     "mutationTested": true,
     "mutatedStatement": "const isFive = (val) => {\n  return val !== 5;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": true,
+    "line": 9
   }
 }
