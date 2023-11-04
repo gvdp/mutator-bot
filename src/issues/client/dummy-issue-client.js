@@ -28,7 +28,7 @@ export class DummyIssueClient extends BaseClient {
       'updating dummy issue',
       issueKey,
       'with',
-      getIssueBody(mutation),
+      getIssueBody(mutation, {}),
     );
   };
 }

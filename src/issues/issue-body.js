@@ -1,7 +1,4 @@
-const repoUrl = 'https://github.com/gvdp/mutator-bot';
-const sha = process.env.GITHUB_SHA;
-
-export const getIssueBody = (mutation) =>
+export const getIssueBody = (mutation, { sha, repoUrl }) =>
   `Mutation location: "${mutation.fileName}:${mutation.line}"
 
 ${

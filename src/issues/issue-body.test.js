@@ -18,7 +18,7 @@ const MUTATION = {
 
 test('should transform mutation into readable issue body', () => {
   // todo: make or use a matcher here which smartly ignores white space
-  expect(getIssueBody(MUTATION).replaceAll('  ', '')).toEqual(
+  expect(getIssueBody(MUTATION, {}).replaceAll('  ', '')).toEqual(
     `Mutation location: 'test/source.js:10'
 
 

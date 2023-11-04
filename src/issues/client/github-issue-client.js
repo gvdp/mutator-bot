@@ -3,6 +3,9 @@ import { executeScript } from '../../util/execute.js';
 import { getIssueBody } from '../issue-body.js';
 import { BaseClient } from './base-client.js';
 
+const repoUrl = 'https://github.com/gvdp/mutator-bot';
+const sha = process.env.GITHUB_SHA;
+
 export class GithubIssueClient extends BaseClient {
   list = async () => {
     const issueList = await executeScript('gh issue list --state open');
@@ -19,7 +22,7 @@ export class GithubIssueClient extends BaseClient {
 
   create = async (mutation) => {
     console.log('creating issue for', mutation);
-    const body = getIssueBody(mutation);
+    const body = getIssueBody(mutation, { repoUrl, sha });
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, body);
 
@@ -32,7 +35,7 @@ export class GithubIssueClient extends BaseClient {
   };
 
   update = async (mutation, issueKey) => {
-    const body = getIssueBody(mutation);
+    const body = getIssueBody(mutation, { repoUrl, sha });
     // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, body);
