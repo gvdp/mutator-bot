@@ -1,10 +1,9 @@
 import fs from 'node:fs';
 import glob from 'glob';
-
-const sourceGlob = process.env.FILE_GLOB || '**/test/*!(*.test).+(js|ts)';
+import { env } from '../environment';
 
 export const getSourceFiles = async () => {
-  const sourceFiles = await glob(sourceGlob, {
+  const sourceFiles = await glob(env.FILE_GLOB, {
     ignore: 'node_modules/**',
   });
   console.log('sourceFiles', sourceFiles);

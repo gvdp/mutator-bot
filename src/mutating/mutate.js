@@ -83,11 +83,11 @@ export const identifyMutations = (sourceCode, fileName) => {
       mutations.push({ id, ...mutationInfo });
       console.log('identified mutation', id, mutationInfo);
     } else {
-      console.log(
-        'no mutation found for node',
-        cursor.currentNode.type,
-        cursor.nodeText,
-      );
+      // console.debug(
+      //   'no mutation found for node',
+      //   cursor.currentNode.type,
+      //   cursor.nodeText,
+      // );
       unMatchedNodes.push({
         type: cursor.currentNode.type,
         text: cursor.nodeText,
