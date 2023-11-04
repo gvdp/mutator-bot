@@ -3,7 +3,7 @@ import { executeScript } from '../../util/execute.js';
 import { getIssueBody } from '../issue-body.js';
 import { BaseClient } from './base-client.js';
 
-const repoUrl = 'https://github.com/gvdp/mutator-bot';
+const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
 const sha = process.env.GITHUB_SHA;
 
 export class GithubIssueClient extends BaseClient {
