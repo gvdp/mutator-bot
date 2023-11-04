@@ -50,6 +50,7 @@ argv
     'update or create new issues according to the current mutation state',
     () => {},
     async () => {
+      console.log('updating issues');
       let mutations = getMutationState();
       mutations = await updateIssuesForMutations(mutations);
       saveMutationState(mutations);
@@ -85,4 +86,6 @@ argv
       saveMutationState(mutations);
     },
   )
+  .demandCommand(1, 'You need at least one command before moving on')
+  .strict()
   .parse();

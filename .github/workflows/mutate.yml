@@ -55,7 +55,7 @@ jobs:
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
-      - run: pnpm create-issues:build
+      - run: pnpm update-issues:build
         env:
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}

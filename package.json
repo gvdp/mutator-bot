@@ -17,7 +17,7 @@
     "mutate:src": "FILE_GLOB=\"**/src/**/!(*.test).js\" SAVE_UNMATCHED=true nodemon --exec babel-node src/index.js find-mutations",
     "mutate:build": "node dist/index.cjs find-mutations",
     "run-mutations:build": "node dist/index.cjs run-mutations",
-    "create-issues:build": "node dist/index.cjs create-issues",
+    "update-issues:build": "node dist/index.cjs update-issues",
     "retest-mutations:build": "node dist/index.cjs retest-mutations",
     "build": "rm -rf dist && parcel build",
     "lint": "xo src",
