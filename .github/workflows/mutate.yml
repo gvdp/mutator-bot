@@ -51,6 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - run: pnpm run-mutations:build
         env:
+          SAVE_UNMATCHED: true
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}

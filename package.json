@@ -43,6 +43,7 @@
   },
   "nodemonConfig": {
     "ignore": [
+      "*/unmatchedNodes.json",
       "*/mutations.json",
       "*/test-mutations.json",
       "*/source.js"

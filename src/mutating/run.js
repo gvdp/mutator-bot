@@ -1,6 +1,12 @@
+import fs from 'node:fs';
 import { config } from '../config.js';
+import { env } from '../environment';
 import { getSourceFiles } from '../util/files';
-import { getMutationsForFiles, runMutationForFile } from './mutate';
+import {
+  getMutationsForFiles,
+  getUnmatchedNodesForFiles,
+  runMutationForFile,
+} from './mutate';
 
 export const runMutationFinding = async (existingMutationState) => {
   console.log('starting mutation process');
@@ -12,6 +18,15 @@ export const runMutationFinding = async (existingMutationState) => {
   }
 
   const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);
+
+  if (env.SAVE_UNMATCHED) {
+    const unmatchedNodes = getUnmatchedNodesForFiles(sourceFiles);
+
+    fs.writeFileSync(
+      'unmatchedNodes.json',
+      JSON.stringify(unmatchedNodes, null, 2),
+    );
+  }
 
   console.log('merging old and new mutations');
 

@@ -62,6 +62,7 @@ export const identifyMutations = (sourceCode, fileName) => {
 
   const cursor = tree.walk();
   cursor.gotoFirstChild();
+  const unMatchedNodes = [];
   do {
     const mutationType = Object.entries(mutationTypes).find(
       ([_key, { nodeType, stringToReplace }]) =>
@@ -81,8 +82,17 @@ export const identifyMutations = (sourceCode, fileName) => {
 
       mutations.push({ id, ...mutationInfo });
       console.log('identified mutation', id, mutationInfo);
+    } else {
+      console.log(
+        'no mutation found for node',
+        cursor.currentNode.type,
+        cursor.nodeText,
+      );
+      unMatchedNodes.push({
+        type: cursor.currentNode.type,
+        text: cursor.nodeText,
+      });
     }
-    // todo: log which nodes dont match a defined type so the mutationTypes can be expanded
 
     if (cursor.gotoFirstChild()) {
       continue;
@@ -105,7 +115,7 @@ export const identifyMutations = (sourceCode, fileName) => {
   if (mutations.length > 0) {
     console.log('found', mutations.length, 'mutations');
   }
-  return mutations;
+  return { mutations, unMatchedNodes };
 };
 
 const getMutationHash = (mutation) =>
@@ -165,20 +175,33 @@ const mutationTypes = {
 };
 
 export const getMutationsForFiles = (sourceFiles) =>
-  sourceFiles.reduce((mutations, fileName) => {
+  sourceFiles.reduce((mutationMap, fileName) => {
     const sourceCode = getCodeFromFile(fileName);
-    const mutationsForThisFile = identifyMutations(sourceCode, fileName).map(
-      (mut) => ({
-        ...mut,
-        fileName,
-        mutationTested: false,
-      }),
-    );
-    const mutationMap = Object.fromEntries(
-      mutationsForThisFile.map((mutation) => [mutation.id, mutation]),
+    const identified = identifyMutations(sourceCode, fileName);
+
+    const mutations = identified.mutations.map((mut) => ({
+      ...mut,
+      fileName,
+      mutationTested: false,
+    }));
+
+    const newMutationMap = Object.fromEntries(
+      mutations.map((mutation) => [mutation.id, mutation]),
     );
     return {
-      ...mutations,
       ...mutationMap,
+      ...newMutationMap,
     };
   }, {});
+
+export const getUnmatchedNodesForFiles = (sourceFiles) =>
+  sourceFiles.reduce((unmatched, fileName) => {
+    const sourceCode = getCodeFromFile(fileName);
+    const identified = identifyMutations(sourceCode, fileName);
+    console.log(
+      'pushing to unmatched',
+      unmatched.length,
+      identified.unMatchedNodes.length,
+    );
+    return [...unmatched, ...identified.unMatchedNodes];
+  }, []);

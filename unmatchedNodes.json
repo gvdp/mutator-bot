@@ -1,0 +1,770 @@
+[
+  {
+    "type": "interface_declaration",
+    "text": "interface dummy {\n  test: Record<string, string>;\n}"
+  },
+  {
+    "type": "interface",
+    "text": "interface"
+  },
+  {
+    "type": "type_identifier",
+    "text": "dummy"
+  },
+  {
+    "type": "object_type",
+    "text": "{\n  test: Record<string, string>;\n}"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "property_signature",
+    "text": "test: Record<string, string>"
+  },
+  {
+    "type": "property_identifier",
+    "text": "test"
+  },
+  {
+    "type": "type_annotation",
+    "text": ": Record<string, string>"
+  },
+  {
+    "type": ":",
+    "text": ":"
+  },
+  {
+    "type": "generic_type",
+    "text": "Record<string, string>"
+  },
+  {
+    "type": "type_identifier",
+    "text": "Record"
+  },
+  {
+    "type": "type_arguments",
+    "text": "<string, string>"
+  },
+  {
+    "type": "<",
+    "text": "<"
+  },
+  {
+    "type": "predefined_type",
+    "text": "string"
+  },
+  {
+    "type": "string",
+    "text": "string"
+  },
+  {
+    "type": ",",
+    "text": ","
+  },
+  {
+    "type": "predefined_type",
+    "text": "string"
+  },
+  {
+    "type": "string",
+    "text": "string"
+  },
+  {
+    "type": ">",
+    "text": ">"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": "lexical_declaration",
+    "text": "const sum = 3 * 4;"
+  },
+  {
+    "type": "const",
+    "text": "const"
+  },
+  {
+    "type": "variable_declarator",
+    "text": "sum = 3 * 4"
+  },
+  {
+    "type": "identifier",
+    "text": "sum"
+  },
+  {
+    "type": "=",
+    "text": "="
+  },
+  {
+    "type": "binary_expression",
+    "text": "3 * 4"
+  },
+  {
+    "type": "number",
+    "text": "3"
+  },
+  {
+    "type": "*",
+    "text": "*"
+  },
+  {
+    "type": "number",
+    "text": "4"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "lexical_declaration",
+    "text": "const isThreeTs = (val) => {\n  return val !== 3;\n};"
+  },
+  {
+    "type": "const",
+    "text": "const"
+  },
+  {
+    "type": "variable_declarator",
+    "text": "isThreeTs = (val) => {\n  return val !== 3;\n}"
+  },
+  {
+    "type": "identifier",
+    "text": "isThreeTs"
+  },
+  {
+    "type": "=",
+    "text": "="
+  },
+  {
+    "type": "arrow_function",
+    "text": "(val) => {\n  return val !== 3;\n}"
+  },
+  {
+    "type": "formal_parameters",
+    "text": "(val)"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "required_parameter",
+    "text": "val"
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": "=>",
+    "text": "=>"
+  },
+  {
+    "type": "statement_block",
+    "text": "{\n  return val !== 3;\n}"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "return_statement",
+    "text": "return val !== 3;"
+  },
+  {
+    "type": "return",
+    "text": "return"
+  },
+  {
+    "type": "binary_expression",
+    "text": "val !== 3"
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": "!==",
+    "text": "!=="
+  },
+  {
+    "type": "number",
+    "text": "3"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "export_statement",
+    "text": "export default isThreeTs;"
+  },
+  {
+    "type": "export",
+    "text": "export"
+  },
+  {
+    "type": "default",
+    "text": "default"
+  },
+  {
+    "type": "identifier",
+    "text": "isThreeTs"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "lexical_declaration",
+    "text": "const { isThree } = require('./source.js');"
+  },
+  {
+    "type": "const",
+    "text": "const"
+  },
+  {
+    "type": "variable_declarator",
+    "text": "{ isThree } = require('./source.js')"
+  },
+  {
+    "type": "object_pattern",
+    "text": "{ isThree }"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "shorthand_property_identifier_pattern",
+    "text": "isThree"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": "=",
+    "text": "="
+  },
+  {
+    "type": "call_expression",
+    "text": "require('./source.js')"
+  },
+  {
+    "type": "identifier",
+    "text": "require"
+  },
+  {
+    "type": "arguments",
+    "text": "('./source.js')"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "string",
+    "text": "'./source.js'"
+  },
+  {
+    "type": "'",
+    "text": "'"
+  },
+  {
+    "type": "string_fragment",
+    "text": "./source.js"
+  },
+  {
+    "type": "'",
+    "text": "'"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "expression_statement",
+    "text": "test('should return 3', () => {\n  expect(isThree(3)).toBeTruthy();\n});"
+  },
+  {
+    "type": "call_expression",
+    "text": "test('should return 3', () => {\n  expect(isThree(3)).toBeTruthy();\n})"
+  },
+  {
+    "type": "identifier",
+    "text": "test"
+  },
+  {
+    "type": "arguments",
+    "text": "('should return 3', () => {\n  expect(isThree(3)).toBeTruthy();\n})"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "string",
+    "text": "'should return 3'"
+  },
+  {
+    "type": "'",
+    "text": "'"
+  },
+  {
+    "type": "string_fragment",
+    "text": "should return 3"
+  },
+  {
+    "type": "'",
+    "text": "'"
+  },
+  {
+    "type": ",",
+    "text": ","
+  },
+  {
+    "type": "arrow_function",
+    "text": "() => {\n  expect(isThree(3)).toBeTruthy();\n}"
+  },
+  {
+    "type": "formal_parameters",
+    "text": "()"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": "=>",
+    "text": "=>"
+  },
+  {
+    "type": "statement_block",
+    "text": "{\n  expect(isThree(3)).toBeTruthy();\n}"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "expression_statement",
+    "text": "expect(isThree(3)).toBeTruthy();"
+  },
+  {
+    "type": "call_expression",
+    "text": "expect(isThree(3)).toBeTruthy()"
+  },
+  {
+    "type": "member_expression",
+    "text": "expect(isThree(3)).toBeTruthy"
+  },
+  {
+    "type": "call_expression",
+    "text": "expect(isThree(3))"
+  },
+  {
+    "type": "identifier",
+    "text": "expect"
+  },
+  {
+    "type": "arguments",
+    "text": "(isThree(3))"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "call_expression",
+    "text": "isThree(3)"
+  },
+  {
+    "type": "identifier",
+    "text": "isThree"
+  },
+  {
+    "type": "arguments",
+    "text": "(3)"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "number",
+    "text": "3"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": ".",
+    "text": "."
+  },
+  {
+    "type": "property_identifier",
+    "text": "toBeTruthy"
+  },
+  {
+    "type": "arguments",
+    "text": "()"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "lexical_declaration",
+    "text": "const isThree = (val) => {\n  return val === 3;\n};"
+  },
+  {
+    "type": "const",
+    "text": "const"
+  },
+  {
+    "type": "variable_declarator",
+    "text": "isThree = (val) => {\n  return val === 3;\n}"
+  },
+  {
+    "type": "identifier",
+    "text": "isThree"
+  },
+  {
+    "type": "=",
+    "text": "="
+  },
+  {
+    "type": "arrow_function",
+    "text": "(val) => {\n  return val === 3;\n}"
+  },
+  {
+    "type": "formal_parameters",
+    "text": "(val)"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": "=>",
+    "text": "=>"
+  },
+  {
+    "type": "statement_block",
+    "text": "{\n  return val === 3;\n}"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "return_statement",
+    "text": "return val === 3;"
+  },
+  {
+    "type": "return",
+    "text": "return"
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": "===",
+    "text": "==="
+  },
+  {
+    "type": "number",
+    "text": "3"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "lexical_declaration",
+    "text": "const isFour = (val) => {\n  return val === 4;\n};"
+  },
+  {
+    "type": "const",
+    "text": "const"
+  },
+  {
+    "type": "variable_declarator",
+    "text": "isFour = (val) => {\n  return val === 4;\n}"
+  },
+  {
+    "type": "identifier",
+    "text": "isFour"
+  },
+  {
+    "type": "=",
+    "text": "="
+  },
+  {
+    "type": "arrow_function",
+    "text": "(val) => {\n  return val === 4;\n}"
+  },
+  {
+    "type": "formal_parameters",
+    "text": "(val)"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": "=>",
+    "text": "=>"
+  },
+  {
+    "type": "statement_block",
+    "text": "{\n  return val === 4;\n}"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "return_statement",
+    "text": "return val === 4;"
+  },
+  {
+    "type": "return",
+    "text": "return"
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": "===",
+    "text": "==="
+  },
+  {
+    "type": "number",
+    "text": "4"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "lexical_declaration",
+    "text": "const isFive = (val) => {\n  return val === 5;\n};"
+  },
+  {
+    "type": "const",
+    "text": "const"
+  },
+  {
+    "type": "variable_declarator",
+    "text": "isFive = (val) => {\n  return val === 5;\n}"
+  },
+  {
+    "type": "identifier",
+    "text": "isFive"
+  },
+  {
+    "type": "=",
+    "text": "="
+  },
+  {
+    "type": "arrow_function",
+    "text": "(val) => {\n  return val === 5;\n}"
+  },
+  {
+    "type": "formal_parameters",
+    "text": "(val)"
+  },
+  {
+    "type": "(",
+    "text": "("
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": ")",
+    "text": ")"
+  },
+  {
+    "type": "=>",
+    "text": "=>"
+  },
+  {
+    "type": "statement_block",
+    "text": "{\n  return val === 5;\n}"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "return_statement",
+    "text": "return val === 5;"
+  },
+  {
+    "type": "return",
+    "text": "return"
+  },
+  {
+    "type": "identifier",
+    "text": "val"
+  },
+  {
+    "type": "===",
+    "text": "==="
+  },
+  {
+    "type": "number",
+    "text": "5"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  },
+  {
+    "type": "expression_statement",
+    "text": "module.exports = { isThree };"
+  },
+  {
+    "type": "assignment_expression",
+    "text": "module.exports = { isThree }"
+  },
+  {
+    "type": "member_expression",
+    "text": "module.exports"
+  },
+  {
+    "type": "identifier",
+    "text": "module"
+  },
+  {
+    "type": ".",
+    "text": "."
+  },
+  {
+    "type": "property_identifier",
+    "text": "exports"
+  },
+  {
+    "type": "=",
+    "text": "="
+  },
+  {
+    "type": "object",
+    "text": "{ isThree }"
+  },
+  {
+    "type": "{",
+    "text": "{"
+  },
+  {
+    "type": "shorthand_property_identifier",
+    "text": "isThree"
+  },
+  {
+    "type": "}",
+    "text": "}"
+  },
+  {
+    "type": ";",
+    "text": ";"
+  }
+]
