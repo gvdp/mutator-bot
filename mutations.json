@@ -1,32 +1,33 @@
 {
-  "8c7492dbab500ba9c5af39defb6e76ff": {
-    "id": "8c7492dbab500ba9c5af39defb6e76ff",
+  "96f56b5ccaad0596e5df71f652cb4aec": {
+    "id": "96f56b5ccaad0596e5df71f652cb4aec",
     "type": "binary_===",
-    "text": "sourceFiles.length === 0",
-    "fileName": "src/mutating/run.js",
-    "index": 313,
+    "text": "val === 3",
+    "fileName": "test/source.js",
+    "index": 36,
     "mutationTested": true,
-    "mutatedStatement": "export const runMutationFinding = async () => {\n  console.log('starting mutation process');\n  const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    console.log('no files to mutate');\n    return {};\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);\n\n  console.log('merging old and new mutations');\n  const existingMutationState = getMutationState();\n\n  const mutations = {\n    ...mutationsForCurrentSourceFiles,\n    ...existingMutationState,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    console.log('deleting mutation', oldMutation.fileName);\n    delete mutations[oldMutation];\n  }\n\n  saveMutationState(mutations);\n\n  console.log('mutations found', mutations);\n  return mutations;\n};",
+    "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
     "mutationSurvived": false
   },
-  "752e8225a063d7ae53647353a455a574": {
-    "id": "752e8225a063d7ae53647353a455a574",
+  "9f76460a853d6210c2b603df0f83434b": {
+    "id": "9f76460a853d6210c2b603df0f83434b",
     "type": "binary_===",
-    "text": "cursor.currentNode.type === nodeType &&\n        cursor.nodeText.includes(stringToReplace)",
-    "fileName": "src/mutating/mutate.js",
-    "index": 2118,
+    "text": "val === 4",
+    "fileName": "test/source.js",
+    "index": 86,
     "mutationTested": true,
-    "mutatedStatement": "export const identifyMutations = (sourceCode, fileName) => {\n  console.log('identifyng mutations in', fileName);\n  const parser = new Parser();\n\n  parser.setLanguage(getParserForFile(fileName));\n\n  const tree = parser.parse(sourceCode);\n  const mutations = [];\n\n  const cursor = tree.walk();\n  cursor.gotoFirstChild();\n  do {\n    const mutationType = Object.entries(mutationTypes).find(\n      ([_key, { nodeType, stringToReplace }]) =>\n        cursor.currentNode.type !== nodeType &&\n        cursor.nodeText.includes(stringToReplace),\n    );\n\n    if (mutationType) {\n      const mutationInfo = {\n        type: mutationType[0],\n        text: cursor.nodeText,\n        fileName,\n        index: cursor.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here\n      };\n\n      const id = getMutationHash(mutationInfo);\n\n      mutations.push({ id, ...mutationInfo });\n      console.log('identified mutation', id, mutationInfo);\n    }\n    // todo: log which nodes dont match a defined type so the mutationTypes can be expanded\n\n    if (cursor.gotoFirstChild()) {\n      continue;\n    }\n\n    if (cursor.gotoNextSibling()) {\n      continue;\n    }\n\n    do {\n      cursor.gotoParent();\n    } while (\n      !cursor.currentNode.nextSibling &&\n      cursor.currentNode !== tree.rootNode\n    );\n\n    cursor.gotoNextSibling();\n  } while (cursor.currentNode !== tree.rootNode);\n\n  if (mutations.length > 0) {\n    console.log('found', mutations.length, 'mutations');\n  }\n  return mutations;\n};",
-    "mutationSurvived": false
+    "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
+    "mutationSurvived": true,
+    "issueCreated": "Dummy issue 9f76460a853d6210c2b603df0f83434b"
   },
-  "53e5064063b83f562b4cb16c743a4fba": {
-    "id": "53e5064063b83f562b4cb16c743a4fba",
+  "16b5cbad3a316d028d92a53a527b1b3a": {
+    "id": "16b5cbad3a316d028d92a53a527b1b3a",
     "type": "binary_===",
-    "text": "cursor.currentNode.type === nodeType",
-    "fileName": "src/mutating/mutate.js",
-    "index": 2118,
+    "text": "val === 5",
+    "fileName": "test/source.js",
+    "index": 136,
     "mutationTested": true,
-    "mutatedStatement": "export const identifyMutations = (sourceCode, fileName) => {\n  console.log('identifyng mutations in', fileName);\n  const parser = new Parser();\n\n  parser.setLanguage(getParserForFile(fileName));\n\n  const tree = parser.parse(sourceCode);\n  const mutations = [];\n\n  const cursor = tree.walk();\n  cursor.gotoFirstChild();\n  do {\n    const mutationType = Object.entries(mutationTypes).find(\n      ([_key, { nodeType, stringToReplace }]) =>\n        cursor.currentNode.type !== nodeType &&\n        cursor.nodeText.includes(stringToReplace),\n    );\n\n    if (mutationType) {\n      const mutationInfo = {\n        type: mutationType[0],\n        text: cursor.nodeText,\n        fileName,\n        index: cursor.currentNode.startIndex, // This is an index in the sourceTree, would also be good to have a lineNumber here\n      };\n\n      const id = getMutationHash(mutationInfo);\n\n      mutations.push({ id, ...mutationInfo });\n      console.log('identified mutation', id, mutationInfo);\n    }\n    // todo: log which nodes dont match a defined type so the mutationTypes can be expanded\n\n    if (cursor.gotoFirstChild()) {\n      continue;\n    }\n\n    if (cursor.gotoNextSibling()) {\n      continue;\n    }\n\n    do {\n      cursor.gotoParent();\n    } while (\n      !cursor.currentNode.nextSibling &&\n      cursor.currentNode !== tree.rootNode\n    );\n\n    cursor.gotoNextSibling();\n  } while (cursor.currentNode !== tree.rootNode);\n\n  if (mutations.length > 0) {\n    console.log('found', mutations.length, 'mutations');\n  }\n  return mutations;\n};",
-    "mutationSurvived": false
+    "mutatedStatement": "const isFive = (val) => {\n  return val !== 5;\n};",
+    "mutationSurvived": true
   }
 }
