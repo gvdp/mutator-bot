@@ -14,6 +14,7 @@
     "start:find": "MUTATION_FILE=test-mutations.json SAVE_UNMATCHED=true nodemon --exec babel-node src/index.js find-mutations",
     "start:run": "MUTATION_FILE=test-mutations.json nodemon --exec babel-node src/index.js run-mutations",
     "mutate": "node src/index.js",
+    "mutate:src": "FILE_GLOB=\"**/src/**/!(*.test).js\" SAVE_UNMATCHED=true nodemon --exec babel-node src/index.js find-mutations",
     "mutate:build": "node dist/index.cjs find-mutations",
     "run-mutations:build": "node dist/index.cjs run-mutations",
     "create-issues:build": "node dist/index.cjs create-issues",

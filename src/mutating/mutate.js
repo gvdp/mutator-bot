@@ -173,6 +173,11 @@ const mutationTypes = {
     stringToReplace: '===',
     replacement: '!==',
   },
+  'binary_!==': {
+    nodeType: 'binary_expression',
+    stringToReplace: '!==',
+    replacement: '===',
+  },
 };
 
 export const getMutationsForFiles = (sourceFiles) =>
