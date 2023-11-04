@@ -8,6 +8,7 @@ const MUTATION = {
   type: 'binary_expression',
   text: 'val === 3',
   index: 36,
+  line: 10,
   fileName: 'test/source.js',
   mutationTested: true,
   mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
@@ -17,7 +18,7 @@ const MUTATION = {
 
 test('should transform mutation into readable issue body', () => {
   // Todo: make a matcher here which ignores white space
-  expect(getIssueBody(MUTATION)).toEqual(`Mutation location: 'test/source.js:36'
+  expect(getIssueBody(MUTATION)).toEqual(`Mutation location: 'test/source.js:10'
 
 Original statement: 
 \`\`\`

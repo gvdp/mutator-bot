@@ -2,7 +2,7 @@
 // todo: correctly add code formatting
 // todo: add a link to the source code on gh / glab / whatever?
 export const getIssueBody = (mutation) =>
-  `Mutation location: "${mutation.fileName}:${mutation.index}"
+  `Mutation location: "${mutation.fileName}:${mutation.line}"
 
 Original statement: 
 \`\`\`
