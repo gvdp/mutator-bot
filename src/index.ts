@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 
-import { argv } from './args.js';
-import { closeIssues, updateIssuesForMutations } from './issues/issues.js';
+import { closeIssues, updateIssuesForMutations } from './issues/issues';
 import { verifyTestSucceedsWithoutMutation } from './mutating/mutate.js';
 import {
   retestMutations,
   runMutationFinding,
   runMutations,
-} from './mutating/run.js';
+} from './mutating/run';
 import { getMutationState, saveMutationState } from './state/state.js';
+import yargs from 'yargs';
+const argv = yargs(process.argv.slice(2));
 
 argv
   .command(

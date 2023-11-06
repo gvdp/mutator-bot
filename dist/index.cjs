@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-var $1VQao$yargsyargs = require('yargs/yargs');
-var $1VQao$envalid = require('envalid');
-var $1VQao$nodefs = require('node:fs');
-var $1VQao$nodepath = require('node:path');
-var $1VQao$nodechild_process = require('node:child_process');
-var $1VQao$nodecrypto = require('node:crypto');
-var $1VQao$treesitter = require('tree-sitter');
-var $1VQao$treesitterjavascript = require('tree-sitter-javascript');
-var $1VQao$treesittertypescript = require('tree-sitter-typescript');
-var $1VQao$glob = require('glob');
+var $byalQ$yargsyargs = require('yargs/yargs');
+var $byalQ$envalid = require('envalid');
+var $byalQ$nodefs = require('node:fs');
+var $byalQ$nodepath = require('node:path');
+var $byalQ$nodechild_process = require('node:child_process');
+var $byalQ$nodecrypto = require('node:crypto');
+var $byalQ$treesitter = require('tree-sitter');
+var $byalQ$treesitterjavascript = require('tree-sitter-javascript');
+var $byalQ$treesittertypescript = require('tree-sitter-typescript');
+var $byalQ$glob = require('glob');
 
 function $parcel$interopDefault(a) {
   return a && a.__esModule ? a.default : a;
 }
 
-const $240f89bd1f1a35e5$export$6f4ae1207c703045 = $1VQao$yargsyargs(
+const $9ab032f27d89045f$export$6f4ae1207c703045 = $byalQ$yargsyargs(
   process.argv.slice(2),
 ); // module.exports = { argv };
 // export argv;
@@ -24,16 +24,16 @@ const $083a119de7bd9515$export$e506a1d27d1eaa20 = {
   mutationsToTestInOneRun: 5,
 };
 
-const $02d1f6f749c0aea6$export$a7b6bc01c63cdfc3 = (0, $1VQao$envalid.cleanEnv)(
+const $02d1f6f749c0aea6$export$a7b6bc01c63cdfc3 = (0, $byalQ$envalid.cleanEnv)(
   process.env,
   {
-    CREATE_ISSUES: (0, $1VQao$envalid.bool)({
+    CREATE_ISSUES: (0, $byalQ$envalid.bool)({
       default: false,
     }),
-    SAVE_UNMATCHED: (0, $1VQao$envalid.bool)({
+    SAVE_UNMATCHED: (0, $byalQ$envalid.bool)({
       default: false,
     }),
-    FILE_GLOB: (0, $1VQao$envalid.str)({
+    FILE_GLOB: (0, $byalQ$envalid.str)({
       default: '**/test/!(*.test)+(.js|.ts)',
     }),
   },
@@ -42,20 +42,20 @@ const $02d1f6f749c0aea6$export$a7b6bc01c63cdfc3 = (0, $1VQao$envalid.cleanEnv)(
 const $8192de2eae5023fd$var$mutationFile =
   process.env.MUTATION_FILE || 'mutations.json';
 const $8192de2eae5023fd$export$f441c743ab9c3137 = (mutationState) => {
-  (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(
+  (0, $parcel$interopDefault($byalQ$nodefs)).writeFileSync(
     $8192de2eae5023fd$var$mutationFile,
     JSON.stringify(mutationState, null, 2),
   );
 };
 const $8192de2eae5023fd$export$9c1a4d5435a29982 = () => {
-  const mutationsPath = (0, $parcel$interopDefault($1VQao$nodepath)).resolve(
+  const mutationsPath = (0, $parcel$interopDefault($byalQ$nodepath)).resolve(
     process.cwd(),
     $8192de2eae5023fd$var$mutationFile,
   );
   console.log('mutationsPath', mutationsPath);
-  return (0, $parcel$interopDefault($1VQao$nodefs)).existsSync(mutationsPath)
+  return (0, $parcel$interopDefault($byalQ$nodefs)).existsSync(mutationsPath)
     ? JSON.parse(
-        (0, $parcel$interopDefault($1VQao$nodefs)).readFileSync(
+        (0, $parcel$interopDefault($byalQ$nodefs)).readFileSync(
           mutationsPath,
           'utf8',
         ),
@@ -133,7 +133,7 @@ const $3934d3142b5b4a8a$export$9087f1a05b437404 = async (script) =>
   new Promise((resolve) => {
     console.log('execute', script);
     const minutes = 60000;
-    (0, $1VQao$nodechild_process.exec)(
+    (0, $byalQ$nodechild_process.exec)(
       script,
       {
         timeout: Number(minutes),
@@ -179,11 +179,11 @@ $a5dd339a31ed2ad9$export$4f22f74eddb7716a) {
       sha: $2e996c9d2c970c06$var$sha,
     });
     const tmpfile = '.tmp-issue-body';
-    (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(tmpfile, body);
+    (0, $parcel$interopDefault($byalQ$nodefs)).writeFileSync(tmpfile, body);
     const createdIsse = await (0, $3934d3142b5b4a8a$export$9087f1a05b437404)(
       `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
     );
-    (0, $parcel$interopDefault($1VQao$nodefs)).rmSync(tmpfile);
+    (0, $parcel$interopDefault($byalQ$nodefs)).rmSync(tmpfile);
     return createdIsse.replaceAll('\n', '');
   };
   update = async (mutation, issueKey) => {
@@ -193,21 +193,21 @@ $a5dd339a31ed2ad9$export$4f22f74eddb7716a) {
     });
     // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
     const tmpfile = '.tmp-issue-body';
-    (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(tmpfile, body);
+    (0, $parcel$interopDefault($byalQ$nodefs)).writeFileSync(tmpfile, body);
     await (0, $3934d3142b5b4a8a$export$9087f1a05b437404)(
       `gh issue edit ${issueKey} --body-file ${tmpfile}`,
     );
-    (0, $parcel$interopDefault($1VQao$nodefs)).rmSync(tmpfile);
+    (0, $parcel$interopDefault($byalQ$nodefs)).rmSync(tmpfile);
   };
 }
 
-const $ac7a2594218a4739$export$6bb76d6eba7e258c = () =>
+const $b8ae3ecb67798e01$export$6bb76d6eba7e258c = () =>
   (0, $02d1f6f749c0aea6$export$a7b6bc01c63cdfc3).CREATE_ISSUES
     ? new (0, $2e996c9d2c970c06$export$d33938e6c96be8b7)()
     : new (0, $14906d2c98ec48a0$export$9d95ff2f76dfd3e2)();
 
-const $a9bc2c5dd0130bf9$var$closeObsoleteIssues = async (mutations) => {
-  const client = (0, $ac7a2594218a4739$export$6bb76d6eba7e258c)();
+const $f391489540838742$var$closeObsoleteIssues = async (mutations) => {
+  const client = (0, $b8ae3ecb67798e01$export$6bb76d6eba7e258c)();
   const existingIssues = await client.list();
   console.log('existingIssues', existingIssues);
   /* eslint-disable no-await-in-loop */ for (const issue of existingIssues) {
@@ -224,10 +224,10 @@ const $a9bc2c5dd0130bf9$var$closeObsoleteIssues = async (mutations) => {
   }
   /* eslint-enable no-await-in-loop */ return mutations;
 };
-const $a9bc2c5dd0130bf9$var$closeIssuesWithKilledMutations = async (
+const $f391489540838742$var$closeIssuesWithKilledMutations = async (
   mutations,
 ) => {
-  const client = (0, $ac7a2594218a4739$export$6bb76d6eba7e258c)();
+  const client = (0, $b8ae3ecb67798e01$export$6bb76d6eba7e258c)();
   /* eslint-disable no-await-in-loop */ for (const mutation of Object.values(
     mutations,
   ).filter(
@@ -244,8 +244,8 @@ const $a9bc2c5dd0130bf9$var$closeIssuesWithKilledMutations = async (
   }
   /* eslint-enable no-await-in-loop */ return mutations;
 };
-const $a9bc2c5dd0130bf9$var$updateExistingIssueBodies = async (mutations) => {
-  const client = (0, $ac7a2594218a4739$export$6bb76d6eba7e258c)();
+const $f391489540838742$var$updateExistingIssueBodies = async (mutations) => {
+  const client = (0, $b8ae3ecb67798e01$export$6bb76d6eba7e258c)();
   const existingIssues = await client.list();
   console.log('existingIssues', existingIssues);
   /* eslint-disable no-await-in-loop */ for (const issue of existingIssues) {
@@ -264,24 +264,24 @@ const $a9bc2c5dd0130bf9$var$updateExistingIssueBodies = async (mutations) => {
   }
   /* eslint-enable no-await-in-loop */ return mutations;
 };
-const $a9bc2c5dd0130bf9$export$3c85b955ff043bc2 = async function (mutations) {
-  mutations = await $a9bc2c5dd0130bf9$var$closeIssuesWithKilledMutations(
+const $f391489540838742$export$3c85b955ff043bc2 = async function (mutations) {
+  mutations = await $f391489540838742$var$closeIssuesWithKilledMutations(
     mutations,
   );
-  return $a9bc2c5dd0130bf9$var$closeObsoleteIssues(mutations);
+  return $f391489540838742$var$closeObsoleteIssues(mutations);
 };
-const $a9bc2c5dd0130bf9$export$771976587873f9a3 = async (mutations) => {
-  mutations = await $a9bc2c5dd0130bf9$export$3c85b955ff043bc2(mutations);
-  mutations = await $a9bc2c5dd0130bf9$var$updateExistingIssueBodies(mutations);
-  mutations = await $a9bc2c5dd0130bf9$var$createIssuesForSurvivingMutations(
+const $f391489540838742$export$771976587873f9a3 = async (mutations) => {
+  mutations = await $f391489540838742$export$3c85b955ff043bc2(mutations);
+  mutations = await $f391489540838742$var$updateExistingIssueBodies(mutations);
+  mutations = await $f391489540838742$var$createIssuesForSurvivingMutations(
     mutations,
   );
   return mutations;
 };
-const $a9bc2c5dd0130bf9$var$createIssuesForSurvivingMutations = async (
+const $f391489540838742$var$createIssuesForSurvivingMutations = async (
   mutations,
 ) => {
-  const client = (0, $ac7a2594218a4739$export$6bb76d6eba7e258c)();
+  const client = (0, $b8ae3ecb67798e01$export$6bb76d6eba7e258c)();
   console.log('processing mutation results, creating issues if needed');
   const existingIssues = await client.list();
   /* eslint-disable no-await-in-loop */ let createdIssues = 0;
@@ -319,7 +319,7 @@ const $a9bc2c5dd0130bf9$var$createIssuesForSurvivingMutations = async (
 };
 
 const $cf2c678c4ee8deb0$export$f6d34475a0e8221d = async () => {
-  const sourceFiles = await (0, $parcel$interopDefault($1VQao$glob))(
+  const sourceFiles = await (0, $parcel$interopDefault($byalQ$glob))(
     (0, $02d1f6f749c0aea6$export$a7b6bc01c63cdfc3).FILE_GLOB,
     {
       ignore: 'node_modules/**',
@@ -329,13 +329,13 @@ const $cf2c678c4ee8deb0$export$f6d34475a0e8221d = async () => {
   return sourceFiles;
 };
 const $cf2c678c4ee8deb0$export$5f54b0fc788e33ee = (fileName) =>
-  (0, $parcel$interopDefault($1VQao$nodefs)).readFileSync(fileName, 'utf8');
+  (0, $parcel$interopDefault($byalQ$nodefs)).readFileSync(fileName, 'utf8');
 
 const $915d127f439c2950$var$TEST_COMMAND =
   process.env.TEST_COMMAND || 'pnpm test:mutation';
 const $915d127f439c2950$var$parsersForFileExtension = {
-  js: (0, $parcel$interopDefault($1VQao$treesitterjavascript)),
-  ts: (0, $parcel$interopDefault($1VQao$treesittertypescript)).typescript,
+  js: (0, $parcel$interopDefault($byalQ$treesitterjavascript)),
+  ts: (0, $parcel$interopDefault($byalQ$treesittertypescript)).typescript,
 };
 const $915d127f439c2950$var$getParserForFile = (fileName) => {
   const extension = fileName.split('.')[fileName.split('.').length - 1];
@@ -345,7 +345,7 @@ const $915d127f439c2950$var$getParserForFile = (fileName) => {
   return parser;
 };
 const $915d127f439c2950$export$94d46e3680b411b6 = (mutation, sourceCode) => {
-  const parser = new (0, $parcel$interopDefault($1VQao$treesitter))();
+  const parser = new (0, $parcel$interopDefault($byalQ$treesitter))();
   console.log('mutating', mutation);
   parser.setLanguage($915d127f439c2950$var$getParserForFile(mutation.fileName));
   const tree = parser.parse(sourceCode);
@@ -371,7 +371,7 @@ const $915d127f439c2950$export$94d46e3680b411b6 = (mutation, sourceCode) => {
 };
 const $915d127f439c2950$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
   console.log('identifyng mutations in', fileName);
-  const parser = new (0, $parcel$interopDefault($1VQao$treesitter))();
+  const parser = new (0, $parcel$interopDefault($byalQ$treesitter))();
   parser.setLanguage($915d127f439c2950$var$getParserForFile(fileName));
   const tree = parser.parse(sourceCode);
   const mutations = [];
@@ -393,7 +393,7 @@ const $915d127f439c2950$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
         text: cursor.nodeText,
         fileName: fileName,
         line: cursor.currentNode.startPosition.row,
-        index: cursor.currentNode.startIndex, // todo: This is an index in the sourceTree, would also be good to have a lineNumber here
+        index: cursor.currentNode.startIndex,
       };
       const id = $915d127f439c2950$var$getMutationHash(mutationInfo);
       mutations.push({
@@ -427,7 +427,7 @@ const $915d127f439c2950$export$3de0d8a7e2a67195 = (sourceCode, fileName) => {
   };
 };
 const $915d127f439c2950$var$getMutationHash = (mutation) =>
-  (0, $parcel$interopDefault($1VQao$nodecrypto))
+  (0, $parcel$interopDefault($byalQ$nodecrypto))
     .createHash('md5')
     .update(
       `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
@@ -444,7 +444,7 @@ const $915d127f439c2950$export$26c618fa7603baeb = async () => {
 const $915d127f439c2950$export$662128ae2b41f8c4 = async (mutation) => {
   console.log('running mutation', mutation);
   const { fileName: fileName } = mutation;
-  const sourceCode = (0, $parcel$interopDefault($1VQao$nodefs)).readFileSync(
+  const sourceCode = (0, $parcel$interopDefault($byalQ$nodefs)).readFileSync(
     fileName,
     'utf8',
   );
@@ -453,7 +453,7 @@ const $915d127f439c2950$export$662128ae2b41f8c4 = async (mutation) => {
     mutatedSourceCode: mutatedSourceCode,
   } = $915d127f439c2950$export$94d46e3680b411b6(mutation, sourceCode);
   if (!mutatedSourceCode) return mutation;
-  (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(
+  (0, $parcel$interopDefault($byalQ$nodefs)).writeFileSync(
     fileName,
     mutatedSourceCode,
   ); // Todo: return this so its a pure function and doesnt write to disk
@@ -465,7 +465,7 @@ const $915d127f439c2950$export$662128ae2b41f8c4 = async (mutation) => {
   mutation.mutationTested = true;
   mutation.mutatedStatement = mutatedStatement;
   // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
-  (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(
+  (0, $parcel$interopDefault($byalQ$nodefs)).writeFileSync(
     fileName,
     sourceCode,
   );
@@ -528,7 +528,7 @@ const $915d127f439c2950$export$8f1c8fedf5c76701 = (sourceFiles) =>
     return [...unmatched, ...identified.unMatchedNodes];
   }, []);
 
-const $ca3becd347c71825$export$561d21ed72838c55 = async (
+const $76a81f440239c6bc$export$561d21ed72838c55 = async (
   existingMutationState,
 ) => {
   console.log('starting mutation process');
@@ -543,7 +543,7 @@ const $ca3becd347c71825$export$561d21ed72838c55 = async (
     const unmatchedNodes = (0, $915d127f439c2950$export$8f1c8fedf5c76701)(
       sourceFiles,
     );
-    (0, $parcel$interopDefault($1VQao$nodefs)).writeFileSync(
+    (0, $parcel$interopDefault($byalQ$nodefs)).writeFileSync(
       'unmatchedNodes.json',
       JSON.stringify(unmatchedNodes, null, 2),
     );
@@ -568,13 +568,13 @@ const $ca3becd347c71825$export$561d21ed72838c55 = async (
       !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),
   );
   for (const oldMutation of oldMutations) {
-    console.log('deleting mutation', oldMutation.fileName);
+    console.log('deleting mutation', oldMutation);
     delete mutations[oldMutation];
   }
   console.log('mutations found', mutations);
   return mutations;
 };
-const $ca3becd347c71825$export$58d13a3ed55d1ad9 = async (mutations) => {
+const $76a81f440239c6bc$export$58d13a3ed55d1ad9 = async (mutations) => {
   const existingIssues = Object.values(mutations).filter(
     ({ issueCreated: issueCreated }) => Boolean(issueCreated),
   );
@@ -587,7 +587,7 @@ const $ca3becd347c71825$export$58d13a3ed55d1ad9 = async (mutations) => {
   }
   return mutations;
 };
-const $ca3becd347c71825$export$2e248ed605318639 = async (mutations) => {
+const $76a81f440239c6bc$export$2e248ed605318639 = async (mutations) => {
   const mutationsToTest = Object.values(mutations)
     .filter(({ mutationTested: mutationTested }) => !mutationTested)
     .slice(
@@ -603,14 +603,14 @@ const $ca3becd347c71825$export$2e248ed605318639 = async (mutations) => {
   return mutations;
 };
 
-(0, $240f89bd1f1a35e5$export$6f4ae1207c703045)
+(0, $9ab032f27d89045f$export$6f4ae1207c703045)
   .command(
     'find-mutations',
     'find mutations and save in state',
     () => {},
     async () => {
       let mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      mutations = await (0, $ca3becd347c71825$export$561d21ed72838c55)(
+      mutations = await (0, $76a81f440239c6bc$export$561d21ed72838c55)(
         mutations,
       );
       (0, $8192de2eae5023fd$export$f441c743ab9c3137)(mutations);
@@ -623,7 +623,7 @@ const $ca3becd347c71825$export$2e248ed605318639 = async (mutations) => {
     async () => {
       await (0, $915d127f439c2950$export$26c618fa7603baeb)();
       let mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      mutations = await (0, $ca3becd347c71825$export$2e248ed605318639)(
+      mutations = await (0, $76a81f440239c6bc$export$2e248ed605318639)(
         mutations,
       );
       (0, $8192de2eae5023fd$export$f441c743ab9c3137)(mutations);
@@ -636,7 +636,7 @@ const $ca3becd347c71825$export$2e248ed605318639 = async (mutations) => {
     async () => {
       await (0, $915d127f439c2950$export$26c618fa7603baeb)();
       let mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      mutations = await (0, $ca3becd347c71825$export$58d13a3ed55d1ad9)(
+      mutations = await (0, $76a81f440239c6bc$export$58d13a3ed55d1ad9)(
         mutations,
       );
       (0, $8192de2eae5023fd$export$f441c743ab9c3137)(mutations);
@@ -649,7 +649,7 @@ const $ca3becd347c71825$export$2e248ed605318639 = async (mutations) => {
     async () => {
       console.log('updating issues');
       let mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      mutations = await (0, $a9bc2c5dd0130bf9$export$771976587873f9a3)(
+      mutations = await (0, $f391489540838742$export$771976587873f9a3)(
         mutations,
       );
       (0, $8192de2eae5023fd$export$f441c743ab9c3137)(mutations);
@@ -661,7 +661,7 @@ const $ca3becd347c71825$export$2e248ed605318639 = async (mutations) => {
     () => {},
     async () => {
       let mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      mutations = await (0, $a9bc2c5dd0130bf9$export$3c85b955ff043bc2)(
+      mutations = await (0, $f391489540838742$export$3c85b955ff043bc2)(
         mutations,
       );
       (0, $8192de2eae5023fd$export$f441c743ab9c3137)(mutations);
@@ -673,17 +673,17 @@ const $ca3becd347c71825$export$2e248ed605318639 = async (mutations) => {
     () => {},
     async () => {
       let mutations = (0, $8192de2eae5023fd$export$9c1a4d5435a29982)();
-      mutations = await (0, $ca3becd347c71825$export$561d21ed72838c55)(
+      mutations = await (0, $76a81f440239c6bc$export$561d21ed72838c55)(
         mutations,
       );
       if (!Object.values(mutations)) {
         console.log('no mutations, exiting');
         return;
       }
-      mutations = await (0, $ca3becd347c71825$export$2e248ed605318639)(
+      mutations = await (0, $76a81f440239c6bc$export$2e248ed605318639)(
         mutations,
       );
-      mutations = await (0, $a9bc2c5dd0130bf9$export$771976587873f9a3)(
+      mutations = await (0, $f391489540838742$export$771976587873f9a3)(
         mutations,
       );
       (0, $8192de2eae5023fd$export$f441c743ab9c3137)(mutations);

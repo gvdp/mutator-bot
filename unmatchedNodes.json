@@ -188,10 +188,6 @@
     "text": "return"
   },
   {
-    "type": "binary_expression",
-    "text": "val !== 3"
-  },
-  {
     "type": "identifier",
     "text": "val"
   },

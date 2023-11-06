@@ -1,4 +1,4 @@
-import { updateIssuesForMutations } from './issues.js';
+import { updateIssuesForMutations } from './issues.ts';
 
 /* global test, expect, jest, describe */
 

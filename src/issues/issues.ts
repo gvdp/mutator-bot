@@ -1,4 +1,5 @@
 import { config } from '../config';
+import { MutationState } from '../mutating/run';
 import { getClient } from './client/client';
 
 const closeObsoleteIssues = async (mutations) => {
@@ -28,7 +29,7 @@ const closeObsoleteIssues = async (mutations) => {
   return mutations;
 };
 
-const closeIssuesWithKilledMutations = async (mutations) => {
+const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
   const client = getClient();
 
   /* eslint-disable no-await-in-loop */
@@ -92,7 +93,7 @@ export const updateIssuesForMutations = async (mutations) => {
   return mutations;
 };
 
-const createIssuesForSurvivingMutations = async (mutations) => {
+const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
   const client = getClient();
 
   console.log('processing mutation results, creating issues if needed');

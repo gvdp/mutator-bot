@@ -1,5 +1,5 @@
 import { getCodeFromFile, getSourceFiles } from '../util/files';
-import { runMutationFinding } from './run.js';
+import { runMutationFinding } from './run.ts';
 
 /* global it, expect, describe, jest */
 

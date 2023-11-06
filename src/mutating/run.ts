@@ -1,14 +1,27 @@
 import fs from 'node:fs';
 import { config } from '../config.js';
-import { env } from '../environment';
-import { getSourceFiles } from '../util/files';
+import { env } from '../environment.js';
+import { getSourceFiles } from '../util/files.js';
 import {
   getMutationsForFiles,
   getUnmatchedNodesForFiles,
   runMutationForFile,
-} from './mutate';
+} from './mutate.js';
 
-export const runMutationFinding = async (existingMutationState) => {
+interface Mutation {
+  fileName: string;
+  mutationSurvived: boolean;
+  issueCreated: string;
+  id: string;
+}
+
+export interface MutationState {
+  [key: string]: Mutation;
+}
+
+export const runMutationFinding = async (
+  existingMutationState: MutationState,
+) => {
   console.log('starting mutation process');
   const sourceFiles = await getSourceFiles();
 
@@ -52,7 +65,7 @@ export const runMutationFinding = async (existingMutationState) => {
   );
 
   for (const oldMutation of oldMutations) {
-    console.log('deleting mutation', oldMutation.fileName);
+    console.log('deleting mutation', oldMutation);
     delete mutations[oldMutation];
   }
 
