@@ -42,7 +42,7 @@
   "license": "ISC",
   "lint-staged": {
     "*": "prettier --write",
-    "src/**/*.js": "eslint --cache --fix"
+    "src/**/*{.js,.ts}": "eslint --cache --fix"
   },
   "nodemonConfig": {
     "ignore": [

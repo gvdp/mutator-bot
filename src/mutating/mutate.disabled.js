@@ -1,4 +1,4 @@
-import { identifyMutations, mutateSourceFile } from './mutate.js';
+import { identifyMutations, mutateSourceFile } from './mutate';
 /* global it, expect */
 
 const EXPECTED_MUTATION = {

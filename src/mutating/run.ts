@@ -6,7 +6,7 @@ import {
   getMutationsForFiles,
   getUnmatchedNodesForFiles,
   runMutationForFile,
-} from './mutate.js';
+} from './mutate';
 
 interface Mutation {
   fileName: string;

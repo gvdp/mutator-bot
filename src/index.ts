@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { closeIssues, updateIssuesForMutations } from './issues/issues';
-import { verifyTestSucceedsWithoutMutation } from './mutating/mutate.js';
+import { verifyTestSucceedsWithoutMutation } from './mutating/mutate';
 import {
   retestMutations,
   runMutationFinding,
