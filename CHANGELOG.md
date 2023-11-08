@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.15.0](https://github.com/gvdp/mutator-bot/compare/v1.14.0...v1.15.0) (2023-11-08)
+
+### Features
+
+- build with ncc instead of parcel ([5af4025](https://github.com/gvdp/mutator-bot/commit/5af4025ccdf37513063171b0368ac26219e9d0d9))
+
 ## [1.14.0](https://github.com/gvdp/mutator-bot/compare/v1.13.0...v1.14.0) (2023-11-04)
 
 ### Features

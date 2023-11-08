@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/******/ (() => { // webpackBootstrap
+require('./sourcemap-register.js');/******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
 /***/ 3985:
@@ -14497,3 +14497,4 @@ module.exports = JSON.parse('[{"type":"_primary_type","named":true,"subtypes":[{
 /******/ 	
 /******/ })()
 ;
+//# sourceMappingURL=index.js.map
