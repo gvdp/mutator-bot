@@ -1,19 +1,32 @@
-import crypto from 'node:crypto';
-import fs from 'node:fs';
+import * as crypto from 'node:crypto';
+import * as fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
-import TreeSitterTypescript from 'tree-sitter-typescript';
+import { typescript } from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute.js';
 import { getCodeFromFile } from '../util/files.js';
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
 
-const parsersForFileExtension = {
+const parsersForFileExtension: Record<string, ParserLang> = {
   js: JavaScript,
-  ts: TreeSitterTypescript.typescript,
+  ts: typescript,
 };
 
-const getParserForFile = (fileName) => {
+const mutationTypes: Record<string, MutationType> = {
+  'binary_===': {
+    nodeType: 'binary_expression',
+    stringToReplace: '===',
+    replacement: '!==',
+  },
+  'binary_!==': {
+    nodeType: 'binary_expression',
+    stringToReplace: '!==',
+    replacement: '===',
+  },
+};
+
+const getParserForFile = (fileName: string) => {
   const extension = fileName.split('.')[fileName.split('.').length - 1];
   // console.log('getting parser for', fileName, extension);
   const parser = parsersForFileExtension[extension];
@@ -24,7 +37,7 @@ const getParserForFile = (fileName) => {
   return parser;
 };
 
-export const mutateSourceFile = (mutation, sourceCode) => {
+export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const parser = new Parser();
 
   console.log('mutating', mutation);
@@ -50,7 +63,7 @@ export const mutateSourceFile = (mutation, sourceCode) => {
   return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
-export const identifyMutations = (sourceCode, fileName) => {
+export const identifyMutations = (sourceCode: string, fileName: string) => {
   console.log('identifyng mutations in', fileName);
   const parser = new Parser();
 
@@ -71,7 +84,7 @@ export const identifyMutations = (sourceCode, fileName) => {
 
     if (mutationType) {
       console.log('cursor.currentNode', cursor.currentNode.startPosition.row);
-      const mutationInfo = {
+      const mutationInfo: Mutation = {
         type: mutationType[0],
         text: cursor.nodeText,
         fileName,
@@ -119,7 +132,7 @@ export const identifyMutations = (sourceCode, fileName) => {
   return { mutations, unMatchedNodes };
 };
 
-const getMutationHash = (mutation) =>
+const getMutationHash = (mutation: Mutation) =>
   crypto
     .createHash('md5')
     .update(
@@ -135,7 +148,7 @@ export const verifyTestSucceedsWithoutMutation = async () => {
   }
 };
 
-export const runMutationForFile = async (mutation) => {
+export const runMutationForFile = async (mutation: Mutation) => {
   console.log('running mutation', mutation);
   const { fileName } = mutation;
 
@@ -169,20 +182,7 @@ export const runMutationForFile = async (mutation) => {
   return { ...mutation, mutationSurvived: false };
 };
 
-const mutationTypes = {
-  'binary_===': {
-    nodeType: 'binary_expression',
-    stringToReplace: '===',
-    replacement: '!==',
-  },
-  'binary_!==': {
-    nodeType: 'binary_expression',
-    stringToReplace: '!==',
-    replacement: '===',
-  },
-};
-
-export const getMutationsForFiles = (sourceFiles) =>
+export const getMutationsForFiles = (sourceFiles: string[]): MutationState =>
   sourceFiles.reduce((mutationMap, fileName) => {
     const sourceCode = getCodeFromFile(fileName);
     const identified = identifyMutations(sourceCode, fileName);
@@ -201,14 +201,17 @@ export const getMutationsForFiles = (sourceFiles) =>
     };
   }, {});
 
-export const getUnmatchedNodesForFiles = (sourceFiles) =>
-  sourceFiles.reduce((unmatched, fileName) => {
-    const sourceCode = getCodeFromFile(fileName);
-    const identified = identifyMutations(sourceCode, fileName);
-    console.log(
-      'pushing to unmatched',
-      unmatched.length,
-      identified.unMatchedNodes.length,
-    );
-    return [...unmatched, ...identified.unMatchedNodes];
-  }, []);
+export const getUnmatchedNodesForFiles = (sourceFiles: string[]) =>
+  sourceFiles.reduce(
+    (unmatched: { type: string; text: string }[], fileName) => {
+      const sourceCode = getCodeFromFile(fileName);
+      const identified = identifyMutations(sourceCode, fileName);
+      console.log(
+        'pushing to unmatched',
+        unmatched.length,
+        identified.unMatchedNodes.length,
+      );
+      return [...unmatched, ...identified.unMatchedNodes];
+    },
+    [],
+  );

@@ -1,8 +1,7 @@
-import { config } from '../config';
-import { MutationState } from '../mutating/run';
-import { getClient } from './client/client';
+import { config } from '../config.js';
+import { getClient } from './client/client.js';
 
-const closeObsoleteIssues = async (mutations) => {
+const closeObsoleteIssues = async (mutations: MutationState) => {
   const client = getClient();
 
   const existingIssues = await client.list();
@@ -41,9 +40,12 @@ const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
     console.log('mutation was killed, closing related issue', mutation);
     console.log('client', client);
     const issueKey = `${mutation.issueCreated}`.includes('\n')
-      ? mutation.issueCreated.replaceAll('\n', '').split('/').pop()
+      ? mutation.issueCreated?.replaceAll('\n', '').split('/').pop()
       : mutation.issueCreated;
 
+    if (!issueKey) {
+      throw new Error('Issue key not found');
+    }
     await client.close(issueKey);
     delete mutation.issueCreated;
   }
@@ -52,7 +54,7 @@ const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
   return mutations;
 };
 
-const updateExistingIssueBodies = async (mutations) => {
+const updateExistingIssueBodies = async (mutations: MutationState) => {
   const client = getClient();
 
   const existingIssues = await client.list();
@@ -63,6 +65,15 @@ const updateExistingIssueBodies = async (mutations) => {
     const mutationKey = Object.keys(mutations).find((mutationKey) =>
       issue.includes(mutationKey),
     );
+
+    if (!mutationKey) {
+      console.error(
+        'no mutation found for ',
+        issueKey,
+        ' in the current state',
+      );
+      continue;
+    }
 
     console.log(
       `issue ${issueKey} exists for mutation`,
@@ -78,12 +89,12 @@ const updateExistingIssueBodies = async (mutations) => {
   return mutations;
 };
 
-export const closeIssues = async function (mutations) {
+export const closeIssues = async function (mutations: MutationState) {
   mutations = await closeIssuesWithKilledMutations(mutations);
 
   return closeObsoleteIssues(mutations);
 };
-export const updateIssuesForMutations = async (mutations) => {
+export const updateIssuesForMutations = async (mutations: MutationState) => {
   mutations = await closeIssues(mutations);
 
   mutations = await updateExistingIssueBodies(mutations);
@@ -124,6 +135,10 @@ const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
       continue;
     }
 
+    if (!mutation.id) {
+      console.error('no id found for mutation', mutation);
+      continue;
+    }
     const issueCreated = await client.create(mutation);
     mutations[mutation.id] = { ...mutation, issueCreated };
 

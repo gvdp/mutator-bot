@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import * as fs from 'node:fs';
 import { config } from '../config.js';
 import { env } from '../environment.js';
 import { getSourceFiles } from '../util/files.js';
@@ -7,17 +7,6 @@ import {
   getUnmatchedNodesForFiles,
   runMutationForFile,
 } from './mutate';
-
-interface Mutation {
-  fileName: string;
-  mutationSurvived: boolean;
-  issueCreated: string;
-  id: string;
-}
-
-export interface MutationState {
-  [key: string]: Mutation;
-}
 
 export const runMutationFinding = async (
   existingMutationState: MutationState,
@@ -54,7 +43,7 @@ export const runMutationFinding = async (
     {},
   );
 
-  const mutations = {
+  const mutations: MutationState = {
     ...mutationsForCurrentSourceFiles,
     ...mergedExisting,
   };
@@ -73,7 +62,7 @@ export const runMutationFinding = async (
   return mutations;
 };
 
-export const retestMutations = async (mutations) => {
+export const retestMutations = async (mutations: MutationState) => {
   const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
     Boolean(issueCreated),
   );
@@ -89,7 +78,7 @@ export const retestMutations = async (mutations) => {
   return mutations;
 };
 
-export const runMutations = async (mutations) => {
+export const runMutations = async (mutations: MutationState) => {
   const mutationsToTest = Object.values(mutations)
     .filter(({ mutationTested }) => !mutationTested)
     .slice(0, config.mutationsToTestInOneRun);

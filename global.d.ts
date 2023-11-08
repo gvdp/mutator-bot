@@ -1,0 +1,57 @@
+declare interface Mutation {
+  fileName: string;
+  mutationSurvived?: boolean;
+  mutationTested?: boolean;
+  mutatedStatement?: string;
+  issueCreated?: string;
+  type: string;
+  text: string;
+  id?: string;
+  index: number;
+  line: number;
+}
+
+declare interface MutationType {
+  nodeType: string;
+  stringToReplace: string;
+  replacement: string;
+}
+
+declare interface MutationState {
+  [key: string]: Mutation;
+}
+
+declare class ParserLang {}
+
+declare module 'tree-sitter-javascript' {
+  export default ParserLang;
+}
+
+declare module 'tree-sitter-typescript' {
+  export const typescript: ParserLang;
+}
+
+declare module '*.js' {
+  class IssueClient {
+    constructor();
+    list: () => Promise<string[]>;
+    close: (issueKey: string) => Promise<void>;
+    create: (mutation: Mutation) => Promise<string>;
+    update: (mutation: Mutation, issueKey: string) => Promise<void>;
+  }
+
+  export const executeScript: (script: string) => boolean;
+  export const getCodeFromFile: (fileName: string) => string;
+  export const getSourceFiles: () => Promise<string[]>;
+  export const env: { SAVE_UNMATCHED: boolean; CREATE_ISSUES: boolean };
+  export const config: {
+    mutationsToTestInOneRun: number;
+    maxConcurrentOpenIssues: number;
+  };
+  export const saveMutationState: (state: MutationState) => void;
+  export const getMutationState: () => MutationState;
+  export const getClient: () => IssueClient;
+
+  export const DummyIssueClient: IssueClient;
+  export const GithubIssueClient: IssueClient;
+}
