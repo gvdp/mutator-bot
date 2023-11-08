@@ -12322,6 +12322,7 @@ const mutationTypes = {
         replacement: '===',
     },
 };
+const ignored_types = ['namespace_import', 'import_clause'];
 const getParserForFile = (fileName) => {
     const extension = fileName.split('.')[fileName.split('.').length - 1];
     // console.log('getting parser for', fileName, extension);
@@ -12357,31 +12358,37 @@ const identifyMutations = (sourceCode, fileName) => {
     cursor.gotoFirstChild();
     const unMatchedNodes = [];
     do {
-        const mutationType = Object.entries(mutationTypes).find(([_key, { nodeType, stringToReplace }]) => cursor.currentNode.type === nodeType &&
-            cursor.nodeText.includes(stringToReplace));
-        if (mutationType) {
-            console.log('cursor.currentNode', cursor.currentNode.startPosition.row);
-            const mutationInfo = {
-                type: mutationType[0],
-                text: cursor.nodeText,
-                fileName,
-                line: cursor.currentNode.startPosition.row,
-                index: cursor.currentNode.startIndex,
-            };
-            const id = getMutationHash(mutationInfo);
-            mutations.push({ id, ...mutationInfo });
-            console.log('identified mutation', id, mutationInfo);
+        if (cursor.currentNode.type !== cursor.nodeText &&
+            !ignored_types.includes(cursor.currentNode.type)) {
+            const mutationType = Object.entries(mutationTypes).find(([_key, { nodeType, stringToReplace }]) => cursor.currentNode.type === nodeType &&
+                cursor.nodeText.includes(stringToReplace));
+            if (mutationType) {
+                console.log('cursor.currentNode', cursor.currentNode.startPosition.row);
+                const mutationInfo = {
+                    type: mutationType[0],
+                    text: cursor.nodeText,
+                    fileName,
+                    line: cursor.currentNode.startPosition.row,
+                    index: cursor.currentNode.startIndex,
+                };
+                const id = getMutationHash(mutationInfo);
+                mutations.push({ id, ...mutationInfo });
+                console.log('identified mutation', id, mutationInfo);
+            }
+            else {
+                // console.debug(
+                //   'no mutation found for node',
+                //   cursor.currentNode.type,
+                //   cursor.nodeText,
+                // );
+                unMatchedNodes.push({
+                    type: cursor.currentNode.type,
+                    text: cursor.nodeText,
+                });
+            }
         }
         else {
-            // console.debug(
-            //   'no mutation found for node',
-            //   cursor.currentNode.type,
-            //   cursor.nodeText,
-            // );
-            unMatchedNodes.push({
-                type: cursor.currentNode.type,
-                text: cursor.nodeText,
-            });
+            console.debug('ignoring', cursor.currentNode.type);
         }
         if (cursor.gotoFirstChild()) {
             continue;
