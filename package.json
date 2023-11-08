@@ -4,7 +4,7 @@
   "description": "",
   "source": "src/index.ts",
   "bin": {
-    "@gvdp/mutator-bot": "dist/index.cjs"
+    "@gvdp/mutator-bot": "dist/index.js"
   },
   "files": [
     "dist"
@@ -15,11 +15,11 @@
     "start:run": "MUTATION_FILE=test-mutations.json nodemon --exec \"babel-node -x .ts,.js\" src/index.ts run-mutations",
     "mutate": "babel-node -x .ts,.js -- src/index.ts",
     "mutate:src": "FILE_GLOB=\"**/src/**/!(*.test).js\" SAVE_UNMATCHED=true nodemon --exec \"babel-node -x .ts,.js\" src/index.ts find-mutations",
-    "mutate:build": "node dist/index.cjs find-mutations",
-    "run-mutations:build": "node dist/index.cjs run-mutations",
-    "update-issues:build": "node dist/index.cjs update-issues",
+    "mutate:build": "node dist/index.js find-mutations",
+    "run-mutations:build": "node dist/index.js run-mutations",
+    "update-issues:build": "node dist/index.js update-issues",
     "retest-mutations:build": "node dist/index.cjs retest-mutations",
-    "build": "rm -rf dist && parcel build",
+    "build": "rm -rf dist && ncc build src/index.ts -o dist -s",
     "lint": "concurrently \"pnpm:lint:*\"",
     "lint:eslint": "eslint src",
     "lint:tsc": "tsc",
@@ -66,11 +66,11 @@
     "@babel/node": "7.22.19",
     "@babel/preset-env": "7.23.2",
     "@babel/preset-typescript": "7.23.2",
-    "@parcel/babel-preset-env": "2.10.2",
     "@types/node": "^20.8.10",
     "@types/yargs": "^17.0.29",
     "@typescript-eslint/eslint-plugin": "^6.9.1",
     "@typescript-eslint/parser": "^6.9.1",
+    "@vercel/ncc": "0.38.1",
     "babel-jest": "29.5.0",
     "concurrently": "^8.2.2",
     "eslint": "^8.53.0",
@@ -79,12 +79,11 @@
     "json-diff": "^1.0.6",
     "lint-staged": "13.2.0",
     "nodemon": "2.0.22",
-    "parcel": "2.10.0",
     "prettier": "2.8.7",
     "ts-node": "^10.9.1",
     "typescript": "^5.2.2"
   },
-  "main": "dist/index.cjs",
+  "main": "dist/index.js",
   "engines": {
     "node": ">=18"
   },
