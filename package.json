@@ -18,7 +18,7 @@
     "mutate:build": "node dist/index.js find-mutations",
     "run-mutations:build": "node dist/index.js run-mutations",
     "update-issues:build": "node dist/index.js update-issues",
-    "retest-mutations:build": "node dist/index.cjs retest-mutations",
+    "retest-mutations:build": "node dist/index.js retest-mutations",
     "build": "rm -rf dist && ncc build src/index.ts -o dist -s",
     "lint": "concurrently \"pnpm:lint:*\"",
     "lint:eslint": "eslint src",
