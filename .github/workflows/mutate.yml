@@ -13,11 +13,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-      # todo: this is probably not necessary, should be possible to just run node dist/index.mjs without any dependencies or manager
-      - uses: pnpm/action-setup@v2
+      - uses: volta-cli/action@v4
+      - uses: actions/cache@v3
         with:
-          run_install: true
-          version: latest
+          path: ./node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm install
+      - run: pnpm build
       - run: pnpm mutate:build
         env:
           MUTATION_FILE: test-mutations.json
