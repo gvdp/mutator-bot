@@ -1,1 +1,50 @@
-{}
+{
+  "69a3720af3664ceb5cb2c616f3f4e7c2": {
+    "id": "69a3720af3664ceb5cb2c616f3f4e7c2",
+    "type": "binary_===",
+    "text": "sourceFiles.length === 0",
+    "fileName": "src/mutating/run.ts",
+    "line": 16,
+    "index": 452
+  },
+  "68757d06c365990f181d29f8e75b782e": {
+    "id": "68757d06c365990f181d29f8e75b782e",
+    "type": "binary_===",
+    "text": "cursor.currentNode.type === nodeType &&\n        cursor.nodeText.includes(stringToReplace)",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 80,
+    "index": 2459
+  },
+  "5e6934817dbad86e84dedd5a5a076192": {
+    "id": "5e6934817dbad86e84dedd5a5a076192",
+    "type": "binary_===",
+    "text": "cursor.currentNode.type === nodeType",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 80,
+    "index": 2459
+  },
+  "98a52e71b03f4f7383fa1c2612a2538b": {
+    "id": "98a52e71b03f4f7383fa1c2612a2538b",
+    "type": "binary_!==",
+    "text": "!cursor.currentNode.nextSibling &&\n      cursor.currentNode !== tree.rootNode",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 121,
+    "index": 3486
+  },
+  "07fd03d7fad78b7919e8eac579e07125": {
+    "id": "07fd03d7fad78b7919e8eac579e07125",
+    "type": "binary_!==",
+    "text": "cursor.currentNode !== tree.rootNode",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 122,
+    "index": 3527
+  },
+  "803ed75283c1e21d45f2ab8f75942f29": {
+    "id": "803ed75283c1e21d45f2ab8f75942f29",
+    "type": "binary_!==",
+    "text": "cursor.currentNode !== tree.rootNode",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 126,
+    "index": 3613
+  }
+}

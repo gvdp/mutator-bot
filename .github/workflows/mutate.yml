@@ -49,7 +49,7 @@ jobs:
       - run: pnpm build
       - run: pnpm mutate:build
         env:
-          FILE_GLOB: '**/src/**/!(*.test).js'
+          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           GH_TOKEN: ${{ github.token }}
       - run: pnpm retest-mutations:build
         env:
