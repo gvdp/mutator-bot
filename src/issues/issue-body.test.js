@@ -1,4 +1,4 @@
-import { getIssueBody } from './issue-body.js';
+import { getIssueBody } from './issue-body';
 // todo; these globals should be defined centrally, also shoule be consistently test or it
 
 /* global test, expect */

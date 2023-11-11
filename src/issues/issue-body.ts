@@ -1,4 +1,7 @@
-export const getIssueBody = (mutation, { sha, repoUrl }) =>
+export const getIssueBody = (
+  mutation: Mutation,
+  { sha, repoUrl }: { sha?: string; repoUrl?: string },
+) =>
   `Mutation location: "${mutation.fileName}:${mutation.line}"
 
 ${

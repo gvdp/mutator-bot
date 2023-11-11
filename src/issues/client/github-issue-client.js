@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { executeScript } from '../../util/execute.js';
-import { getIssueBody } from '../issue-body.js';
+import { getIssueBody } from '../issue-body';
 import { BaseClient } from './base-client.js';
 
 const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;

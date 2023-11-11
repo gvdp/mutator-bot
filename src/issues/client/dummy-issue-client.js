@@ -1,5 +1,5 @@
 import { getMutationState } from '../../state/state.js';
-import { getIssueBody } from '../issue-body.js';
+import { getIssueBody } from '../issue-body';
 import { BaseClient } from './base-client.js';
 
 export class DummyIssueClient extends BaseClient {
