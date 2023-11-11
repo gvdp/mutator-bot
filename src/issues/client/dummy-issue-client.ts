@@ -1,29 +1,28 @@
 import { getMutationState } from '../../state/state.js';
 import { getIssueBody } from '../issue-body';
-import { BaseClient } from './base-client.js';
 
-export class DummyIssueClient extends BaseClient {
+export class DummyIssueClient implements BaseClient {
   list = async () => {
     const mutations = getMutationState();
 
     return Object.values(mutations)
       .filter(({ issueCreated }) => Boolean(issueCreated))
-      .map(({ issueCreated }) => issueCreated);
+      .map(({ issueCreated }) => issueCreated || '');
   };
 
-  close = async (issueKey) => {
+  close = async (issueKey: string) => {
     console.log('closing dummy issue', issueKey);
   };
 
-  create = async (mutation) => {
+  create = async (mutation: Mutation) => {
     console.log('creating issue for', mutation);
 
-    const createdIsse = `Dummy issue ${mutation.id}`;
+    const createdIssue = `Dummy issue ${mutation.id}`;
 
-    return createdIsse.replaceAll('\n', '');
+    return createdIssue.replaceAll('\n', '');
   };
 
-  update = async (mutation, issueKey) => {
+  update = async (mutation: Mutation, issueKey: string) => {
     console.log(
       'updating dummy issue',
       issueKey,

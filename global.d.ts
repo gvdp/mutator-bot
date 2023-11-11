@@ -21,6 +21,13 @@ declare interface MutationState {
   [key: string]: Mutation;
 }
 
+declare interface BaseClient {
+  list: () => Promise<string[]>;
+  close: (issueKey: string) => Promise<void>;
+  create: (mutation: Mutation) => Promise<string>;
+  update: (mutation: Mutation, issueKey: string) => Promise<void>;
+}
+
 declare class ParserLang {}
 
 declare module 'tree-sitter-javascript' {
@@ -40,7 +47,7 @@ declare module '*.js' {
     update: (mutation: Mutation, issueKey: string) => Promise<void>;
   }
 
-  export const executeScript: (script: string) => boolean;
+  export const executeScript: (script: string) => boolean | string;
   export const getCodeFromFile: (fileName: string) => string;
   export const getSourceFiles: () => Promise<string[]>;
   export const env: { SAVE_UNMATCHED: boolean; CREATE_ISSUES: boolean };

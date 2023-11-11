@@ -1,5 +1,5 @@
 import { config } from '../config.js';
-import { getClient } from './client/client.js';
+import { getClient } from './client/client';
 
 const closeObsoleteIssues = async (mutations: MutationState) => {
   const client = getClient();

@@ -1,11 +1,9 @@
-import { env } from '../../environment';
+import { env } from '../../environment.js';
 import { getClient } from './client';
 import { DummyIssueClient } from './dummy-issue-client';
 import { GithubIssueClient } from './github-issue-client';
 
-/* global it, expect, jest, describe */
-
-jest.mock('../../environment');
+jest.mock('../../environment.js');
 
 describe('client', () => {
   it('should get dummyClient by default', () => {
