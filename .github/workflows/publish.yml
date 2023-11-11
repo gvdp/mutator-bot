@@ -12,6 +12,7 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v3
+      - uses: volta-cli/action@v4
       # Setup .npmrc file to publish to GitHub Packages
       - uses: actions/setup-node@v3
         with:
@@ -19,6 +20,9 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
           # Defaults to the user or organization that owns the workflow file
           scope: '@gvdp'
-      - run: npm publish
+      - run: volta install pnpm
+      - run: pnpm install
+      - run: pnpm build
+      - run: pnpm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
