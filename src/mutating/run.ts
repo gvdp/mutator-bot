@@ -66,7 +66,7 @@ export const retestMutations = async (mutations: MutationState) => {
   const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
     Boolean(issueCreated),
   );
-  console.log('retesting mutations for existing issues', existingIssues.length);
+  console.log('retesting mutations for existing issues', existingIssues);
 
   for (const mutation of existingIssues) {
     /* eslint-disable no-await-in-loop */

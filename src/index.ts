@@ -43,6 +43,7 @@ argv
 
       let mutations = getMutationState();
       mutations = await retestMutations(mutations);
+      mutations = await closeIssues(mutations);
       saveMutationState(mutations);
     },
   )
