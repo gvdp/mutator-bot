@@ -32,11 +32,6 @@
     "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"
   },
-  "standard-version": {
-    "scripts": {
-      "prerelease": "pnpm build && git add ."
-    }
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
