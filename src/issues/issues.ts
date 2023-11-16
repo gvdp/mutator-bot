@@ -113,6 +113,7 @@ const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
 
   /* eslint-disable no-await-in-loop */
   let createdIssues = 0;
+  // todo: limit this based on already created (but maybe closed) issues this week
   for (const mutation of Object.values(mutations).filter(
     ({ mutationSurvived }) => mutationSurvived,
   )) {
