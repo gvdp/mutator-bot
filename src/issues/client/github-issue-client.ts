@@ -6,15 +6,38 @@ const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
 const sha = process.env.GITHUB_SHA;
 
 export class GithubIssueClient implements BaseClient {
-  list = async () => {
+  listOpenIssues = async () => {
     const issueList = await executeScript('gh issue list --state open');
-    // todo: return objects here instead of just strings
 
-    return typeof issueList === 'string'
-      ? issueList
-          .split('\n')
-          .filter((issue) => issue.includes('Mutation survived'))
-      : [];
+    if (typeof issueList !== 'string') {
+      return [];
+    }
+
+    const issueStrings = issueList.split('\n');
+    return issueStrings
+      .slice(0, issueStrings.length - 1)
+      .map(this.mapStringToIssue)
+      .filter((issue) => issue.title.includes('Mutation survived'));
+  };
+
+  mapStringToIssue = (issue: string): Issue => ({
+    id: issue.split('\t')[0],
+    state: issue.split('\t')[1] as IssueState,
+    title: issue.split('\t')[2],
+    openedDate: new Date(issue.split('\t')[4]),
+  });
+
+  listAllIssues = async () => {
+    const issueList = await executeScript('gh issue list --state all');
+    if (typeof issueList !== 'string') {
+      return [];
+    }
+
+    const issueStrings = issueList.split('\n');
+    return issueStrings
+      .slice(0, issueStrings.length - 1)
+      .map(this.mapStringToIssue)
+      .filter((issue) => issue.title.includes('Mutation survived'));
   };
 
   close = async (issueKey: string) => {

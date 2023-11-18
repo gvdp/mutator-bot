@@ -1,21 +1,23 @@
-import { updateIssuesForMutations } from './issues.ts';
-
-/* global test, expect, jest, describe */
+import { updateIssuesForMutations } from './issues';
 
 const mockClose = jest.fn();
 
 jest.mock('./client/client', () => ({
-  getClient: () => ({
-    list: () => Promise.resolve([]),
+  getClient: (): BaseClient => ({
+    listOpenIssues: () => Promise.resolve([]),
+    listAllIssues: () => Promise.resolve([]),
+    create: jest.fn(),
+    update: jest.fn(),
     close: mockClose,
   }),
 }));
 
-const MUTATION = {
+const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
   type: 'binary_expression',
   text: 'val === 3',
   index: 36,
+  line: 1,
   fileName: 'test/source.js',
   mutationTested: true,
   mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',

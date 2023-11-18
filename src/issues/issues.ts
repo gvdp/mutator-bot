@@ -1,21 +1,22 @@
 import { config } from '../config.js';
 import { getClient } from './client/client';
+import { differenceInDays } from 'date-fns';
 
 const closeObsoleteIssues = async (mutations: MutationState) => {
   const client = getClient();
 
-  const existingIssues = await client.list();
+  const existingIssues = await client.listOpenIssues();
 
   console.log('existingIssues', existingIssues);
 
   /* eslint-disable no-await-in-loop */
   for (const issue of existingIssues) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
-      (mutationKey) => issue.includes(mutationKey),
+      (mutationKey) => issue.title.includes(mutationKey),
     );
     console.log(issue, mutationWithIssueKeyExists);
 
-    const issueKey = issue.split('\t')[0];
+    const issueKey = issue.id;
 
     if (!mutationWithIssueKeyExists) {
       console.log('issue has key which does not exist as mutation, deleting');
@@ -57,29 +58,21 @@ const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
 const updateExistingIssueBodies = async (mutations: MutationState) => {
   const client = getClient();
 
-  const existingIssues = await client.list();
+  const existingIssues = await client.listOpenIssues();
   console.log('existingIssues', existingIssues);
   /* eslint-disable no-await-in-loop */
   for (const issue of existingIssues) {
-    const issueKey = issue.split('\t')[0];
+    const issueKey = issue.id;
     const mutationKey = Object.keys(mutations).find((mutationKey) =>
-      issue.includes(mutationKey),
+      issue.title.includes(mutationKey),
     );
 
     if (!mutationKey) {
-      console.error(
-        'no mutation found for ',
-        issueKey,
-        ' in the current state',
-      );
+      console.error(`no mutation found for ${issueKey} in the current state`);
       continue;
     }
 
-    console.log(
-      `issue ${issueKey} exists for mutation`,
-      mutations[mutationKey],
-    );
-    // todo: add issueCreated property here with correct link
+    console.log(`issue ${issueKey} exists for mutation`, mutationKey);
     mutations[mutationKey].issueCreated = issueKey;
     console.log('updating issue with latest form of body');
     await client.update(mutations[mutationKey], issueKey);
@@ -109,25 +102,36 @@ const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
 
   console.log('processing mutation results, creating issues if needed');
 
-  const existingIssues = await client.list();
+  const existingOpenIssues = await client.listOpenIssues();
+  const existingAllIssues = await client.listAllIssues();
 
   /* eslint-disable no-await-in-loop */
   let createdIssues = 0;
-  // todo: limit this based on already created (but maybe closed) issues this week
   for (const mutation of Object.values(mutations).filter(
     ({ mutationSurvived }) => mutationSurvived,
   )) {
     console.log(
       'checking for max limit',
-      existingIssues.length + createdIssues,
+      existingOpenIssues.length + createdIssues,
       '>=',
       config.maxConcurrentOpenIssues,
     );
     if (
-      existingIssues.length + createdIssues >=
+      existingOpenIssues.length + createdIssues >=
       config.maxConcurrentOpenIssues
     ) {
       console.log('max number of issues created, exiting');
+      break;
+    }
+
+    const issuesCreatedThisWeek = existingAllIssues.filter(
+      ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,
+    );
+    console.log('issuesCreatedThisWeek', issuesCreatedThisWeek);
+    if (issuesCreatedThisWeek.length >= config.maxIssuesPerWeek) {
+      console.log(
+        `Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`,
+      );
       break;
     }
 

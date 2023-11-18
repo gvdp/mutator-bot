@@ -18,6 +18,7 @@
     "mutate:build": "node dist/index.js find-mutations",
     "run-mutations:build": "node dist/index.js run-mutations",
     "update-issues:build": "node dist/index.js update-issues",
+    "update-issues:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-issues",
     "retest-mutations:build": "node dist/index.js retest-mutations",
     "build": "rm -rf dist && ncc build src/index.ts -o dist -s",
     "lint": "concurrently \"pnpm:lint:*\"",
@@ -49,6 +50,7 @@
     ]
   },
   "dependencies": {
+    "date-fns": "^2.30.0",
     "envalid": "^8.0.0",
     "glob": "9.3.4",
     "tree-sitter": "0.20.6",

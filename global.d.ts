@@ -21,8 +21,16 @@ declare interface MutationState {
   [key: string]: Mutation;
 }
 
+declare type IssueState = 'OPEN' | 'CLOSED';
+declare interface Issue {
+  state: IssueState;
+  openedDate: Date;
+  title: string;
+  id: string;
+}
 declare interface BaseClient {
-  list: () => Promise<string[]>;
+  listOpenIssues: () => Promise<Issue[]>;
+  listAllIssues: () => Promise<Issue[]>;
   close: (issueKey: string) => Promise<void>;
   create: (mutation: Mutation) => Promise<string>;
   update: (mutation: Mutation, issueKey: string) => Promise<void>;
@@ -54,6 +62,7 @@ declare module '*.js' {
   export const config: {
     mutationsToTestInOneRun: number;
     maxConcurrentOpenIssues: number;
+    maxIssuesPerWeek: number;
   };
   export const saveMutationState: (state: MutationState) => void;
   export const getMutationState: () => MutationState;

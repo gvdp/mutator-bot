@@ -1,4 +1,5 @@
 export const config = {
-  maxConcurrentOpenIssues: 1,
+  maxConcurrentOpenIssues: 3,
+  maxIssuesPerWeek: 3,
   mutationsToTestInOneRun: 5,
 };

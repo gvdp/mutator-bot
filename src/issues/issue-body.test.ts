@@ -1,5 +1,5 @@
 import { getIssueBody } from './issue-body';
-import {expect} from '@jest/globals'
+import { expect } from '@jest/globals';
 
 const MUTATION = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
@@ -15,8 +15,8 @@ const MUTATION = {
 };
 
 function textMatches(a: string, b: string) {
-  const isAString = typeof a ===  'string';
-  const isBString = typeof b ===  'string';
+  const isAString = typeof a === 'string';
+  const isBString = typeof b === 'string';
 
   const strippedA = a.replaceAll(/^ /g, '').replaceAll(/^$\n/gm, '');
   const strippedB = a.replaceAll(/^ /g, '').replaceAll(/^$\n/gm, '');
@@ -29,7 +29,6 @@ function textMatches(a: string, b: string) {
 expect.addEqualityTesters([textMatches]);
 
 test('should transform mutation into readable issue body', () => {
-  
   expect(getIssueBody(MUTATION, {})).toEqual(
     `Mutation location: 'test/source.js:10'
       Original statement: 
