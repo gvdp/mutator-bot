@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.17.0](https://github.com/gvdp/mutator-bot/compare/v1.16.4...v1.17.0) (2023-11-18)
+
+### Features
+
+- limit issues created per week ([1e9661a](https://github.com/gvdp/mutator-bot/commit/1e9661a1402a9ce2916b53f03c52851a1c204b7f))
+
+### Bug Fixes
+
+- add jest globals ([5eb1ad3](https://github.com/gvdp/mutator-bot/commit/5eb1ad3ac99612f9b0d21206af4d45ca66a7d8c0))
+
 ### [1.16.4](https://github.com/gvdp/mutator-bot/compare/v1.16.3...v1.16.4) (2023-11-13)
 
 ### Bug Fixes
