@@ -2,7 +2,7 @@ import { exec } from 'node:child_process';
 
 export const executeScript = async (script) =>
   new Promise((resolve) => {
-    console.log('execute', script);
+    console.log('executing', script);
     const minutes = 1000 * 60;
     exec(script, { timeout: Number(minutes) }, (error, stdout) => {
       if (error) {
@@ -13,7 +13,7 @@ export const executeScript = async (script) =>
       }
 
       // console.debug(`stdout: ${stdout}`);
-      console.log('script executed succesfully');
+      // console.log('script executed succesfully');
 
       resolve(stdout);
     });

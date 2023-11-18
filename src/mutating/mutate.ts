@@ -42,7 +42,7 @@ const getParserForFile = (fileName: string) => {
 export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const parser = new Parser();
 
-  console.log('mutating', mutation);
+  console.log('mutating', mutation.id);
 
   parser.setLanguage(getParserForFile(mutation.fileName));
 
@@ -114,7 +114,7 @@ export const identifyMutations = (sourceCode: string, fileName: string) => {
         });
       }
     } else {
-      console.debug('ignoring', cursor.currentNode.type);
+      // console.debug('ignoring', cursor.currentNode.type);
     }
 
     if (cursor.gotoFirstChild()) {
@@ -158,7 +158,7 @@ export const verifyTestSucceedsWithoutMutation = async () => {
 };
 
 export const runMutationForFile = async (mutation: Mutation) => {
-  console.log('running mutation', mutation);
+  console.log('running mutation', mutation.id);
   const { fileName } = mutation;
 
   const sourceCode = fs.readFileSync(fileName, 'utf8');
@@ -173,7 +173,7 @@ export const runMutationForFile = async (mutation: Mutation) => {
 
   fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
 
-  console.log('running tests for mutation', mutation);
+  console.log('running tests for mutation', mutation.id);
   const testSucceeded = await executeScript(TEST_COMMAND);
   console.log('testSucceeded', testSucceeded);
   mutation.mutationTested = true;
