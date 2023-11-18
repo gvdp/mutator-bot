@@ -1,4 +1,5 @@
 import { getIssueBody } from '../issue-body';
+import { sub } from 'date-fns';
 
 export class DummyIssueClient implements BaseClient {
   listOpenIssues = async () => {
@@ -18,7 +19,7 @@ export class DummyIssueClient implements BaseClient {
         title: 'Dummy issue 1',
         state: 'CLOSED' as IssueState,
         id: '1',
-        openedDate: new Date(),
+        openedDate: sub(new Date(), { days: 10 }),
       },
       {
         title: 'Dummy issue 2',
@@ -40,7 +41,7 @@ export class DummyIssueClient implements BaseClient {
   };
 
   create = async (mutation: Mutation) => {
-    console.log('creating issue for', mutation);
+    console.log('creating issue for', mutation.id);
 
     const createdIssue = `Dummy issue ${mutation.id}`;
 

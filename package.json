@@ -21,6 +21,7 @@
     "update-issues:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-issues",
     "retest-mutations:build": "node dist/index.js retest-mutations",
     "build": "rm -rf dist && ncc build src/index.ts -o dist -s",
+    "built:all": "MUTATION_FILE=test-mutations.json node dist/index.js all",
     "lint": "concurrently \"pnpm:lint:*\"",
     "lint:eslint": "eslint src",
     "lint:tsc": "tsc",
@@ -29,6 +30,7 @@
     "test": "jest test",
     "test:mutation": "jest test -c jest.config.mutation.cjs",
     "test:watch": "jest --watch",
+    "full-local-test": "rm test-mutations.json && pnpm build && pnpm built:all && pnpm compare-results",
     "compare-results": "json-diff test-mutations.json expected-mutations.json",
     "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare-commit-hook": "husky install"

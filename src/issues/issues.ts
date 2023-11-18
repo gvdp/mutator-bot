@@ -105,17 +105,25 @@ const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
   const existingOpenIssues = await client.listOpenIssues();
   const existingAllIssues = await client.listAllIssues();
 
+  const issuesCreatedThisWeek = existingAllIssues.filter(
+    ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,
+  );
+  console.log('issuesCreatedThisWeek', issuesCreatedThisWeek);
+
   /* eslint-disable no-await-in-loop */
   let createdIssues = 0;
   for (const mutation of Object.values(mutations).filter(
     ({ mutationSurvived }) => mutationSurvived,
   )) {
-    console.log(
-      'checking for max limit',
-      existingOpenIssues.length + createdIssues,
-      '>=',
-      config.maxConcurrentOpenIssues,
-    );
+    console.log(`mutation ${mutation.id} survived`);
+    console.log('checking if issue needs to be created');
+    console.table({
+      'existingOpenIssues.length': existingOpenIssues.length,
+      'createdIssues,': createdIssues,
+      'issuesCreatedThisWeek.length': issuesCreatedThisWeek.length,
+      'config.maxConcurrentOpenIssues': config.maxConcurrentOpenIssues,
+      'config.maxIssuesPerWeek': config.maxIssuesPerWeek,
+    });
     if (
       existingOpenIssues.length + createdIssues >=
       config.maxConcurrentOpenIssues
@@ -124,10 +132,6 @@ const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
       break;
     }
 
-    const issuesCreatedThisWeek = existingAllIssues.filter(
-      ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,
-    );
-    console.log('issuesCreatedThisWeek', issuesCreatedThisWeek);
     if (issuesCreatedThisWeek.length >= config.maxIssuesPerWeek) {
       console.log(
         `Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`,
