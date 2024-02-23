@@ -27,14 +27,24 @@
     "lint:tsc": "tsc",
     "lint:format": "prettier --check .",
     "lint:format:fix": "prettier --write .",
-    "test-src": "jest src",
-    "test": "jest test",
+    "test": "ava",
+    "test:watch": "ava --watch",
     "test:mutation": "jest test -c jest.config.mutation.cjs",
-    "test:watch": "jest --watch",
     "full-local-test": "rm test-mutations.json && pnpm build && pnpm built:all && pnpm compare-results",
     "compare-results": "json-diff test-mutations.json expected-mutations.json",
     "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare": "husky"
+  },
+  "ava": {
+    "files": [
+      "src/**/*.test\\.ts"
+    ],
+    "typescript": {
+      "rewritePaths": {
+        "src/": "dist/"
+      },
+      "compile": "tsc"
+    }
   },
   "keywords": [],
   "author": "",
@@ -62,6 +72,7 @@
     "yargs": "17.7.2"
   },
   "devDependencies": {
+    "@ava/typescript": "4.1.0",
     "@babel/core": "7.23.2",
     "@babel/node": "7.22.19",
     "@babel/preset-env": "7.23.2",
@@ -69,10 +80,12 @@
     "@jest/globals": "29.7.0",
     "@types/jest": "29.5.8",
     "@types/node": "20.8.10",
+    "@types/sinon": "17.0.3",
     "@types/yargs": "17.0.29",
     "@typescript-eslint/eslint-plugin": "6.9.1",
     "@typescript-eslint/parser": "6.9.1",
     "@vercel/ncc": "0.38.1",
+    "ava": "6.1.1",
     "babel-jest": "29.7.0",
     "concurrently": "8.2.2",
     "eslint": "8.53.0",
@@ -82,6 +95,7 @@
     "lint-staged": "13.2.0",
     "nodemon": "2.0.22",
     "prettier": "2.8.7",
+    "sinon": "17.0.1",
     "ts-node": "10.9.1",
     "typescript": "5.2.2"
   },

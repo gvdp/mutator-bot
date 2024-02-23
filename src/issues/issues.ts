@@ -31,7 +31,6 @@ const closeObsoleteIssues = async (mutations: MutationState) => {
 
 const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
   const client = getClient();
-
   /* eslint-disable no-await-in-loop */
 
   for (const mutation of Object.values(mutations).filter(

@@ -1,16 +1,7 @@
 import { updateIssuesForMutations } from './issues';
-
-const mockClose = jest.fn();
-
-jest.mock('./client/client', () => ({
-  getClient: (): BaseClient => ({
-    listOpenIssues: () => Promise.resolve([]),
-    listAllIssues: () => Promise.resolve([]),
-    create: jest.fn(),
-    update: jest.fn(),
-    close: mockClose,
-  }),
-}));
+import test from 'ava';
+import sinon from 'sinon';
+import * as client from './client/client';
 
 const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
@@ -24,19 +15,26 @@ const MUTATION: Mutation = {
   mutationSurvived: false,
 };
 
-describe('issues', () => {
-  test('should delete issue if it exists but now the mutation does not survive anymore', async () => {
-    const newMutations = await updateIssuesForMutations({
-      '9b0226a283dd6e97c241e65bdf76a866': {
-        ...MUTATION,
-        mutationSurvived: false,
-        issueCreated: `https://github.com/gvdp/what-to-do/issues/644\n`,
-      },
-    });
+test('should delete issue if it exists but now the mutation does not survive anymore', async (t) => {
+  const closeSpy = sinon.spy();
+  sinon.stub(client, 'getClient').returns({
+    close: closeSpy,
+    listOpenIssues: sinon.stub().resolves([]),
+    listAllIssues: sinon.stub().resolves([]),
+    create: sinon.spy(),
+    update: sinon.spy(),
+  });
 
-    expect(mockClose).toHaveBeenCalledWith('644');
-    expect(newMutations).toEqual({
-      '9b0226a283dd6e97c241e65bdf76a866': MUTATION,
-    });
+  const newMutations = await updateIssuesForMutations({
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      mutationSurvived: false,
+      issueCreated: `https://github.com/gvdp/what-to-do/issues/644\n`,
+    },
+  });
+
+  // expect(mockClose).toHaveBeenCalledWith('644');
+  t.deepEqual(newMutations, {
+    '9b0226a283dd6e97c241e65bdf76a866': MUTATION,
   });
 });

@@ -1,18 +1,16 @@
-import { env } from '../../environment.js';
-import { getClient } from './client';
+import sinon from 'sinon';
+import * as env from '../../environment';
+import { getClient } from './client.js';
 import { DummyIssueClient } from './dummy-issue-client';
 import { GithubIssueClient } from './github-issue-client';
+import test from 'ava';
 
-jest.mock('../../environment.js');
+test('should get dummyClient by default', (t) => {
+  sinon.stub(env, 'env').value({ CREATE_ISSUES: false });
+  t.true(getClient() instanceof DummyIssueClient);
+});
 
-describe('client', () => {
-  it('should get dummyClient by default', () => {
-    env.CREATE_ISSUES = false;
-    expect(getClient()).toBeInstanceOf(DummyIssueClient);
-  });
-
-  it('should get githubclient when create issues is true', () => {
-    env.CREATE_ISSUES = true;
-    expect(getClient()).toBeInstanceOf(GithubIssueClient);
-  });
+test('should get githubclient when create issues is true', (t) => {
+  sinon.stub(env, 'env').value({ CREATE_ISSUES: true });
+  t.true(getClient() instanceof GithubIssueClient);
 });
