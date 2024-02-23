@@ -4,6 +4,9 @@ on:
     tags:
       - '**'
 
+env:
+  VOLTA_FEATURE_PNPM: 1
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -18,8 +21,6 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
           # Defaults to the user or organization that owns the workflow file
           scope: '@gvdp'
-      - run: volta install node
-      - run: volta install pnpm
       - run: pnpm install
       - run: pnpm build
       - run: pnpm publish --no-git-checks
