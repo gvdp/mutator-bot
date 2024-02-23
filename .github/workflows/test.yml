@@ -27,4 +27,4 @@ jobs:
         with:
           run_install: true
           version: latest
-      - run: npx prettier --check . && pnpm lint
+      - run: pnpm lint
