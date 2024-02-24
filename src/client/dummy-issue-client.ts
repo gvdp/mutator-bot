@@ -1,7 +1,25 @@
-import { getIssueBody } from '../issue-body';
+import { getIssueBody } from '../issues/issue-body';
 import { sub } from 'date-fns';
 
 export class DummyIssueClient implements BaseClient {
+  createDashboardIssue = () => {
+    return Promise.resolve('10');
+  };
+
+  updateDashboardIssue = (issueKey: string, dbContent: string) => {
+    console.log('updating', issueKey, dbContent);
+    return Promise.resolve();
+  };
+
+  getDashboardIssue = () => {
+    return Promise.resolve({
+      title: 'Dummy issue 1',
+      state: 'OPEN' as IssueState,
+      id: '1',
+      openedDate: new Date(),
+    });
+  };
+
   listOpenIssues = async () => {
     return [
       {

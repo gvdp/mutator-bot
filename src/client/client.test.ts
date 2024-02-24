@@ -1,5 +1,5 @@
 import sinon from 'sinon';
-import * as env from '../../environment';
+import * as env from '../environment';
 import { getClient } from './client.js';
 import { DummyIssueClient } from './dummy-issue-client';
 import { GithubIssueClient } from './github-issue-client';

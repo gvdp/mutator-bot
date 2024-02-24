@@ -1,7 +1,7 @@
 import sinon from 'sinon';
 import { GithubIssueClient } from './github-issue-client';
 import test from 'ava';
-import * as execute from '../../util/execute';
+import * as execute from '../util/execute';
 
 test('should list github issues', async (t) => {
   sinon

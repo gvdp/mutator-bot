@@ -1,7 +1,7 @@
 import { updateIssuesForMutations } from './issues';
 import test from 'ava';
 import sinon from 'sinon';
-import * as client from './client/client';
+import * as client from '../client/client';
 
 const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
@@ -23,6 +23,9 @@ test('should delete issue if it exists but now the mutation does not survive any
     listAllIssues: sinon.stub().resolves([]),
     create: sinon.spy(),
     update: sinon.spy(),
+    createDashboardIssue: sinon.spy(),
+    updateDashboardIssue: sinon.spy(),
+    getDashboardIssue: sinon.spy(),
   });
 
   const newMutations = await updateIssuesForMutations({

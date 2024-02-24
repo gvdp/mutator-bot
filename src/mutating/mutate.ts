@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import { typescript } from 'tree-sitter-typescript';
-import { executeScript } from '../util/execute.js';
+import { executeScript } from '../util/execute';
 import { getCodeFromFile } from '../util/files.js';
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';

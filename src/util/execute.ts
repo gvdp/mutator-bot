@@ -1,6 +1,6 @@
 import { exec } from 'node:child_process';
 
-export const executeScript = async (script: string) =>
+export const executeScript = async (script: string): Promise<string | false> =>
   new Promise((resolve) => {
     console.log('executing', script);
     const minutes = 1000 * 60;

@@ -1,5 +1,5 @@
 import { config } from '../config.js';
-import { getClient } from './client/client';
+import { getClient } from '../client/client';
 import { differenceInDays } from 'date-fns';
 
 const closeObsoleteIssues = async (mutations: MutationState) => {

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { updateDashboardIssue } from './dashboard/dashboard';
 import { closeIssues, updateIssuesForMutations } from './issues/issues';
 import { verifyTestSucceedsWithoutMutation } from './mutating/mutate';
 import {
@@ -56,6 +57,18 @@ argv
       let mutations = getMutationState();
       mutations = await updateIssuesForMutations(mutations);
       saveMutationState(mutations);
+    },
+  )
+  .command(
+    'update-dashboard',
+    'update dashboard issue',
+    () => {},
+    async () => {
+      console.log('updating dashboard issue');
+      const mutations = getMutationState();
+      await updateDashboardIssue(mutations);
+      // mutations = await updateIssuesForMutations(mutations);
+      // saveMutationState(mutations);
     },
   )
   .command(

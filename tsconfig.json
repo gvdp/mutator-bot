@@ -112,6 +112,6 @@
     "src/**/*.ts",
     "src/**/*.js",
     "global.d.ts",
-    "src/issues/client/client.ts"
+    "src/client/client.ts"
   ]
 }

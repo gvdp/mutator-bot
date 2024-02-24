@@ -1,6 +1,6 @@
 import * as fs from 'node:fs';
 import { config } from '../config.js';
-import { env } from '../environment.js';
+import { env } from '../environment';
 import { getSourceFiles } from '../util/files.js';
 import {
   getMutationsForFiles,

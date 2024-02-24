@@ -1,4 +1,4 @@
-import { env } from '../../environment.js';
+import { env } from '../environment';
 import { DummyIssueClient } from './dummy-issue-client';
 import { GithubIssueClient } from './github-issue-client';
 

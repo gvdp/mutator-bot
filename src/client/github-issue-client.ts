@@ -1,12 +1,29 @@
 import fs from 'node:fs';
-import { executeScript } from '../../util/execute';
-import { getIssueBody } from '../issue-body';
+import { getIssueBody } from '../issues/issue-body';
+import { executeScript } from '../util/execute';
 
 const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
 const sha = process.env.GITHUB_SHA;
 
+const DASHBOARD_TITLE = 'Mutation testing dashboard';
+
 export class GithubIssueClient implements BaseClient {
+  getDashboardIssue = async () => {
+    const issues = await this.getIssues();
+
+    return issues.find(
+      (issue) =>
+        issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),
+    );
+  };
+
   listOpenIssues = async () => {
+    return (await this.getIssues()).filter((issue) =>
+      issue.title.includes('Mutation survived'),
+    );
+  };
+
+  private getIssues = async () => {
     const issueList = await executeScript('gh issue list --state open');
 
     if (typeof issueList !== 'string') {
@@ -16,8 +33,7 @@ export class GithubIssueClient implements BaseClient {
     const issueStrings = issueList.split('\n');
     return issueStrings
       .slice(0, issueStrings.length - 1)
-      .map(this.mapStringToIssue)
-      .filter((issue) => issue.title.includes('Mutation survived'));
+      .map(this.mapStringToIssue);
   };
 
   mapStringToIssue = (issue: string): Issue => ({
@@ -45,6 +61,28 @@ export class GithubIssueClient implements BaseClient {
     await executeScript(`gh issue close ${issueKey}`);
   };
 
+  createDashboardIssue = async () => {
+    const tmpfile = '.tmp-issue-body';
+    fs.writeFileSync(
+      tmpfile,
+      `
+      # Mutation Dashboard
+    
+    `,
+    );
+
+    const createdIssue = await executeScript(
+      `gh issue create --title "${DASHBOARD_TITLE}" --body-file "${tmpfile}"`,
+    );
+
+    if (createdIssue === false) {
+      throw new Error('creating dashboard issue failed');
+    }
+
+    return createdIssue;
+  };
+
+  // todo: this should only contain the create functionality, determining the body and the title etc. should be generic
   create = async (mutation: Mutation) => {
     console.log('creating issue for', mutation);
     const body = getIssueBody(mutation, { repoUrl, sha });
@@ -59,6 +97,17 @@ export class GithubIssueClient implements BaseClient {
     return typeof createdIssue === 'string'
       ? createdIssue.replaceAll('\n', '')
       : '';
+  };
+
+  updateDashboardIssue = async (issueKey: string, dbContent: string) => {
+    // const body = getIssueBody(mutation, { repoUrl, sha });
+    // // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+    const tmpfile = '.tmp-issue-body';
+    fs.writeFileSync(tmpfile, dbContent);
+
+    await executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
+
+    fs.rmSync(tmpfile);
   };
 
   update = async (mutation: Mutation, issueKey: string) => {
