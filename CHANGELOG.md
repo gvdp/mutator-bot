@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.18.0](https://github.com/gvdp/mutator-bot/compare/v1.17.0...v1.18.0) (2024-02-24)
+
+### Features
+
+- add command to add a dashboard issue ([0659450](https://github.com/gvdp/mutator-bot/commit/065945008ad36e128ef682bee4f60e9aebe93d89))
+
 ## [1.17.0](https://github.com/gvdp/mutator-bot/compare/v1.16.4...v1.17.0) (2023-11-18)
 
 ### Features
