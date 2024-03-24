@@ -18,8 +18,8 @@ dependencies:
     specifier: 0.20.6
     version: 0.20.6
   tree-sitter-javascript:
-    specifier: 0.20.1
-    version: 0.20.1
+    specifier: 0.20.4
+    version: 0.20.4
   tree-sitter-typescript:
     specifier: 0.20.3
     version: 0.20.3
@@ -5880,11 +5880,11 @@ packages:
     hasBin: true
     dev: true
 
-  /tree-sitter-javascript@0.20.1:
-    resolution: {integrity: sha512-2LNRAw6vd6NDGf5DvAZTaIJDv0j7519bbDsQQ9jnT7uC91efvbn2BxOagNs7u41LSbmsuScjkM8VeN0mnya1iw==}
+  /tree-sitter-javascript@0.20.4:
+    resolution: {integrity: sha512-7IUgGkZQROI7MmX2ErKhE3YP4+rM2qwBy5JeukE7fJQMEYP9nHpxvuQpa+eOX+hE1im2pWVc1yDCfVKKCBtxww==}
     requiresBuild: true
     dependencies:
-      nan: 2.17.0
+      nan: 2.18.0
     dev: false
 
   /tree-sitter-typescript@0.20.3:

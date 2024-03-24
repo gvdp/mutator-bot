@@ -68,7 +68,7 @@
     "envalid": "8.0.0",
     "glob": "9.3.5",
     "tree-sitter": "0.20.6",
-    "tree-sitter-javascript": "0.20.1",
+    "tree-sitter-javascript": "0.20.4",
     "tree-sitter-typescript": "0.20.3",
     "yargs": "17.7.2"
   },
