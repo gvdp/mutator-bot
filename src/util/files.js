@@ -1,5 +1,5 @@
+import { glob } from 'glob';
 import fs from 'node:fs';
-import glob from 'glob';
 import { env } from '../environment';
 
 export const getSourceFiles = async () => {
