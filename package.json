@@ -102,7 +102,7 @@
   },
   "main": "dist/index.js",
   "engines": {
-    "node": "21.7.2"
+    "node": "21.7.3"
   },
   "targets": {
     "default": {
