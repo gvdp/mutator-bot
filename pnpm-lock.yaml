@@ -12,8 +12,8 @@ dependencies:
     specifier: 8.0.0
     version: 8.0.0
   glob:
-    specifier: 10.4.2
-    version: 10.4.2
+    specifier: 10.4.5
+    version: 10.4.5
   tree-sitter:
     specifier: 0.20.6
     version: 0.20.6
@@ -3714,9 +3714,8 @@ packages:
       is-glob: 4.0.3
     dev: true
 
-  /glob@10.4.2:
-    resolution: {integrity: sha512-GwMlUF6PkPo3Gk21UxkCohOv0PLcIXVtKyLlpEI28R/cO/4eNOdmLk3CMW1wROV/WR/EsZOWAfBbBOqYvs88/w==}
-    engines: {node: '>=16 || 14 >=14.18'}
+  /glob@10.4.5:
+    resolution: {integrity: sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==}
     hasBin: true
     dependencies:
       foreground-child: 3.1.1
