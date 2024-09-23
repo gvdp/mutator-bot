@@ -79,7 +79,7 @@
     "@babel/preset-env": "7.24.7",
     "@babel/preset-typescript": "7.24.7",
     "@jest/globals": "29.7.0",
-    "@types/jest": "29.5.12",
+    "@types/jest": "29.5.13",
     "@types/node": "20.16.5",
     "@types/sinon": "17.0.3",
     "@types/yargs": "17.0.32",
