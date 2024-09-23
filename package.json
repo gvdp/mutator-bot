@@ -82,7 +82,7 @@
     "@types/jest": "29.5.13",
     "@types/node": "20.16.5",
     "@types/sinon": "17.0.3",
-    "@types/yargs": "17.0.32",
+    "@types/yargs": "17.0.33",
     "@typescript-eslint/eslint-plugin": "7.17.0",
     "@typescript-eslint/parser": "7.17.0",
     "@vercel/ncc": "0.38.1",
