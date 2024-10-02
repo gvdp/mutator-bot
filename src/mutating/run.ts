@@ -69,10 +69,8 @@ export const retestMutations = async (mutations: MutationState) => {
   console.log('retesting mutations for existing issues', existingIssues);
 
   for (const mutation of existingIssues) {
-    /* eslint-disable no-await-in-loop */
     const mutationResult = await runMutationForFile(mutation);
     mutations[`${mutationResult.id}`] = mutationResult;
-    /* eslint-enable no-await-in-loop */
   }
 
   return mutations;
@@ -84,10 +82,8 @@ export const runMutations = async (mutations: MutationState) => {
     .slice(0, config.mutationsToTestInOneRun);
 
   for (const mutation of mutationsToTest) {
-    /* eslint-disable no-await-in-loop */
     const mutationResult = await runMutationForFile(mutation);
     mutations[`${mutationResult.id}`] = mutationResult;
-    /* eslint-enable no-await-in-loop */
   }
 
   return mutations;

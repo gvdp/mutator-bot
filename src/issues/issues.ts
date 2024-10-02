@@ -9,7 +9,6 @@ const closeObsoleteIssues = async (mutations: MutationState) => {
 
   console.log('existingIssues', existingIssues);
 
-  /* eslint-disable no-await-in-loop */
   for (const issue of existingIssues) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
       (mutationKey) => issue.title.includes(mutationKey),
@@ -24,14 +23,12 @@ const closeObsoleteIssues = async (mutations: MutationState) => {
     }
     // Todo: remove these from mutations json too?
   }
-  /* eslint-enable no-await-in-loop */
 
   return mutations;
 };
 
 const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
   const client = getClient();
-  /* eslint-disable no-await-in-loop */
 
   for (const mutation of Object.values(mutations).filter(
     ({ issueCreated, mutationSurvived }) =>
@@ -49,7 +46,6 @@ const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
     await client.close(issueKey);
     delete mutation.issueCreated;
   }
-  /* eslint-enable no-await-in-loop */
 
   return mutations;
 };
@@ -59,7 +55,6 @@ const updateExistingIssueBodies = async (mutations: MutationState) => {
 
   const existingIssues = await client.listOpenIssues();
   console.log('existingIssues', existingIssues);
-  /* eslint-disable no-await-in-loop */
   for (const issue of existingIssues) {
     const issueKey = issue.id;
     const mutationKey = Object.keys(mutations).find((mutationKey) =>
@@ -76,7 +71,6 @@ const updateExistingIssueBodies = async (mutations: MutationState) => {
     console.log('updating issue with latest form of body');
     await client.update(mutations[mutationKey], issueKey);
   }
-  /* eslint-enable no-await-in-loop */
 
   return mutations;
 };
@@ -109,7 +103,6 @@ const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
   );
   console.log('issuesCreatedThisWeek', issuesCreatedThisWeek);
 
-  /* eslint-disable no-await-in-loop */
   let createdIssues = 0;
   for (const mutation of Object.values(mutations).filter(
     ({ mutationSurvived }) => mutationSurvived,
@@ -157,7 +150,6 @@ const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
       throw new Error('Creating issue failed');
     }
   }
-  /* eslint-enable no-await-in-loop */
 
   return mutations;
 };
