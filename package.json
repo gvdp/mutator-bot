@@ -64,7 +64,7 @@
     ]
   },
   "dependencies": {
-    "date-fns": "3.6.0",
+    "date-fns": "4.1.0",
     "envalid": "8.0.0",
     "glob": "11.0.0",
     "tree-sitter": "0.20.6",
