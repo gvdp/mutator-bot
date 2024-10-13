@@ -1,0 +1,77 @@
+import sinon from 'sinon';
+import * as fileUtil from '../util/files';
+import { runMutationFinding } from './run';
+import test from 'ava';
+
+// jest.mock('../util/files');
+// jest.mock('../state/state');
+
+test.only('should not run when there are no source files', async (t) => {
+  sinon.stub(fileUtil, 'getSourceFiles').returns(Promise.resolve([]));
+
+  t.deepEqual(await runMutationFinding({}), {});
+});
+
+test('should return and save mutation state for all files', async (t) => {
+  sinon
+    .stub(fileUtil, 'getSourceFiles')
+    .returns(Promise.resolve(['source-file.js', 'other-file.js']));
+
+  sinon.stub(fileUtil, 'getCodeFromFile').callsFake((fileName) => {
+    if (fileName === 'source-file.js') return 'const a = 1 === 2';
+    if (fileName === 'other-file.js') return 'const b = 1 === 3';
+    return '';
+  });
+
+  // getSourceFiles.mockReturnValue(
+  //   Promise.resolve(['source-file.js', 'other-file.js']),
+  // );
+  // getCodeFromFile.mockImplementation((fileName) => {
+  //   if (fileName === 'source-file.js') return 'const a = 1 === 2';
+  //   if (fileName === 'other-file.js') return 'const b = 1 === 3';
+  //   return '';
+  // });
+
+  const expected = {
+    '3cfa7ef50c367dad04dfd3cd5e7b97ed': {
+      fileName: 'other-file.js',
+      id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
+      index: 10,
+      line: 0,
+      text: '1 === 3',
+      type: 'binary_===',
+    },
+    '5b8d26595627c631b6860b6a2947a5d9': {
+      fileName: 'source-file.js',
+      id: '5b8d26595627c631b6860b6a2947a5d9',
+      index: 10,
+      line: 0,
+      mutationTested: true,
+      text: '1 === 2',
+      type: 'binary_===',
+    },
+  };
+  t.deepEqual(
+    await runMutationFinding({
+      someId: {
+        line: 1,
+        fileName: 'source-file.js',
+        id: 'someId',
+        index: 10,
+        mutationTested: false,
+        text: '1 === 2',
+        type: 'binary_===',
+      },
+      '5b8d26595627c631b6860b6a2947a5d9': {
+        line: 2,
+        fileName: 'source-file.js',
+        id: '5b8d26595627c631b6860b6a2947a5d9',
+        index: 10,
+        mutationTested: true,
+        text: '1 === 2',
+        type: 'binary_===',
+      },
+    }),
+    expected,
+  );
+});
