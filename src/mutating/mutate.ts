@@ -6,7 +6,7 @@ import { typescript } from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute';
 import { getCodeFromFile } from '../util/files.js';
 
-const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test:mutation';
+const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
 
 const parsersForFileExtension: Record<string, ParserLang> = {
   js: JavaScript,
