@@ -119,18 +119,24 @@ export const identifyMutations = (sourceCode: string, fileName: string) => {
     }
 
     if (cursor.gotoFirstChild()) {
+      loop++;
       continue;
     }
 
     if (cursor.gotoNextSibling()) {
+      loop++;
       continue;
     }
-
+    let parentLoop = 0;
     do {
       cursor.gotoParent();
+      if (parentLoop >= 1000) {
+        console.warn(`stuck in goto parentloop in ${fileName}, breaking out`);
+      }
     } while (
       !cursor.currentNode.nextSibling &&
-      cursor.currentNode !== tree.rootNode
+      cursor.currentNode !== tree.rootNode &&
+      parentLoop++ < 1000
     );
 
     cursor.gotoNextSibling();
@@ -221,6 +227,7 @@ export const getMutationsForFiles = (sourceFiles: string[]): MutationState =>
 export const getUnmatchedNodesForFiles = (sourceFiles: string[]) =>
   sourceFiles.reduce(
     (unmatched: { type: string; text: string }[], fileName) => {
+      console.log('identifying unmatched nodes for ', fileName);
       const sourceCode = getCodeFromFile(fileName);
       const identified = identifyMutations(sourceCode, fileName);
       console.log(

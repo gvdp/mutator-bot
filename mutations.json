@@ -7,38 +7,6 @@
     "line": 16,
     "index": 446
   },
-  "ca0d3090e3550ad4a0e15a901ec0e941": {
-    "id": "ca0d3090e3550ad4a0e15a901ec0e941",
-    "type": "binary_!==",
-    "text": "cursor.currentNode.type !== cursor.nodeText &&\n      !ignored_types.includes(cursor.currentNode.type)",
-    "fileName": "src/mutating/mutate.ts",
-    "line": 82,
-    "index": 2423
-  },
-  "a668260730863e1470b4672b5532f31a": {
-    "id": "a668260730863e1470b4672b5532f31a",
-    "type": "binary_!==",
-    "text": "cursor.currentNode.type !== cursor.nodeText",
-    "fileName": "src/mutating/mutate.ts",
-    "line": 82,
-    "index": 2423
-  },
-  "8cee88b0ce8a3f6ad29ab1e4cdc96f01": {
-    "id": "8cee88b0ce8a3f6ad29ab1e4cdc96f01",
-    "type": "binary_===",
-    "text": "cursor.currentNode.type === nodeType &&\n          cursor.nodeText.includes(stringToReplace)",
-    "fileName": "src/mutating/mutate.ts",
-    "line": 87,
-    "index": 2657
-  },
-  "4356486a49cc809f907069d1a8bbe3e8": {
-    "id": "4356486a49cc809f907069d1a8bbe3e8",
-    "type": "binary_===",
-    "text": "cursor.currentNode.type === nodeType",
-    "fileName": "src/mutating/mutate.ts",
-    "line": 87,
-    "index": 2657
-  },
   "3fc43cd00a8b0f2feacdc8daf8592586": {
     "id": "3fc43cd00a8b0f2feacdc8daf8592586",
     "type": "binary_===",
@@ -70,21 +38,5 @@
     "fileName": "src/client/github-issue-client.ts",
     "line": 47,
     "index": 1359
-  },
-  "20615387e5ac06703cea19b799b0b23e": {
-    "id": "20615387e5ac06703cea19b799b0b23e",
-    "type": "binary_===",
-    "text": "createdIssue === false",
-    "fileName": "src/client/github-issue-client.ts",
-    "line": 77,
-    "index": 2111
-  },
-  "5cdfa5fa161a8369180c3b5fe4d1962a": {
-    "id": "5cdfa5fa161a8369180c3b5fe4d1962a",
-    "type": "binary_===",
-    "text": "typeof createdIssue === 'string'",
-    "fileName": "src/client/github-issue-client.ts",
-    "line": 96,
-    "index": 2805
   }
 }
