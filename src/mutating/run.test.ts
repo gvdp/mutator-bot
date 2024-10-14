@@ -5,7 +5,7 @@ import test from 'ava';
 
 // this is not a strict unit test because it uses a lot of dependent and stubbed functions, maybe it needs to have a different name
 
-test.only('should not run when there are no source files', async (t) => {
+test('should not run when there are no source files', async (t) => {
   sinon.stub(fileUtil, 'getSourceFiles').returns(Promise.resolve([]));
 
   t.deepEqual(await runMutationFinding({}), {});
@@ -21,15 +21,6 @@ test('should return and save mutation state for all files', async (t) => {
     if (fileName === 'other-file.js') return 'const b = 1 === 3';
     return '';
   });
-
-  // getSourceFiles.mockReturnValue(
-  //   Promise.resolve(['source-file.js', 'other-file.js']),
-  // );
-  // getCodeFromFile.mockImplementation((fileName) => {
-  //   if (fileName === 'source-file.js') return 'const a = 1 === 2';
-  //   if (fileName === 'other-file.js') return 'const b = 1 === 3';
-  //   return '';
-  // });
 
   const expected = {
     '3cfa7ef50c367dad04dfd3cd5e7b97ed': {

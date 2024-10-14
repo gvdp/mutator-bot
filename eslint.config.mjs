@@ -1,6 +1,7 @@
 import globals from 'globals';
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
+import ava from 'eslint-plugin-ava';
 
 export default [
   js.configs.recommended,
@@ -38,5 +39,10 @@ export default [
   {
     files: ['**/*.{js}'],
     ...tseslint.configs.disableTypeChecked,
+  },
+  {
+    files: ['**/*.test.{js,ts}'],
+    plugins: { ava },
+    rules: ava.configs['flat/recommended'].rules,
   },
 ];
