@@ -3,8 +3,7 @@ import * as fileUtil from '../util/files';
 import { runMutationFinding } from './run';
 import test from 'ava';
 
-// jest.mock('../util/files');
-// jest.mock('../state/state');
+// this is not a strict unit test because it uses a lot of dependent and stubbed functions, maybe it needs to have a different name
 
 test.only('should not run when there are no source files', async (t) => {
   sinon.stub(fileUtil, 'getSourceFiles').returns(Promise.resolve([]));
