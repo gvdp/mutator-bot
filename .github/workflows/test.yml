@@ -7,7 +7,7 @@ env:
   VOLTA_FEATURE_PNPM: 1
 
 jobs:
-  test:
+  unit-test:
     runs-on: ubuntu-latest
 
     steps:
