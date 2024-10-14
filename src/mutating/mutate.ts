@@ -4,7 +4,7 @@ import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import { typescript } from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute';
-import { getCodeFromFile } from '../util/files.js';
+import { getCodeFromFile } from '../util/files';
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
 
@@ -66,7 +66,7 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
 };
 
 export const identifyMutations = (sourceCode: string, fileName: string) => {
-  console.log('identifyng mutations in', fileName);
+  console.log('identifying mutations in', fileName);
   const parser = new Parser();
 
   parser.setLanguage(getParserForFile(fileName));
@@ -77,6 +77,7 @@ export const identifyMutations = (sourceCode: string, fileName: string) => {
   const cursor = tree.walk();
   cursor.gotoFirstChild();
   const unMatchedNodes = [];
+  let loop = 0;
   do {
     if (
       cursor.currentNode.type !== cursor.nodeText &&
@@ -133,10 +134,17 @@ export const identifyMutations = (sourceCode: string, fileName: string) => {
     );
 
     cursor.gotoNextSibling();
-  } while (cursor.currentNode !== tree.rootNode);
+    if (loop === 1000) {
+      console.warn(
+        `exiting loop for ${fileName} because of too many interations, maybe not all nodes have been correctly traversed`,
+      );
+    }
+  } while (cursor.currentNode !== tree.rootNode && loop++ < 1000);
 
   if (mutations.length > 0) {
     console.log('found', mutations.length, 'mutations');
+  } else {
+    console.log('no mutations in', fileName);
   }
   return { mutations, unMatchedNodes };
 };
