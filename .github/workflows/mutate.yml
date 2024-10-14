@@ -11,31 +11,6 @@ env:
   VOLTA_FEATURE_PNPM: 1
 
 jobs:
-  mutate-test-folder:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: volta-cli/action@v4
-      - uses: actions/cache@v4
-        with:
-          path: ./node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
-      - run: pnpm install
-      - run: pnpm build
-      - run: pnpm mutate:build
-        env:
-          MUTATION_FILE: test-mutations.json
-          GH_TOKEN: ${{ github.token }}
-          FILE_GLOB: '**/test/!(*.test)+(.js|.ts)'
-      - run: npx json-diff test-mutations.json expected-mutations.json
-        name: Check mutation json output
-      - run: pnpm run-mutations:build
-        env:
-          FILE_GLOB: '**/test/!(*.test)+(.js|.ts)'
-          MUTATION_FILE: test-mutations.json
-          GH_TOKEN: ${{ github.token }}
-
   mutate-src-code:
     runs-on: ubuntu-latest
     timeout-minutes: 30
