@@ -54,17 +54,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - run: pnpm retest-mutations:build
         env:
+          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
       - run: pnpm run-mutations:build
         env:
+          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           SAVE_UNMATCHED: true
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
       - run: pnpm update-issues:build
         env:
+          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
       - run: |
