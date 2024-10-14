@@ -3,16 +3,21 @@ name: Test
 on:
   push:
 
+env:
+  VOLTA_FEATURE_PNPM: 1
+
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
+      - uses: volta-cli/action@v4
+      - uses: actions/cache@v4
         with:
-          run_install: true
-          version: latest
+          path: ./node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm install
       - run: pnpm test
 
   lint:
@@ -20,10 +25,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v3
+      - uses: volta-cli/action@v4
+      - uses: actions/cache@v4
         with:
-          run_install: true
-          version: latest
+          path: ./node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm install
       - run: pnpm lint
 
   mutate-test-folder:
