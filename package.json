@@ -79,7 +79,7 @@
     "@babel/preset-env": "7.25.8",
     "@babel/preset-typescript": "7.25.7",
     "@eslint/js": "9.11.1",
-    "@types/node": "20.16.10",
+    "@types/node": "20.16.11",
     "@types/sinon": "17.0.3",
     "@types/yargs": "17.0.33",
     "ava": "6.1.3",
