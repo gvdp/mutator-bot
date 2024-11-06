@@ -54,6 +54,7 @@ jobs:
         name: Check mutation json output
       - run: pnpm run-mutations:build
         env:
+          TEST_COMMAND: pnpm test:test-source
           FILE_GLOB: '**/test/!(*.test)+(.js|.ts)'
           MUTATION_FILE: test-mutations.json
           GH_TOKEN: ${{ github.token }}

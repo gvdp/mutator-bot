@@ -19,7 +19,7 @@
     "index": 36,
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": false
   },
   "9f76460a853d6210c2b603df0f83434b": {
     "id": "9f76460a853d6210c2b603df0f83434b",

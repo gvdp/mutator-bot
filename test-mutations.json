@@ -6,9 +6,9 @@
     "fileName": "test/source.ts",
     "line": 7,
     "index": 111,
-    "mutationTested": true,
     "mutatedStatement": "const isThreeTs = (val) => {\n  return val === 3;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": true,
+    "mutationTested": true
   },
   "96f56b5ccaad0596e5df71f652cb4aec": {
     "id": "96f56b5ccaad0596e5df71f652cb4aec",
@@ -17,9 +17,9 @@
     "fileName": "test/source.js",
     "line": 1,
     "index": 36,
-    "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": false,
+    "mutationTested": true
   },
   "9f76460a853d6210c2b603df0f83434b": {
     "id": "9f76460a853d6210c2b603df0f83434b",
@@ -28,9 +28,9 @@
     "fileName": "test/source.js",
     "line": 5,
     "index": 86,
-    "mutationTested": true,
     "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": true,
+    "mutationTested": true
   },
   "16b5cbad3a316d028d92a53a527b1b3a": {
     "id": "16b5cbad3a316d028d92a53a527b1b3a",
@@ -39,8 +39,8 @@
     "fileName": "test/source.js",
     "line": 9,
     "index": 136,
-    "mutationTested": true,
     "mutatedStatement": "const isFive = (val) => {\n  return val !== 5;\n};",
-    "mutationSurvived": true
+    "mutationSurvived": true,
+    "mutationTested": true
   }
 }
