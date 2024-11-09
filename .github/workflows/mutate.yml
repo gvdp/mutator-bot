@@ -49,6 +49,7 @@ jobs:
           git config user.name "Your Name"
           npx prettier --write mutations.json
           git add mutations.json
+          git add unmatchedNodes.json
       # - run: git checkout dist
       - run: git status
       - run: 'git diff-index --quiet HEAD || git commit -m "chore: update mutation state [skip ci]"'
