@@ -26,6 +26,7 @@ jobs:
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           GH_TOKEN: ${{ github.token }}
+          # todo: no need to retest mutations if nothing changed in the source code
       - run: pnpm retest-mutations:build
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
@@ -52,5 +53,6 @@ jobs:
           git add unmatchedNodes.json
       # - run: git checkout dist
       - run: git status
-      - run: 'git diff-index --quiet HEAD || git commit -m "chore: update mutation state [skip ci]"'
+      # todo: check if the allow empty is necessary, or if we just can skip the commit altogether
+      - run: 'git diff-index --quiet HEAD || git commit -m "chore: update mutation state [skip ci]" --allow-empty'
       - run: git push
