@@ -54,5 +54,5 @@ jobs:
       # - run: git checkout dist
       - run: git status
       # todo: check if the allow empty is necessary, or if we just can skip the commit altogether
-      - run: 'git diff-index --quiet HEAD || git commit -m "chore: update mutation state [skip ci]" --allow-empty'
+      - run: 'git diff-index --quiet HEAD || git commit --allow-empty -m "chore: update mutation state [skip ci]"'
       - run: git push
