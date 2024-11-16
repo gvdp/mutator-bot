@@ -1,16 +1,16 @@
 import sinon from 'sinon';
 import { GithubIssueClient } from './github-issue-client';
-import test from 'ava';
-import * as execute from '../util/execute';
+import test, { ExecutionContext } from 'ava';
+import { ScriptUtil } from '../util/execute';
 
-test('should list github issues', async (t) => {
-  sinon
-    .stub(execute, 'executeScript')
-    .resolves(
+test('should list github issues', async (t: ExecutionContext) => {
+  const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
+    executeScript: Promise.resolve(
       'abcdef\tOPEN\tMutation survived\tsomething\t2022-01-01T00:00:00.000Z\n',
-    );
+    ),
+  });
 
-  const client = new GithubIssueClient();
+  const client = new GithubIssueClient(scriptUtilStub);
 
   t.deepEqual(await client.listOpenIssues(), [
     {
@@ -20,4 +20,39 @@ test('should list github issues', async (t) => {
       openedDate: new Date('2022-01-01T00:00:00.000Z'),
     },
   ]);
+});
+
+test('should get open dashboard issue', async (t: ExecutionContext) => {
+  const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
+    executeScript: sinon
+      .stub<[string], Promise<string>>()
+      .withArgs('gh issue list --state open')
+      .resolves(
+        'abcdef\tOPEN\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z\n',
+      ),
+  });
+
+  const client = new GithubIssueClient(scriptUtilStub);
+
+  t.deepEqual(await client.getDashboardIssue(), {
+    id: 'abcdef',
+    state: 'OPEN',
+    title: 'Mutation testing dashboard',
+    openedDate: new Date('2022-01-01T00:00:00.000Z'),
+  });
+});
+
+test('should not get dashboard issue if the status is closed', async (t: ExecutionContext) => {
+  const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
+    executeScript: sinon
+      .stub<[string], Promise<string>>()
+      .withArgs('gh issue list --state open')
+      .resolves(
+        'abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z\n',
+      ),
+  });
+
+  const client = new GithubIssueClient(scriptUtilStub);
+
+  t.deepEqual(await client.getDashboardIssue(), undefined);
 });

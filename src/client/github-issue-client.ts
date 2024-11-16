@@ -1,6 +1,7 @@
+import { ScriptUtil } from './../util/execute';
 import fs from 'node:fs';
 import { getIssueBody } from '../issues/issue-body';
-import { executeScript } from '../util/execute';
+// import { executeScript } from '../util/execute';
 
 const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
 const sha = process.env.GITHUB_SHA;
@@ -8,6 +9,12 @@ const sha = process.env.GITHUB_SHA;
 const DASHBOARD_TITLE = 'Mutation testing dashboard';
 
 export class GithubIssueClient implements BaseClient {
+  scriptUtil: ScriptUtil;
+
+  constructor(scriptUtil: ScriptUtil) {
+    this.scriptUtil = scriptUtil;
+  }
+
   getDashboardIssue = async () => {
     const issues = await this.getIssues();
 
@@ -24,7 +31,9 @@ export class GithubIssueClient implements BaseClient {
   };
 
   private getIssues = async () => {
-    const issueList = await executeScript('gh issue list --state open');
+    const issueList = await this.scriptUtil.executeScript(
+      'gh issue list --state open',
+    );
 
     if (typeof issueList !== 'string') {
       return [];
@@ -44,7 +53,9 @@ export class GithubIssueClient implements BaseClient {
   });
 
   listAllIssues = async () => {
-    const issueList = await executeScript('gh issue list --state all');
+    const issueList = await this.scriptUtil.executeScript(
+      'gh issue list --state all',
+    );
     if (typeof issueList !== 'string') {
       return [];
     }
@@ -58,7 +69,7 @@ export class GithubIssueClient implements BaseClient {
 
   close = async (issueKey: string) => {
     // todo: add comment to explain why the issue was closed
-    await executeScript(`gh issue close ${issueKey}`);
+    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);
   };
 
   createDashboardIssue = async () => {
@@ -71,7 +82,7 @@ export class GithubIssueClient implements BaseClient {
     `,
     );
 
-    const createdIssue = await executeScript(
+    const createdIssue = await this.scriptUtil.executeScript(
       `gh issue create --title "${DASHBOARD_TITLE}" --body-file "${tmpfile}"`,
     );
 
@@ -89,7 +100,7 @@ export class GithubIssueClient implements BaseClient {
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, body);
 
-    const createdIssue = await executeScript(
+    const createdIssue = await this.scriptUtil.executeScript(
       `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
     );
     fs.rmSync(tmpfile);
@@ -105,7 +116,9 @@ export class GithubIssueClient implements BaseClient {
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, dbContent);
 
-    await executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
+    await this.scriptUtil.executeScript(
+      `gh issue edit ${issueKey} --body-file ${tmpfile}`,
+    );
 
     fs.rmSync(tmpfile);
   };
@@ -116,7 +129,9 @@ export class GithubIssueClient implements BaseClient {
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, body);
 
-    await executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
+    await this.scriptUtil.executeScript(
+      `gh issue edit ${issueKey} --body-file ${tmpfile}`,
+    );
 
     fs.rmSync(tmpfile);
   };
