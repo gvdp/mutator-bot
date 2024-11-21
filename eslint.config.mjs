@@ -17,7 +17,7 @@ export default [
       },
     },
     rules: {
-      'no-unused-vars': ['error', { destructuredArrayIgnorePattern: '^_' }],
+      'no-unused-vars': ['off', { destructuredArrayIgnorePattern: '^_' }],
       '@typescript-eslint/no-unused-vars': [
         'error',
         { destructuredArrayIgnorePattern: '^_' },

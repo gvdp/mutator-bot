@@ -1,7 +1,7 @@
 import sinon from 'sinon';
-import { GithubIssueClient } from './github-issue-client';
+import { GithubIssueClient } from './github-issue-client.js';
 import test, { ExecutionContext } from 'ava';
-import { ScriptUtil } from '../util/execute';
+import { ScriptUtil } from '../util/execute.js';
 
 test('should list github issues', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {

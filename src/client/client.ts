@@ -1,7 +1,7 @@
-import { env } from '../environment';
-import { ScriptUtil } from '../util/execute';
-import { DummyIssueClient } from './dummy-issue-client';
-import { GithubIssueClient } from './github-issue-client';
+import { env } from '../environment.js';
+import { ScriptUtil } from '../util/execute.js';
+import { DummyIssueClient } from './dummy-issue-client.js';
+import { GithubIssueClient } from './github-issue-client.js';
 
 export const getClient: () => BaseClient = () =>
   env.CREATE_ISSUES

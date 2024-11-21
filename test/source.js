@@ -10,4 +10,4 @@ const isFive = (val) => {
   return val === 5;
 };
 
-module.exports = { isThree };
+export default { isThree };

@@ -1,9 +1,12 @@
 import { config } from '../config.js';
-import { getClient } from '../client/client';
+// import { getClient } from '../client/client.js';
 import { differenceInDays } from 'date-fns';
 
-const closeObsoleteIssues = async (mutations: MutationState) => {
-  const client = getClient();
+const closeObsoleteIssues = async (
+  mutations: MutationState,
+  client: BaseClient,
+) => {
+  // const client = getClient();
 
   const existingIssues = await client.listOpenIssues();
 
@@ -27,9 +30,10 @@ const closeObsoleteIssues = async (mutations: MutationState) => {
   return mutations;
 };
 
-const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
-  const client = getClient();
-
+const closeIssuesWithKilledMutations = async (
+  mutations: MutationState,
+  client: BaseClient,
+) => {
   for (const mutation of Object.values(mutations).filter(
     ({ issueCreated, mutationSurvived }) =>
       Boolean(issueCreated) && !mutationSurvived,
@@ -50,8 +54,11 @@ const closeIssuesWithKilledMutations = async (mutations: MutationState) => {
   return mutations;
 };
 
-const updateExistingIssueBodies = async (mutations: MutationState) => {
-  const client = getClient();
+const updateExistingIssueBodies = async (
+  mutations: MutationState,
+  client: BaseClient,
+) => {
+  // const client = getClient();
 
   const existingIssues = await client.listOpenIssues();
   console.log('existingIssues', existingIssues);
@@ -75,23 +82,32 @@ const updateExistingIssueBodies = async (mutations: MutationState) => {
   return mutations;
 };
 
-export const closeIssues = async function (mutations: MutationState) {
-  mutations = await closeIssuesWithKilledMutations(mutations);
+export const closeIssues = async function (
+  mutations: MutationState,
+  client: BaseClient,
+) {
+  mutations = await closeIssuesWithKilledMutations(mutations, client);
 
-  return closeObsoleteIssues(mutations);
+  return closeObsoleteIssues(mutations, client);
 };
-export const updateIssuesForMutations = async (mutations: MutationState) => {
-  mutations = await closeIssues(mutations);
+export const updateIssuesForMutations = async (
+  mutations: MutationState,
+  client: BaseClient,
+) => {
+  mutations = await closeIssues(mutations, client);
 
-  mutations = await updateExistingIssueBodies(mutations);
+  mutations = await updateExistingIssueBodies(mutations, client);
 
-  mutations = await createIssuesForSurvivingMutations(mutations);
+  mutations = await createIssuesForSurvivingMutations(mutations, client);
 
   return mutations;
 };
 
-const createIssuesForSurvivingMutations = async (mutations: MutationState) => {
-  const client = getClient();
+const createIssuesForSurvivingMutations = async (
+  mutations: MutationState,
+  client: BaseClient,
+) => {
+  // const client = getClient();
 
   console.log('processing mutation results, creating issues if needed');
 

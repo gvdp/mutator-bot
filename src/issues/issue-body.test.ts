@@ -1,4 +1,4 @@
-import { getIssueBody } from './issue-body';
+import { getIssueBody } from './issue-body.js';
 import test from 'ava';
 
 const MUTATION = {

@@ -1,6 +1,6 @@
-import { ScriptUtil } from './../util/execute';
+import { ScriptUtil } from './../util/execute.js';
 import fs from 'node:fs';
-import { getIssueBody } from '../issues/issue-body';
+import { getIssueBody } from '../issues/issue-body.js';
 // import { executeScript } from '../util/execute';
 
 const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;

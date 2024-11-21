@@ -1,42 +1,33 @@
-import { exec } from 'node:child_process';
+import { execa, parseCommandString } from 'execa';
 
-export const executeScript = async (script: string): Promise<string | false> =>
-  new Promise((resolve) => {
-    console.log('executing', script);
-    const minutes = 1000 * 60;
-    exec(script, { timeout: Number(minutes) }, (error, stdout) => {
-      if (error) {
-        console.debug(`error: ${error.message}`);
-        // console.debug(stderr)
-        resolve(false);
-        return;
-      }
+const timedExeca = execa({ timeout: 5000 });
 
-      // console.debug(`stdout: ${stdout}`);
-      // console.log('script executed succesfully');
-
-      resolve(stdout);
-    });
-  });
+export const executeScript = async (
+  script: string,
+): Promise<string | false> => {
+  try {
+    const commandArray = parseCommandString(script);
+    console.log('executing ', script, commandArray);
+    const { stdout } = await timedExeca`${commandArray}`;
+    console.debug(`stdout: ${stdout}`);
+    return stdout;
+  } catch (e) {
+    console.error(e);
+    return false;
+  }
+};
 
 export class ScriptUtil {
   async executeScript(script: string): Promise<false | string> {
-    return new Promise((resolve) => {
-      console.log('executing', script);
-      const minutes = 1000 * 60;
-      exec(script, { timeout: Number(minutes) }, (error, stdout) => {
-        if (error) {
-          console.debug(`error: ${error.message}`);
-          // console.debug(stderr)
-          resolve(false);
-          return;
-        }
-
-        // console.debug(`stdout: ${stdout}`);
-        // console.log('script executed succesfully');
-
-        resolve(stdout);
-      });
-    });
+    try {
+      const commandArray = parseCommandString(script);
+      console.log('executing ', script, commandArray);
+      const { stdout } = await timedExeca`${commandArray}`;
+      console.debug(`stdout: ${stdout}`);
+      return stdout;
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
   }
 }
