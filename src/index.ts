@@ -1,17 +1,21 @@
 #!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-floating-promises */
 
-import { updateDashboardIssue } from './dashboard/dashboard';
-import { closeIssues, updateIssuesForMutations } from './issues/issues';
-import { verifyTestSucceedsWithoutMutation } from './mutating/mutate';
+import { updateDashboardIssue } from './dashboard/dashboard.js';
+import { closeIssues, updateIssuesForMutations } from './issues/issues.js';
+import { verifyTestSucceedsWithoutMutation } from './mutating/mutate.js';
 import {
   retestMutations,
   runMutationFinding,
   runMutations,
-} from './mutating/run';
+} from './mutating/run.js';
 import { getMutationState, saveMutationState } from './state/state.js';
 import yargs from 'yargs';
+import { getSourceFiles, getCodeFromFile } from './util/files.js';
+import { getClient } from './client/client.js';
 const argv = yargs(process.argv.slice(2));
 
+const client = getClient();
 argv
   .command(
     'find-mutations',
@@ -19,7 +23,13 @@ argv
     () => {},
     async () => {
       let mutations = getMutationState();
-      mutations = await runMutationFinding(mutations);
+      const sourceFiles = await getSourceFiles();
+
+      mutations = await runMutationFinding(
+        mutations,
+        sourceFiles,
+        getCodeFromFile,
+      );
       saveMutationState(mutations);
     },
   )
@@ -44,7 +54,7 @@ argv
 
       let mutations = getMutationState();
       mutations = await retestMutations(mutations);
-      mutations = await closeIssues(mutations);
+      mutations = await closeIssues(mutations, client);
       saveMutationState(mutations);
     },
   )
@@ -55,7 +65,7 @@ argv
     async () => {
       console.log('updating issues');
       let mutations = getMutationState();
-      mutations = await updateIssuesForMutations(mutations);
+      mutations = await updateIssuesForMutations(mutations, client);
       saveMutationState(mutations);
     },
   )
@@ -77,7 +87,7 @@ argv
     () => {},
     async () => {
       let mutations = getMutationState();
-      mutations = await closeIssues(mutations);
+      mutations = await closeIssues(mutations, client);
       saveMutationState(mutations);
     },
   )
@@ -86,17 +96,27 @@ argv
     'do both at once',
     () => {},
     async () => {
-      let mutations = getMutationState();
+      let mutations: MutationState = getMutationState();
+      const sourceFiles = await getSourceFiles();
 
-      mutations = await runMutationFinding(mutations);
+      mutations = await runMutationFinding(
+        mutations,
+        sourceFiles,
+        getCodeFromFile,
+      );
 
+      console.log('found mutations', Object.values(mutations).length);
       if (!Object.values(mutations)) {
         console.log('no mutations, exiting');
         return;
       }
 
+      if (mutations['3150e5325ee2692f55a97dd564ee8797']) {
+        mutations['3150e5325ee2692f55a97dd564ee8797'].mutationTested = false;
+      }
+
       mutations = await runMutations(mutations);
-      mutations = await updateIssuesForMutations(mutations);
+      mutations = await updateIssuesForMutations(mutations, client);
 
       saveMutationState(mutations);
     },

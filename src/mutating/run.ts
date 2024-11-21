@@ -1,28 +1,35 @@
 import * as fs from 'node:fs';
 import { config } from '../config.js';
-import { env } from '../environment';
-import { getSourceFiles } from '../util/files';
+import { env } from '../environment.js';
 import {
   getMutationsForFiles,
   getUnmatchedNodesForFiles,
   runMutationForFile,
-} from './mutate';
+} from './mutate.js';
 
 export const runMutationFinding = async (
   existingMutationState: MutationState,
+  sourceFiles: string[],
+  getCodeFromFile: (fileName: string) => string,
 ) => {
   console.log('starting mutation process');
-  const sourceFiles = await getSourceFiles();
+  // const sourceFiles = await getSourceFiles();
 
   if (sourceFiles.length === 0) {
     console.log('no files to mutate');
     return {};
   }
 
-  const mutationsForCurrentSourceFiles = getMutationsForFiles(sourceFiles);
+  const mutationsForCurrentSourceFiles = getMutationsForFiles(
+    sourceFiles,
+    getCodeFromFile,
+  );
 
   if (env.SAVE_UNMATCHED) {
-    const unmatchedNodes = getUnmatchedNodesForFiles(sourceFiles);
+    const unmatchedNodes = getUnmatchedNodesForFiles(
+      sourceFiles,
+      getCodeFromFile,
+    );
 
     fs.writeFileSync(
       'unmatchedNodes.json',
@@ -80,6 +87,8 @@ export const runMutations = async (mutations: MutationState) => {
   const mutationsToTest = Object.values(mutations)
     .filter(({ mutationTested }) => !mutationTested)
     .slice(0, config.mutationsToTestInOneRun);
+
+  console.log('mutationsToTest', mutationsToTest.length);
 
   for (const mutation of mutationsToTest) {
     const mutationResult = await runMutationForFile(mutation);

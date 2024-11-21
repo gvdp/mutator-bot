@@ -2,9 +2,11 @@ import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
-import { typescript } from 'tree-sitter-typescript';
-import { executeScript } from '../util/execute';
-import { getCodeFromFile } from '../util/files';
+import treeSitterTypescript from 'tree-sitter-typescript';
+import { executeScript } from '../util/execute.js';
+// import { getCodeFromFile } from '../util/files.js';
+
+const typescript = treeSitterTypescript.typescript; // TypeScript grammar
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
 
@@ -205,7 +207,10 @@ export const runMutationForFile = async (mutation: Mutation) => {
   return { ...mutation, mutationSurvived: false };
 };
 
-export const getMutationsForFiles = (sourceFiles: string[]): MutationState =>
+export const getMutationsForFiles = (
+  sourceFiles: string[],
+  getCodeFromFile: (fileName: string) => string,
+): MutationState =>
   sourceFiles.reduce((mutationMap, fileName) => {
     const sourceCode = getCodeFromFile(fileName);
     const identified = identifyMutations(sourceCode, fileName);
@@ -224,7 +229,10 @@ export const getMutationsForFiles = (sourceFiles: string[]): MutationState =>
     };
   }, {});
 
-export const getUnmatchedNodesForFiles = (sourceFiles: string[]) =>
+export const getUnmatchedNodesForFiles = (
+  sourceFiles: string[],
+  getCodeFromFile: (fileName: string) => string,
+) =>
   sourceFiles.reduce(
     (unmatched: { type: string; text: string }[], fileName) => {
       console.log('identifying unmatched nodes for ', fileName);

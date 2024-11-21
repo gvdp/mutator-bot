@@ -1,7 +1,7 @@
-import { updateIssuesForMutations } from './issues';
+import { updateIssuesForMutations } from './issues.js';
 import test from 'ava';
 import sinon from 'sinon';
-import * as client from '../client/client';
+// import * as client from '../client/client.js';
 
 const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
@@ -17,7 +17,7 @@ const MUTATION: Mutation = {
 
 test('should delete issue if it exists but now the mutation does not survive anymore', async (t) => {
   const closeSpy = sinon.spy();
-  sinon.stub(client, 'getClient').returns({
+  const client = {
     close: closeSpy,
     listOpenIssues: sinon.stub().resolves([]),
     listAllIssues: sinon.stub().resolves([]),
@@ -26,15 +26,18 @@ test('should delete issue if it exists but now the mutation does not survive any
     createDashboardIssue: sinon.spy(),
     updateDashboardIssue: sinon.spy(),
     getDashboardIssue: sinon.spy(),
-  });
+  };
 
-  const newMutations = await updateIssuesForMutations({
-    '9b0226a283dd6e97c241e65bdf76a866': {
-      ...MUTATION,
-      mutationSurvived: false,
-      issueCreated: `https://github.com/gvdp/what-to-do/issues/644\n`,
+  const newMutations = await updateIssuesForMutations(
+    {
+      '9b0226a283dd6e97c241e65bdf76a866': {
+        ...MUTATION,
+        mutationSurvived: false,
+        issueCreated: `https://github.com/gvdp/what-to-do/issues/644\n`,
+      },
     },
-  });
+    client,
+  );
 
   // expect(mockClose).toHaveBeenCalledWith('644');
   t.deepEqual(newMutations, {

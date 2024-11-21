@@ -1,4 +1,4 @@
-import { getIssueBody } from '../issues/issue-body';
+import { getIssueBody } from '../issues/issue-body.js';
 import { sub } from 'date-fns';
 
 export class DummyIssueClient implements BaseClient {

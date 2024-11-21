@@ -1,4 +1,4 @@
-import { getClient } from '../client/client';
+import { getClient } from '../client/client.js';
 
 export const updateDashboardIssue = async (mutations: MutationState) => {
   const client = getClient();
