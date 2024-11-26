@@ -5,7 +5,7 @@ interface dummy {
 const sum = 3 * 4;
 
 const isThreeTs = (val) => {
-  return val !== 3;
+  return val === 3;
 };
 
 export default isThreeTs;
