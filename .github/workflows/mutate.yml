@@ -46,6 +46,7 @@ jobs:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
+          # todo: set proper name
       - run: |
           git config user.email "you@example.com"
           git config user.name "Your Name"

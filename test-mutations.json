@@ -1,14 +1,14 @@
 {
-  "3150e5325ee2692f55a97dd564ee8797": {
-    "id": "3150e5325ee2692f55a97dd564ee8797",
-    "type": "binary_!==",
-    "text": "val !== 3",
+  "3fd247c815a931a42129dbe05500a6af": {
+    "id": "3fd247c815a931a42129dbe05500a6af",
+    "type": "binary_===",
+    "text": "val === 3",
     "fileName": "test/source.ts",
     "line": 7,
     "index": 111,
-    "mutatedStatement": "const isThreeTs = (val) => {\n  return val === 3;\n};",
-    "mutationSurvived": true,
-    "mutationTested": true
+    "mutationTested": true,
+    "mutatedStatement": "const isThreeTs = (val) => {\n  return val !== 3;\n};",
+    "mutationSurvived": true
   },
   "96f56b5ccaad0596e5df71f652cb4aec": {
     "id": "96f56b5ccaad0596e5df71f652cb4aec",
