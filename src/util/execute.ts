@@ -1,6 +1,6 @@
 import { execa, parseCommandString } from 'execa';
 
-const timedExeca = execa({ timeout: 5000 });
+const timedExeca = execa({ timeout: 50000 });
 
 export const executeScript = async (
   script: string,
