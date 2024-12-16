@@ -78,7 +78,7 @@
     "concurrently": "9.1.0",
     "eslint": "9.16.0",
     "eslint-plugin-ava": "15.0.1",
-    "execa": "9.5.1",
+    "execa": "9.5.2",
     "globals": "15.13.0",
     "husky": "9.1.7",
     "json-diff": "1.0.6",
