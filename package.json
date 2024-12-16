@@ -82,7 +82,7 @@
     "globals": "15.13.0",
     "husky": "9.1.7",
     "json-diff": "1.0.6",
-    "lint-staged": "15.2.10",
+    "lint-staged": "15.2.11",
     "nodemon": "3.1.7",
     "prettier": "3.4.2",
     "sinon": "19.0.2",
