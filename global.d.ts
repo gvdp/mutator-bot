@@ -39,7 +39,7 @@ declare interface BaseClient {
   update: (mutation: Mutation, issueKey: string) => Promise<void>;
 }
 
-declare class ParserLang {}
+// declare class ParserLang {}
 
 declare module 'tree-sitter-javascript' {
   export default ParserLang;

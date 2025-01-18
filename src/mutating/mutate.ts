@@ -10,7 +10,7 @@ const typescript = treeSitterTypescript.typescript; // TypeScript grammar
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
 
-const parsersForFileExtension: Record<string, ParserLang> = {
+const parsersForFileExtension: Record<string, Parser.Language> = {
   js: JavaScript,
   ts: typescript,
 };
