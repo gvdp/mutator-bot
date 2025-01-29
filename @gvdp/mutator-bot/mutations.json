@@ -1,57 +1,97 @@
 {
-  "4510c8f3ac87a3811ec611b83375006a": {
-    "id": "4510c8f3ac87a3811ec611b83375006a",
+  "a78cc3478538e564ecc515a4476b644e": {
+    "id": "a78cc3478538e564ecc515a4476b644e",
     "type": "binary_===",
     "text": "sourceFiles.length === 0",
     "fileName": "src/mutating/run.ts",
     "line": 17,
-    "index": 481,
+    "index": 487,
     "mutationTested": true,
     "mutatedStatement": "export const runMutationFinding = async (\n  existingMutationState: MutationState,\n  sourceFiles: string[],\n  getCodeFromFile: (fileName: string) => string,\n) => {\n  console.log('starting mutation process');\n  // const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    console.log('no files to mutate');\n    return {};\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(\n    sourceFiles,\n    getCodeFromFile,\n  );\n\n  if (env.SAVE_UNMATCHED) {\n    const unmatchedNodes = getUnmatchedNodesForFiles(\n      sourceFiles,\n      getCodeFromFile,\n    );\n\n    fs.writeFileSync(\n      'unmatchedNodes.json',\n      JSON.stringify(unmatchedNodes, null, 2),\n    );\n  }\n\n  console.log('merging old and new mutations');\n\n  const mergedExisting = Object.keys(existingMutationState).reduce(\n    (mergedExisting, existingKey) => ({\n      ...mergedExisting,\n      [existingKey]: {\n        ...existingMutationState[existingKey],\n        ...mutationsForCurrentSourceFiles[existingKey],\n      },\n    }),\n    {},\n  );\n\n  const mutations: MutationState = {\n    ...mutationsForCurrentSourceFiles,\n    ...mergedExisting,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    console.log('deleting mutation', oldMutation);\n    delete mutations[oldMutation];\n  }\n\n  console.log('mutations found', mutations);\n  return mutations;\n};",
     "mutationSurvived": false
   },
-  "8c0244ab95117d1c34c18268ccc64db3": {
-    "id": "8c0244ab95117d1c34c18268ccc64db3",
+  "ae7b2eff6d5b2ff72ac9ff5788bc8e92": {
+    "id": "ae7b2eff6d5b2ff72ac9ff5788bc8e92",
     "type": "binary_===",
     "text": "issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE)",
     "fileName": "src/client/github-issue-client.ts",
     "line": 22,
-    "index": 639,
+    "index": 637,
     "mutationTested": true,
     "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    return issues.find(\n      (issue) =>\n        issue.state !== 'OPEN' && issue.title.includes(DASHBOARD_TITLE),\n    );\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2],\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async () => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(\n      tmpfile,\n      `\n      # Mutation Dashboard\n    \n    `,\n    );\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"${DASHBOARD_TITLE}\" --body-file \"${tmpfile}\"`,\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  // todo: this should only contain the create functionality, determining the body and the title etc. should be generic\n  create = async (mutation: Mutation) => {\n    console.log('creating issue for', mutation);\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"Mutation survived in ${mutation.fileName} (${mutation.id})\" --body-file \"${tmpfile}\" --assignee gvdp`,\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateDashboardIssue = async (issueKey: string, dbContent: string) => {\n    // const body = getIssueBody(mutation, { repoUrl, sha });\n    // // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, dbContent);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n\n  update = async (mutation: Mutation, issueKey: string) => {\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
     "mutationSurvived": false
   },
-  "d5f3adb2b141837923f5639cb1672c0f": {
-    "id": "d5f3adb2b141837923f5639cb1672c0f",
+  "cba041f42cc2c0a58586620d499c63d5": {
+    "id": "cba041f42cc2c0a58586620d499c63d5",
     "type": "binary_===",
     "text": "issue.state === 'OPEN'",
     "fileName": "src/client/github-issue-client.ts",
     "line": 22,
-    "index": 639,
+    "index": 637,
     "mutationTested": true,
     "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    return issues.find(\n      (issue) =>\n        issue.state !== 'OPEN' && issue.title.includes(DASHBOARD_TITLE),\n    );\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2],\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async () => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(\n      tmpfile,\n      `\n      # Mutation Dashboard\n    \n    `,\n    );\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"${DASHBOARD_TITLE}\" --body-file \"${tmpfile}\"`,\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  // todo: this should only contain the create functionality, determining the body and the title etc. should be generic\n  create = async (mutation: Mutation) => {\n    console.log('creating issue for', mutation);\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"Mutation survived in ${mutation.fileName} (${mutation.id})\" --body-file \"${tmpfile}\" --assignee gvdp`,\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateDashboardIssue = async (issueKey: string, dbContent: string) => {\n    // const body = getIssueBody(mutation, { repoUrl, sha });\n    // // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, dbContent);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n\n  update = async (mutation: Mutation, issueKey: string) => {\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
     "mutationSurvived": false
   },
-  "ef9f2971d1296aaba245ea686b8fd8a2": {
-    "id": "ef9f2971d1296aaba245ea686b8fd8a2",
+  "65477e0b2762494ba7f1014d4e57067e": {
+    "id": "65477e0b2762494ba7f1014d4e57067e",
     "type": "binary_!==",
     "text": "typeof issueList !== 'string'",
     "fileName": "src/client/github-issue-client.ts",
     "line": 37,
-    "index": 1013,
+    "index": 1011,
     "mutationTested": true,
     "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    return issues.find(\n      (issue) =>\n        issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),\n    );\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList === 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2],\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async () => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(\n      tmpfile,\n      `\n      # Mutation Dashboard\n    \n    `,\n    );\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"${DASHBOARD_TITLE}\" --body-file \"${tmpfile}\"`,\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  // todo: this should only contain the create functionality, determining the body and the title etc. should be generic\n  create = async (mutation: Mutation) => {\n    console.log('creating issue for', mutation);\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"Mutation survived in ${mutation.fileName} (${mutation.id})\" --body-file \"${tmpfile}\" --assignee gvdp`,\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateDashboardIssue = async (issueKey: string, dbContent: string) => {\n    // const body = getIssueBody(mutation, { repoUrl, sha });\n    // // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, dbContent);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n\n  update = async (mutation: Mutation, issueKey: string) => {\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
     "mutationSurvived": false
   },
-  "08332eef996142bd7782f9716ad104a7": {
-    "id": "08332eef996142bd7782f9716ad104a7",
+  "07e81d90a93eafe7db25a05d9300664b": {
+    "id": "07e81d90a93eafe7db25a05d9300664b",
     "type": "binary_!==",
     "text": "typeof issueList !== 'string'",
     "fileName": "src/client/github-issue-client.ts",
     "line": 58,
-    "index": 1580,
+    "index": 1578,
     "mutationTested": true,
     "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    return issues.find(\n      (issue) =>\n        issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),\n    );\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList === 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2],\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async () => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(\n      tmpfile,\n      `\n      # Mutation Dashboard\n    \n    `,\n    );\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"${DASHBOARD_TITLE}\" --body-file \"${tmpfile}\"`,\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  // todo: this should only contain the create functionality, determining the body and the title etc. should be generic\n  create = async (mutation: Mutation) => {\n    console.log('creating issue for', mutation);\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create --title \"Mutation survived in ${mutation.fileName} (${mutation.id})\" --body-file \"${tmpfile}\" --assignee gvdp`,\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateDashboardIssue = async (issueKey: string, dbContent: string) => {\n    // const body = getIssueBody(mutation, { repoUrl, sha });\n    // // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, dbContent);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n\n  update = async (mutation: Mutation, issueKey: string) => {\n    const body = getIssueBody(mutation, { repoUrl, sha });\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
     "mutationSurvived": false
+  },
+  "d47705ee6ecc6c5511cdf57bc514def2": {
+    "id": "d47705ee6ecc6c5511cdf57bc514def2",
+    "type": "binary_===",
+    "text": "sourceFiles.length === 0",
+    "fileName": "dist/src/mutating/run.js",
+    "line": 7,
+    "index": 421
+  },
+  "3e2466c1221e37dbd6d5398313cebebe": {
+    "id": "3e2466c1221e37dbd6d5398313cebebe",
+    "type": "binary_===",
+    "text": "issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE)",
+    "fileName": "dist/src/client/github-issue-client.js",
+    "line": 13,
+    "index": 541
+  },
+  "e98ef2247b26599351b827009d2b7be4": {
+    "id": "e98ef2247b26599351b827009d2b7be4",
+    "type": "binary_===",
+    "text": "issue.state === 'OPEN'",
+    "fileName": "dist/src/client/github-issue-client.js",
+    "line": 13,
+    "index": 541
+  },
+  "103d6893777d6b87f9fe7de9531a7b0d": {
+    "id": "103d6893777d6b87f9fe7de9531a7b0d",
+    "type": "binary_!==",
+    "text": "typeof issueList !== 'string'",
+    "fileName": "dist/src/client/github-issue-client.js",
+    "line": 20,
+    "index": 893
+  },
+  "63646dfe968ca9617236a78ce7891abf": {
+    "id": "63646dfe968ca9617236a78ce7891abf",
+    "type": "binary_!==",
+    "text": "typeof issueList !== 'string'",
+    "fileName": "dist/src/client/github-issue-client.js",
+    "line": 36,
+    "index": 1477
   }
 }
