@@ -1,0 +1,3 @@
+packages:
+  - '@gvdp/mutator-bot'
+  - 'sample-app'

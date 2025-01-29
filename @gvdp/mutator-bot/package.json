@@ -1,0 +1,89 @@
+{
+  "name": "@gvdp/mutator-bot",
+  "version": "1.18.2",
+  "description": "",
+  "source": "src/index.ts",
+  "bin": {
+    "@gvdp/mutator-bot": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "start": "MUTATION_FILE=test-mutations.json NODE_ENV=develop tsx --watch ./src/index.ts all",
+    "update-issues:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-issues",
+    "update-dashboard:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-dashboard",
+    "build": "rm -rf dist && tsc",
+    "lint": "concurrently \"pnpm:lint:*(!fix)\"",
+    "lint:js": "eslint src",
+    "lint:tsc": "tsc",
+    "lint:format": "prettier --check .",
+    "lint:format:fix": "prettier --write .",
+    "test": "ava",
+    "test:watch": "ava --watch",
+    "release": "npx standard-version --commit-all && git add . && git push --follow-tags"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "lint-staged": {
+    "*": "prettier --write",
+    "src/**/*{.js,.ts}": "eslint --cache --fix"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "*/unmatchedNodes.json",
+      "*/mutations.json"
+    ]
+  },
+  "dependencies": {
+    "date-fns": "4.1.0",
+    "envalid": "8.0.0",
+    "glob": "11.0.1",
+    "tree-sitter": "0.22.4",
+    "tree-sitter-javascript": "0.23.1",
+    "tree-sitter-typescript": "0.23.2",
+    "yargs": "17.7.2"
+  },
+  "devDependencies": {
+    "@ava/typescript": "5.0.0",
+    "@babel/core": "7.26.7",
+    "@babel/node": "7.26.0",
+    "@babel/preset-env": "7.26.7",
+    "@babel/preset-typescript": "7.26.0",
+    "@dotenvx/dotenvx": "1.33.0",
+    "@eslint/js": "9.18.0",
+    "@types/node": "22.10.5",
+    "@types/sinon": "17.0.3",
+    "@types/yargs": "17.0.33",
+    "ava": "6.2.0",
+    "concurrently": "9.1.2",
+    "eslint": "9.18.0",
+    "eslint-plugin-ava": "15.0.1",
+    "execa": "9.5.2",
+    "globals": "15.14.0",
+    "json-diff": "1.0.6",
+    "lint-staged": "15.4.2",
+    "nodemon": "3.1.9",
+    "prettier": "3.4.2",
+    "sinon": "19.0.2",
+    "ts-node": "10.9.2",
+    "tsx": "4.19.2",
+    "typescript": "5.7.3",
+    "typescript-eslint": "8.21.0"
+  },
+  "main": "dist/index.js",
+  "engines": {
+    "node": "22.12.0"
+  },
+  "targets": {
+    "default": {
+      "includeNodeModules": true
+    }
+  },
+  "packageManager": "pnpm@9.12.0",
+  "volta": {
+    "extends": "../../package.json"
+  }
+}

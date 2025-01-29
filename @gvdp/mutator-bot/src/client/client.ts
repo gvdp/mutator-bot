@@ -1,4 +1,4 @@
-import { env } from '../environment.js';
+import { env } from '../../environment.js';
 import { ScriptUtil } from '../util/execute.js';
 import { DummyIssueClient } from './dummy-issue-client.js';
 import { GithubIssueClient } from './github-issue-client.js';

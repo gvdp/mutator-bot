@@ -1,0 +1,34 @@
+{
+  "name": "mutator-bot-sample-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mutate": "./node_modules/.bin/dotenvx run -- mutator-bot find-mutations",
+    "run-mutations": "./node_modules/.bin/dotenvx run -- mutator-bot run-mutations",
+    "update-issues": "./node_modules/.bin/dotenvx run -- mutator-bot update-issues",
+    "retest-mutations": "./node_modules/.bin/dotenvx run -- mutator-bot retest-mutations",
+    "test": "ava",
+    "compare-results": "json-diff test-mutations.json expected-mutations.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@gvdp/mutator-bot": "workspace:*"
+  },
+  "devDependencies": {
+    "@ava/typescript": "5.0.0",
+    "@babel/core": "7.26.7",
+    "@babel/node": "7.26.0",
+    "@babel/preset-env": "7.26.7",
+    "@babel/preset-typescript": "7.26.0",
+    "@dotenvx/dotenvx": "1.33.0",
+    "ava": "6.2.0",
+    "json-diff": "1.0.6",
+    "typescript": "5.7.3"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "volta": {
+    "extends": "../package.json"
+  }
+}

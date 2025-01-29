@@ -1,97 +1,16 @@
 {
-  "name": "@gvdp/mutator-bot",
-  "version": "1.18.2",
-  "description": "",
-  "source": "src/index.ts",
-  "bin": {
-    "@gvdp/mutator-bot": "dist/index.js"
-  },
-  "files": [
-    "dist"
-  ],
-  "type": "module",
+  "name": "mutator-bot-root",
+  "private": true,
   "scripts": {
-    "start": "MUTATION_FILE=test-mutations.json NODE_ENV=develop tsx --watch ./src/index.ts all",
-    "start:find": "MUTATION_FILE=test-mutations.json SAVE_UNMATCHED=true nodemon --exec \"babel-node -x .ts,.js\" src/index.ts find-mutations",
-    "start:run": "MUTATION_FILE=test-mutations.json nodemon --exec \"babel-node -x .ts,.js\" src/index.ts run-mutations",
-    "mutate": "babel-node -x .ts,.js -- src/index.ts find-mutations",
-    "mutate:src": "FILE_GLOB=\"**/src/**/!(*.test)+(.js|.ts)\" SAVE_UNMATCHED=true nodemon --exec \"babel-node -x .ts,.js\" src/index.ts find-mutations",
-    "mutate:src:build": "FILE_GLOB=\"**/src/**/!(*.test)+(.js|.ts)\" node dist/index.js find-mutations",
-    "mutate:build": "./node_modules/.bin/dotenvx run -- node dist/index.js find-mutations",
-    "run-mutations:build": "./node_modules/.bin/dotenvx run -- node dist/index.js run-mutations",
-    "update-issues:build": "node dist/index.js update-issues",
-    "update-issues:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-issues",
-    "update-dashboard:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-dashboard",
-    "retest-mutations:build": "node dist/index.js retest-mutations",
-    "build": "rm -rf dist && tsc",
-    "built:all": "MUTATION_FILE=test-mutations.json node dist/index.js all",
-    "lint": "concurrently \"pnpm:lint:*(!fix)\"",
-    "lint:js": "eslint src",
-    "lint:tsc": "tsc",
-    "lint:format": "prettier --check .",
-    "lint:format:fix": "prettier --write .",
-    "test": "ava",
-    "test:test-source": "ava --config ava.test-source.config.mjs",
-    "test:watch": "ava --watch",
-    "full-local-test": "rm test-mutations.json && pnpm build && pnpm built:all && pnpm compare-results",
-    "compare-results": "json-diff test-mutations.json expected-mutations.json",
-    "release": "npx standard-version --commit-all && git add . && git push --follow-tags",
     "prepare": "husky"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "lint-staged": {
-    "*": "prettier --write",
-    "src/**/*{.js,.ts}": "eslint --cache --fix"
-  },
-  "nodemonConfig": {
-    "ignore": [
-      "*/test/**",
-      "*/unmatchedNodes.json",
-      "*/mutations.json",
-      "*/test-mutations.json",
-      "*/source.js"
-    ]
-  },
   "dependencies": {
-    "date-fns": "4.1.0",
-    "envalid": "8.0.0",
-    "glob": "11.0.1",
-    "tree-sitter": "0.22.4",
-    "tree-sitter-javascript": "0.23.1",
-    "tree-sitter-typescript": "0.23.2",
-    "yargs": "17.7.2"
   },
-  "devDependencies": {
-    "@ava/typescript": "5.0.0",
-    "@babel/core": "7.26.7",
-    "@babel/node": "7.26.0",
-    "@babel/preset-env": "7.26.7",
-    "@babel/preset-typescript": "7.26.0",
-    "@dotenvx/dotenvx": "1.33.0",
-    "@eslint/js": "9.18.0",
-    "@types/node": "22.10.5",
-    "@types/sinon": "17.0.3",
-    "@types/yargs": "17.0.33",
-    "ava": "6.2.0",
-    "concurrently": "9.1.2",
-    "eslint": "9.18.0",
-    "eslint-plugin-ava": "15.0.1",
-    "execa": "9.5.2",
-    "globals": "15.14.0",
+  "devDependencies": {  
+      "@gvdp/mutator-bot": "workspace:*",
     "husky": "9.1.7",
-    "json-diff": "1.0.6",
-    "lint-staged": "15.4.2",
-    "nodemon": "3.1.9",
-    "prettier": "3.4.2",
-    "sinon": "19.0.2",
-    "ts-node": "10.9.2",
-    "tsx": "4.19.2",
-    "typescript": "5.7.3",
-    "typescript-eslint": "8.21.0"
+    "lint-staged": "15.4.3"
   },
-  "main": "dist/index.js",
   "engines": {
     "node": "22.12.0"
   },

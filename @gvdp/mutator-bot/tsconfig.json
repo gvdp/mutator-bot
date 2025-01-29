@@ -111,7 +111,10 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.js",
-    "global.d.ts",
-    "src/client/client.ts"
+    "src/global.d.ts",
+    "src/client/client.ts",
+    "environment.ts",
+    "config.js",
+    "index.ts"
   ]
 }

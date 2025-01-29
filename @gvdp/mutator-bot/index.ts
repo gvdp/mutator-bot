@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 /* eslint-disable @typescript-eslint/no-floating-promises */
 
-import { updateDashboardIssue } from './dashboard/dashboard.js';
-import { closeIssues, updateIssuesForMutations } from './issues/issues.js';
-import { verifyTestSucceedsWithoutMutation } from './mutating/mutate.js';
+import { updateDashboardIssue } from './src/dashboard/dashboard.js';
+import { closeIssues, updateIssuesForMutations } from './src/issues/issues.js';
+import { verifyTestSucceedsWithoutMutation } from './src/mutating/mutate.js';
 import {
   retestMutations,
   runMutationFinding,
   runMutations,
-} from './mutating/run.js';
-import { getMutationState, saveMutationState } from './state/state.js';
+} from './src/mutating/run.js';
+import { getMutationState, saveMutationState } from './src/state/state.js';
 import yargs from 'yargs';
-import { getSourceFiles, getCodeFromFile } from './util/files.js';
-import { getClient } from './client/client.js';
+import { getSourceFiles, getCodeFromFile } from './src/util/files.js';
+import { getClient } from './src/client/client.js';
 const argv = yargs(process.argv.slice(2));
-
+console.log('load args thing');
 const client = getClient();
 argv
   .command(

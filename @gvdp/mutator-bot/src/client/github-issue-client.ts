@@ -1,4 +1,4 @@
-import { ScriptUtil } from './../util/execute.js';
+import { ScriptUtil } from '../util/execute.js';
 import fs from 'node:fs';
 import { getIssueBody } from '../issues/issue-body.js';
 // import { executeScript } from '../util/execute';
