@@ -7,8 +7,8 @@
   "dependencies": {
   },
   "devDependencies": {  
-      "@gvdp/mutator-bot": "workspace:*",
     "husky": "9.1.7",
+    "@gvdp/mutator-bot": "workspace:*",
     "lint-staged": "15.4.3"
   },
   "engines": {

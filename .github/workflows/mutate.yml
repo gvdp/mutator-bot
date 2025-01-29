@@ -24,21 +24,21 @@ jobs:
         with:
           path: ./node_modules
           key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
-      - run: pnpm install
-      - run: npx @gvdp/mutator-bot find-mutations
+      - run: pnpm install --production --ignore-scripts
+      - run: npx --no @gvdp/mutator-bot find-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           GH_TOKEN: ${{ github.token }}
           # todo: no need to retest mutations if nothing changed in the source code
-      - run: npx @gvdp/mutator-bot retest-mutations
+      - run: npx --no @gvdp/mutator-bot retest-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
-      - run: npx @gvdp/mutator-bot run-mutations
+      - run: npx --no @gvdp/mutator-bot run-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
@@ -46,7 +46,7 @@ jobs:
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
-      - run: npx @gvdp/mutator-bot update-issues
+      - run: npx --no @gvdp/mutator-bot update-issues
         working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
