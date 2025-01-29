@@ -23,6 +23,8 @@ jobs:
           scope: '@gvdp'
       - run: pnpm install
       - run: pnpm build
+        working-directory: '@gvdp/mutator-bot'
       - run: pnpm publish --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: '@gvdp/mutator-bot'

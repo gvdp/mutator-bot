@@ -1,4 +1,4 @@
-import { config } from '../config.js';
+import { config } from '../../config.js';
 // import { getClient } from '../client/client.js';
 import { differenceInDays } from 'date-fns';
 

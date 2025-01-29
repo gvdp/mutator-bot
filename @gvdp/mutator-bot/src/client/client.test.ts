@@ -1,6 +1,6 @@
 /* eslint-disable ava/no-skip-test */
 import sinon from 'sinon';
-import * as env from '../environment.js';
+import * as env from '../../environment.js';
 import { getClient } from './client.js';
 import { DummyIssueClient } from './dummy-issue-client.js';
 import { GithubIssueClient } from './github-issue-client.js';

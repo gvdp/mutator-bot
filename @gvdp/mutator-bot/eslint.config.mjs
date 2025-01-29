@@ -4,8 +4,12 @@ import tseslint from 'typescript-eslint';
 import ava from 'eslint-plugin-ava';
 
 export default [
+  {
+    ignores: ['dist/*'],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
+
   {
     languageOptions: {
       globals: {

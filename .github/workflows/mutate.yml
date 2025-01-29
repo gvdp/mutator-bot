@@ -4,7 +4,7 @@ on:
   push:
     branches: ['main']
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '0 3 2 * *'
   workflow_dispatch:
 
 env:
@@ -22,26 +22,33 @@ jobs:
           path: ./node_modules
           key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm install
+      # todo: used published version instead of building again?
       - run: pnpm build
-      - run: pnpm mutate:build
+        working-directory: '@gvdp/mutator-bot'
+      - run: pnpm install
+      - run: npx --no-install mutator-bot find-mutations
+        working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           GH_TOKEN: ${{ github.token }}
           # todo: no need to retest mutations if nothing changed in the source code
-      - run: pnpm retest-mutations:build
+      - run: npx --no-install mutator-bot retest-mutations
+        working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
-      - run: pnpm run-mutations:build
+      - run: npx --no-install mutator-bot run-mutations
+        working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           SAVE_UNMATCHED: true
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
-      - run: pnpm update-issues:build
+      - run: npx --no-install mutator-bot update-issues
+        working-directory: '@gvdp/mutator-bot'
         env:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
@@ -50,9 +57,9 @@ jobs:
       - run: |
           git config user.email "you@example.com"
           git config user.name "Your Name"
-          npx prettier --write mutations.json
-          git add mutations.json
-          git add unmatchedNodes.json
+          npx prettier --write @gvdp/mutator-bot/mutations.json
+          git add @gvdp/mutator-bot/mutations.json
+          git add @gvdp/mutator-bot/unmatchedNodes.json
       # - run: git checkout dist
       - run: git status
       # todo: check if the allow empty is necessary, or if we just can skip the commit altogether
