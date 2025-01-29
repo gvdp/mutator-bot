@@ -17,6 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: volta-cli/action@v4
+        with:
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@gvdp'
       - uses: actions/cache@v4
         with:
           path: ./node_modules

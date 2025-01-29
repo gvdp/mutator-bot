@@ -16,10 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: volta-cli/action@v4
-        # Setup .npmrc file to publish to GitHub Packages
         with:
           registry-url: 'https://npm.pkg.github.com'
-          # Defaults to the user or organization that owns the workflow file
           scope: '@gvdp'
       - run: pnpm install
       - run: pnpm build
