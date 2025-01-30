@@ -69,7 +69,7 @@ declare module '*.js' {
   };
   export const saveMutationState: (state: MutationState) => void;
   export const getMutationState: () => MutationState;
-  export const getClient: () => IssueClient;
+  export const getClient: (env: { CREATE_ISSUES: boolean }) => IssueClient;
 
   export const DummyIssueClient: IssueClient;
   export const GithubIssueClient: IssueClient;

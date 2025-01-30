@@ -1,7 +1,8 @@
 import { getClient } from '../client/client.js';
+import { env } from '../../environment.js';
 
 export const updateDashboardIssue = async (mutations: MutationState) => {
-  const client = getClient();
+  const client = getClient(env);
   // console.log('mutations', mutations);
   const dbContent = Object.values(mutations)
     .map((mutation) => {
