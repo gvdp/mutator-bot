@@ -61,7 +61,11 @@ declare module '*.js' {
   export const executeScript: (script: string) => boolean | string;
   export const getCodeFromFile: (fileName: string) => string;
   export const getSourceFiles: () => Promise<string[]>;
-  export const env: { SAVE_UNMATCHED: boolean; CREATE_ISSUES: boolean };
+  export const env: {
+    SAVE_UNMATCHED: boolean;
+    CREATE_ISSUES: boolean;
+    FILE_GLOB: string;
+  };
   export const config: {
     mutationsToTestInOneRun: number;
     maxConcurrentOpenIssues: number;

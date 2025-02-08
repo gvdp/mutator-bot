@@ -13,7 +13,7 @@ import { getMutationState, saveMutationState } from './src/state/state.js';
 import yargs from 'yargs';
 import { getSourceFiles, getCodeFromFile } from './src/util/files.js';
 import { getClient } from './src/client/client.js';
-import { env } from '../../environment.js';
+import { env } from './environment.js';
 
 const argv = yargs(process.argv.slice(2));
 console.log('load args thing');

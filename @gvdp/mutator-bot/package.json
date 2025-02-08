@@ -11,7 +11,7 @@
   ],
   "type": "module",
   "scripts": {
-    "start": "MUTATION_FILE=test-mutations.json NODE_ENV=develop tsx --watch ./src/index.ts all",
+    "start": "MUTATION_FILE=test-mutations.json NODE_ENV=develop tsx --watch ./index.ts all",
     "update-issues:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-issues",
     "update-dashboard:watch": "nodemon --exec \"babel-node -x .ts,.js\" src/index.ts update-dashboard",
     "build": "rm -rf dist && tsc",
