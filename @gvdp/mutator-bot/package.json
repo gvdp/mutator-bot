@@ -48,9 +48,9 @@
   },
   "devDependencies": {
     "@ava/typescript": "5.0.0",
-    "@babel/core": "7.26.7",
+    "@babel/core": "7.26.9",
     "@babel/node": "7.26.0",
-    "@babel/preset-env": "7.26.7",
+    "@babel/preset-env": "7.26.9",
     "@babel/preset-typescript": "7.26.0",
     "@dotenvx/dotenvx": "1.35.0",
     "@eslint/js": "9.20.0",
