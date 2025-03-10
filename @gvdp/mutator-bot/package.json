@@ -52,7 +52,7 @@
     "@babel/node": "7.26.0",
     "@babel/preset-env": "7.26.9",
     "@babel/preset-typescript": "7.26.0",
-    "@dotenvx/dotenvx": "1.38.3",
+    "@dotenvx/dotenvx": "1.38.4",
     "@eslint/js": "9.21.0",
     "@types/node": "22.13.5",
     "@types/sinon": "17.0.4",
