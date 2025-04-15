@@ -6,7 +6,7 @@
     "fileName": "source.ts",
     "line": 7,
     "index": 111,
-    "codeLocationLink": "https://github.com/repo/blob/sha//source.ts#L7-L12",
+    "codeLocationLink": "https://github.com/repo/blob/sha/source.ts#L7-L12",
     "mutationTested": true,
     "mutatedStatement": "const isThreeTs = (val) => {\n  return val !== 3;\n};",
     "mutationSurvived": true
@@ -18,7 +18,7 @@
     "fileName": "source.js",
     "line": 1,
     "index": 36,
-    "codeLocationLink": "https://github.com/repo/blob/sha//source.js#L1-L6",
+    "codeLocationLink": "https://github.com/repo/blob/sha/source.js#L1-L6",
     "mutationTested": true,
     "mutatedStatement": "const isThree = (val) => {\n  return val !== 3;\n};",
     "mutationSurvived": false
@@ -30,7 +30,7 @@
     "fileName": "source.js",
     "line": 5,
     "index": 86,
-    "codeLocationLink": "https://github.com/repo/blob/sha//source.js#L5-L10",
+    "codeLocationLink": "https://github.com/repo/blob/sha/source.js#L5-L10",
     "mutationTested": true,
     "mutatedStatement": "const isFour = (val) => {\n  return val !== 4;\n};",
     "mutationSurvived": true
@@ -42,7 +42,7 @@
     "fileName": "source.js",
     "line": 9,
     "index": 136,
-    "codeLocationLink": "https://github.com/repo/blob/sha//source.js#L9-L14",
+    "codeLocationLink": "https://github.com/repo/blob/sha/source.js#L9-L14",
     "mutationTested": true,
     "mutatedStatement": "const isFive = (val) => {\n  return val !== 5;\n};",
     "mutationSurvived": true

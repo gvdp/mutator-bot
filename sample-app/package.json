@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "mutate": "./node_modules/.bin/dotenvx run -- mutator-bot find-mutations",
-    "run-mutations": "./node_modules/.bin/dotenvx run -- mutator-bot run-mutations",
-    "update-issues": "./node_modules/.bin/dotenvx run -- mutator-bot update-issues",
-    "retest-mutations": "./node_modules/.bin/dotenvx run -- mutator-bot retest-mutations",
-    "run-test": "pnpm mutate && pnpm run-mutations && pnpm compare-results",
-    "update-results": "cp test-mutations.json expected-mutations.json",
+    "mutate": "dotenvx run --overload --verbose -- mutator-bot find-mutations",
+    "run-mutations": "dotenvx run --overload --verbose -- mutator-bot run-mutations",
+    "update-issues": "dotenvx run --overload --verbose -- mutator-bot update-issues",
+    "retest-mutations": "dotenvx run --overload --verbose -- mutator-bot retest-mutations",
     "test": "ava",
-    "compare-results": "json-diff expected-mutations.json test-mutations.json "
+    "run-test": "pnpm mutate && pnpm run-mutations && pnpm compare-results",
+    "compare-results": "json-diff expected-mutations.json test-mutations.json ",
+    "update-results": "cp test-mutations.json expected-mutations.json"
   },
   "keywords": [],
   "author": "",
