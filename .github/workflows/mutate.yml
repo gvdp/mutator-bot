@@ -32,20 +32,20 @@ jobs:
       - run: npx --no-install mutator-bot find-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
-          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
+          FILE_GLOB: '/src/**/!(*.test)+(.js|.ts)'
           GH_TOKEN: ${{ github.token }}
           # todo: no need to retest mutations if nothing changed in the source code
       - run: npx --no-install mutator-bot retest-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
-          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
+          FILE_GLOB: '/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
       - run: npx --no-install mutator-bot run-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
-          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
+          FILE_GLOB: '/src/**/!(*.test)+(.js|.ts)'
           SAVE_UNMATCHED: true
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
@@ -53,13 +53,13 @@ jobs:
       - run: npx --no-install mutator-bot update-issues
         working-directory: '@gvdp/mutator-bot'
         env:
-          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
+          FILE_GLOB: '/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
       - run: npx --no-install mutator-bot update-dashboard
         working-directory: '@gvdp/mutator-bot'
         env:
-          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
+          FILE_GLOB: '/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
       - run: |
