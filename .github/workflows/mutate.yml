@@ -56,7 +56,12 @@ jobs:
           FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
-          # todo: set proper name
+      - run: npx --no-install mutator-bot update-dashboard
+        working-directory: '@gvdp/mutator-bot'
+        env:
+          FILE_GLOB: '**/src/**/!(*.test)+(.js|.ts)'
+          CREATE_ISSUES: true
+          GH_TOKEN: ${{ github.token }}
       - run: |
           git config user.email "you@example.com"
           git config user.name "Your Name"
