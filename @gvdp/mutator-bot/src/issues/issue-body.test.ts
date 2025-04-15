@@ -1,7 +1,7 @@
 import { getIssueBody } from './issue-body.js';
 import test from 'ava';
 
-const MUTATION = {
+const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
   type: 'binary_expression',
   text: 'val === 3',
@@ -12,6 +12,8 @@ const MUTATION = {
   mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
   mutationSurvived: false,
   issueCreated: undefined,
+  codeLocationLink:
+    'https://github.com/username/repo/blob/sha/test/source.js#L10',
 };
 
 test('should transform mutation into readable issue body', (t) => {
@@ -21,6 +23,7 @@ test('should transform mutation into readable issue body', (t) => {
       .replaceAll(/^$\n/gm, '')
       .replaceAll(' ', ''),
     `Mutation location: 'test/source.js:10'
+      https://github.com/username/repo/blob/sha/test/source.js#L10
       Original statement: 
       \`\`\`
       val === 3

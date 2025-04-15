@@ -13,6 +13,7 @@ const MUTATION: Mutation = {
   mutationTested: true,
   mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
   mutationSurvived: false,
+  codeLocationLink: 'test',
 };
 
 test('should delete issue if it exists but now the mutation does not survive anymore', async (t) => {

@@ -28,8 +28,10 @@ test.serial(
       return '';
     };
 
-    const expected = {
+    const expected: Record<string, Mutation> = {
       '3cfa7ef50c367dad04dfd3cd5e7b97ed': {
+        codeLocationLink:
+          'https://github.com/undefined/blob/undefined/other-file.js#L0-L5',
         fileName: 'other-file.js',
         id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
         index: 10,
@@ -38,6 +40,8 @@ test.serial(
         type: 'binary_===',
       },
       '5b8d26595627c631b6860b6a2947a5d9': {
+        codeLocationLink:
+          'https://github.com/undefined/blob/undefined/source-file.js#L0-L5',
         fileName: 'source-file.js',
         id: '5b8d26595627c631b6860b6a2947a5d9',
         index: 10,
@@ -51,6 +55,8 @@ test.serial(
       await runMutationFinding(
         {
           someId: {
+            codeLocationLink:
+              'https://github.com/undefined/blob/undefined/source-file.js#L0-L5',
             line: 1,
             fileName: 'source-file.js',
             id: 'someId',
@@ -60,6 +66,8 @@ test.serial(
             type: 'binary_===',
           },
           '5b8d26595627c631b6860b6a2947a5d9': {
+            codeLocationLink:
+              'https://github.com/undefined/blob/undefined/source-file.js#L0-L5',
             line: 2,
             fileName: 'source-file.js',
             id: '5b8d26595627c631b6860b6a2947a5d9',

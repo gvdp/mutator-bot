@@ -10,6 +10,10 @@ const typescript = treeSitterTypescript.typescript; // TypeScript grammar
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
 
+// todo: make this Github and/or env variable independent
+const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
+const sha = process.env.GITHUB_SHA;
+
 const parsersForFileExtension: Record<string, Parser.Language> = {
   js: JavaScript,
   ts: typescript,
@@ -93,12 +97,14 @@ export const identifyMutations = (sourceCode: string, fileName: string) => {
 
       if (mutationType) {
         console.log('cursor.currentNode', cursor.currentNode.startPosition.row);
+        const line = cursor.currentNode.startPosition.row;
         const mutationInfo: Mutation = {
           type: mutationType[0],
           text: cursor.nodeText,
           fileName,
-          line: cursor.currentNode.startPosition.row,
+          line,
           index: cursor.currentNode.startIndex,
+          codeLocationLink: `${repoUrl}/blob/${sha}/${fileName}#L${line}-L${line + 5}`,
         };
 
         const id = getMutationHash(mutationInfo);

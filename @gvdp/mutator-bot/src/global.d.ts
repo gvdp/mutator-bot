@@ -9,6 +9,7 @@ declare interface Mutation {
   id?: string;
   index: number;
   line: number;
+  codeLocationLink: string;
 }
 
 declare interface MutationType {
