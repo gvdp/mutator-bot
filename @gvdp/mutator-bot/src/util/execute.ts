@@ -22,7 +22,7 @@ export class ScriptUtil {
     try {
       const commandArray = parseCommandString(script);
       // todo: add verbose option to make these show
-      // console.log('executing ', script, commandArray);
+      console.log('executing ', script, commandArray);
       // console.debug(`stdout: ${stdout}`);
       const { stdout } = await timedExeca`${commandArray}`;
       return stdout;

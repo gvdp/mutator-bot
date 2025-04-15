@@ -76,7 +76,7 @@ export class GithubIssueClient implements BaseClient {
     fs.writeFileSync(tmpfile, content);
 
     const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create --title '${DASHBOARD_TITLE}' --body-file ${tmpfile}`,
+      `gh issue create --title '"${DASHBOARD_TITLE}"' --body-file ${tmpfile}`,
     );
 
     if (createdIssue === false) {
@@ -92,7 +92,7 @@ export class GithubIssueClient implements BaseClient {
     fs.writeFileSync(tmpfile, body);
 
     const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create --title "${title}" --body-file ${tmpfile} --assignee gvdp`,
+      `gh issue create --title '"${title}"' --body-file ${tmpfile} --assignee gvdp`,
     );
     fs.rmSync(tmpfile);
 
@@ -113,6 +113,7 @@ export class GithubIssueClient implements BaseClient {
     fs.rmSync(tmpfile);
   };
 
+  // todo: this is the same as the above method
   updateDashboardIssue = async (issueKey: string, dbContent: string) => {
     // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
     const tmpfile = '.tmp-issue-body';
