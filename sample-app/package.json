@@ -7,8 +7,10 @@
     "run-mutations": "./node_modules/.bin/dotenvx run -- mutator-bot run-mutations",
     "update-issues": "./node_modules/.bin/dotenvx run -- mutator-bot update-issues",
     "retest-mutations": "./node_modules/.bin/dotenvx run -- mutator-bot retest-mutations",
+    "run-test": "pnpm mutate && pnpm run-mutations && pnpm compare-results",
+    "update-results": "cp test-mutations.json expected-mutations.json",
     "test": "ava",
-    "compare-results": "json-diff test-mutations.json expected-mutations.json"
+    "compare-results": "json-diff expected-mutations.json test-mutations.json "
   },
   "keywords": [],
   "author": "",
