@@ -1,8 +1,8 @@
 import { sub } from 'date-fns';
 
 export class DummyIssueClient implements BaseClient {
-  createDashboardIssue = () => {
-    return Promise.resolve('10');
+  createDashboardIssue = (content: string) => {
+    return Promise.resolve(content);
   };
 
   updateDashboardIssue = (issueKey: string, dbContent: string) => {

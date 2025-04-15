@@ -21,9 +21,10 @@ export class ScriptUtil {
   async executeScript(script: string): Promise<false | string> {
     try {
       const commandArray = parseCommandString(script);
-      console.log('executing ', script, commandArray);
+      // todo: add verbose option to make these show
+      // console.log('executing ', script, commandArray);
+      // console.debug(`stdout: ${stdout}`);
       const { stdout } = await timedExeca`${commandArray}`;
-      console.debug(`stdout: ${stdout}`);
       return stdout;
     } catch (e) {
       console.error(e);

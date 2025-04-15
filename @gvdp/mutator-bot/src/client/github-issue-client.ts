@@ -13,6 +13,8 @@ export class GithubIssueClient implements BaseClient {
   getDashboardIssue = async () => {
     const issues = await this.getIssues();
 
+    console.log('finding dashboard issue', issues);
+
     return issues.find(
       (issue) =>
         issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),
@@ -67,18 +69,12 @@ export class GithubIssueClient implements BaseClient {
     await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);
   };
 
-  createDashboardIssue = async () => {
+  createDashboardIssue = async (content: string) => {
     const tmpfile = '.tmp-issue-body';
-    fs.writeFileSync(
-      tmpfile,
-      `
-      # Mutation Dashboard
-    
-    `,
-    );
+    fs.writeFileSync(tmpfile, content);
 
     const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create --title "${DASHBOARD_TITLE}" --body-file "${tmpfile}"`,
+      `gh issue create --title '${DASHBOARD_TITLE}' --body-file ${tmpfile}`,
     );
 
     if (createdIssue === false) {
@@ -94,7 +90,7 @@ export class GithubIssueClient implements BaseClient {
     fs.writeFileSync(tmpfile, body);
 
     const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create --title "${title}" --body-file "${tmpfile}" --assignee gvdp`,
+      `gh issue create --title "${title}" --body-file ${tmpfile} --assignee gvdp`,
     );
     fs.rmSync(tmpfile);
 
@@ -123,6 +119,8 @@ export class GithubIssueClient implements BaseClient {
     await this.scriptUtil.executeScript(
       `gh issue edit ${issueKey} --body-file ${tmpfile}`,
     );
+
+    console.log('issue updated');
 
     fs.rmSync(tmpfile);
   };

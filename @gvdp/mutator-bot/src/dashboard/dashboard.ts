@@ -17,13 +17,15 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
   ${issueList}
   `;
 
-  const dbISsue = await client.getDashboardIssue();
+  const dbIssue = await client.getDashboardIssue();
 
-  if (!dbISsue) {
-    const newdbIssue = await client.createDashboardIssue();
+  console.log('updating dashboard content', dbContent, dbIssue?.id);
+
+  if (!dbIssue) {
+    const newdbIssue = await client.createDashboardIssue(dbContent);
     client.updateDashboardIssue(newdbIssue, dbContent);
     return;
   }
 
-  client.updateDashboardIssue(dbISsue.id, dbContent);
+  client.updateDashboardIssue(dbIssue.id, dbContent);
 };
