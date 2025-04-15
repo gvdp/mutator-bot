@@ -2,10 +2,6 @@ import { config } from '../../config.js';
 import { differenceInDays } from 'date-fns';
 import { getIssueBody, getIssueTitle } from './issue-body.js';
 
-// // todo: make this Github and/or env variable independent
-// const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
-// const sha = process.env.GITHUB_SHA;
-
 const closeObsoleteIssues = async (
   mutations: MutationState,
   client: BaseClient,
