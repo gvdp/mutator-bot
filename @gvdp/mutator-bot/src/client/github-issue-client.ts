@@ -33,10 +33,12 @@ export class GithubIssueClient implements BaseClient {
     );
 
     if (typeof issueList !== 'string') {
+      console.log('typeof issueList', typeof issueList);
       return [];
     }
 
     const issueStrings = issueList.split('\n');
+    console.log('issueStrings', issueStrings);
     return issueStrings
       .slice(0, issueStrings.length - 1)
       .map(this.mapStringToIssue);
