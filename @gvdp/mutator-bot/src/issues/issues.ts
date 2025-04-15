@@ -8,7 +8,7 @@ const closeObsoleteIssues = async (
 ) => {
   const existingIssues = await client.listOpenIssues();
 
-  console.log('existingIssues', existingIssues);
+  console.log('closing obsolete issues');
 
   for (const issue of existingIssues) {
     const mutationWithIssueKeyExists = Object.keys(mutations).some(
@@ -32,12 +32,12 @@ const closeIssuesWithKilledMutations = async (
   mutations: MutationState,
   client: BaseClient,
 ) => {
+  console.log('closing issues with killed mutations');
   for (const mutation of Object.values(mutations).filter(
     ({ issueCreated, mutationSurvived }) =>
       Boolean(issueCreated) && !mutationSurvived,
   )) {
     console.log('mutation was killed, closing related issue', mutation);
-    console.log('client', client);
     const issueKey = `${mutation.issueCreated}`.includes('\n')
       ? mutation.issueCreated?.replaceAll('\n', '').split('/').pop()
       : mutation.issueCreated;
@@ -56,8 +56,9 @@ const updateExistingIssueBodies = async (
   mutations: MutationState,
   client: BaseClient,
 ) => {
+  console.log('updating existing issues');
+
   const existingIssues = await client.listOpenIssues();
-  console.log('existingIssues', existingIssues);
   for (const issue of existingIssues) {
     const issueKey = issue.id;
     const mutationKey = Object.keys(mutations).find((mutationKey) =>
@@ -70,8 +71,9 @@ const updateExistingIssueBodies = async (
     }
 
     console.log(`issue ${issueKey} exists for mutation`, mutationKey);
-    mutations[mutationKey].issueCreated = issueKey;
     console.log('updating issue with latest form of body');
+
+    mutations[mutationKey].issueCreated = issueKey;
     const body = getIssueBody(mutations[mutationKey]);
     await client.updateIssue(body, issueKey);
   }
@@ -104,8 +106,6 @@ const createIssuesForSurvivingMutations = async (
   mutations: MutationState,
   client: BaseClient,
 ) => {
-  // const client = getClient();
-
   console.log('processing mutation results, creating issues if needed');
 
   const existingOpenIssues = await client.listOpenIssues();
@@ -114,12 +114,17 @@ const createIssuesForSurvivingMutations = async (
   const issuesCreatedThisWeek = existingAllIssues.filter(
     ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,
   );
-  console.log('issuesCreatedThisWeek', issuesCreatedThisWeek);
+
+  console.log('issuesCreatedThisWeek', issuesCreatedThisWeek.length);
+
+  const survivingMutations = Object.values(mutations).filter(
+    ({ mutationSurvived }) => mutationSurvived,
+  );
+
+  console.log('survivingMutations', survivingMutations.length);
 
   let createdIssues = 0;
-  for (const mutation of Object.values(mutations).filter(
-    ({ mutationSurvived }) => mutationSurvived,
-  )) {
+  for (const mutation of survivingMutations) {
     console.log(`mutation ${mutation.id} survived`);
     console.log('checking if issue needs to be created');
     console.table({
@@ -166,6 +171,10 @@ const createIssuesForSurvivingMutations = async (
     } else {
       throw new Error('Creating issue failed');
     }
+  }
+
+  if (createdIssues === 0) {
+    console.log('no issues created');
   }
 
   return mutations;
