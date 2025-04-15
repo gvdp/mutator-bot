@@ -4,15 +4,10 @@ import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import treeSitterTypescript from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute.js';
-// import { getCodeFromFile } from '../util/files.js';
 
 const typescript = treeSitterTypescript.typescript; // TypeScript grammar
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
-
-// todo: make this Github and/or env variable independent
-const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
-const sha = process.env.GITHUB_SHA;
 
 const parsersForFileExtension: Record<string, Parser.Language> = {
   js: JavaScript,
@@ -71,7 +66,11 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
-export const identifyMutations = (sourceCode: string, fileName: string) => {
+export const identifyMutations = (
+  sourceCode: string,
+  fileName: string,
+  getRepoUrl: () => string,
+) => {
   console.log('identifying mutations in', fileName);
   const parser = new Parser();
 
@@ -104,7 +103,7 @@ export const identifyMutations = (sourceCode: string, fileName: string) => {
           fileName,
           line,
           index: cursor.currentNode.startIndex,
-          codeLocationLink: `${repoUrl}/blob/${sha}/${fileName}#L${line}-L${line + 5}`,
+          codeLocationLink: `${getRepoUrl()}/${fileName}#L${line}-L${line + 5}`,
         };
 
         const id = getMutationHash(mutationInfo);
@@ -216,10 +215,11 @@ export const runMutationForFile = async (mutation: Mutation) => {
 export const getMutationsForFiles = (
   sourceFiles: string[],
   getCodeFromFile: (fileName: string) => string,
+  getRepoUrl: () => string,
 ): MutationState =>
   sourceFiles.reduce((mutationMap, fileName) => {
     const sourceCode = getCodeFromFile(fileName);
-    const identified = identifyMutations(sourceCode, fileName);
+    const identified = identifyMutations(sourceCode, fileName, getRepoUrl);
 
     const mutations = identified.mutations.map((mut) => ({
       ...mut,
@@ -238,12 +238,13 @@ export const getMutationsForFiles = (
 export const getUnmatchedNodesForFiles = (
   sourceFiles: string[],
   getCodeFromFile: (fileName: string) => string,
+  getRepoUrl: () => string,
 ) =>
   sourceFiles.reduce(
     (unmatched: { type: string; text: string }[], fileName) => {
       console.log('identifying unmatched nodes for ', fileName);
       const sourceCode = getCodeFromFile(fileName);
-      const identified = identifyMutations(sourceCode, fileName);
+      const identified = identifyMutations(sourceCode, fileName, getRepoUrl);
       console.log(
         'pushing to unmatched',
         unmatched.length,

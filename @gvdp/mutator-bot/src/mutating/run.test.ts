@@ -10,28 +10,24 @@ test.beforeEach(() => {
 });
 
 test.serial('should not run when there are no source files', async (t) => {
-  // sinon.stub(fileUtil, 'getSourceFiles').returns(Promise.resolve([]));
-
-  t.deepEqual(await runMutationFinding({}, [], sinon.stub()), {});
+  t.deepEqual(await runMutationFinding({}, [], sinon.stub(), sinon.stub()), {});
 });
 
 test.serial(
   'should return and save mutation state for all files',
   async (t) => {
-    // sinon
-    //   .stub(fileUtil, 'getSourceFiles')
-    //   .returns(Promise.resolve(['source-file.js', 'other-file.js']));
-
     const getCodeFromFile = (fileName: string) => {
       if (fileName === 'source-file.js') return 'const a = 1 === 2';
       if (fileName === 'other-file.js') return 'const b = 1 === 3';
       return '';
     };
+    const getRepoUrl = () => {
+      return 'repo-url';
+    };
 
     const expected: Record<string, Mutation> = {
       '3cfa7ef50c367dad04dfd3cd5e7b97ed': {
-        codeLocationLink:
-          'https://github.com/undefined/blob/undefined/other-file.js#L0-L5',
+        codeLocationLink: 'repo-url/other-file.js#L0-L5',
         fileName: 'other-file.js',
         id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
         index: 10,
@@ -40,8 +36,7 @@ test.serial(
         type: 'binary_===',
       },
       '5b8d26595627c631b6860b6a2947a5d9': {
-        codeLocationLink:
-          'https://github.com/undefined/blob/undefined/source-file.js#L0-L5',
+        codeLocationLink: 'repo-url/source-file.js#L0-L5',
         fileName: 'source-file.js',
         id: '5b8d26595627c631b6860b6a2947a5d9',
         index: 10,
@@ -79,6 +74,7 @@ test.serial(
         },
         ['source-file.js', 'other-file.js'],
         getCodeFromFile,
+        getRepoUrl,
       ),
       expected,
     );

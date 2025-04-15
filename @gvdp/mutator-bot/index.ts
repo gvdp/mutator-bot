@@ -14,6 +14,7 @@ import yargs from 'yargs';
 import { getSourceFiles, getCodeFromFile } from './src/util/files.js';
 import { getClient } from './src/client/client.js';
 import { env } from './environment.js';
+import { getRepoUrl } from './src/util/repo-info.js';
 
 const argv = yargs(process.argv.slice(2));
 console.log('load args thing');
@@ -31,6 +32,7 @@ argv
         mutations,
         sourceFiles,
         getCodeFromFile,
+        getRepoUrl,
       );
       saveMutationState(mutations);
     },
@@ -105,6 +107,7 @@ argv
         mutations,
         sourceFiles,
         getCodeFromFile,
+        getRepoUrl,
       );
 
       console.log('found mutations', Object.values(mutations).length);

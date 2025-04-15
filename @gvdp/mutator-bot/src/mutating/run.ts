@@ -11,6 +11,7 @@ export const runMutationFinding = async (
   existingMutationState: MutationState,
   sourceFiles: string[],
   getCodeFromFile: (fileName: string) => string,
+  getRepoUrl: () => string,
 ) => {
   console.log('starting mutation process');
   // const sourceFiles = await getSourceFiles();
@@ -23,12 +24,14 @@ export const runMutationFinding = async (
   const mutationsForCurrentSourceFiles = getMutationsForFiles(
     sourceFiles,
     getCodeFromFile,
+    getRepoUrl,
   );
 
   if (env.SAVE_UNMATCHED) {
     const unmatchedNodes = getUnmatchedNodesForFiles(
       sourceFiles,
       getCodeFromFile,
+      getRepoUrl,
     );
 
     fs.writeFileSync(
