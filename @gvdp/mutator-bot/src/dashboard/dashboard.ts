@@ -7,7 +7,7 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
 
   const issueList = Object.values(mutations)
     .map((mutation) => {
-      return `- ${mutation.fileName} (${mutation.type}): ${mutation.mutatedStatement} - ${mutation.mutationSurvived ? (mutation.issueCreated ? 'ISSUE CREATED' : 'SURVIVED') : 'KILLED'}`;
+      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text} - ${mutation.mutationSurvived ? (mutation.issueCreated ? 'ISSUE CREATED' : 'SURVIVED') : 'KILLED'}`;
     })
     .join('\n');
   const dbContent = `
