@@ -147,6 +147,7 @@ export const identifyMutations = (
     );
 
     cursor.gotoNextSibling();
+    // todo: correctly determine this max loop count
     if (loop === 1000) {
       console.warn(
         `exiting loop for ${fileName} because of too many interations, maybe not all nodes have been correctly traversed`,
