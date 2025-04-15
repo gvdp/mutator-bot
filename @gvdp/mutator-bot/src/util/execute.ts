@@ -18,13 +18,16 @@ export const executeScript = async (
 };
 
 export class ScriptUtil {
-  async executeScript(script: string): Promise<false | string> {
+  async executeScript(
+    script: string,
+    args: string[] = [],
+  ): Promise<false | string> {
     try {
       const commandArray = parseCommandString(script);
       // todo: add verbose option to make these show
-      console.log('executing ', script, commandArray);
+      console.log('executing ', commandArray, args);
       // console.debug(`stdout: ${stdout}`);
-      const { stdout } = await timedExeca`${commandArray}`;
+      const { stdout } = await timedExeca`${commandArray} ${args}`;
       return stdout;
     } catch (e) {
       console.error(e);

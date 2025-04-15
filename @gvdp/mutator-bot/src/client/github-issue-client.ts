@@ -76,7 +76,8 @@ export class GithubIssueClient implements BaseClient {
     fs.writeFileSync(tmpfile, content);
 
     const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create --title '"${DASHBOARD_TITLE}"' --body-file ${tmpfile}`,
+      `gh issue create`,
+      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],
     );
 
     if (createdIssue === false) {
@@ -119,9 +120,10 @@ export class GithubIssueClient implements BaseClient {
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, dbContent);
 
-    await this.scriptUtil.executeScript(
-      `gh issue edit ${issueKey} --body-file ${tmpfile}`,
-    );
+    await this.scriptUtil.executeScript(`gh issue edit ${issueKey}`, [
+      '--body-file',
+      tmpfile,
+    ]);
 
     console.log('issue updated');
 
