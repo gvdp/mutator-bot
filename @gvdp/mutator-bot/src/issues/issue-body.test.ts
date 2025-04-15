@@ -16,7 +16,7 @@ const MUTATION = {
 
 test('should transform mutation into readable issue body', (t) => {
   t.is(
-    getIssueBody(MUTATION, {})
+    getIssueBody(MUTATION)
       .replaceAll(/^ /g, '')
       .replaceAll(/^$\n/gm, '')
       .replaceAll(' ', ''),

@@ -1,10 +1,5 @@
 import { ScriptUtil } from '../util/execute.js';
 import fs from 'node:fs';
-import { getIssueBody } from '../issues/issue-body.js';
-// import { executeScript } from '../util/execute';
-
-const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
-const sha = process.env.GITHUB_SHA;
 
 const DASHBOARD_TITLE = 'Mutation testing dashboard';
 
@@ -93,15 +88,13 @@ export class GithubIssueClient implements BaseClient {
     return createdIssue;
   };
 
-  // todo: this should only contain the create functionality, determining the body and the title etc. should be generic
-  create = async (mutation: Mutation) => {
-    console.log('creating issue for', mutation);
-    const body = getIssueBody(mutation, { repoUrl, sha });
+  createIssue = async (title: string, body: string) => {
+    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, body);
 
     const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create --title "Mutation survived in ${mutation.fileName} (${mutation.id})" --body-file "${tmpfile}" --assignee gvdp`,
+      `gh issue create --title "${title}" --body-file "${tmpfile}" --assignee gvdp`,
     );
     fs.rmSync(tmpfile);
 
@@ -110,11 +103,10 @@ export class GithubIssueClient implements BaseClient {
       : '';
   };
 
-  updateDashboardIssue = async (issueKey: string, dbContent: string) => {
-    // const body = getIssueBody(mutation, { repoUrl, sha });
-    // // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
+  updateIssue = async (body: string, issueKey: string) => {
+    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
     const tmpfile = '.tmp-issue-body';
-    fs.writeFileSync(tmpfile, dbContent);
+    fs.writeFileSync(tmpfile, body);
 
     await this.scriptUtil.executeScript(
       `gh issue edit ${issueKey} --body-file ${tmpfile}`,
@@ -123,11 +115,10 @@ export class GithubIssueClient implements BaseClient {
     fs.rmSync(tmpfile);
   };
 
-  update = async (mutation: Mutation, issueKey: string) => {
-    const body = getIssueBody(mutation, { repoUrl, sha });
+  updateDashboardIssue = async (issueKey: string, dbContent: string) => {
     // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
     const tmpfile = '.tmp-issue-body';
-    fs.writeFileSync(tmpfile, body);
+    fs.writeFileSync(tmpfile, dbContent);
 
     await this.scriptUtil.executeScript(
       `gh issue edit ${issueKey} --body-file ${tmpfile}`,

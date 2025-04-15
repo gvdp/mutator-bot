@@ -35,8 +35,8 @@ declare interface BaseClient {
   listOpenIssues: () => Promise<Issue[]>;
   listAllIssues: () => Promise<Issue[]>;
   close: (issueKey: string) => Promise<void>;
-  create: (mutation: Mutation) => Promise<string>;
-  update: (mutation: Mutation, issueKey: string) => Promise<void>;
+  createIssue: (body: string, title: string) => Promise<string>;
+  updateIssue: (body: string, issueKey: string) => Promise<void>;
 }
 
 // declare class ParserLang {}

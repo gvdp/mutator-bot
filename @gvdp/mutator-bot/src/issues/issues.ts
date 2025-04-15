@@ -1,13 +1,11 @@
 import { config } from '../../config.js';
-// import { getClient } from '../client/client.js';
 import { differenceInDays } from 'date-fns';
+import { getIssueBody, getIssueTitle } from './issue-body.js';
 
 const closeObsoleteIssues = async (
   mutations: MutationState,
   client: BaseClient,
 ) => {
-  // const client = getClient();
-
   const existingIssues = await client.listOpenIssues();
 
   console.log('existingIssues', existingIssues);
@@ -58,8 +56,6 @@ const updateExistingIssueBodies = async (
   mutations: MutationState,
   client: BaseClient,
 ) => {
-  // const client = getClient();
-
   const existingIssues = await client.listOpenIssues();
   console.log('existingIssues', existingIssues);
   for (const issue of existingIssues) {
@@ -76,7 +72,8 @@ const updateExistingIssueBodies = async (
     console.log(`issue ${issueKey} exists for mutation`, mutationKey);
     mutations[mutationKey].issueCreated = issueKey;
     console.log('updating issue with latest form of body');
-    await client.update(mutations[mutationKey], issueKey);
+    const body = getIssueBody(mutations[mutationKey]);
+    await client.updateIssue(body, issueKey);
   }
 
   return mutations;
@@ -156,7 +153,11 @@ const createIssuesForSurvivingMutations = async (
       console.error('no id found for mutation', mutation);
       continue;
     }
-    const issueCreated = await client.create(mutation);
+
+    const body = getIssueBody(mutation);
+    const title = getIssueTitle(mutation);
+
+    const issueCreated = await client.createIssue(body, title);
     mutations[mutation.id] = { ...mutation, issueCreated };
 
     if (issueCreated) {

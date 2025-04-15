@@ -1,4 +1,3 @@
-import { getIssueBody } from '../issues/issue-body.js';
 import { sub } from 'date-fns';
 
 export class DummyIssueClient implements BaseClient {
@@ -58,20 +57,13 @@ export class DummyIssueClient implements BaseClient {
     console.log('closing dummy issue', issueKey);
   };
 
-  create = async (mutation: Mutation) => {
-    console.log('creating issue for', mutation.id);
+  createIssue = async (title: string, body: string) => {
+    console.log('creating issue', title, body);
 
-    const createdIssue = `Dummy issue ${mutation.id}`;
-
-    return createdIssue.replaceAll('\n', '');
+    return title;
   };
 
-  update = async (mutation: Mutation, issueKey: string) => {
-    console.log(
-      'updating dummy issue',
-      issueKey,
-      'with',
-      getIssueBody(mutation, {}),
-    );
+  updateIssue = async (body: string, issueKey: string) => {
+    console.log('updating dummy issue', issueKey, 'with', body);
   };
 }

@@ -1,7 +1,7 @@
-export const getIssueBody = (
-  mutation: Mutation,
-  { sha, repoUrl }: { sha?: string; repoUrl?: string },
-) =>
+const repoUrl = 'https://github.com/' + process.env.GITHUB_REPOSITORY;
+const sha = process.env.GITHUB_SHA;
+
+export const getIssueBody = (mutation: Mutation) =>
   `Mutation location: "${mutation.fileName}:${mutation.line}"
 
 ${
@@ -22,3 +22,6 @@ Mutated code:
 ${mutation.mutatedStatement}
 \`\`\`
 `.replaceAll(`"`, `'`);
+
+export const getIssueTitle = (mutation: Mutation) =>
+  `Mutation survived in ${mutation.fileName} (${mutation.id})`;
