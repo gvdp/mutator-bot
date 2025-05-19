@@ -25,7 +25,7 @@
     "@babel/node": "7.27.1",
     "@babel/preset-env": "7.27.2",
     "@babel/preset-typescript": "7.27.1",
-    "@dotenvx/dotenvx": "1.43.0",
+    "@dotenvx/dotenvx": "1.44.0",
     "ava": "6.3.0",
     "json-diff": "1.0.6",
     "typescript": "5.8.3"
