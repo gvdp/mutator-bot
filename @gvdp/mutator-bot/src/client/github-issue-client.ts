@@ -13,12 +13,14 @@ export class GithubIssueClient implements BaseClient {
   getDashboardIssue = async () => {
     const issues = await this.getIssues();
 
-    console.log('finding dashboard issue', issues);
+    console.log('finding dashboard issue', issues, DASHBOARD_TITLE);
 
-    return issues.find(
+    const foundIssue = issues.find(
       (issue) =>
         issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),
     );
+    console.log('foundIssue', foundIssue);
+    return foundIssue;
   };
 
   listOpenIssues = async () => {
