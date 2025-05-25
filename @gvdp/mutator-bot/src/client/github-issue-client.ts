@@ -15,10 +15,15 @@ export class GithubIssueClient implements BaseClient {
 
     console.log('finding dashboard issue', issues, DASHBOARD_TITLE);
 
-    const foundIssue = issues.find(
-      (issue) =>
-        issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),
-    );
+    const foundIssue = issues.find((issue) => {
+      console.log('issue.state', issue.state, issue.state === 'OPEN');
+      console.log(
+        'issue.title',
+        issue.title,
+        issue.title.includes(DASHBOARD_TITLE),
+      );
+      return issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE);
+    });
     console.log('foundIssue', foundIssue);
     return foundIssue;
   };
