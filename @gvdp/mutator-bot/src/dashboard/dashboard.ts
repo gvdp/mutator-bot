@@ -5,16 +5,38 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
   const client = getClient(env);
   // console.log('mutations', mutations);
 
-  const issueList = Object.values(mutations)
+  const issues = Object.values(mutations);
+
+  const killed = issues.filter((mutation) => !mutation.mutationSurvived);
+
+  const survived = issues.filter((mutation) => mutation.mutationSurvived);
+
+  const killedTexts = killed
     .map((mutation) => {
-      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text} - ${mutation.mutationSurvived ? (mutation.issueCreated ? 'ISSUE CREATED' : 'SURVIVED') : 'KILLED'}`;
+      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text}`;
     })
     .join('\n');
+
+  const survivedTexts = survived
+    .map((mutation) => {
+      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text} - ${mutation.issueCreated ? 'ISSUE CREATED' : 'SURVIVED'}`;
+    })
+    .join('\n');
+
   const dbContent = `
 # Mutator Bot Dashboard
 
 ## Mutation Testing Dashboard
-  ${issueList}
+
+### Total Mutations: ${issues.length}
+
+### Survived Mutations: (${survived.length})
+
+${survivedTexts}
+
+### Killed Mutations: (${killed.length})
+
+  ${killedTexts}
   `;
 
   const dbIssue = await client.getDashboardIssue();
