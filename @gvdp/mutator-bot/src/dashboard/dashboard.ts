@@ -3,15 +3,25 @@ import { env } from '../../environment.js';
 
 export const updateDashboardIssue = async (mutations: MutationState) => {
   const client = getClient(env);
-  // console.log('mutations', mutations);
 
   const issues = Object.values(mutations);
 
-  const killed = issues.filter((mutation) => !mutation.mutationSurvived);
+  const killed = issues.filter(
+    (mutation) => mutation.mutationTested && !mutation.mutationSurvived,
+  );
 
-  const survived = issues.filter((mutation) => mutation.mutationSurvived);
+  const survived = issues.filter(
+    (mutation) => mutation.mutationTested && mutation.mutationSurvived,
+  );
+
+  const notTested = issues.filter((mutation) => !mutation.mutationTested);
 
   const killedTexts = killed
+    .map((mutation) => {
+      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text}`;
+    })
+    .join('\n');
+  const notTestedTexts = notTested
     .map((mutation) => {
       return `- ${mutation.fileName} (${mutation.type}): ${mutation.text}`;
     })
@@ -34,9 +44,13 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
 
 ${survivedTexts}
 
+### Not tested Mutations: (${notTested.length})
+
+${notTestedTexts}
+
 ### Killed Mutations: (${killed.length})
 
-  ${killedTexts}
+${killedTexts}
   `;
 
   const dbIssue = await client.getDashboardIssue();
