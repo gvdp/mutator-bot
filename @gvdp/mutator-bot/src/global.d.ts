@@ -31,7 +31,6 @@ declare interface Issue {
 }
 declare interface BaseClient {
   createDashboardIssue: (content: string) => Promise<string>;
-  updateDashboardIssue: (issueKey: string, dbContent: string) => Promise<void>;
   getDashboardIssue: () => Promise<Issue | undefined>;
   listOpenIssues: () => Promise<Issue[]>;
   listAllIssues: () => Promise<Issue[]>;

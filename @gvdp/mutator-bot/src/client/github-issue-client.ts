@@ -113,20 +113,4 @@ export class GithubIssueClient implements BaseClient {
 
     fs.rmSync(tmpfile);
   };
-
-  // todo: this is the same as the above method
-  updateDashboardIssue = async (issueKey: string, dbContent: string) => {
-    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work
-    const tmpfile = '.tmp-issue-body';
-    fs.writeFileSync(tmpfile, dbContent);
-
-    await this.scriptUtil.executeScript(`gh issue edit ${issueKey}`, [
-      '--body-file',
-      tmpfile,
-    ]);
-
-    console.log('issue updated');
-
-    fs.rmSync(tmpfile);
-  };
 }

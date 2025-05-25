@@ -25,7 +25,6 @@ test('should delete issue if it exists but now the mutation does not survive any
     createIssue: sinon.spy(),
     updateIssue: sinon.spy(),
     createDashboardIssue: sinon.spy(),
-    updateDashboardIssue: sinon.spy(),
     getDashboardIssue: sinon.spy(),
   };
 

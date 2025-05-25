@@ -23,9 +23,9 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
 
   if (!dbIssue) {
     const newdbIssue = await client.createDashboardIssue(dbContent);
-    client.updateDashboardIssue(newdbIssue, dbContent);
+    await client.updateIssue(dbContent, newdbIssue);
     return;
   }
 
-  client.updateDashboardIssue(dbIssue.id, dbContent);
+  await client.updateIssue(dbContent, dbIssue.id);
 };

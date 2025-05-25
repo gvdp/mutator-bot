@@ -5,11 +5,6 @@ export class DummyIssueClient implements BaseClient {
     return Promise.resolve(content);
   };
 
-  updateDashboardIssue = (issueKey: string, dbContent: string) => {
-    console.log('updating', issueKey, dbContent);
-    return Promise.resolve();
-  };
-
   getDashboardIssue = () => {
     return Promise.resolve({
       title: 'Dummy issue 1',
