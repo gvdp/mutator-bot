@@ -10,7 +10,12 @@ const MUTATION: Mutation = {
   index: 36,
   line: 1,
   fileName: 'test/source.js',
-  mutationTested: true,
+  mutationTested: {
+    tested: true,
+    sourceFileHash: 'sha',
+    date: '2023-10-01T00:00:00Z',
+    testCommand: 'npm test',
+  },
   mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
   mutationSurvived: false,
   codeLocationLink: 'test',

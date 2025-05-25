@@ -7,20 +7,21 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
   const issues = Object.values(mutations);
 
   const killed = issues.filter(
-    (mutation) => mutation.mutationTested && !mutation.mutationSurvived,
+    (mutation) => mutation.mutationTested?.tested && !mutation.mutationSurvived,
   );
 
   const survived = issues.filter(
-    (mutation) => mutation.mutationTested && mutation.mutationSurvived,
+    (mutation) => mutation.mutationTested?.tested && mutation.mutationSurvived,
   );
 
   const notTested = issues.filter((mutation) => !mutation.mutationTested);
 
   const killedTexts = killed
     .map((mutation) => {
-      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text}`;
+      return `- *${mutation.type}* ${mutation.fileName} (${mutation.mutationTested?.date}) : ${mutation.text}`;
     })
     .join('\n');
+
   const notTestedTexts = notTested
     .map((mutation) => {
       return `- ${mutation.fileName} (${mutation.type}): ${mutation.text}`;

@@ -25,6 +25,8 @@ test.serial(
       return 'repo-url';
     };
 
+    const date = new Date();
+
     const expected: Record<string, Mutation> = {
       '3cfa7ef50c367dad04dfd3cd5e7b97ed': {
         codeLocationLink: 'repo-url/other-file.js#L0-L5',
@@ -41,7 +43,12 @@ test.serial(
         id: '5b8d26595627c631b6860b6a2947a5d9',
         index: 10,
         line: 0,
-        mutationTested: true,
+        mutationTested: {
+          tested: false,
+          sourceFileHash: 'hash',
+          date: date.toISOString(),
+          testCommand: 'npm test',
+        },
         text: '1 === 2',
         type: 'binary_===',
       },
@@ -56,7 +63,12 @@ test.serial(
             fileName: 'source-file.js',
             id: 'someId',
             index: 10,
-            mutationTested: false,
+            mutationTested: {
+              tested: false,
+              sourceFileHash: 'hash',
+              date: date.toISOString(),
+              testCommand: 'npm test',
+            },
             text: '1 === 2',
             type: 'binary_===',
           },
@@ -67,7 +79,12 @@ test.serial(
             fileName: 'source-file.js',
             id: '5b8d26595627c631b6860b6a2947a5d9',
             index: 10,
-            mutationTested: true,
+            mutationTested: {
+              tested: false,
+              sourceFileHash: 'hash',
+              date: date.toISOString(),
+              testCommand: 'npm test',
+            },
             text: '1 === 2',
             type: 'binary_===',
           },

@@ -116,10 +116,6 @@ argv
         return;
       }
 
-      if (mutations['3150e5325ee2692f55a97dd564ee8797']) {
-        mutations['3150e5325ee2692f55a97dd564ee8797'].mutationTested = false;
-      }
-
       mutations = await runMutations(mutations);
       mutations = await updateIssuesForMutations(mutations, client);
 

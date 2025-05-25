@@ -88,7 +88,7 @@ export const retestMutations = async (mutations: MutationState) => {
 
 export const runMutations = async (mutations: MutationState) => {
   const mutationsToTest = Object.values(mutations)
-    .filter(({ mutationTested }) => !mutationTested)
+    .filter(({ mutationTested }) => !mutationTested?.tested)
     .slice(0, config.mutationsToTestInOneRun);
 
   console.log('mutationsToTest', mutationsToTest.length);

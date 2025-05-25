@@ -1,7 +1,12 @@
 declare interface Mutation {
   fileName: string;
   mutationSurvived?: boolean;
-  mutationTested?: boolean;
+  mutationTested?: {
+    tested: boolean;
+    sourceFileHash: string;
+    date: string;
+    testCommand: string;
+  };
   mutatedStatement?: string;
   issueCreated?: string;
   type: string;

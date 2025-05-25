@@ -165,13 +165,13 @@ const identifyMutations = (
   return { mutations, unMatchedNodes };
 };
 
+const getHash = (str: string) =>
+  crypto.createHash('md5').update(str).digest('hex');
+
 const getMutationHash = (mutation: Mutation) =>
-  crypto
-    .createHash('md5')
-    .update(
-      `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
-    )
-    .digest('hex');
+  getHash(
+    `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
+  );
 
 export const verifyTestSucceedsWithoutMutation = async () => {
   console.log('verifying test suite execution');
@@ -200,7 +200,14 @@ export const runMutationForFile = async (mutation: Mutation) => {
   console.log('running tests for mutation', mutation.id);
   const testSucceeded = await executeScript(TEST_COMMAND);
   console.log('testSucceeded', testSucceeded);
-  mutation.mutationTested = true;
+
+  mutation.mutationTested = {
+    tested: true,
+    sourceFileHash: getHash(sourceCode),
+    date: new Date().toISOString(),
+    testCommand: TEST_COMMAND,
+  };
+
   mutation.mutatedStatement = mutatedStatement;
   // Todo: could also create a git worktree which we can throw away here, so we dont need to revert the file
   fs.writeFileSync(fileName, sourceCode);
