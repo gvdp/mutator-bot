@@ -8,6 +8,7 @@ import { executeScript } from '../util/execute.js';
 const typescript = treeSitterTypescript.typescript; // TypeScript grammar
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
+const DATE = process.env.TEST_DATE || new Date().toISOString();
 
 const parsersForFileExtension: Record<string, Parser.Language> = {
   js: JavaScript,
@@ -204,7 +205,7 @@ export const runMutationForFile = async (mutation: Mutation) => {
   mutation.mutationTested = {
     tested: true,
     sourceFileHash: getHash(sourceCode),
-    date: new Date().toISOString(),
+    date: DATE,
     testCommand: TEST_COMMAND,
   };
 
