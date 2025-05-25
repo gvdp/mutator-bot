@@ -66,43 +66,78 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
-export const identifyMutations = (
+export const getAllNodesInTree = (tree: Parser.Tree) => {
+  const nodes = [];
+  const cursor = tree.walk();
+  cursor.gotoFirstChild();
+  do {
+    if (cursor.currentNode.type !== cursor.nodeText) {
+      nodes.push({
+        type: cursor.currentNode.type,
+        nodeText: cursor.nodeText,
+        startPosition: cursor.currentNode.startPosition,
+        endPosition: cursor.currentNode.endPosition,
+        startIndex: cursor.currentNode.startIndex,
+        endIndex: cursor.currentNode.endIndex,
+      });
+    } else {
+      // console.debug('ignoring', cursor.currentNode.type);
+    }
+    if (cursor.gotoFirstChild()) {
+      continue;
+    }
+
+    if (cursor.gotoNextSibling()) {
+      continue;
+    }
+
+    let retracing = true;
+    do {
+      if (!cursor.gotoParent()) {
+        console.warn('no parent found, breaking out of retracing loop');
+        retracing = false;
+      }
+
+      if (cursor.gotoNextSibling()) {
+        retracing = false;
+      }
+    } while (retracing);
+    // console.debug('no more children or siblings, going up');
+  } while (cursor.currentNode !== tree.rootNode);
+  return nodes;
+};
+
+const identifyMutations = (
   sourceCode: string,
   fileName: string,
   getRepoUrl: () => string,
 ) => {
   console.log('identifying mutations in', fileName);
+
   const parser = new Parser();
-
   parser.setLanguage(getParserForFile(fileName));
-
   const tree = parser.parse(sourceCode);
-  const mutations = [];
 
-  const cursor = tree.walk();
-  cursor.gotoFirstChild();
-  const unMatchedNodes = [];
-  let loop = 0;
-  do {
-    if (
-      cursor.currentNode.type !== cursor.nodeText &&
-      !ignored_types.includes(cursor.currentNode.type)
-    ) {
+  const mutations: Mutation[] = [];
+  const unMatchedNodes: { type: string; text: string }[] = [];
+  const allNodes = getAllNodesInTree(tree);
+
+  allNodes.forEach((node) => {
+    if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {
       const mutationType = Object.entries(mutationTypes).find(
         ([_key, { nodeType, stringToReplace }]) =>
-          cursor.currentNode.type === nodeType &&
-          cursor.nodeText.includes(stringToReplace),
+          node.type === nodeType && node.nodeText.includes(stringToReplace),
       );
 
       if (mutationType) {
-        console.log('cursor.currentNode', cursor.currentNode.startPosition.row);
-        const line = cursor.currentNode.startPosition.row;
+        console.log('node', node.startPosition.row);
+        const line = node.startPosition.row;
         const mutationInfo: Mutation = {
           type: mutationType[0],
-          text: cursor.nodeText,
+          text: node.nodeText,
           fileName,
           line,
-          index: cursor.currentNode.startIndex,
+          index: node.startIndex,
           codeLocationLink: `${getRepoUrl()}/${fileName}#L${line}-L${line + 5}`,
         };
 
@@ -111,55 +146,22 @@ export const identifyMutations = (
         mutations.push({ id, ...mutationInfo });
         console.log('identified mutation', id, mutationInfo);
       } else {
-        // console.debug(
-        //   'no mutation found for node',
-        //   cursor.currentNode.type,
-        //   cursor.nodeText,
-        // );
         unMatchedNodes.push({
-          type: cursor.currentNode.type,
-          text: cursor.nodeText,
+          type: node.type,
+          text: node.nodeText,
         });
       }
     } else {
       // console.debug('ignoring', cursor.currentNode.type);
     }
-
-    if (cursor.gotoFirstChild()) {
-      loop++;
-      continue;
-    }
-
-    if (cursor.gotoNextSibling()) {
-      loop++;
-      continue;
-    }
-    let parentLoop = 0;
-    do {
-      cursor.gotoParent();
-      if (parentLoop >= 1000) {
-        console.warn(`stuck in goto parentloop in ${fileName}, breaking out`);
-      }
-    } while (
-      !cursor.currentNode.nextSibling &&
-      cursor.currentNode !== tree.rootNode &&
-      parentLoop++ < 1000
-    );
-
-    cursor.gotoNextSibling();
-    // todo: correctly determine this max loop count
-    if (loop === 1000) {
-      console.warn(
-        `exiting loop for ${fileName} because of too many interations, maybe not all nodes have been correctly traversed`,
-      );
-    }
-  } while (cursor.currentNode !== tree.rootNode && loop++ < 1000);
+  });
 
   if (mutations.length > 0) {
     console.log('found', mutations.length, 'mutations');
   } else {
     console.log('no mutations in', fileName);
   }
+
   return { mutations, unMatchedNodes };
 };
 
