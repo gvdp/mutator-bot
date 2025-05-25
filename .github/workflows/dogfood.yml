@@ -11,7 +11,7 @@ env:
   VOLTA_FEATURE_PNPM: 1
 
 jobs:
-  mutate-src-code:
+  dogfood-running-all:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

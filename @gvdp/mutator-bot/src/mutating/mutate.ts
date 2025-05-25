@@ -68,11 +68,20 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
 };
 
 export const getAllNodesInTree = (tree: Parser.Tree) => {
+  console.log('start tree walk');
   const nodes = [];
   const cursor = tree.walk();
   cursor.gotoFirstChild();
+  let reachedRoot = false;
   do {
+    console.debug(
+      'visit current node "',
+      cursor.nodeText,
+      '" => ',
+      cursor.currentNode.type,
+    );
     if (cursor.currentNode.type !== cursor.nodeText) {
+      console.debug('save node', cursor.currentNode.type);
       nodes.push({
         type: cursor.currentNode.type,
         nodeText: cursor.nodeText,
@@ -82,29 +91,34 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
         endIndex: cursor.currentNode.endIndex,
       });
     } else {
-      // console.debug('ignoring', cursor.currentNode.type);
+      console.debug('ignoring', cursor.currentNode.type);
     }
     if (cursor.gotoFirstChild()) {
+      console.debug('going to child');
       continue;
     }
 
     if (cursor.gotoNextSibling()) {
+      console.debug('going to sibling');
       continue;
     }
 
     let retracing = true;
     do {
+      console.debug('retracing');
       if (!cursor.gotoParent()) {
-        console.warn('no parent found, breaking out of retracing loop');
+        console.warn('no more parents to go up to, reached root');
         retracing = false;
+        reachedRoot = true;
       }
 
       if (cursor.gotoNextSibling()) {
         retracing = false;
       }
     } while (retracing);
-    // console.debug('no more children or siblings, going up');
-  } while (cursor.currentNode !== tree.rootNode);
+    console.debug('go to next loop', reachedRoot);
+  } while (!reachedRoot);
+
   return nodes;
 };
 
@@ -131,7 +145,7 @@ const identifyMutations = (
       );
 
       if (mutationType) {
-        console.log('node', node.startPosition.row);
+        console.log('node', mutationType, node.startPosition.row);
         const line = node.startPosition.row;
         const mutationInfo: Mutation = {
           type: mutationType[0],
@@ -145,7 +159,12 @@ const identifyMutations = (
         const id = getMutationHash(mutationInfo);
 
         mutations.push({ id, ...mutationInfo });
-        console.log('identified mutation', id, mutationInfo);
+        console.log(
+          'identified mutation',
+          id,
+          mutationInfo.fileName,
+          mutationInfo.type,
+        );
       } else {
         unMatchedNodes.push({
           type: node.type,

@@ -12,6 +12,7 @@
   "type": "module",
   "scripts": {
     "start": "MUTATION_FILE=test-mutations.json NODE_ENV=develop tsx --watch ./index.ts all",
+    "find-mutations": "tsx ./index.ts find-mutations",
     "update-issues:watch": "tsx --watch ./index.ts update-issues",
     "update-dashboard:watch": "FILE_GLOB=test CREATE_ISSUES=true tsx --watch ./index.ts update-dashboard",
     "build": "rm -rf dist && tsc",
