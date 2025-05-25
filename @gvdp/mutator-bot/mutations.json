@@ -6,7 +6,7 @@
     "fileName": "src/mutating/run.ts",
     "line": 18,
     "index": 515,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/mutating/run.ts#L18-L23",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/mutating/run.ts#L18-L23",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "dd94ee3e4a349c7ec30284bca16ef6ed",
@@ -23,7 +23,7 @@
     "fileName": "src/mutating/mutate.ts",
     "line": 82,
     "index": 2460,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/mutating/mutate.ts#L82-L87",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/mutating/mutate.ts#L82-L87",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "08ad57f85f698479297cb4778ed78c26",
@@ -40,7 +40,7 @@
     "fileName": "src/mutating/mutate.ts",
     "line": 140,
     "index": 4046,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/mutating/mutate.ts#L140-L145",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/mutating/mutate.ts#L140-L145",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "08ad57f85f698479297cb4778ed78c26",
@@ -57,7 +57,7 @@
     "fileName": "src/mutating/mutate.ts",
     "line": 140,
     "index": 4046,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/mutating/mutate.ts#L140-L145",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/mutating/mutate.ts#L140-L145",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "08ad57f85f698479297cb4778ed78c26",
@@ -74,7 +74,7 @@
     "fileName": "src/mutating/mutate.ts",
     "line": 143,
     "index": 4239,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/mutating/mutate.ts#L143-L148",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/mutating/mutate.ts#L143-L148",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "08ad57f85f698479297cb4778ed78c26",
@@ -91,7 +91,7 @@
     "fileName": "src/mutating/mutate.ts",
     "line": 143,
     "index": 4239,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/mutating/mutate.ts#L143-L148",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/mutating/mutate.ts#L143-L148",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "08ad57f85f698479297cb4778ed78c26",
@@ -108,11 +108,11 @@
     "fileName": "src/issues/issues.ts",
     "line": 176,
     "index": 5148,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/issues/issues.ts#L176-L181",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/issues/issues.ts#L176-L181",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "0827ca62440ae1d4dd8a3eb4fe1a54f5",
-      "date": "2025-05-25T13:46:06.682Z",
+      "date": "2025-05-25T21:46:11.166Z",
       "testCommand": "pnpm test"
     },
     "mutatedStatement": "const createIssuesForSurvivingMutations = async (\n  mutations: MutationState,\n  client: BaseClient,\n) => {\n  console.log('processing mutation results, creating issues if needed');\n\n  const existingOpenIssues = await client.listOpenIssues();\n  const existingAllIssues = await client.listAllIssues();\n\n  const issuesCreatedThisWeek = existingAllIssues.filter(\n    ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,\n  );\n\n  console.log('issuesCreatedThisWeek', issuesCreatedThisWeek.length);\n\n  const survivingMutations = Object.values(mutations).filter(\n    ({ mutationSurvived }) => mutationSurvived,\n  );\n\n  console.log('survivingMutations', survivingMutations.length);\n\n  let createdIssues = 0;\n  for (const mutation of survivingMutations) {\n    console.log(`mutation ${mutation.id} survived`);\n    console.log('checking if issue needs to be created');\n    console.table({\n      'existingOpenIssues.length': existingOpenIssues.length,\n      'createdIssues,': createdIssues,\n      'issuesCreatedThisWeek.length': issuesCreatedThisWeek.length,\n      'config.maxConcurrentOpenIssues': config.maxConcurrentOpenIssues,\n      'config.maxIssuesPerWeek': config.maxIssuesPerWeek,\n    });\n    if (\n      existingOpenIssues.length + createdIssues >=\n      config.maxConcurrentOpenIssues\n    ) {\n      console.log('max number of issues created, exiting');\n      break;\n    }\n\n    if (issuesCreatedThisWeek.length >= config.maxIssuesPerWeek) {\n      console.log(\n        `Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`,\n      );\n      break;\n    }\n\n    if (mutation.issueCreated) {\n      console.log('issue', mutation.issueCreated, 'already exists');\n      continue;\n    }\n\n    if (!mutation.id) {\n      console.error('no id found for mutation', mutation);\n      continue;\n    }\n\n    const body = getIssueBody(mutation);\n    const title = getIssueTitle(mutation);\n\n    const issueCreated = await client.createIssue(title, body);\n\n    mutations[mutation.id] = { ...mutation, issueCreated };\n\n    if (issueCreated) {\n      createdIssues++;\n      console.log('created issue', issueCreated);\n    } else {\n      throw new Error('Creating issue failed');\n    }\n  }\n\n  if (createdIssues !== 0) {\n    console.log('no issues created');\n  }\n\n  return mutations;\n};",
@@ -126,7 +126,7 @@
     "fileName": "src/client/github-issue-client.ts",
     "line": 19,
     "index": 474,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/client/github-issue-client.ts#L19-L24",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/client/github-issue-client.ts#L19-L24",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "f903ca06b375561bcc9efb32bd1e634b",
@@ -143,7 +143,7 @@
     "fileName": "src/client/github-issue-client.ts",
     "line": 19,
     "index": 474,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/client/github-issue-client.ts#L19-L24",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/client/github-issue-client.ts#L19-L24",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "f903ca06b375561bcc9efb32bd1e634b",
@@ -160,7 +160,7 @@
     "fileName": "src/client/github-issue-client.ts",
     "line": 34,
     "index": 848,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/client/github-issue-client.ts#L34-L39",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/client/github-issue-client.ts#L34-L39",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "f903ca06b375561bcc9efb32bd1e634b",
@@ -177,7 +177,7 @@
     "fileName": "src/client/github-issue-client.ts",
     "line": 57,
     "index": 1519,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/client/github-issue-client.ts#L57-L62",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/client/github-issue-client.ts#L57-L62",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "f903ca06b375561bcc9efb32bd1e634b",
@@ -194,7 +194,7 @@
     "fileName": "src/client/github-issue-client.ts",
     "line": 82,
     "index": 2273,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/client/github-issue-client.ts#L82-L87",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/client/github-issue-client.ts#L82-L87",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "f903ca06b375561bcc9efb32bd1e634b",
@@ -211,7 +211,7 @@
     "fileName": "src/client/github-issue-client.ts",
     "line": 100,
     "index": 2843,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/d0a5b1a3720b94252c60364baf373f5722b48ac8/src/client/github-issue-client.ts#L100-L105",
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/blob/86748f1ef051e86df2f84c5ba727a57bcba627ad/src/client/github-issue-client.ts#L100-L105",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "f903ca06b375561bcc9efb32bd1e634b",
