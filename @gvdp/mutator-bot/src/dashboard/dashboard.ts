@@ -18,19 +18,19 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
 
   const killedTexts = killed
     .map((mutation) => {
-      return `- *${mutation.type}* ${mutation.fileName} (${mutation.mutationTested?.date}) : ${mutation.text}`;
+      return `- **${mutation.type}** ${mutation.fileName} (${mutation.mutationTested?.date}) : ${mutation.text}`;
     })
     .join('\n');
 
   const notTestedTexts = notTested
     .map((mutation) => {
-      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text}`;
+      return `- **${mutation.type}** ${mutation.fileName} : ${mutation.text}`;
     })
     .join('\n');
 
   const survivedTexts = survived
     .map((mutation) => {
-      return `- ${mutation.fileName} (${mutation.type}): ${mutation.text} - ${mutation.issueCreated ? 'ISSUE CREATED' : 'SURVIVED'}`;
+      return `- **${mutation.type}** ${mutation.fileName} : ${mutation.text} - ${mutation.issueCreated ? 'ISSUE CREATED' : 'SURVIVED'}`;
     })
     .join('\n');
 
@@ -41,15 +41,15 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
 
 ### Total Mutations: ${issues.length}
 
-### Survived Mutations: (${survived.length})
+### Survived Mutations: ${survived.length}
 
 ${survivedTexts}
 
-### Not tested Mutations: (${notTested.length})
+### Not tested Mutations: ${notTested.length}
 
 ${notTestedTexts}
 
-### Killed Mutations: (${killed.length})
+### Killed Mutations: ${killed.length}
 
 ${killedTexts}
   `;
