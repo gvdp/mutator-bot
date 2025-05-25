@@ -41,7 +41,6 @@ jobs:
           FILE_GLOB: 'src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
-          TEST_DATE: 2025-05-25T13:46:06.682Z
           GH_TOKEN: ${{ github.token }}
       - run: npx --no-install mutator-bot run-mutations
         working-directory: '@gvdp/mutator-bot'
@@ -49,7 +48,6 @@ jobs:
           FILE_GLOB: 'src/**/!(*.test)+(.js|.ts)'
           SAVE_UNMATCHED: true
           CREATE_ISSUES: true
-          TEST_DATE: 2025-05-25T13:46:06.682Z
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
       - run: npx --no-install mutator-bot update-issues
