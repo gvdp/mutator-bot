@@ -218,7 +218,7 @@ export const runMutationForFile = async (mutation: Mutation) => {
   fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
 
   console.log('running tests for mutation', mutation.id);
-  const testSucceeded = await executeScript(TEST_COMMAND);
+  const testSucceeded = await executeScript(TEST_COMMAND, false);
   console.log('testSucceeded', testSucceeded);
 
   mutation.mutationTested = {

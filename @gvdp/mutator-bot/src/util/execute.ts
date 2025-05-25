@@ -4,12 +4,15 @@ const timedExeca = execa({ timeout: 50000 });
 
 export const executeScript = async (
   script: string,
+  printLogs: boolean = true,
 ): Promise<string | false> => {
   try {
     const commandArray = parseCommandString(script);
     console.log('executing ', script, commandArray);
     const { stdout } = await timedExeca`${commandArray}`;
-    console.debug(`stdout: ${stdout}`);
+    if (printLogs) {
+      console.debug(`stdout: ${stdout}`);
+    }
     return stdout;
   } catch (e) {
     console.error(e);

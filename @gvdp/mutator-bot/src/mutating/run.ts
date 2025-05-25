@@ -95,6 +95,11 @@ export const runMutations = async (mutations: MutationState) => {
 
   for (const mutation of mutationsToTest) {
     const mutationResult = await runMutationForFile(mutation);
+    console.log(
+      'mutationResult',
+      mutationResult.mutationTested,
+      mutationResult.mutationSurvived,
+    );
     mutations[`${mutationResult.id}`] = mutationResult;
   }
 
