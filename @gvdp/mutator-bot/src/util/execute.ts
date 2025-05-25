@@ -15,7 +15,9 @@ export const executeScript = async (
     }
     return stdout;
   } catch (e) {
-    console.error(e);
+    if (printLogs) {
+      console.error(e);
+    }
     return false;
   }
 };

@@ -80,6 +80,11 @@ export const retestMutations = async (mutations: MutationState) => {
 
   for (const mutation of existingIssues) {
     const mutationResult = await runMutationForFile(mutation);
+    console.log(
+      'mutationResult',
+      mutationResult.mutationTested,
+      mutationResult.mutationSurvived,
+    );
     mutations[`${mutationResult.id}`] = mutationResult;
   }
 
