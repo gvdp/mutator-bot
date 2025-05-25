@@ -163,6 +163,7 @@ const createIssuesForSurvivingMutations = async (
     const title = getIssueTitle(mutation);
 
     const issueCreated = await client.createIssue(title, body);
+
     mutations[mutation.id] = { ...mutation, issueCreated };
 
     if (issueCreated) {

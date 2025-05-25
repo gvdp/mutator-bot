@@ -93,7 +93,8 @@ export class GithubIssueClient implements BaseClient {
     fs.writeFileSync(tmpfile, body);
 
     const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create --title '"${title}"' --body-file ${tmpfile} --assignee gvdp`,
+      `gh issue create`,
+      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],
     );
     fs.rmSync(tmpfile);
 
