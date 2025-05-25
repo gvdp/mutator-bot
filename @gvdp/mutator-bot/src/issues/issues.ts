@@ -162,7 +162,7 @@ const createIssuesForSurvivingMutations = async (
     const body = getIssueBody(mutation);
     const title = getIssueTitle(mutation);
 
-    const issueCreated = await client.createIssue(body, title);
+    const issueCreated = await client.createIssue(title, body);
     mutations[mutation.id] = { ...mutation, issueCreated };
 
     if (issueCreated) {
