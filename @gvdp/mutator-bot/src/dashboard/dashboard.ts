@@ -56,7 +56,7 @@ ${survivedTexts}
 
 ${notTestedTexts}
 
-### Killed Mutations: ${killed.length}
+### Killed Mutations: ${Object.values(killed).flat().length}
 
 ${killedTexts}
   `;
