@@ -54,7 +54,7 @@ export class GithubIssueClient implements BaseClient {
   mapStringToIssue = (issue: string): Issue => ({
     id: issue.split('\t')[0],
     state: issue.split('\t')[1] as IssueState,
-    title: issue.split('\t')[2],
+    title: issue.split('\t')[2].replaceAll('\t', ''),
     openedDate: new Date(issue.split('\t')[4]),
   });
 
