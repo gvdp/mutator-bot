@@ -174,9 +174,7 @@ const createIssuesForSurvivingMutations = async (
     }
   }
 
-  if (createdIssues === 0) {
-    console.log('no issues created');
-  }
+  console.log(`${createdIssues} issues created`);
 
   return mutations;
 };
