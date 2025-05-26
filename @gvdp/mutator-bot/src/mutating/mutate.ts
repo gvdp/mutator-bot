@@ -136,6 +136,8 @@ const identifyMutations = (
   const mutations: Mutation[] = [];
   const unMatchedNodes: { type: string; text: string }[] = [];
   const allNodes = getAllNodesInTree(tree);
+  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar
+  // todo: calculate package root for monorepos
 
   allNodes.forEach((node) => {
     if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {
@@ -153,7 +155,7 @@ const identifyMutations = (
           fileName,
           line,
           index: node.startIndex,
-          codeLocationLink: `${getRepoUrl()}/${fileName}#L${line}-L${line + 5}`,
+          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,
         };
 
         const id = getMutationHash(mutationInfo);
