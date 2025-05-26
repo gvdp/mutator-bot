@@ -41,7 +41,7 @@ const getParserForFile = (fileName: string) => {
   return parser;
 };
 
-export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
+const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const parser = new Parser();
 
   console.log('mutating', mutation.id);
@@ -54,10 +54,17 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   cursor.gotoFirstChildForIndex(mutation.index);
 
   const mutationType = mutationTypes[mutation.type];
+  // todo: this nodeText seems to be the entire file, it should just be the 1 statement, so it will be more clear in the issue
   const originalStatement = cursor.nodeText;
   const mutatedStatement = cursor.nodeText.replace(
     mutationType.stringToReplace,
     mutationType.replacement,
+  );
+
+  console.log(
+    'originalStatement - mutatedStatement',
+    originalStatement,
+    mutatedStatement,
   );
   // could this be done by tree-sitter itself instead of a js find-replace? Probably the same outcome
   const mutatedSourceCode = sourceCode.replace(
