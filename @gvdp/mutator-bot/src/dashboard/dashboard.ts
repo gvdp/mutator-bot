@@ -23,9 +23,18 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
   const killedTexts = Object.keys(killed)
     .map((fileName) => {
       return `
-        ### ${fileName} (${killed[fileName]?.length} mutations)
+<details><summary>${fileName} (${killed[fileName]?.length})</summary>
+${killed[fileName]
+  ?.map(
+    (mutation) => `
+- **${mutation.type}** ${mutation.fileName} (${mutation.mutationTested?.date}) : ${mutation.text}
+`,
+  )
+  .join('\n')}
+
+</details>
+
         `;
-      // - **${mutation.type}** ${mutation.fileName} (${mutation.mutationTested?.date}) : ${mutation.text}
     })
     .join('\n');
 
