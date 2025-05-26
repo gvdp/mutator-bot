@@ -13,7 +13,7 @@ export const runMutationFinding = async (
   getCodeFromFile: (fileName: string) => string,
   getRepoUrl: () => string,
 ) => {
-  console.log('starting mutation process');
+  console.log('starting mutation process', sourceFiles);
   // const sourceFiles = await getSourceFiles();
 
   if (sourceFiles.length === 0) {

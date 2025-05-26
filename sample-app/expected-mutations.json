@@ -57,14 +57,6 @@
     "fileName": "source.js",
     "line": 9,
     "index": 136,
-    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L9-L14",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
-      "date": "2025-05-25T13:46:06.682Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "const isFive = (val) => {\n  return val !== 5;\n};",
-    "mutationSurvived": true
+    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L9-L14"
   }
 }
