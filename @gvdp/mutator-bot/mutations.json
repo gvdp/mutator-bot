@@ -16,90 +16,74 @@
     "mutatedStatement": "export const runMutationFinding = async (\n  existingMutationState: MutationState,\n  sourceFiles: string[],\n  getCodeFromFile: (fileName: string) => string,\n  getRepoUrl: () => string,\n) => {\n  console.log('starting mutation process');\n  // const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    console.log('no files to mutate');\n    return {};\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(\n    sourceFiles,\n    getCodeFromFile,\n    getRepoUrl,\n  );\n\n  if (env.SAVE_UNMATCHED) {\n    const unmatchedNodes = getUnmatchedNodesForFiles(\n      sourceFiles,\n      getCodeFromFile,\n      getRepoUrl,\n    );\n\n    fs.writeFileSync(\n      'unmatchedNodes.json',\n      JSON.stringify(unmatchedNodes, null, 2),\n    );\n  }\n\n  console.log('merging old and new mutations');\n\n  const mergedExisting = Object.keys(existingMutationState).reduce(\n    (mergedExisting, existingKey) => ({\n      ...mergedExisting,\n      [existingKey]: {\n        ...existingMutationState[existingKey],\n        ...mutationsForCurrentSourceFiles[existingKey],\n      },\n    }),\n    {},\n  );\n\n  const mutations: MutationState = {\n    ...mutationsForCurrentSourceFiles,\n    ...mergedExisting,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    console.log('deleting mutation', oldMutation);\n    delete mutations[oldMutation];\n  }\n\n  console.log('mutations found', mutations);\n  return mutations;\n};",
     "mutationSurvived": false
   },
-  "1e1f641042d0f9ebe5fb8ff2f0cb40ec": {
-    "id": "1e1f641042d0f9ebe5fb8ff2f0cb40ec",
+  "4961848aac5a85acf26cfcb13a76e524": {
+    "id": "4961848aac5a85acf26cfcb13a76e524",
     "type": "binary_!==",
     "text": "cursor.currentNode.type !== cursor.nodeText",
     "fileName": "src/mutating/mutate.ts",
-    "line": 82,
-    "index": 2460,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L82-L87",
+    "line": 89,
+    "index": 2690,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L89-L94",
     "mutationTested": {
       "tested": true,
-      "sourceFileHash": "08ad57f85f698479297cb4778ed78c26",
-      "date": "2025-05-25T13:46:06.682Z",
+      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
+      "date": "2025-05-26T21:02:46.910Z",
       "testCommand": "pnpm test"
     },
     "mutatedStatement": "export const getAllNodesInTree = (tree: Parser.Tree) => {\n  console.log('start tree walk');\n  const nodes = [];\n  const cursor = tree.walk();\n  cursor.gotoFirstChild();\n  let reachedRoot = false;\n  do {\n    console.debug(\n      'visit current node \"',\n      cursor.nodeText,\n      '\" => ',\n      cursor.currentNode.type,\n    );\n    if (cursor.currentNode.type === cursor.nodeText) {\n      console.debug('save node', cursor.currentNode.type);\n      nodes.push({\n        type: cursor.currentNode.type,\n        nodeText: cursor.nodeText,\n        startPosition: cursor.currentNode.startPosition,\n        endPosition: cursor.currentNode.endPosition,\n        startIndex: cursor.currentNode.startIndex,\n        endIndex: cursor.currentNode.endIndex,\n      });\n    } else {\n      console.debug('ignoring', cursor.currentNode.type);\n    }\n    if (cursor.gotoFirstChild()) {\n      console.debug('going to child');\n      continue;\n    }\n\n    if (cursor.gotoNextSibling()) {\n      console.debug('going to sibling');\n      continue;\n    }\n\n    let retracing = true;\n    do {\n      console.debug('retracing');\n      if (!cursor.gotoParent()) {\n        console.warn('no more parents to go up to, reached root');\n        retracing = false;\n        reachedRoot = true;\n      }\n\n      if (cursor.gotoNextSibling()) {\n        retracing = false;\n      }\n    } while (retracing);\n    console.debug('go to next loop', reachedRoot);\n  } while (!reachedRoot);\n\n  return nodes;\n};",
     "mutationSurvived": false
   },
-  "f6f9c90faa4ccc4e9fc5e2bd4d3b18fd": {
-    "id": "f6f9c90faa4ccc4e9fc5e2bd4d3b18fd",
+  "86a142bff7016ff836d47e7ca47f6bda": {
+    "id": "86a142bff7016ff836d47e7ca47f6bda",
     "type": "binary_!==",
     "text": "node.type !== node.nodeText && !ignored_types.includes(node.type)",
     "fileName": "src/mutating/mutate.ts",
-    "line": 142,
-    "index": 4187,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L142-L147",
+    "line": 149,
+    "index": 4417,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L149-L154",
     "mutationTested": {
       "tested": true,
-      "sourceFileHash": "2fb19dba4b8e3ee6daa746bec40c6815",
-      "date": "2025-05-26T20:33:23.866Z",
+      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
+      "date": "2025-05-26T21:02:46.910Z",
       "testCommand": "pnpm test"
     },
     "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  console.log('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type === node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type === nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        console.log('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        console.log(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    console.log('found', mutations.length, 'mutations');\n  } else {\n    console.log('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
     "mutationSurvived": false
   },
-  "6d0a4bac4cf0a09215f39b1aeb6b3c35": {
-    "id": "6d0a4bac4cf0a09215f39b1aeb6b3c35",
+  "3b7f9c12afa1fa1ff88758419235870b": {
+    "id": "3b7f9c12afa1fa1ff88758419235870b",
     "type": "binary_!==",
     "text": "node.type !== node.nodeText",
     "fileName": "src/mutating/mutate.ts",
-    "line": 142,
-    "index": 4187,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L142-L147",
+    "line": 149,
+    "index": 4417,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L149-L154",
     "mutationTested": {
       "tested": true,
-      "sourceFileHash": "2fb19dba4b8e3ee6daa746bec40c6815",
-      "date": "2025-05-26T20:33:23.866Z",
+      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
+      "date": "2025-05-26T21:02:46.910Z",
       "testCommand": "pnpm test"
     },
     "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  console.log('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type === node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type === nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        console.log('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        console.log(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    console.log('found', mutations.length, 'mutations');\n  } else {\n    console.log('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
     "mutationSurvived": false
   },
-  "849e87781d6e33d4328aca40b4eea104": {
-    "id": "849e87781d6e33d4328aca40b4eea104",
+  "d1feb876043c3db2b163b9d9e947d2e9": {
+    "id": "d1feb876043c3db2b163b9d9e947d2e9",
     "type": "binary_===",
     "text": "node.type === nodeType && node.nodeText.includes(stringToReplace)",
     "fileName": "src/mutating/mutate.ts",
-    "line": 145,
-    "index": 4380,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L145-L150",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "2fb19dba4b8e3ee6daa746bec40c6815",
-      "date": "2025-05-26T20:33:23.866Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  console.log('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type !== nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        console.log('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        console.log(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    console.log('found', mutations.length, 'mutations');\n  } else {\n    console.log('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
-    "mutationSurvived": false
+    "line": 152,
+    "index": 4610,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L152-L157"
   },
-  "7f193dd8d944cd3d4f815eb9b5596d15": {
-    "id": "7f193dd8d944cd3d4f815eb9b5596d15",
+  "4a6621405f86d6d5b2af74e637ecbc83": {
+    "id": "4a6621405f86d6d5b2af74e637ecbc83",
     "type": "binary_===",
     "text": "node.type === nodeType",
     "fileName": "src/mutating/mutate.ts",
-    "line": 145,
-    "index": 4380,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L145-L150",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "2fb19dba4b8e3ee6daa746bec40c6815",
-      "date": "2025-05-26T20:33:23.866Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  console.log('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type !== nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        console.log('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        console.log(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    console.log('found', mutations.length, 'mutations');\n  } else {\n    console.log('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
-    "mutationSurvived": false
+    "line": 152,
+    "index": 4610,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L152-L157"
   },
   "0fb287b5ca18763ecc382a12749550e1": {
     "id": "0fb287b5ca18763ecc382a12749550e1",
