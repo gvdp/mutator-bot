@@ -6,7 +6,7 @@
     "fileName": "source.ts",
     "line": 7,
     "index": 111,
-    "codeLocationLink": "https://github.com/repo/blob/sha/source.ts#L7-L12",
+    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.ts#L7-L12",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "530800384ba9e5c2f0f02519e31868a0",
@@ -23,7 +23,7 @@
     "fileName": "source.js",
     "line": 1,
     "index": 36,
-    "codeLocationLink": "https://github.com/repo/blob/sha/source.js#L1-L6",
+    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L1-L6",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
@@ -40,7 +40,7 @@
     "fileName": "source.js",
     "line": 5,
     "index": 86,
-    "codeLocationLink": "https://github.com/repo/blob/sha/source.js#L5-L10",
+    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L5-L10",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
@@ -57,7 +57,7 @@
     "fileName": "source.js",
     "line": 9,
     "index": 136,
-    "codeLocationLink": "https://github.com/repo/blob/sha/source.js#L9-L14",
+    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L9-L14",
     "mutationTested": {
       "tested": true,
       "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
