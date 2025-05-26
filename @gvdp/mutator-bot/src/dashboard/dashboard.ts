@@ -6,8 +6,12 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
 
   const issues = Object.values(mutations);
 
-  const killed = issues.filter(
-    (mutation) => mutation.mutationTested?.tested && !mutation.mutationSurvived,
+  const killed = Object.groupBy(
+    issues.filter(
+      (mutation) =>
+        mutation.mutationTested?.tested && !mutation.mutationSurvived,
+    ),
+    (mutation) => mutation.fileName,
   );
 
   const survived = issues.filter(
@@ -16,9 +20,12 @@ export const updateDashboardIssue = async (mutations: MutationState) => {
 
   const notTested = issues.filter((mutation) => !mutation.mutationTested);
 
-  const killedTexts = killed
-    .map((mutation) => {
-      return `- **${mutation.type}** ${mutation.fileName} (${mutation.mutationTested?.date}) : ${mutation.text}`;
+  const killedTexts = Object.keys(killed)
+    .map((fileName) => {
+      return `
+        ### ${fileName} (${killed[fileName]?.length} mutations)
+        `;
+      // - **${mutation.type}** ${mutation.fileName} (${mutation.mutationTested?.date}) : ${mutation.text}
     })
     .join('\n');
 
