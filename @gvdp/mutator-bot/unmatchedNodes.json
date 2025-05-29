@@ -1,11 +1,15 @@
 [
   {
-    "type": "identifier",
-    "text": "a"
+    "type": "lexical_declaration",
+    "text": "const a = 1 === 2"
   },
   {
-    "type": "binary_expression",
-    "text": "1 === 2"
+    "type": "variable_declarator",
+    "text": "a = 1 === 2"
+  },
+  {
+    "type": "identifier",
+    "text": "a"
   },
   {
     "type": "number",
@@ -16,12 +20,16 @@
     "text": "2"
   },
   {
-    "type": "identifier",
-    "text": "b"
+    "type": "lexical_declaration",
+    "text": "const b = 1 === 3"
   },
   {
-    "type": "binary_expression",
-    "text": "1 === 3"
+    "type": "variable_declarator",
+    "text": "b = 1 === 3"
+  },
+  {
+    "type": "identifier",
+    "text": "b"
   },
   {
     "type": "number",
