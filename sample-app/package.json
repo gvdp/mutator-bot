@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@ava/typescript": "5.0.0",
-    "@babel/core": "7.27.4",
+    "@babel/core": "7.27.7",
     "@babel/node": "7.27.1",
     "@babel/preset-env": "7.27.2",
     "@babel/preset-typescript": "7.27.1",
