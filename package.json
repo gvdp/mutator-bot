@@ -9,7 +9,7 @@
   "devDependencies": {  
     "husky": "9.1.7",
     "@gvdp/mutator-bot": "workspace:*",
-    "lint-staged": "16.1.4"
+    "lint-staged": "16.1.5"
   },
   "engines": {
     "node": "22.18.0"
