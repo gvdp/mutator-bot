@@ -4,6 +4,8 @@ import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import treeSitterTypescript from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute.js';
+import { logger } from '../util/logger.js';
+const log = logger('mutate');
 
 const typescript = treeSitterTypescript.typescript; // TypeScript grammar
 
@@ -32,7 +34,7 @@ const ignored_types = ['namespace_import', 'import_clause'];
 
 const getParserForFile = (fileName: string) => {
   const extension = fileName.split('.')[fileName.split('.').length - 1];
-  // console.log('getting parser for', fileName, extension);
+  // log.info('getting parser for', fileName, extension);
   const parser = parsersForFileExtension[extension];
   if (!parser) {
     throw new Error(`No parser available for .${extension} file`);
@@ -44,7 +46,7 @@ const getParserForFile = (fileName: string) => {
 const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const parser = new Parser();
 
-  console.log('mutating', mutation.id);
+  log.info(`mutating ${mutation.id}`);
 
   parser.setLanguage(getParserForFile(mutation.fileName));
 
@@ -61,11 +63,7 @@ const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
     mutationType.replacement,
   );
 
-  console.log(
-    'originalStatement - mutatedStatement',
-    originalStatement,
-    mutatedStatement,
-  );
+  log.info({ originalStatement, mutatedStatement });
   // could this be done by tree-sitter itself instead of a js find-replace? Probably the same outcome
   const mutatedSourceCode = sourceCode.replace(
     originalStatement,
@@ -75,20 +73,17 @@ const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
 };
 
 export const getAllNodesInTree = (tree: Parser.Tree) => {
-  console.log('start tree walk');
+  log.info('start tree walk');
   const nodes = [];
   const cursor = tree.walk();
   cursor.gotoFirstChild();
   let reachedRoot = false;
   do {
-    console.debug(
-      'visit current node "',
-      cursor.nodeText,
-      '" => ',
-      cursor.currentNode.type,
+    log.debug(
+      `visit current node "${cursor.nodeText}" => ${cursor.currentNode.type}`,
     );
     if (cursor.currentNode.type !== cursor.nodeText) {
-      console.debug('save node', cursor.currentNode.type);
+      log.debug(`save node ${cursor.currentNode.type}`);
       nodes.push({
         type: cursor.currentNode.type,
         nodeText: cursor.nodeText,
@@ -98,23 +93,23 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
         endIndex: cursor.currentNode.endIndex,
       });
     } else {
-      console.debug('ignoring', cursor.currentNode.type);
+      log.debug(`ignoring ${cursor.currentNode.type}`);
     }
     if (cursor.gotoFirstChild()) {
-      console.debug('going to child');
+      log.debug('going to child');
       continue;
     }
 
     if (cursor.gotoNextSibling()) {
-      console.debug('going to sibling');
+      log.debug('going to sibling');
       continue;
     }
 
     let retracing = true;
     do {
-      console.debug('retracing');
+      log.debug('retracing');
       if (!cursor.gotoParent()) {
-        console.warn('no more parents to go up to, reached root');
+        log.warn('no more parents to go up to, reached root');
         retracing = false;
         reachedRoot = true;
       }
@@ -123,7 +118,7 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
         retracing = false;
       }
     } while (retracing);
-    console.debug('go to next loop', reachedRoot);
+    log.debug(`go to next loop ${reachedRoot}`);
   } while (!reachedRoot);
 
   return nodes;
@@ -134,7 +129,7 @@ const identifyMutations = (
   fileName: string,
   getRepoUrl: () => string,
 ) => {
-  console.log('identifying mutations in', fileName);
+  log.info(`identifying mutations in ${fileName}`);
 
   const parser = new Parser();
   parser.setLanguage(getParserForFile(fileName));
@@ -154,7 +149,7 @@ const identifyMutations = (
       );
 
       if (mutationType) {
-        console.log('node', mutationType, node.startPosition.row);
+        log.info(`node  ${node.startPosition.row}`);
         const line = node.startPosition.row;
         const mutationInfo: Mutation = {
           type: mutationType[0],
@@ -168,11 +163,9 @@ const identifyMutations = (
         const id = getMutationHash(mutationInfo);
 
         mutations.push({ id, ...mutationInfo });
-        console.log(
+        log.info(
+          { id, fileName: mutationInfo.fileName, type: mutationInfo.type },
           'identified mutation',
-          id,
-          mutationInfo.fileName,
-          mutationInfo.type,
         );
       } else {
         unMatchedNodes.push({
@@ -181,14 +174,14 @@ const identifyMutations = (
         });
       }
     } else {
-      // console.debug('ignoring', cursor.currentNode.type);
+      // log.debug('ignoring', cursor.currentNode.type);
     }
   });
 
   if (mutations.length > 0) {
-    console.log('found', mutations.length, 'mutations');
+    log.info(`found ${mutations.length} mutations`);
   } else {
-    console.log('no mutations in', fileName);
+    log.info(`no mutations in ${fileName}`);
   }
 
   return { mutations, unMatchedNodes };
@@ -203,7 +196,7 @@ const getMutationHash = (mutation: Mutation) =>
   );
 
 export const verifyTestSucceedsWithoutMutation = async () => {
-  console.log('verifying test suite execution');
+  log.info('verifying test suite execution');
   const testSucceeded = await executeScript(TEST_COMMAND);
   if (!testSucceeded) {
     throw new Error('Test suite fails before starting mutations.');
@@ -211,7 +204,7 @@ export const verifyTestSucceedsWithoutMutation = async () => {
 };
 
 export const runMutationForFile = async (mutation: Mutation) => {
-  console.log('running mutation', mutation.id);
+  log.info(`running mutation ${mutation.id}`);
   const { fileName } = mutation;
 
   const sourceCode = fs.readFileSync(fileName, 'utf8');
@@ -226,9 +219,9 @@ export const runMutationForFile = async (mutation: Mutation) => {
 
   fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
 
-  console.log('running tests for mutation', mutation.id);
+  log.info(`running tests for mutation ${mutation.id}`);
   const testSucceeded = await executeScript(TEST_COMMAND, false);
-  console.log('testSucceeded', testSucceeded);
+  log.info(`testSucceeded ${testSucceeded}`);
 
   mutation.mutationTested = {
     tested: true,
@@ -242,11 +235,11 @@ export const runMutationForFile = async (mutation: Mutation) => {
   fs.writeFileSync(fileName, sourceCode);
 
   if (testSucceeded) {
-    console.log('test succeeded, added surviving mutation');
+    log.info('test succeeded, added surviving mutation');
     return { ...mutation, mutationSurvived: true };
   }
 
-  console.log('some test failed, mutation was killed');
+  log.info('some test failed, mutation was killed');
 
   return { ...mutation, mutationSurvived: false };
 };
@@ -281,13 +274,11 @@ export const getUnmatchedNodesForFiles = (
 ) =>
   sourceFiles.reduce(
     (unmatched: { type: string; text: string }[], fileName) => {
-      console.log('identifying unmatched nodes for ', fileName);
+      log.info(`identifying unmatched nodes for ${fileName}`);
       const sourceCode = getCodeFromFile(fileName);
       const identified = identifyMutations(sourceCode, fileName, getRepoUrl);
-      console.log(
-        'pushing to unmatched',
-        unmatched.length,
-        identified.unMatchedNodes.length,
+      log.info(
+        `pushing to unmatched ${unmatched.length} ${identified.unMatchedNodes.length}`,
       );
       return [...unmatched, ...identified.unMatchedNodes];
     },

@@ -15,9 +15,10 @@ import { getSourceFiles, getCodeFromFile } from './src/util/files.js';
 import { getClient } from './src/client/client.js';
 import { env } from './environment.js';
 import { getRepoUrl } from './src/util/repo-info.js';
-
+import { logger } from './src/util/logger.js';
+const log = logger('index');
 const argv = yargs(process.argv.slice(2));
-console.log('load args thing');
+log.info('load args thing');
 const client = getClient(env);
 argv
   .command(
@@ -67,7 +68,7 @@ argv
     'update or create new issues according to the current mutation state',
     () => {},
     async () => {
-      console.log('updating issues');
+      log.info('updating issues');
       let mutations = getMutationState();
       mutations = await updateIssuesForMutations(mutations, client);
       saveMutationState(mutations);
@@ -78,7 +79,7 @@ argv
     'update dashboard issue',
     () => {},
     async () => {
-      console.log('updating dashboard issue');
+      log.info('updating dashboard issue');
       const mutations = getMutationState();
       await updateDashboardIssue(mutations);
       // mutations = await updateIssuesForMutations(mutations);
@@ -110,9 +111,9 @@ argv
         getRepoUrl,
       );
 
-      console.log('found mutations', Object.values(mutations).length);
+      log.info('found mutations');
       if (!Object.values(mutations)) {
-        console.log('no mutations, exiting');
+        log.info('no mutations, exiting');
         return;
       }
 

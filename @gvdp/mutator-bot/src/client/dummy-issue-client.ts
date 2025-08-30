@@ -1,5 +1,6 @@
 import { sub } from 'date-fns';
-
+import { logger } from '../util/logger.js';
+const log = logger('dumym-issue-client');
 export class DummyIssueClient implements BaseClient {
   createDashboardIssue = (content: string) => {
     return Promise.resolve(content);
@@ -49,16 +50,16 @@ export class DummyIssueClient implements BaseClient {
   };
 
   close = async (issueKey: string) => {
-    console.log('closing dummy issue', issueKey);
+    log.info({ issueKey }, 'closing dummy issue');
   };
 
   createIssue = async (title: string, body: string) => {
-    console.log('creating issue', title, body);
+    log.info({ title, body }, 'creating issue');
 
     return title;
   };
 
   updateIssue = async (body: string, issueKey: string) => {
-    console.log('updating dummy issue', issueKey, 'with', body);
+    log.info({ issueKey, body }, 'updating dummy issue');
   };
 }

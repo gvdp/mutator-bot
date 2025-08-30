@@ -10,7 +10,6 @@ export const saveMutationState = (mutationState) => {
 // Todo: could be replaced by this json being stored somewhere else
 export const getMutationState = () => {
   const mutationsPath = path.resolve(process.cwd(), mutationFile);
-  console.log('mutationsPath', mutationsPath);
   return fs.existsSync(mutationsPath)
     ? JSON.parse(fs.readFileSync(mutationsPath, 'utf8'))
     : {};

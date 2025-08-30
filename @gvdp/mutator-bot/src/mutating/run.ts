@@ -6,6 +6,9 @@ import {
   getUnmatchedNodesForFiles,
   runMutationForFile,
 } from './mutate.js';
+import { logger } from '../util/logger.js';
+
+const log = logger('run');
 
 export const runMutationFinding = async (
   existingMutationState: MutationState,
@@ -13,11 +16,11 @@ export const runMutationFinding = async (
   getCodeFromFile: (fileName: string) => string,
   getRepoUrl: () => string,
 ) => {
-  console.log('starting mutation process', sourceFiles);
+  log.info(sourceFiles, 'starting mutation process %s');
   // const sourceFiles = await getSourceFiles();
 
   if (sourceFiles.length === 0) {
-    console.log('no files to mutate');
+    log.info('no files to mutate');
     return {};
   }
 
@@ -40,7 +43,7 @@ export const runMutationFinding = async (
     );
   }
 
-  console.log('merging old and new mutations');
+  log.info('merging old and new mutations');
 
   const mergedExisting = Object.keys(existingMutationState).reduce(
     (mergedExisting, existingKey) => ({
@@ -64,11 +67,11 @@ export const runMutationFinding = async (
   );
 
   for (const oldMutation of oldMutations) {
-    console.log('deleting mutation', oldMutation);
+    log.info('deleting mutation');
     delete mutations[oldMutation];
   }
 
-  console.log('mutations found', mutations);
+  log.info('mutations found');
   return mutations;
 };
 
@@ -76,15 +79,10 @@ export const retestMutations = async (mutations: MutationState) => {
   const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
     Boolean(issueCreated),
   );
-  console.log('retesting mutations for existing issues', existingIssues);
+  log.info('retesting mutations for existing issues');
 
   for (const mutation of existingIssues) {
     const mutationResult = await runMutationForFile(mutation);
-    console.log(
-      'mutationResult',
-      mutationResult.mutationTested,
-      mutationResult.mutationSurvived,
-    );
     mutations[`${mutationResult.id}`] = mutationResult;
   }
 
@@ -96,15 +94,8 @@ export const runMutations = async (mutations: MutationState) => {
     .filter(({ mutationTested }) => !mutationTested?.tested)
     .slice(0, config.mutationsToTestInOneRun);
 
-  console.log('mutationsToTest', mutationsToTest.length);
-
   for (const mutation of mutationsToTest) {
     const mutationResult = await runMutationForFile(mutation);
-    console.log(
-      'mutationResult',
-      mutationResult.mutationTested,
-      mutationResult.mutationSurvived,
-    );
     mutations[`${mutationResult.id}`] = mutationResult;
   }
 

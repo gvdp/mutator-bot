@@ -1,5 +1,7 @@
 import { ScriptUtil } from '../util/execute.js';
 import fs from 'node:fs';
+import { logger } from '../util/logger.js';
+const log = logger('github-issue-client');
 
 const DASHBOARD_TITLE = 'Mutation testing dashboard';
 
@@ -13,17 +15,13 @@ export class GithubIssueClient implements BaseClient {
   getDashboardIssue = async () => {
     const issues = await this.getIssues();
 
-    console.log('finding dashboard issue', issues, DASHBOARD_TITLE);
+    log.info({ issues, DASHBOARD_TITLE }, 'finding dashboard issue');
 
     const foundIssue = issues.find((issue) => {
-      console.log(
-        'issue.title',
-        issue.title,
-        issue.title.includes(DASHBOARD_TITLE),
-      );
+      log.info({ title: issue.title }, 'issue.title');
       return issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE);
     });
-    console.log('foundIssue', foundIssue);
+    log.info({ foundIssue });
     return foundIssue;
   };
 
@@ -39,12 +37,11 @@ export class GithubIssueClient implements BaseClient {
     );
 
     if (typeof issueList !== 'string') {
-      console.log('typeof issueList', typeof issueList);
       return [];
     }
 
     const issueStrings = issueList.split('\n');
-    console.log('issueStrings', issueStrings);
+    log.info({ issueStrings }, 'issueStrings');
     return issueStrings
       .slice(0, issueStrings.length - 1)
       .map(this.mapStringToIssue);

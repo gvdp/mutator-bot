@@ -6,7 +6,6 @@ export const getSourceFiles = async () => {
   const sourceFiles = await glob(env.FILE_GLOB, {
     ignore: 'node_modules/**',
   });
-  console.log('sourceFiles', sourceFiles);
   return sourceFiles;
 };
 

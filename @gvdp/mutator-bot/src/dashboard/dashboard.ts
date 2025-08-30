@@ -72,8 +72,6 @@ ${killedTexts}
 
   const dbIssue = await client.getDashboardIssue();
 
-  console.log('updating dashboard content', dbIssue?.id, dbContent);
-
   if (!dbIssue) {
     const newdbIssue = await client.createDashboardIssue(dbContent);
     await client.updateIssue(dbContent, newdbIssue);
