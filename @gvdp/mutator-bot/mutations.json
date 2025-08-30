@@ -1,206 +1,134 @@
 {
-  "34fde5c0eb7075ccfbf37ec1960f87a1": {
-    "id": "34fde5c0eb7075ccfbf37ec1960f87a1",
+  "236ac529b3e3f886eae65ad85d5b20a6": {
+    "id": "236ac529b3e3f886eae65ad85d5b20a6",
     "type": "binary_===",
     "text": "sourceFiles.length === 0",
     "fileName": "src/mutating/run.ts",
-    "line": 18,
-    "index": 528,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L18-L23",
+    "line": 21,
+    "index": 600,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L21-L26",
     "mutationTested": {
       "tested": true,
-      "sourceFileHash": "4fd5d0986106f0ada631ee7f88766bbf",
-      "date": "2025-05-26T21:06:57.607Z",
+      "sourceFileHash": "fe24c3c2924333d86df78fbdedc6073f",
+      "date": "2025-08-30T12:55:28.205Z",
       "testCommand": "pnpm test"
     },
-    "mutatedStatement": "export const runMutationFinding = async (\n  existingMutationState: MutationState,\n  sourceFiles: string[],\n  getCodeFromFile: (fileName: string) => string,\n  getRepoUrl: () => string,\n) => {\n  log.info('starting mutation process', sourceFiles);\n  // const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    log.info('no files to mutate');\n    return {};\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(\n    sourceFiles,\n    getCodeFromFile,\n    getRepoUrl,\n  );\n\n  if (env.SAVE_UNMATCHED) {\n    const unmatchedNodes = getUnmatchedNodesForFiles(\n      sourceFiles,\n      getCodeFromFile,\n      getRepoUrl,\n    );\n\n    fs.writeFileSync(\n      'unmatchedNodes.json',\n      JSON.stringify(unmatchedNodes, null, 2),\n    );\n  }\n\n  log.info('merging old and new mutations');\n\n  const mergedExisting = Object.keys(existingMutationState).reduce(\n    (mergedExisting, existingKey) => ({\n      ...mergedExisting,\n      [existingKey]: {\n        ...existingMutationState[existingKey],\n        ...mutationsForCurrentSourceFiles[existingKey],\n      },\n    }),\n    {},\n  );\n\n  const mutations: MutationState = {\n    ...mutationsForCurrentSourceFiles,\n    ...mergedExisting,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    log.info('deleting mutation', oldMutation);\n    delete mutations[oldMutation];\n  }\n\n  log.info('mutations found', mutations);\n  return mutations;\n};",
+    "mutatedStatement": "export const runMutationFinding = async (\n  existingMutationState: MutationState,\n  sourceFiles: string[],\n  getCodeFromFile: (fileName: string) => string,\n  getRepoUrl: () => string,\n) => {\n  log.info(sourceFiles, 'starting mutation process %s');\n  // const sourceFiles = await getSourceFiles();\n\n  if (sourceFiles.length !== 0) {\n    log.info('no files to mutate');\n    return {};\n  }\n\n  const mutationsForCurrentSourceFiles = getMutationsForFiles(\n    sourceFiles,\n    getCodeFromFile,\n    getRepoUrl,\n  );\n\n  if (env.SAVE_UNMATCHED) {\n    const unmatchedNodes = getUnmatchedNodesForFiles(\n      sourceFiles,\n      getCodeFromFile,\n      getRepoUrl,\n    );\n\n    fs.writeFileSync(\n      'unmatchedNodes.json',\n      JSON.stringify(unmatchedNodes, null, 2),\n    );\n  }\n\n  log.info('merging old and new mutations');\n\n  const mergedExisting = Object.keys(existingMutationState).reduce(\n    (mergedExisting, existingKey) => ({\n      ...mergedExisting,\n      [existingKey]: {\n        ...existingMutationState[existingKey],\n        ...mutationsForCurrentSourceFiles[existingKey],\n      },\n    }),\n    {},\n  );\n\n  const mutations: MutationState = {\n    ...mutationsForCurrentSourceFiles,\n    ...mergedExisting,\n  };\n\n  const oldMutations = Object.keys(existingMutationState).filter(\n    (existingKey) =>\n      !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),\n  );\n\n  for (const oldMutation of oldMutations) {\n    log.info('deleting mutation');\n    delete mutations[oldMutation];\n  }\n\n  log.info('mutations found');\n  return mutations;\n};",
     "mutationSurvived": false
   },
-  "4961848aac5a85acf26cfcb13a76e524": {
-    "id": "4961848aac5a85acf26cfcb13a76e524",
+  "19ea5be157be94b2154162f4efa05c39": {
+    "id": "19ea5be157be94b2154162f4efa05c39",
     "type": "binary_!==",
     "text": "cursor.currentNode.type !== cursor.nodeText",
     "fileName": "src/mutating/mutate.ts",
-    "line": 89,
-    "index": 2690,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L89-L94",
+    "line": 84,
+    "index": 2677,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L84-L89",
     "mutationTested": {
       "tested": true,
-      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
-      "date": "2025-05-26T21:02:46.910Z",
+      "sourceFileHash": "99ccdc338473e44fb155bd2872fe9775",
+      "date": "2025-08-30T12:55:28.205Z",
       "testCommand": "pnpm test"
     },
-    "mutatedStatement": "export const getAllNodesInTree = (tree: Parser.Tree) => {\n  log.info('start tree walk');\n  const nodes = [];\n  const cursor = tree.walk();\n  cursor.gotoFirstChild();\n  let reachedRoot = false;\n  do {\n    console.debug(\n      'visit current node \"',\n      cursor.nodeText,\n      '\" => ',\n      cursor.currentNode.type,\n    );\n    if (cursor.currentNode.type === cursor.nodeText) {\n      console.debug('save node', cursor.currentNode.type);\n      nodes.push({\n        type: cursor.currentNode.type,\n        nodeText: cursor.nodeText,\n        startPosition: cursor.currentNode.startPosition,\n        endPosition: cursor.currentNode.endPosition,\n        startIndex: cursor.currentNode.startIndex,\n        endIndex: cursor.currentNode.endIndex,\n      });\n    } else {\n      console.debug('ignoring', cursor.currentNode.type);\n    }\n    if (cursor.gotoFirstChild()) {\n      console.debug('going to child');\n      continue;\n    }\n\n    if (cursor.gotoNextSibling()) {\n      console.debug('going to sibling');\n      continue;\n    }\n\n    let retracing = true;\n    do {\n      console.debug('retracing');\n      if (!cursor.gotoParent()) {\n        console.warn('no more parents to go up to, reached root');\n        retracing = false;\n        reachedRoot = true;\n      }\n\n      if (cursor.gotoNextSibling()) {\n        retracing = false;\n      }\n    } while (retracing);\n    console.debug('go to next loop', reachedRoot);\n  } while (!reachedRoot);\n\n  return nodes;\n};",
+    "mutatedStatement": "export const getAllNodesInTree = (tree: Parser.Tree) => {\n  log.info('start tree walk');\n  const nodes = [];\n  const cursor = tree.walk();\n  cursor.gotoFirstChild();\n  let reachedRoot = false;\n  do {\n    log.debug(\n      `visit current node \"${cursor.nodeText}\" => ${cursor.currentNode.type}`,\n    );\n    if (cursor.currentNode.type === cursor.nodeText) {\n      log.debug(`save node ${cursor.currentNode.type}`);\n      nodes.push({\n        type: cursor.currentNode.type,\n        nodeText: cursor.nodeText,\n        startPosition: cursor.currentNode.startPosition,\n        endPosition: cursor.currentNode.endPosition,\n        startIndex: cursor.currentNode.startIndex,\n        endIndex: cursor.currentNode.endIndex,\n      });\n    } else {\n      log.debug(`ignoring ${cursor.currentNode.type}`);\n    }\n    if (cursor.gotoFirstChild()) {\n      log.debug('going to child');\n      continue;\n    }\n\n    if (cursor.gotoNextSibling()) {\n      log.debug('going to sibling');\n      continue;\n    }\n\n    let retracing = true;\n    do {\n      log.debug('retracing');\n      if (!cursor.gotoParent()) {\n        log.warn('no more parents to go up to, reached root');\n        retracing = false;\n        reachedRoot = true;\n      }\n\n      if (cursor.gotoNextSibling()) {\n        retracing = false;\n      }\n    } while (retracing);\n    log.debug(`go to next loop ${reachedRoot}`);\n  } while (!reachedRoot);\n\n  return nodes;\n};",
     "mutationSurvived": false
   },
-  "86a142bff7016ff836d47e7ca47f6bda": {
-    "id": "86a142bff7016ff836d47e7ca47f6bda",
+  "582c40b871166868c54a7077b0bb6967": {
+    "id": "582c40b871166868c54a7077b0bb6967",
     "type": "binary_!==",
     "text": "node.type !== node.nodeText && !ignored_types.includes(node.type)",
     "fileName": "src/mutating/mutate.ts",
-    "line": 149,
-    "index": 4417,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L149-L154",
+    "line": 144,
+    "index": 4381,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L144-L149",
     "mutationTested": {
       "tested": true,
-      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
-      "date": "2025-05-26T21:02:46.910Z",
+      "sourceFileHash": "99ccdc338473e44fb155bd2872fe9775",
+      "date": "2025-08-30T12:55:28.205Z",
       "testCommand": "pnpm test"
     },
-    "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  log.info('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type === node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type === nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        log.info('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        log.info(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    log.info('found', mutations.length, 'mutations');\n  } else {\n    log.info('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
+    "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  log.info(`identifying mutations in ${fileName}`);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type === node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type === nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        log.info(`node  ${node.startPosition.row}`);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        log.info(\n          { id, fileName: mutationInfo.fileName, type: mutationInfo.type },\n          'identified mutation',\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // log.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    log.info(`found ${mutations.length} mutations`);\n  } else {\n    log.info(`no mutations in ${fileName}`);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
     "mutationSurvived": false
   },
-  "3b7f9c12afa1fa1ff88758419235870b": {
-    "id": "3b7f9c12afa1fa1ff88758419235870b",
+  "c3d540a936aa78b850c657e1b501f80e": {
+    "id": "c3d540a936aa78b850c657e1b501f80e",
     "type": "binary_!==",
     "text": "node.type !== node.nodeText",
     "fileName": "src/mutating/mutate.ts",
-    "line": 149,
-    "index": 4417,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L149-L154",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
-      "date": "2025-05-26T21:02:46.910Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  log.info('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type === node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type === nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        log.info('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        log.info(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    log.info('found', mutations.length, 'mutations');\n  } else {\n    log.info('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
-    "mutationSurvived": false
+    "line": 144,
+    "index": 4381,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L144-L149"
   },
-  "d1feb876043c3db2b163b9d9e947d2e9": {
-    "id": "d1feb876043c3db2b163b9d9e947d2e9",
+  "77f5728faeef2b8cdbbc75d2dd3e704a": {
+    "id": "77f5728faeef2b8cdbbc75d2dd3e704a",
     "type": "binary_===",
     "text": "node.type === nodeType && node.nodeText.includes(stringToReplace)",
     "fileName": "src/mutating/mutate.ts",
-    "line": 152,
-    "index": 4610,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L152-L157",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
-      "date": "2025-05-26T21:06:57.607Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  log.info('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type !== nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        log.info('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        log.info(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    log.info('found', mutations.length, 'mutations');\n  } else {\n    log.info('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
-    "mutationSurvived": false
+    "line": 147,
+    "index": 4574,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L147-L152"
   },
-  "4a6621405f86d6d5b2af74e637ecbc83": {
-    "id": "4a6621405f86d6d5b2af74e637ecbc83",
+  "bf2eb8bfd26fc56673da84d589ffe272": {
+    "id": "bf2eb8bfd26fc56673da84d589ffe272",
     "type": "binary_===",
     "text": "node.type === nodeType",
     "fileName": "src/mutating/mutate.ts",
-    "line": 152,
-    "index": 4610,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L152-L157",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "3f4037b175a78132a396ab0463073b2d",
-      "date": "2025-05-26T21:06:57.607Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "const identifyMutations = (\n  sourceCode: string,\n  fileName: string,\n  getRepoUrl: () => string,\n) => {\n  log.info('identifying mutations in', fileName);\n\n  const parser = new Parser();\n  parser.setLanguage(getParserForFile(fileName));\n  const tree = parser.parse(sourceCode);\n\n  const mutations: Mutation[] = [];\n  const unMatchedNodes: { type: string; text: string }[] = [];\n  const allNodes = getAllNodesInTree(tree);\n  const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar\n  // todo: calculate package root for monorepos\n\n  allNodes.forEach((node) => {\n    if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {\n      const mutationType = Object.entries(mutationTypes).find(\n        ([_key, { nodeType, stringToReplace }]) =>\n          node.type !== nodeType && node.nodeText.includes(stringToReplace),\n      );\n\n      if (mutationType) {\n        log.info('node', mutationType, node.startPosition.row);\n        const line = node.startPosition.row;\n        const mutationInfo: Mutation = {\n          type: mutationType[0],\n          text: node.nodeText,\n          fileName,\n          line,\n          index: node.startIndex,\n          codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,\n        };\n\n        const id = getMutationHash(mutationInfo);\n\n        mutations.push({ id, ...mutationInfo });\n        log.info(\n          'identified mutation',\n          id,\n          mutationInfo.fileName,\n          mutationInfo.type,\n        );\n      } else {\n        unMatchedNodes.push({\n          type: node.type,\n          text: node.nodeText,\n        });\n      }\n    } else {\n      // console.debug('ignoring', cursor.currentNode.type);\n    }\n  });\n\n  if (mutations.length > 0) {\n    log.info('found', mutations.length, 'mutations');\n  } else {\n    log.info('no mutations in', fileName);\n  }\n\n  return { mutations, unMatchedNodes };\n};",
-    "mutationSurvived": false
+    "line": 147,
+    "index": 4574,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L147-L152"
   },
-  "0fb287b5ca18763ecc382a12749550e1": {
-    "id": "0fb287b5ca18763ecc382a12749550e1",
+  "6e3665e2d8dd51037da89ec1e26420b2": {
+    "id": "6e3665e2d8dd51037da89ec1e26420b2",
     "type": "binary_===",
     "text": "issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE)",
     "fileName": "src/client/github-issue-client.ts",
-    "line": 23,
-    "index": 622,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L23-L28",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "8e113e5b6d11ff218357a265893fbbe3",
-      "date": "2025-05-26T20:41:29.313Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    log.info('finding dashboard issue', issues, DASHBOARD_TITLE);\n\n    const foundIssue = issues.find((issue) => {\n      log.info(\n        'issue.title',\n        issue.title,\n        issue.title.includes(DASHBOARD_TITLE),\n      );\n      return issue.state !== 'OPEN' && issue.title.includes(DASHBOARD_TITLE);\n    });\n    log.info('foundIssue', foundIssue);\n    return foundIssue;\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList !== 'string') {\n      log.info('typeof issueList', typeof issueList);\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    log.info('issueStrings', issueStrings);\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2].replaceAll('\\t', ''),\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async (content: string) => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, content);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  createIssue = async (title: string, body: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateIssue = async (body: string, issueKey: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
-    "mutationSurvived": false
+    "line": 21,
+    "index": 646,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L21-L26"
   },
-  "80f293e76ab7c69be6af313e1b9f2eff": {
-    "id": "80f293e76ab7c69be6af313e1b9f2eff",
+  "1d3bba6e93144afe4f91ab4eedf8ed60": {
+    "id": "1d3bba6e93144afe4f91ab4eedf8ed60",
     "type": "binary_===",
     "text": "issue.state === 'OPEN'",
     "fileName": "src/client/github-issue-client.ts",
-    "line": 23,
-    "index": 622,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L23-L28",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "8e113e5b6d11ff218357a265893fbbe3",
-      "date": "2025-05-26T20:41:29.313Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    log.info('finding dashboard issue', issues, DASHBOARD_TITLE);\n\n    const foundIssue = issues.find((issue) => {\n      log.info(\n        'issue.title',\n        issue.title,\n        issue.title.includes(DASHBOARD_TITLE),\n      );\n      return issue.state !== 'OPEN' && issue.title.includes(DASHBOARD_TITLE);\n    });\n    log.info('foundIssue', foundIssue);\n    return foundIssue;\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList !== 'string') {\n      log.info('typeof issueList', typeof issueList);\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    log.info('issueStrings', issueStrings);\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2].replaceAll('\\t', ''),\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async (content: string) => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, content);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  createIssue = async (title: string, body: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateIssue = async (body: string, issueKey: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
-    "mutationSurvived": false
+    "line": 21,
+    "index": 646,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L21-L26"
   },
-  "7e69bf143dd711f291675eda098726cc": {
-    "id": "7e69bf143dd711f291675eda098726cc",
+  "8ad2c8aea2fac567f2b39047dfc5d0fa": {
+    "id": "8ad2c8aea2fac567f2b39047dfc5d0fa",
     "type": "binary_!==",
     "text": "typeof issueList !== 'string'",
     "fileName": "src/client/github-issue-client.ts",
-    "line": 40,
-    "index": 1063,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L40-L45",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "8e113e5b6d11ff218357a265893fbbe3",
-      "date": "2025-05-26T20:41:29.313Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    log.info('finding dashboard issue', issues, DASHBOARD_TITLE);\n\n    const foundIssue = issues.find((issue) => {\n      log.info(\n        'issue.title',\n        issue.title,\n        issue.title.includes(DASHBOARD_TITLE),\n      );\n      return issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE);\n    });\n    log.info('foundIssue', foundIssue);\n    return foundIssue;\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList === 'string') {\n      log.info('typeof issueList', typeof issueList);\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    log.info('issueStrings', issueStrings);\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2].replaceAll('\\t', ''),\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async (content: string) => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, content);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  createIssue = async (title: string, body: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateIssue = async (body: string, issueKey: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
-    "mutationSurvived": false
+    "line": 38,
+    "index": 1074,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L38-L43"
   },
-  "56938820d39b239d69d8ac0f164ec985": {
-    "id": "56938820d39b239d69d8ac0f164ec985",
+  "ef53836203232e81691c202e91608a36": {
+    "id": "ef53836203232e81691c202e91608a36",
     "type": "binary_!==",
     "text": "typeof issueList !== 'string'",
     "fileName": "src/client/github-issue-client.ts",
-    "line": 63,
-    "index": 1755,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L63-L68",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "8e113e5b6d11ff218357a265893fbbe3",
-      "date": "2025-05-26T20:41:29.313Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    log.info('finding dashboard issue', issues, DASHBOARD_TITLE);\n\n    const foundIssue = issues.find((issue) => {\n      log.info(\n        'issue.title',\n        issue.title,\n        issue.title.includes(DASHBOARD_TITLE),\n      );\n      return issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE);\n    });\n    log.info('foundIssue', foundIssue);\n    return foundIssue;\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList === 'string') {\n      log.info('typeof issueList', typeof issueList);\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    log.info('issueStrings', issueStrings);\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2].replaceAll('\\t', ''),\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async (content: string) => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, content);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  createIssue = async (title: string, body: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateIssue = async (body: string, issueKey: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
-    "mutationSurvived": false
+    "line": 60,
+    "index": 1710,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L60-L65"
   },
-  "36c118d8a2fcb3ab43a34dc987715cab": {
-    "id": "36c118d8a2fcb3ab43a34dc987715cab",
+  "96868659ab29c7a18e57ae7a31779853": {
+    "id": "96868659ab29c7a18e57ae7a31779853",
     "type": "binary_===",
     "text": "createdIssue === false",
     "fileName": "src/client/github-issue-client.ts",
-    "line": 88,
-    "index": 2509,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L88-L93",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "8e113e5b6d11ff218357a265893fbbe3",
-      "date": "2025-05-26T20:41:29.313Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    log.info('finding dashboard issue', issues, DASHBOARD_TITLE);\n\n    const foundIssue = issues.find((issue) => {\n      log.info(\n        'issue.title',\n        issue.title,\n        issue.title.includes(DASHBOARD_TITLE),\n      );\n      return issue.state !== 'OPEN' && issue.title.includes(DASHBOARD_TITLE);\n    });\n    log.info('foundIssue', foundIssue);\n    return foundIssue;\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList !== 'string') {\n      log.info('typeof issueList', typeof issueList);\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    log.info('issueStrings', issueStrings);\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2].replaceAll('\\t', ''),\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async (content: string) => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, content);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  createIssue = async (title: string, body: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateIssue = async (body: string, issueKey: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
-    "mutationSurvived": false
+    "line": 85,
+    "index": 2464,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L85-L90"
   },
-  "b89e6283c476450edc42f6ae3c9bff2e": {
-    "id": "b89e6283c476450edc42f6ae3c9bff2e",
+  "ff720138bf6a46f89a8ebae47f6c6c46": {
+    "id": "ff720138bf6a46f89a8ebae47f6c6c46",
     "type": "binary_===",
     "text": "typeof createdIssue === 'string'",
     "fileName": "src/client/github-issue-client.ts",
-    "line": 106,
-    "index": 3079,
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L106-L111",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "8e113e5b6d11ff218357a265893fbbe3",
-      "date": "2025-05-26T20:51:26.759Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "export class GithubIssueClient implements BaseClient {\n  scriptUtil: ScriptUtil;\n\n  constructor(scriptUtil: ScriptUtil) {\n    this.scriptUtil = scriptUtil;\n  }\n\n  getDashboardIssue = async () => {\n    const issues = await this.getIssues();\n\n    log.info('finding dashboard issue', issues, DASHBOARD_TITLE);\n\n    const foundIssue = issues.find((issue) => {\n      log.info(\n        'issue.title',\n        issue.title,\n        issue.title.includes(DASHBOARD_TITLE),\n      );\n      return issue.state !== 'OPEN' && issue.title.includes(DASHBOARD_TITLE);\n    });\n    log.info('foundIssue', foundIssue);\n    return foundIssue;\n  };\n\n  listOpenIssues = async () => {\n    return (await this.getIssues()).filter((issue) =>\n      issue.title.includes('Mutation survived'),\n    );\n  };\n\n  private getIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state open',\n    );\n\n    if (typeof issueList !== 'string') {\n      log.info('typeof issueList', typeof issueList);\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    log.info('issueStrings', issueStrings);\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue);\n  };\n\n  mapStringToIssue = (issue: string): Issue => ({\n    id: issue.split('\\t')[0],\n    state: issue.split('\\t')[1] as IssueState,\n    title: issue.split('\\t')[2].replaceAll('\\t', ''),\n    openedDate: new Date(issue.split('\\t')[4]),\n  });\n\n  listAllIssues = async () => {\n    const issueList = await this.scriptUtil.executeScript(\n      'gh issue list --state all',\n    );\n    if (typeof issueList !== 'string') {\n      return [];\n    }\n\n    const issueStrings = issueList.split('\\n');\n    return issueStrings\n      .slice(0, issueStrings.length - 1)\n      .map(this.mapStringToIssue)\n      .filter((issue) => issue.title.includes('Mutation survived'));\n  };\n\n  close = async (issueKey: string) => {\n    // todo: add comment to explain why the issue was closed\n    await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);\n  };\n\n  createDashboardIssue = async (content: string) => {\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, content);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],\n    );\n\n    if (createdIssue === false) {\n      throw new Error('creating dashboard issue failed');\n    }\n\n    return createdIssue;\n  };\n\n  createIssue = async (title: string, body: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    const createdIssue = await this.scriptUtil.executeScript(\n      `gh issue create`,\n      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],\n    );\n    fs.rmSync(tmpfile);\n\n    return typeof createdIssue === 'string'\n      ? createdIssue.replaceAll('\\n', '')\n      : '';\n  };\n\n  updateIssue = async (body: string, issueKey: string) => {\n    // Using tmpfile to preserve formatting of issue body, passing backticks through the command line dunt work\n    const tmpfile = '.tmp-issue-body';\n    fs.writeFileSync(tmpfile, body);\n\n    await this.scriptUtil.executeScript(\n      `gh issue edit ${issueKey} --body-file ${tmpfile}`,\n    );\n\n    fs.rmSync(tmpfile);\n  };\n}",
-    "mutationSurvived": false
+    "line": 103,
+    "index": 3034,
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L103-L108"
   }
 }
