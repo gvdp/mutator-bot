@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.19.0](https://github.com/gvdp/mutator-bot/compare/v1.18.3...v1.19.0) (2025-08-30)
+
+### Features
+
+- add decent logger ([0e454f3](https://github.com/gvdp/mutator-bot/commit/0e454f363cd6ec8028ae2c7c41c50dc3f24ebb84))
+- add more info to when the mutation was tested ([f60e3db](https://github.com/gvdp/mutator-bot/commit/f60e3db954cd9bfea47a03f04d8a97be1e5cbaf7))
+- group killed mutations by filename in dashboard ([4986165](https://github.com/gvdp/mutator-bot/commit/49861654f47e65eb13c61fd3404bb191c2523884))
+- group killed mutations by filename in dashboard ([057198b](https://github.com/gvdp/mutator-bot/commit/057198b0bb7276884819bb17eaf1d1d55f8a1433))
+- show categories in mutation dashboard ([cc2f858](https://github.com/gvdp/mutator-bot/commit/cc2f858bd402b6cd8dfe9e266eb602a58203c4b3))
+- show categories in mutation dashboard ([ca70bf0](https://github.com/gvdp/mutator-bot/commit/ca70bf0b279a1f7d9eccf526446ad1a59c19c075))
+- update dashboard issue content ([6221147](https://github.com/gvdp/mutator-bot/commit/6221147bd8eb04581db1e69a993bc212fc647fce))
+- walk full syntax tree of file when finding mutations ([17bd596](https://github.com/gvdp/mutator-bot/commit/17bd59663a12b6a2a90f934a5318476ef9e50874))
+
+### Bug Fixes
+
+- add args as array instead of string ([85b5c77](https://github.com/gvdp/mutator-bot/commit/85b5c773f02eee229cf02b5da7b9139196e7ce0e))
+- correct body and title of created issues ([ff2e7f3](https://github.com/gvdp/mutator-bot/commit/ff2e7f375853debf2a3c5a7d37ef418122ba68db))
+- correct quote escaping for creating dashboard issue ([d7242d7](https://github.com/gvdp/mutator-bot/commit/d7242d7fa9ca92df0baa04d04026c1efb16f2534))
+- correctly import environment js ([ff42d5d](https://github.com/gvdp/mutator-bot/commit/ff42d5d42c0de73b1b81bbda9d266002cda98129))
+- dont paste entire text in dashboard ([b84beb6](https://github.com/gvdp/mutator-bot/commit/b84beb66bacd02f32b4c6f356c013275d53c0e67))
+- escape issue title ([75fedc4](https://github.com/gvdp/mutator-bot/commit/75fedc4f35b9ddc1312389e4a8020f4d01bd490f))
+- issue title quotes ([f9efc35](https://github.com/gvdp/mutator-bot/commit/f9efc35954b889e7361b0ffe9d094c1d145f6442))
+
 ### [1.18.3](https://github.com/gvdp/mutator-bot/compare/v1.18.2...v1.18.3) (2025-01-29)
 
 ### Bug Fixes
