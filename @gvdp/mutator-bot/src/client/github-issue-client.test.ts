@@ -42,12 +42,14 @@ test('should get open dashboard issue', async (t: ExecutionContext) => {
   });
 });
 
-test('fallsback to empty list if script return something weird', async (t: ExecutionContext) => {
+test('passes on script error', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
-    executeScript: Promise.resolve(false),
+    executeScript: Promise.reject(new Error('WRONG')),
   });
   const client = new GithubIssueClient(scriptUtilStub);
-  t.deepEqual(await client.listOpenIssues(), []);
+  await t.throwsAsync(async () => {
+    await client.listOpenIssues();
+  });
 });
 
 test('should not get dashboard issue if the status is closed', async (t: ExecutionContext) => {

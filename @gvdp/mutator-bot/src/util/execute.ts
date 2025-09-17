@@ -25,10 +25,7 @@ export const executeScript = async (
 };
 
 export class ScriptUtil {
-  async executeScript(
-    script: string,
-    args: string[] = [],
-  ): Promise<false | string> {
+  async executeScript(script: string, args: string[] = []): Promise<string> {
     try {
       const commandArray = parseCommandString(script);
       log.debug(args, 'executing %s ');
@@ -36,7 +33,7 @@ export class ScriptUtil {
       return stdout;
     } catch (e) {
       log.debug(e);
-      return false;
+      throw e;
     }
   }
 }

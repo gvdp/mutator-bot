@@ -36,10 +36,6 @@ export class GithubIssueClient implements BaseClient {
       'gh issue list --state open',
     );
 
-    if (typeof issueList !== 'string') {
-      return [];
-    }
-
     const issueStrings = issueList.split('\n');
     log.info({ issueStrings }, 'issueStrings');
     return issueStrings
@@ -58,9 +54,6 @@ export class GithubIssueClient implements BaseClient {
     const issueList = await this.scriptUtil.executeScript(
       'gh issue list --state all',
     );
-    if (typeof issueList !== 'string') {
-      return [];
-    }
 
     const issueStrings = issueList.split('\n');
     return issueStrings
@@ -78,16 +71,18 @@ export class GithubIssueClient implements BaseClient {
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, content);
 
-    const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create`,
-      ['--title', DASHBOARD_TITLE, '--body-file', tmpfile],
-    );
-
-    if (createdIssue === false) {
-      throw new Error('creating dashboard issue failed');
+    try {
+      return this.scriptUtil.executeScript(`gh issue create`, [
+        '--title',
+        DASHBOARD_TITLE,
+        '--body-file',
+        tmpfile,
+      ]);
+    } catch (e) {
+      throw new Error(
+        `creating dashboard issue failed: ${(e as Error).message}`,
+      );
     }
-
-    return createdIssue;
   };
 
   createIssue = async (title: string, body: string) => {
@@ -101,9 +96,7 @@ export class GithubIssueClient implements BaseClient {
     );
     fs.rmSync(tmpfile);
 
-    return typeof createdIssue === 'string'
-      ? createdIssue.replaceAll('\n', '')
-      : '';
+    return createdIssue.replaceAll('\n', '');
   };
 
   updateIssue = async (body: string, issueKey: string) => {
