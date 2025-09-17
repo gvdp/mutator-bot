@@ -19,8 +19,11 @@ declare interface Mutation {
 
 declare interface MutationType {
   nodeType: string;
-  stringToReplace: string;
-  replacement: string;
+  replacement?: {
+    stringToReplace: string;
+    replacement: string;
+  };
+  replaceFn?: (statement: string) => string;
 }
 
 declare interface MutationState {

@@ -20,17 +20,25 @@ const parsersForFileExtension: Record<string, Parser.Language> = {
 const mutationTypes: Record<string, MutationType> = {
   'binary_===': {
     nodeType: 'binary_expression',
-    stringToReplace: '===',
-    replacement: '!==',
+    replacement: {
+      stringToReplace: '===',
+      replacement: '!==',
+    },
   },
   'binary_!==': {
     nodeType: 'binary_expression',
-    stringToReplace: '!==',
-    replacement: '===',
+    replacement: {
+      stringToReplace: '!==',
+      replacement: '===',
+    },
   },
+  // ternary: {
+  //   nodeType: 'ternary_expression',
+  //   replaceFn: (text: string) => text,
+  // },
 };
 
-const ignored_types = ['namespace_import', 'import_clause'];
+const ignored_types = ['namespace_import', 'import_clause', 'type_annotation'];
 
 const getParserForFile = (fileName: string) => {
   const extension = fileName.split('.')[fileName.split('.').length - 1];
@@ -43,7 +51,7 @@ const getParserForFile = (fileName: string) => {
   return parser;
 };
 
-const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
+export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const parser = new Parser();
 
   log.info(`mutating ${mutation.id}`);
@@ -58,10 +66,18 @@ const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const mutationType = mutationTypes[mutation.type];
   // todo: this nodeText seems to be the entire file, it should just be the 1 statement, so it will be more clear in the issue
   const originalStatement = cursor.nodeText;
-  const mutatedStatement = cursor.nodeText.replace(
-    mutationType.stringToReplace,
-    mutationType.replacement,
-  );
+  let mutatedStatement = cursor.nodeText;
+  if (mutationType.replacement) {
+    mutatedStatement = mutatedStatement.replace(
+      mutationType.replacement.stringToReplace,
+      mutationType.replacement.replacement,
+    );
+  }
+
+  if (mutationType.replaceFn) {
+    log.info({ mutatedStatement }, 'mutating replace');
+    mutatedStatement = mutationType.replaceFn(mutatedStatement);
+  }
 
   log.info({ originalStatement, mutatedStatement });
   // could this be done by tree-sitter itself instead of a js find-replace? Probably the same outcome
@@ -124,7 +140,7 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
   return nodes;
 };
 
-const identifyMutations = (
+export const identifyMutations = (
   sourceCode: string,
   fileName: string,
   getRepoUrl: () => string,
@@ -144,8 +160,11 @@ const identifyMutations = (
   allNodes.forEach((node) => {
     if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {
       const mutationType = Object.entries(mutationTypes).find(
-        ([_key, { nodeType, stringToReplace }]) =>
-          node.type === nodeType && node.nodeText.includes(stringToReplace),
+        ([_key, { nodeType, replacement }]) =>
+          node.type === nodeType &&
+          (replacement
+            ? node.nodeText.includes(replacement.stringToReplace)
+            : false),
       );
 
       if (mutationType) {
