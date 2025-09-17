@@ -40,7 +40,7 @@ ${killed[fileName]
 
   const notTestedTexts = notTested
     .map((mutation) => {
-      return `- **${mutation.type}** ${mutation.fileName} : ${mutation.text}`;
+      return `- **${mutation.type}** ${mutation.fileName} (L${mutation.line}) : ${mutation.text}`;
     })
     .join('\n');
 
