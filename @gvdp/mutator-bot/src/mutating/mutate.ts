@@ -32,10 +32,16 @@ const mutationTypes: Record<string, MutationType> = {
       replacement: '===',
     },
   },
-  // ternary: {
-  //   nodeType: 'ternary_expression',
-  //   replaceFn: (text: string) => text,
-  // },
+  ternary: {
+    nodeType: 'ternary_expression',
+    replaceFn: (text: string) => {
+      const condition = text.split('?')[0].trim();
+      const results = text.split('?')[1].trim();
+      const ifTrue = results.split(':')[0].trim();
+      const ifFalse = results.split(':')[1].trim();
+      return `${condition} ? ${ifFalse} : ${ifTrue}`;
+    },
+  },
 };
 
 const ignored_types = ['namespace_import', 'import_clause', 'type_annotation'];
@@ -61,12 +67,15 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const tree = parser.parse(sourceCode);
   const cursor = tree.rootNode.walk();
   cursor.reset(tree.rootNode);
-  cursor.gotoFirstChildForIndex(mutation.index);
 
+  const node = tree.rootNode.descendantForPosition(
+    mutation.startPosition,
+    mutation.endPosition,
+  );
   const mutationType = mutationTypes[mutation.type];
-  // todo: this nodeText seems to be the entire file, it should just be the 1 statement, so it will be more clear in the issue
-  const originalStatement = cursor.nodeText;
-  let mutatedStatement = cursor.nodeText;
+
+  const originalStatement = node.text;
+  let mutatedStatement = node.text;
   if (mutationType.replacement) {
     mutatedStatement = mutatedStatement.replace(
       mutationType.replacement.stringToReplace,
@@ -81,6 +90,10 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
 
   log.info({ originalStatement, mutatedStatement });
   // could this be done by tree-sitter itself instead of a js find-replace? Probably the same outcome
+  // todo: if we keep the start and end position, probably better to do a slice so we dont replace more instances
+  //sourceCode = sourceCode.slice(0, pos.startIndex) +
+  //  newText +
+  //  sourceCode.slice(pos.endIndex);
   const mutatedSourceCode = sourceCode.replace(
     originalStatement,
     mutatedStatement,
@@ -156,7 +169,7 @@ export const identifyMutations = (
   const allNodes = getAllNodesInTree(tree);
   const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar
   // todo: calculate package root for monorepos
-
+  log.info({ allNodes });
   allNodes.forEach((node) => {
     if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {
       const mutationType = Object.entries(mutationTypes).find(
@@ -164,11 +177,11 @@ export const identifyMutations = (
           node.type === nodeType &&
           (replacement
             ? node.nodeText.includes(replacement.stringToReplace)
-            : false),
+            : true),
       );
 
       if (mutationType) {
-        log.info(`node  ${node.startPosition.row}`);
+        log.info({ node }, `node  ${node.startPosition.row}`);
         const line = node.startPosition.row;
         const mutationInfo: Mutation = {
           type: mutationType[0],
@@ -176,6 +189,8 @@ export const identifyMutations = (
           fileName,
           line,
           index: node.startIndex,
+          startPosition: node.startPosition,
+          endPosition: node.endPosition,
           codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,
         };
 

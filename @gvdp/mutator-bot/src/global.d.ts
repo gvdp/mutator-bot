@@ -12,7 +12,9 @@ declare interface Mutation {
   type: string;
   text: string;
   id?: string;
-  index: number;
+  index?: number;
+  startPosition?: Parser.Point;
+  endPosition?: Parser.Point;
   line: number;
   codeLocationLink: string;
 }

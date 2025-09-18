@@ -87,6 +87,14 @@ test('identifies mutations', (t) => {
     fileName: 'fileName.test.ts',
     id: '8c3c7ccbdd3436654f2aa3606ab1430f',
     index: 36,
+    startPosition: {
+      column: 9,
+      row: 1,
+    },
+    endPosition: {
+      column: 18,
+      row: 1,
+    },
     line: 1,
     text: 'val === 3',
     type: 'binary_===',
@@ -109,9 +117,50 @@ test('returns mutated source code', (t) => {
       fileName: 'fileName.test.ts',
       id: '8c3c7ccbdd3436654f2aa3606ab1430f',
       index: 36,
+      startPosition: {
+        column: 9,
+        row: 1,
+      },
+      endPosition: {
+        column: 18,
+        row: 1,
+      },
       line: 1,
       text: 'val === 3',
       type: 'binary_===',
+    },
+    smallSourceCode,
+  );
+  t.deepEqual(mutated.mutatedSourceCode, expectedMutatedsmallSourceCode);
+});
+
+test('mutates ternary expression', (t) => {
+  const smallSourceCode = `const isThree = (val) => {
+  return val ? 3 : 2;
+};
+`;
+
+  const expectedMutatedsmallSourceCode = `const isThree = (val) => {
+  return val ? 2 : 3;
+};
+`;
+  const mutated = mutateSourceFile(
+    {
+      codeLocationLink: 'repo-url//@gvdp/mutator-bot/fileName.test.ts#L1-L6',
+      fileName: 'fileName.test.ts',
+      id: '8c3c7ccbdd3436654f2aa3606ab1430f',
+      // index: 36,
+      endPosition: {
+        column: 20,
+        row: 1,
+      },
+      startPosition: {
+        column: 9,
+        row: 1,
+      },
+      line: 1,
+      text: 'val === 3',
+      type: 'ternary',
     },
     smallSourceCode,
   );

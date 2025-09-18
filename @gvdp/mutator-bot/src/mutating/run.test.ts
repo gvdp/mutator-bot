@@ -34,6 +34,14 @@ test.serial(
         id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
         index: 10,
         line: 0,
+        startPosition: {
+          column: 10,
+          row: 0,
+        },
+        endPosition: {
+          column: 17,
+          row: 0,
+        },
         text: '1 === 3',
         type: 'binary_===',
       },
@@ -43,6 +51,14 @@ test.serial(
         id: '5b8d26595627c631b6860b6a2947a5d9',
         index: 10,
         line: 0,
+        endPosition: {
+          column: 17,
+          row: 0,
+        },
+        startPosition: {
+          column: 10,
+          row: 0,
+        },
         mutationTested: {
           tested: false,
           sourceFileHash: 'hash',
@@ -69,6 +85,7 @@ test.serial(
               date: date.toISOString(),
               testCommand: 'npm test',
             },
+
             text: '1 === 2',
             type: 'binary_===',
           },
@@ -84,6 +101,14 @@ test.serial(
               sourceFileHash: 'hash',
               date: date.toISOString(),
               testCommand: 'npm test',
+            },
+            startPosition: {
+              column: 10,
+              row: 0,
+            },
+            endPosition: {
+              column: 17,
+              row: 0,
             },
             text: '1 === 2',
             type: 'binary_===',
