@@ -1,1 +1,265 @@
-{}
+{
+  "fc167643101f51f53887b4daa772faa5": {
+    "id": "fc167643101f51f53887b4daa772faa5",
+    "type": "ternary",
+    "text": "fs.existsSync(mutationsPath)\n    ? JSON.parse(fs.readFileSync(mutationsPath, 'utf8'))\n    : {}",
+    "fileName": "src/state/state.js",
+    "line": 12,
+    "index": 442,
+    "startPosition": {
+      "row": 12,
+      "column": 9
+    },
+    "endPosition": {
+      "row": 14,
+      "column": 8
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/state/state.js#L12-L17",
+    "mutationTested": {
+      "tested": true,
+      "sourceFileHash": "4682569928a1e02f79bb14448b0e3ab8",
+      "date": "2025-09-19T21:15:16.145Z",
+      "testCommand": "pnpm test"
+    },
+    "mutatedStatement": "fs.existsSync(mutationsPath) ? {} : JSON.parse(fs.readFileSync(mutationsPath, 'utf8'))",
+    "mutationSurvived": true,
+    "issueCreated": "https://github.com/gvdp/mutator-bot/issues/420"
+  },
+  "0b87fa87c0bbc17ac1126f1b15d45439": {
+    "id": "0b87fa87c0bbc17ac1126f1b15d45439",
+    "type": "binary_===",
+    "text": "sourceFiles.length === 0",
+    "fileName": "src/mutating/run.ts",
+    "line": 21,
+    "index": 615,
+    "startPosition": {
+      "row": 21,
+      "column": 6
+    },
+    "endPosition": {
+      "row": 21,
+      "column": 30
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L21-L26",
+    "mutationTested": {
+      "tested": true,
+      "sourceFileHash": "8c3ce0270dc72ce100c557a8aa27f2d3",
+      "date": "2025-09-19T21:15:16.145Z",
+      "testCommand": "pnpm test"
+    },
+    "mutatedStatement": "sourceFiles.length !== 0",
+    "mutationSurvived": false
+  },
+  "f7b3bdeb88427de186dcbfe0c166dd82": {
+    "id": "f7b3bdeb88427de186dcbfe0c166dd82",
+    "type": "binary_!==",
+    "text": "cursor.currentNode.type !== cursor.nodeText",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 113,
+    "index": 3528,
+    "startPosition": {
+      "row": 113,
+      "column": 8
+    },
+    "endPosition": {
+      "row": 113,
+      "column": 51
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L113-L118",
+    "mutationTested": {
+      "tested": true,
+      "sourceFileHash": "988e6abf26f0b2e097a52ea13a9a4c42",
+      "date": "2025-09-19T21:15:16.145Z",
+      "testCommand": "pnpm test"
+    },
+    "mutatedStatement": "cursor.currentNode.type === cursor.nodeText",
+    "mutationSurvived": false
+  },
+  "8d1fe3634b6695ced5f9fa650fad54ed": {
+    "id": "8d1fe3634b6695ced5f9fa650fad54ed",
+    "type": "binary_!==",
+    "text": "node.type !== node.nodeText && !ignored_types.includes(node.type)",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 173,
+    "index": 5264,
+    "startPosition": {
+      "row": 173,
+      "column": 8
+    },
+    "endPosition": {
+      "row": 173,
+      "column": 73
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L173-L178"
+  },
+  "74db0dc9da165c1098ac1cd395c81250": {
+    "id": "74db0dc9da165c1098ac1cd395c81250",
+    "type": "binary_!==",
+    "text": "node.type !== node.nodeText",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 173,
+    "index": 5264,
+    "startPosition": {
+      "row": 173,
+      "column": 8
+    },
+    "endPosition": {
+      "row": 173,
+      "column": 35
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L173-L178"
+  },
+  "34d1fdb2e64492eeb832ba0584baf275": {
+    "id": "34d1fdb2e64492eeb832ba0584baf275",
+    "type": "binary_===",
+    "text": "node.type === nodeType &&\n          (replacement\n            ? node.nodeText.includes(replacement.stringToReplace)\n            : true)",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 176,
+    "index": 5453,
+    "startPosition": {
+      "row": 176,
+      "column": 10
+    },
+    "endPosition": {
+      "row": 179,
+      "column": 19
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L176-L181"
+  },
+  "4dbff4db10d78e00eaf0e73f76860e4c": {
+    "id": "4dbff4db10d78e00eaf0e73f76860e4c",
+    "type": "binary_===",
+    "text": "node.type === nodeType",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 176,
+    "index": 5453,
+    "startPosition": {
+      "row": 176,
+      "column": 10
+    },
+    "endPosition": {
+      "row": 176,
+      "column": 32
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L176-L181"
+  },
+  "81b57faddd5573697990a31c4b6de040": {
+    "id": "81b57faddd5573697990a31c4b6de040",
+    "type": "ternary",
+    "text": "replacement\n            ? node.nodeText.includes(replacement.stringToReplace)\n            : true",
+    "fileName": "src/mutating/mutate.ts",
+    "line": 177,
+    "index": 5490,
+    "startPosition": {
+      "row": 177,
+      "column": 11
+    },
+    "endPosition": {
+      "row": 179,
+      "column": 18
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L177-L182"
+  },
+  "82f8f5410366eb6f967e2caeeb0d1693": {
+    "id": "82f8f5410366eb6f967e2caeeb0d1693",
+    "type": "ternary",
+    "text": "`${mutation.issueCreated}`.includes('\\n')\n      ? mutation.issueCreated?.replaceAll('\\n', '').split('/').pop()\n      : mutation.issueCreated",
+    "fileName": "src/issues/issues.ts",
+    "line": 42,
+    "index": 1307,
+    "startPosition": {
+      "row": 42,
+      "column": 21
+    },
+    "endPosition": {
+      "row": 44,
+      "column": 29
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L42-L47"
+  },
+  "bab38722ac70a8374e14ab4a1646df11": {
+    "id": "bab38722ac70a8374e14ab4a1646df11",
+    "type": "ternary",
+    "text": "mutation.codeLocationLink ? mutation.codeLocationLink : ''",
+    "fileName": "src/issues/issue-body.ts",
+    "line": 3,
+    "index": 117,
+    "startPosition": {
+      "row": 3,
+      "column": 2
+    },
+    "endPosition": {
+      "row": 3,
+      "column": 60
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L3-L8"
+  },
+  "1bd688cfe2a478c49d9710b4c3a9fc57": {
+    "id": "1bd688cfe2a478c49d9710b4c3a9fc57",
+    "type": "ternary",
+    "text": "mutation.issueCreated ? 'ISSUE CREATED' : 'SURVIVED'",
+    "fileName": "src/dashboard/dashboard.ts",
+    "line": 48,
+    "index": 1327,
+    "startPosition": {
+      "row": 48,
+      "column": 81
+    },
+    "endPosition": {
+      "row": 48,
+      "column": 133
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/dashboard/dashboard.ts#L48-L53"
+  },
+  "6e3665e2d8dd51037da89ec1e26420b2": {
+    "id": "6e3665e2d8dd51037da89ec1e26420b2",
+    "type": "binary_===",
+    "text": "issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE)",
+    "fileName": "src/client/github-issue-client.ts",
+    "line": 21,
+    "index": 646,
+    "startPosition": {
+      "row": 21,
+      "column": 13
+    },
+    "endPosition": {
+      "row": 21,
+      "column": 76
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L21-L26"
+  },
+  "1d3bba6e93144afe4f91ab4eedf8ed60": {
+    "id": "1d3bba6e93144afe4f91ab4eedf8ed60",
+    "type": "binary_===",
+    "text": "issue.state === 'OPEN'",
+    "fileName": "src/client/github-issue-client.ts",
+    "line": 21,
+    "index": 646,
+    "startPosition": {
+      "row": 21,
+      "column": 13
+    },
+    "endPosition": {
+      "row": 21,
+      "column": 35
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L21-L26"
+  },
+  "ded3b2a7c2d5d76db08191285d419fb2": {
+    "id": "ded3b2a7c2d5d76db08191285d419fb2",
+    "type": "ternary",
+    "text": "env.CREATE_ISSUES\n    ? new GithubIssueClient(new ScriptUtil())\n    : new DummyIssueClient()",
+    "fileName": "src/client/client.ts",
+    "line": 5,
+    "index": 257,
+    "startPosition": {
+      "row": 5,
+      "column": 9
+    },
+    "endPosition": {
+      "row": 7,
+      "column": 28
+    },
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/client.ts#L5-L10"
+  }
+}
