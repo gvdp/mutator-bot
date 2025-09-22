@@ -75,14 +75,13 @@ declare module '*.js' {
     SAVE_UNMATCHED: boolean;
     CREATE_ISSUES: boolean;
     FILE_GLOB: string;
+    MUTATION_FILE: string;
   };
   export const config: {
     mutationsToTestInOneRun: number;
     maxConcurrentOpenIssues: number;
     maxIssuesPerWeek: number;
   };
-  export const saveMutationState: (state: MutationState) => void;
-  export const getMutationState: () => MutationState;
   export const getClient: (env: { CREATE_ISSUES: boolean }) => IssueClient;
 
   export const DummyIssueClient: IssueClient;

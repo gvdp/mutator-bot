@@ -169,7 +169,6 @@ export const identifyMutations = (
   const allNodes = getAllNodesInTree(tree);
   const packageName = '@gvdp/mutator-bot'; // todo: get package from package.json or similar
   // todo: calculate package root for monorepos
-  log.info({ allNodes });
   allNodes.forEach((node) => {
     if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {
       const mutationType = Object.entries(mutationTypes).find(
@@ -181,7 +180,7 @@ export const identifyMutations = (
       );
 
       if (mutationType) {
-        log.info({ node }, `node  ${node.startPosition.row}`);
+        log.debug({ node }, `node  ${node.startPosition.row}`);
         const line = node.startPosition.row;
         const mutationInfo: Mutation = {
           type: mutationType[0],
