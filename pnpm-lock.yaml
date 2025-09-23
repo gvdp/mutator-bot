@@ -64,8 +64,8 @@ importers:
         specifier: 7.27.1
         version: 7.27.1(@babel/core@7.28.4)
       '@dotenvx/dotenvx':
-        specifier: 1.49.0
-        version: 1.49.0
+        specifier: 1.50.1
+        version: 1.50.1
       '@eslint/js':
         specifier: 9.35.0
         version: 9.35.0
@@ -149,8 +149,8 @@ importers:
         specifier: 7.27.1
         version: 7.27.1(@babel/core@7.28.4)
       '@dotenvx/dotenvx':
-        specifier: 1.49.0
-        version: 1.49.0
+        specifier: 1.50.1
+        version: 1.50.1
       ava:
         specifier: 6.4.1
         version: 6.4.1(@ava/typescript@6.0.0)
@@ -722,8 +722,8 @@ packages:
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
 
-  '@dotenvx/dotenvx@1.49.0':
-    resolution: {integrity: sha512-M1cyP6YstFQCjih54SAxCqHLMMi8QqV8tenpgGE48RTXWD7vfMYJiw/6xcCDpS2h28AcLpTsFCZA863Ge9yxzA==}
+  '@dotenvx/dotenvx@1.50.1':
+    resolution: {integrity: sha512-0hymEluMsQwwukPcnF7IjhmgA6j2jaZtfOtFafOgeZi24BJHY1lHlqwD7dO46KF9WCfpBB3J5uAEwlgBOzAAxg==}
     hasBin: true
 
   '@ecies/ciphers@0.2.2':
@@ -3922,7 +3922,7 @@ snapshots:
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
 
-  '@dotenvx/dotenvx@1.49.0':
+  '@dotenvx/dotenvx@1.50.1':
     dependencies:
       commander: 11.1.0
       dotenv: 17.2.1
