@@ -7,7 +7,7 @@ export const saveMutationState = (mutationState: MutationState) => {
 };
 
 // Todo: could be replaced by this json being stored somewhere else
-export const getMutationState = (): MutationState => {
+export const getMutationState: () => MutationState = () => {
   const mutationsPath = path.resolve(process.cwd(), getEnv().MUTATION_FILE);
   return (
     fs.existsSync(mutationsPath)

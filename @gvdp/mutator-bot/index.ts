@@ -18,7 +18,6 @@ import { getRepoUrl } from './src/util/repo-info.js';
 import { logger } from './src/util/logger.js';
 const log = logger('index');
 const argv = yargs(process.argv.slice(2));
-log.info('load args thing');
 
 const client = getClient(env);
 
