@@ -35,8 +35,8 @@ const mutationTypes: Record<string, MutationType> = {
   ternary: {
     nodeType: 'ternary_expression',
     replaceFn: (text: string) => {
-      const ternarySplit = text.split('?');
-      const resultSplit = text.split(':');
+      const ternarySplit = text.split(' ? ');
+      const resultSplit = text.split(' : ');
       if (ternarySplit.length !== 2) {
         throw new Error(`No ? found in statement ${text}`);
       }
