@@ -139,7 +139,15 @@
       "row": 180,
       "column": 73
     },
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L180-L185"
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L180-L185",
+    "mutationTested": {
+      "tested": true,
+      "sourceFileHash": "115d09ab1e896aaa2ed49ab19ff07caa",
+      "date": "2025-09-26T20:45:25.332Z",
+      "testCommand": "pnpm test"
+    },
+    "mutatedStatement": "node.type === node.nodeText && !ignored_types.includes(node.type)",
+    "mutationSurvived": false
   },
   "5c560ddd8c97d305bdafb04a1d0733cd": {
     "id": "5c560ddd8c97d305bdafb04a1d0733cd",
@@ -156,7 +164,15 @@
       "row": 180,
       "column": 35
     },
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L180-L185"
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L180-L185",
+    "mutationTested": {
+      "tested": true,
+      "sourceFileHash": "115d09ab1e896aaa2ed49ab19ff07caa",
+      "date": "2025-09-26T20:45:25.332Z",
+      "testCommand": "pnpm test"
+    },
+    "mutatedStatement": "node.type === node.nodeText",
+    "mutationSurvived": false
   },
   "9b30c7fbc26f45025e3a67251dc5a6dc": {
     "id": "9b30c7fbc26f45025e3a67251dc5a6dc",
@@ -173,7 +189,15 @@
       "row": 186,
       "column": 19
     },
-    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L183-L188"
+    "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L183-L188",
+    "mutationTested": {
+      "tested": true,
+      "sourceFileHash": "115d09ab1e896aaa2ed49ab19ff07caa",
+      "date": "2025-09-26T20:45:25.332Z",
+      "testCommand": "pnpm test"
+    },
+    "mutatedStatement": "node.type !== nodeType &&\n          (replacement\n            ? node.nodeText.includes(replacement.stringToReplace)\n            : true)",
+    "mutationSurvived": false
   },
   "621341d278826369589f225399173dac": {
     "id": "621341d278826369589f225399173dac",
