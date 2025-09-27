@@ -114,7 +114,7 @@
     "src/global.d.ts",
     "src/client/client.ts",
     "environment.ts",
-    "config.js",
+    "config.ts",
     "index.ts"
   ]
 }

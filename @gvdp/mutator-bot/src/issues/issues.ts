@@ -5,7 +5,7 @@ import { logger } from '../util/logger.js';
 const log = logger('issues');
 
 const closeObsoleteIssues = async (
-  mutations: MutationState,
+  mutations: MutationState['mutations'],
   client: BaseClient,
 ) => {
   const existingIssues = await client.listOpenIssues();
@@ -31,7 +31,7 @@ const closeObsoleteIssues = async (
 };
 
 const closeIssuesWithKilledMutations = async (
-  mutations: MutationState,
+  mutations: MutationState['mutations'],
   client: BaseClient,
 ) => {
   log.info('closing issues with killed mutations');
@@ -55,7 +55,7 @@ const closeIssuesWithKilledMutations = async (
 };
 
 const updateExistingIssueBodies = async (
-  mutations: MutationState,
+  mutations: MutationState['mutations'],
   client: BaseClient,
 ) => {
   log.info('updating existing issues');
@@ -84,7 +84,7 @@ const updateExistingIssueBodies = async (
 };
 
 export const closeIssues = async function (
-  mutations: MutationState,
+  mutations: MutationState['mutations'],
   client: BaseClient,
 ) {
   mutations = await closeIssuesWithKilledMutations(mutations, client);
@@ -92,7 +92,7 @@ export const closeIssues = async function (
   return closeObsoleteIssues(mutations, client);
 };
 export const updateIssuesForMutations = async (
-  mutations: MutationState,
+  mutations: MutationState['mutations'],
   client: BaseClient,
 ) => {
   mutations = await closeIssues(mutations, client);
@@ -105,7 +105,7 @@ export const updateIssuesForMutations = async (
 };
 
 const createIssuesForSurvivingMutations = async (
-  mutations: MutationState,
+  mutations: MutationState['mutations'],
   client: BaseClient,
 ) => {
   log.info('processing mutation results, creating issues if needed');

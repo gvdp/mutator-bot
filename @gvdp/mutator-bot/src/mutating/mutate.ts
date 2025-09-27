@@ -289,7 +289,7 @@ export const getMutationsForFiles = (
   sourceFiles: string[],
   getCodeFromFile: (fileName: string) => string,
   getRepoUrl: () => string,
-): MutationState =>
+): MutationState['mutations'] =>
   sourceFiles.reduce((mutationMap, fileName) => {
     const sourceCode = getCodeFromFile(fileName);
     const identified = identifyMutations(sourceCode, fileName, getRepoUrl);

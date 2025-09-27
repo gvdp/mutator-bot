@@ -1,94 +1,103 @@
 {
-  "fa30a3aa48ba40fc757adb71fc37c319": {
-    "id": "fa30a3aa48ba40fc757adb71fc37c319",
-    "type": "binary_===",
-    "text": "val === 3",
-    "fileName": "source.ts",
-    "line": 7,
-    "index": 111,
-    "startPosition": {
-      "row": 7,
-      "column": 9
+  "mutations": {
+    "fa30a3aa48ba40fc757adb71fc37c319": {
+      "id": "fa30a3aa48ba40fc757adb71fc37c319",
+      "type": "binary_===",
+      "text": "val === 3",
+      "fileName": "source.ts",
+      "line": 7,
+      "index": 111,
+      "startPosition": {
+        "row": 7,
+        "column": 9
+      },
+      "endPosition": {
+        "row": 7,
+        "column": 18
+      },
+      "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.ts#L7-L12",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "530800384ba9e5c2f0f02519e31868a0",
+        "date": "2025-05-25T13:46:06.682Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "val !== 3",
+      "mutationSurvived": true
     },
-    "endPosition": {
-      "row": 7,
-      "column": 18
+    "6a90817a695a2a2c344701696e2234e2": {
+      "id": "6a90817a695a2a2c344701696e2234e2",
+      "type": "binary_===",
+      "text": "val === 3",
+      "fileName": "source.js",
+      "line": 1,
+      "index": 36,
+      "startPosition": {
+        "row": 1,
+        "column": 9
+      },
+      "endPosition": {
+        "row": 1,
+        "column": 18
+      },
+      "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L1-L6",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
+        "date": "2025-05-25T13:46:06.682Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "val !== 3",
+      "mutationSurvived": false
     },
-    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.ts#L7-L12",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "530800384ba9e5c2f0f02519e31868a0",
-      "date": "2025-05-25T13:46:06.682Z",
-      "testCommand": "pnpm test"
+    "5c6b1ee0010ae04f0d368edc02fbd18a": {
+      "id": "5c6b1ee0010ae04f0d368edc02fbd18a",
+      "type": "binary_===",
+      "text": "val === 4",
+      "fileName": "source.js",
+      "line": 5,
+      "index": 86,
+      "startPosition": {
+        "row": 5,
+        "column": 9
+      },
+      "endPosition": {
+        "row": 5,
+        "column": 18
+      },
+      "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L5-L10",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
+        "date": "2025-05-25T13:46:06.682Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "val !== 4",
+      "mutationSurvived": true
     },
-    "mutatedStatement": "val !== 3",
-    "mutationSurvived": true
+    "de9f28b3d148ec731a3af4e70536bc6e": {
+      "id": "de9f28b3d148ec731a3af4e70536bc6e",
+      "type": "binary_===",
+      "text": "val === 5",
+      "fileName": "source.js",
+      "line": 9,
+      "index": 136,
+      "startPosition": {
+        "row": 9,
+        "column": 9
+      },
+      "endPosition": {
+        "row": 9,
+        "column": 18
+      },
+      "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L9-L14"
+    }
   },
-  "6a90817a695a2a2c344701696e2234e2": {
-    "id": "6a90817a695a2a2c344701696e2234e2",
-    "type": "binary_===",
-    "text": "val === 3",
-    "fileName": "source.js",
-    "line": 1,
-    "index": 36,
-    "startPosition": {
-      "row": 1,
-      "column": 9
-    },
-    "endPosition": {
-      "row": 1,
-      "column": 18
-    },
-    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L1-L6",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
-      "date": "2025-05-25T13:46:06.682Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "val !== 3",
-    "mutationSurvived": false
-  },
-  "5c6b1ee0010ae04f0d368edc02fbd18a": {
-    "id": "5c6b1ee0010ae04f0d368edc02fbd18a",
-    "type": "binary_===",
-    "text": "val === 4",
-    "fileName": "source.js",
-    "line": 5,
-    "index": 86,
-    "startPosition": {
-      "row": 5,
-      "column": 9
-    },
-    "endPosition": {
-      "row": 5,
-      "column": 18
-    },
-    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L5-L10",
-    "mutationTested": {
-      "tested": true,
-      "sourceFileHash": "245b2db8bf8035111fe6fbeef6cd2193",
-      "date": "2025-05-25T13:46:06.682Z",
-      "testCommand": "pnpm test"
-    },
-    "mutatedStatement": "val !== 4",
-    "mutationSurvived": true
-  },
-  "de9f28b3d148ec731a3af4e70536bc6e": {
-    "id": "de9f28b3d148ec731a3af4e70536bc6e",
-    "type": "binary_===",
-    "text": "val === 5",
-    "fileName": "source.js",
-    "line": 9,
-    "index": 136,
-    "startPosition": {
-      "row": 9,
-      "column": 9
-    },
-    "endPosition": {
-      "row": 9,
-      "column": 18
-    },
-    "codeLocationLink": "https://github.com/repo/tree/main/@gvdp/mutator-bot/source.js#L9-L14"
+  "config": {
+    "maxConcurrentOpenIssues": 3,
+    "maxIssuesPerWeek": 3,
+    "mutationsToTestInOneRun": 3,
+    "mutationsTestedInLastRun": 3,
+    "lastRun": "2025-05-25T13:46:06.682Z"
   }
 }

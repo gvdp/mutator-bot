@@ -9,19 +9,23 @@ import {
 import { logger } from '../util/logger.js';
 
 const log = logger('run');
+const DATE = process.env.TEST_DATE || new Date().toISOString();
 
 export const runMutationFinding = async (
-  existingMutationState: MutationState,
+  existingMutationState: MutationState['mutations'],
   sourceFiles: string[],
   getCodeFromFile: (fileName: string) => string,
   getRepoUrl: () => string,
-) => {
+): Promise<MutationState> => {
   log.info(sourceFiles, 'starting mutation process %s');
   // const sourceFiles = await getSourceFiles();
 
   if (sourceFiles.length === 0) {
     log.info('no files to mutate');
-    return {};
+    return {
+      mutations: {},
+      config,
+    };
   }
 
   const mutationsForCurrentSourceFiles = getMutationsForFiles(
@@ -43,9 +47,11 @@ export const runMutationFinding = async (
     );
   }
 
-  log.info('merging old and new mutations');
+  log.info({ existingMutationState }, 'merging old and new mutations');
 
-  const mergedExisting = Object.keys(existingMutationState).reduce(
+  const mergedExisting: MutationState['mutations'] = Object.keys(
+    existingMutationState || {},
+  ).reduce(
     (mergedExisting, existingKey) => ({
       ...mergedExisting,
       [existingKey]: {
@@ -56,12 +62,14 @@ export const runMutationFinding = async (
     {},
   );
 
-  const mutations: MutationState = {
+  const mutations: MutationState['mutations'] = {
     ...mutationsForCurrentSourceFiles,
     ...mergedExisting,
   };
 
-  const oldMutations = Object.keys(existingMutationState).filter(
+  log.info({ existingMutationState }, 'finding old mutations to delete');
+
+  const oldMutations = Object.keys(existingMutationState || {}).filter(
     (existingKey) =>
       !Object.keys(mutationsForCurrentSourceFiles).includes(existingKey),
   );
@@ -72,10 +80,12 @@ export const runMutationFinding = async (
   }
 
   log.info('mutations found');
-  return mutations;
+  return { mutations, config };
 };
 
-export const retestMutations = async (mutations: MutationState) => {
+export const retestMutations = async (
+  mutations: MutationState['mutations'],
+) => {
   const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
     Boolean(issueCreated),
   );
@@ -90,14 +100,17 @@ export const retestMutations = async (mutations: MutationState) => {
 };
 
 export const runMutations = async (mutations: MutationState) => {
-  const mutationsToTest = Object.values(mutations)
+  const mutationsToTest = Object.values(mutations.mutations)
     .filter(({ mutationTested }) => !mutationTested?.tested)
     .slice(0, config.mutationsToTestInOneRun);
-
+  config.mutationsTestedInLastRun = 0;
   for (const mutation of mutationsToTest) {
     const mutationResult = await runMutation(mutation);
-    mutations[`${mutationResult.id}`] = mutationResult;
+    mutations.mutations[`${mutationResult.id}`] = mutationResult;
+    config.mutationsTestedInLastRun++;
   }
 
-  return mutations;
+  config.lastRun = DATE;
+
+  return { ...mutations, config };
 };

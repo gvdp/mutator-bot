@@ -9,7 +9,7 @@
     "retest-mutations": "dotenvx run --overload --verbose -- mutator-bot retest-mutations",
     "update-dashboard": "dotenvx run --overload --verbose -- mutator-bot update-dashboard",
     "test": "ava",
-    "run-test": "rm test-mutations.json && pnpm mutate && pnpm run-mutations && pnpm compare-results",
+    "run-test": "rm -f test-mutations.json && pnpm mutate && pnpm run-mutations && pnpm compare-results",
     "compare-results": "json-diff expected-mutations.json test-mutations.json ",
     "update-results": "cp test-mutations.json expected-mutations.json"
   },

@@ -1,10 +1,10 @@
 import { getClient } from '../client/client.js';
 import { env } from '../../environment.js';
 
-export const updateDashboardIssue = async (mutations: MutationState) => {
+export const updateDashboardIssue = async (state: MutationState) => {
   const client = getClient(env);
 
-  const issues = Object.values(mutations);
+  const issues = Object.values(state.mutations);
 
   const killed = Object.groupBy(
     issues.filter(
@@ -62,6 +62,8 @@ ${killed[fileName]
 ${survivedTexts}
 
 ### Not tested Mutations: ${notTested.length}
+
+Last test - ${state.config.lastRun} // tested: ${state.config.mutationsTestedInLastRun}/${state.config.mutationsToTestInOneRun}
 
 ${notTestedTexts}
 

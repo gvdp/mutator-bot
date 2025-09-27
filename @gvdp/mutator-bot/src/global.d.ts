@@ -28,8 +28,17 @@ declare interface MutationType {
   replaceFn?: (statement: string) => string;
 }
 
+declare interface MutationRunConfig {
+  maxConcurrentOpenIssues: number;
+  maxIssuesPerWeek: number;
+  mutationsToTestInOneRun: number;
+  lastRun?: string;
+  mutationsTestedInLastRun?: number;
+}
+
 declare interface MutationState {
-  [key: string]: Mutation;
+  mutations: { [key: string]: Mutation };
+  config: MutationRunConfig;
 }
 
 declare type IssueState = 'OPEN' | 'CLOSED';

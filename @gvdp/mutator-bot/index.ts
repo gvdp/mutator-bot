@@ -31,7 +31,7 @@ argv
       const sourceFiles = await getSourceFiles();
 
       mutations = await runMutationFinding(
-        mutations,
+        mutations.mutations,
         sourceFiles,
         getCodeFromFile,
         getRepoUrl,
@@ -58,10 +58,10 @@ argv
     async () => {
       await verifyTestSucceedsWithoutMutation();
 
-      let mutations = getMutationState();
-      mutations = await retestMutations(mutations);
-      mutations = await closeIssues(mutations, client);
-      saveMutationState(mutations);
+      const state = getMutationState();
+      state.mutations = await retestMutations(state.mutations);
+      state.mutations = await closeIssues(state.mutations, client);
+      saveMutationState(state);
     },
   )
   .command(
@@ -70,9 +70,9 @@ argv
     () => {},
     async () => {
       log.info('updating issues');
-      let mutations = getMutationState();
-      mutations = await updateIssuesForMutations(mutations, client);
-      saveMutationState(mutations);
+      const state = getMutationState();
+      state.mutations = await updateIssuesForMutations(state.mutations, client);
+      saveMutationState(state);
     },
   )
   .command(
@@ -92,9 +92,9 @@ argv
     'close issues which are no longer relevant',
     () => {},
     async () => {
-      let mutations = getMutationState();
-      mutations = await closeIssues(mutations, client);
-      saveMutationState(mutations);
+      const state = getMutationState();
+      state.mutations = await closeIssues(state.mutations, client);
+      saveMutationState(state);
     },
   )
   .command(
@@ -102,26 +102,26 @@ argv
     'do both at once',
     () => {},
     async () => {
-      let mutations: MutationState = getMutationState();
+      let state: MutationState = getMutationState();
       const sourceFiles = await getSourceFiles();
 
-      mutations = await runMutationFinding(
-        mutations,
+      state = await runMutationFinding(
+        state.mutations,
         sourceFiles,
         getCodeFromFile,
         getRepoUrl,
       );
 
       log.info('found mutations');
-      if (!Object.values(mutations)) {
+      if (!Object.values(state)) {
         log.info('no mutations, exiting');
         return;
       }
 
-      mutations = await runMutations(mutations);
-      mutations = await updateIssuesForMutations(mutations, client);
+      state = await runMutations(state);
+      state.mutations = await updateIssuesForMutations(state.mutations, client);
 
-      saveMutationState(mutations);
+      saveMutationState(state);
     },
   )
   .demandCommand(1, 'You need at least one command before moving on')

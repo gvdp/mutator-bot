@@ -10,7 +10,14 @@ test.beforeEach(() => {
 });
 
 test.serial('should not run when there are no source files', async (t) => {
-  t.deepEqual(await runMutationFinding({}, [], sinon.stub(), sinon.stub()), {});
+  t.deepEqual(await runMutationFinding({}, [], sinon.stub(), sinon.stub()), {
+    config: {
+      maxConcurrentOpenIssues: 3,
+      maxIssuesPerWeek: 3,
+      mutationsToTestInOneRun: 3,
+    },
+    mutations: {},
+  });
 });
 
 test.serial(
@@ -27,46 +34,53 @@ test.serial(
 
     const date = new Date();
 
-    const expected: Record<string, Mutation> = {
-      '3cfa7ef50c367dad04dfd3cd5e7b97ed': {
-        codeLocationLink: 'repo-url/@gvdp/mutator-bot/other-file.js#L0-L5',
-        fileName: 'other-file.js',
-        id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
-        index: 10,
-        line: 0,
-        startPosition: {
-          column: 10,
-          row: 0,
-        },
-        endPosition: {
-          column: 17,
-          row: 0,
-        },
-        text: '1 === 3',
-        type: 'binary_===',
+    const expected: MutationState = {
+      config: {
+        maxConcurrentOpenIssues: 3,
+        maxIssuesPerWeek: 3,
+        mutationsToTestInOneRun: 3,
       },
-      '5b8d26595627c631b6860b6a2947a5d9': {
-        codeLocationLink: 'repo-url/@gvdp/mutator-bot/source-file.js#L0-L5',
-        fileName: 'source-file.js',
-        id: '5b8d26595627c631b6860b6a2947a5d9',
-        index: 10,
-        line: 0,
-        endPosition: {
-          column: 17,
-          row: 0,
+      mutations: {
+        '3cfa7ef50c367dad04dfd3cd5e7b97ed': {
+          codeLocationLink: 'repo-url/@gvdp/mutator-bot/other-file.js#L0-L5',
+          fileName: 'other-file.js',
+          id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
+          index: 10,
+          line: 0,
+          startPosition: {
+            column: 10,
+            row: 0,
+          },
+          endPosition: {
+            column: 17,
+            row: 0,
+          },
+          text: '1 === 3',
+          type: 'binary_===',
         },
-        startPosition: {
-          column: 10,
-          row: 0,
+        '5b8d26595627c631b6860b6a2947a5d9': {
+          codeLocationLink: 'repo-url/@gvdp/mutator-bot/source-file.js#L0-L5',
+          fileName: 'source-file.js',
+          id: '5b8d26595627c631b6860b6a2947a5d9',
+          index: 10,
+          line: 0,
+          endPosition: {
+            column: 17,
+            row: 0,
+          },
+          startPosition: {
+            column: 10,
+            row: 0,
+          },
+          mutationTested: {
+            tested: false,
+            sourceFileHash: 'hash',
+            date: date.toISOString(),
+            testCommand: 'npm test',
+          },
+          text: '1 === 2',
+          type: 'binary_===',
         },
-        mutationTested: {
-          tested: false,
-          sourceFileHash: 'hash',
-          date: date.toISOString(),
-          testCommand: 'npm test',
-        },
-        text: '1 === 2',
-        type: 'binary_===',
       },
     };
     t.deepEqual(
