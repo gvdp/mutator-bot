@@ -36,17 +36,21 @@ const mutationTypes: Record<string, MutationType> = {
     nodeType: 'ternary_expression',
     replaceFn: (text: string) => {
       const ternarySplit = text.split(' ? ');
-      const resultSplit = text.split(' : ');
+
       if (ternarySplit.length !== 2) {
         throw new Error(`No ? found in statement ${text}`);
       }
+
+      const condition = ternarySplit[0].trim();
+      const results = ternarySplit[1].trim();
+      const resultSplit = results.split(' : ');
+
       if (resultSplit.length !== 2) {
         throw new Error(`No : found in statement ${text}`);
       }
-      const condition = text.split('?')[0].trim();
-      const results = text.split('?')[1].trim();
-      const ifTrue = results.split(':')[0].trim();
-      const ifFalse = results.split(':')[1].trim();
+
+      const ifTrue = resultSplit[0].trim();
+      const ifFalse = resultSplit[1].trim();
       return `${condition} ? ${ifFalse} : ${ifTrue}`;
     },
   },
