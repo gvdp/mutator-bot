@@ -89,7 +89,7 @@ export const retestMutations = async (
   const existingIssues = Object.values(mutations).filter(({ issueCreated }) =>
     Boolean(issueCreated),
   );
-  log.info('retesting mutations for existing issues');
+  log.info({ existingIssues }, 'retesting mutations for existing issues');
 
   for (const mutation of existingIssues) {
     const mutationResult = await runMutation(mutation);
