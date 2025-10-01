@@ -215,7 +215,15 @@
         "row": 187,
         "column": 32
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L187-L192"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L187-L192",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "2db67a3b4fa866dbc252bba657017df5",
+        "date": "2025-10-01T20:24:55.815Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.type !== nodeType",
+      "mutationSurvived": false
     },
     "309de08cb738aef108dcd8cf9a0e5726": {
       "id": "309de08cb738aef108dcd8cf9a0e5726",
@@ -232,7 +240,15 @@
         "row": 190,
         "column": 18
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L188-L193"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L188-L193",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "2db67a3b4fa866dbc252bba657017df5",
+        "date": "2025-10-01T20:24:55.815Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "replacement ? true : node.nodeText.includes(replacement.stringToReplace)",
+      "mutationSurvived": false
     },
     "ffe48c64854ab433826dc8ad9b7f108e": {
       "id": "ffe48c64854ab433826dc8ad9b7f108e",
@@ -249,7 +265,16 @@
         "row": 44,
         "column": 29
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L42-L47"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L42-L47",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "00a09892a404222806f2c7db2a6a1755",
+        "date": "2025-10-01T20:24:55.815Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "`${mutation.issueCreated}`.includes('\\n') ? mutation.issueCreated : mutation.issueCreated?.replaceAll('\\n', '').split('/').pop()",
+      "mutationSurvived": true,
+      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/430"
     },
     "bab38722ac70a8374e14ab4a1646df11": {
       "id": "bab38722ac70a8374e14ab4a1646df11",
@@ -342,6 +367,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2025-10-01T18:09:20.737Z"
+    "lastRun": "2025-10-01T20:24:55.816Z"
   }
 }
