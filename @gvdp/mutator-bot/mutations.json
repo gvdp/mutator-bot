@@ -140,7 +140,15 @@
         "row": 184,
         "column": 73
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L184-L189"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L184-L189",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "2db67a3b4fa866dbc252bba657017df5",
+        "date": "2025-10-01T18:09:20.734Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.type === node.nodeText && !ignored_types.includes(node.type)",
+      "mutationSurvived": false
     },
     "0a7d3423ddd9e32176c2ee361dbe6ae0": {
       "id": "0a7d3423ddd9e32176c2ee361dbe6ae0",
@@ -157,7 +165,15 @@
         "row": 184,
         "column": 35
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L184-L189"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L184-L189",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "2db67a3b4fa866dbc252bba657017df5",
+        "date": "2025-10-01T18:09:20.734Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.type === node.nodeText",
+      "mutationSurvived": false
     },
     "20e40cb22ac12c5e3651bd28563c30a6": {
       "id": "20e40cb22ac12c5e3651bd28563c30a6",
@@ -174,7 +190,15 @@
         "row": 190,
         "column": 19
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L187-L192"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L187-L192",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "2db67a3b4fa866dbc252bba657017df5",
+        "date": "2025-10-01T18:09:20.734Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.type !== nodeType &&\n          (replacement\n            ? node.nodeText.includes(replacement.stringToReplace)\n            : true)",
+      "mutationSurvived": false
     },
     "66137df9d93e05967aad6c6418456d0e": {
       "id": "66137df9d93e05967aad6c6418456d0e",
@@ -318,6 +342,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2025-09-30T20:01:22.585Z"
+    "lastRun": "2025-10-01T18:09:20.737Z"
   }
 }
