@@ -269,7 +269,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "00a09892a404222806f2c7db2a6a1755",
-        "date": "2025-10-01T20:29:37.775Z",
+        "date": "2025-10-01T21:35:59.088Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "`${mutation.issueCreated}`.includes('\\n') ? mutation.issueCreated : mutation.issueCreated?.replaceAll('\\n', '').split('/').pop()",
@@ -320,7 +320,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "7bf4fd32825b8aa24e3fb76c61cdd9de",
-        "date": "2025-10-01T20:30:03.071Z",
+        "date": "2025-10-01T21:35:59.088Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated ? 'SURVIVED' : 'ISSUE CREATED'",
@@ -367,7 +367,15 @@
         "row": 21,
         "column": 35
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L21-L26"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L21-L26",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "3c80031cc5d1249059577be4d006bd73",
+        "date": "2025-10-01T21:36:30.368Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "issue.state !== 'OPEN'",
+      "mutationSurvived": false
     },
     "ded3b2a7c2d5d76db08191285d419fb2": {
       "id": "ded3b2a7c2d5d76db08191285d419fb2",
@@ -384,14 +392,22 @@
         "row": 7,
         "column": 28
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/client.ts#L5-L10"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/client.ts#L5-L10",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "851fcc7c1d00c80a35926693825cc2cc",
+        "date": "2025-10-01T21:36:30.368Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "env.CREATE_ISSUES ? new DummyIssueClient() : new GithubIssueClient(new ScriptUtil())",
+      "mutationSurvived": false
     }
   },
   "config": {
     "maxConcurrentOpenIssues": 3,
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
-    "mutationsTestedInLastRun": 3,
-    "lastRun": "2025-10-01T20:30:03.076Z"
+    "mutationsTestedInLastRun": 2,
+    "lastRun": "2025-10-01T21:36:30.369Z"
   }
 }
