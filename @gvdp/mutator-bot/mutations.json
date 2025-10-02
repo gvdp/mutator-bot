@@ -250,31 +250,30 @@
       "mutatedStatement": "replacement ? true : node.nodeText.includes(replacement.stringToReplace)",
       "mutationSurvived": false
     },
-    "ffe48c64854ab433826dc8ad9b7f108e": {
-      "id": "ffe48c64854ab433826dc8ad9b7f108e",
+    "c6d8521c400f418aab2b8c220d88eca0": {
+      "id": "c6d8521c400f418aab2b8c220d88eca0",
       "type": "ternary",
       "text": "`${mutation.issueCreated}`.includes('\\n')\n      ? mutation.issueCreated?.replaceAll('\\n', '').split('/').pop()\n      : mutation.issueCreated",
       "fileName": "src/issues/issues.ts",
-      "line": 42,
-      "index": 1333,
+      "line": 47,
+      "index": 1621,
       "startPosition": {
-        "row": 42,
+        "row": 47,
         "column": 21
       },
       "endPosition": {
-        "row": 44,
+        "row": 49,
         "column": 29
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L42-L47",
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L47-L52",
       "mutationTested": {
         "tested": true,
-        "sourceFileHash": "00a09892a404222806f2c7db2a6a1755",
-        "date": "2025-10-02T18:29:18.117Z",
+        "sourceFileHash": "f8c08fc256321ef1f43feffe83c5a198",
+        "date": "2025-10-02T19:06:11.109Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "`${mutation.issueCreated}`.includes('\\n') ? mutation.issueCreated : mutation.issueCreated?.replaceAll('\\n', '').split('/').pop()",
-      "mutationSurvived": true,
-      "issueCreated": "430"
+      "mutationSurvived": false
     },
     "bab38722ac70a8374e14ab4a1646df11": {
       "id": "bab38722ac70a8374e14ab4a1646df11",
@@ -320,7 +319,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "7bf4fd32825b8aa24e3fb76c61cdd9de",
-        "date": "2025-10-02T18:29:18.117Z",
+        "date": "2025-10-02T19:05:41.909Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated ? 'SURVIVED' : 'ISSUE CREATED'",
@@ -408,6 +407,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 1,
-    "lastRun": "2025-10-02T18:29:50.389Z"
+    "lastRun": "2025-10-02T19:06:11.110Z"
   }
 }
