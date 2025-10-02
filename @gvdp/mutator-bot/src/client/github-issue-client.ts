@@ -24,6 +24,9 @@ export class GithubIssueClient implements BaseClient {
           state: issue.state,
           matchesDashboard:
             issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),
+          stateOpen: issue.state === 'OPEN',
+          includesDashboard: issue.title.includes(DASHBOARD_TITLE),
+          DASHBOARD_TITLE,
         },
         'checking if issue is dashboard issue',
       );
