@@ -1,7 +1,8 @@
-import { updateIssuesForMutations } from './issues.js';
-import test from 'ava';
-import sinon from 'sinon';
-// import * as client from '../client/client.js';
+import { closeIssues, updateIssuesForMutations } from './issues.js';
+import anyTest, { TestFn } from 'ava';
+import sinon, { SinonSpy } from 'sinon';
+
+const test = anyTest as TestFn<{ client: BaseClient; close: SinonSpy }>;
 
 const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
@@ -21,10 +22,10 @@ const MUTATION: Mutation = {
   codeLocationLink: 'test',
 };
 
-test('should delete issue if it exists but now the mutation does not survive anymore', async (t) => {
-  const closeSpy = sinon.spy();
+test.beforeEach((t) => {
+  t.context.close = sinon.spy();
   const client = {
-    close: closeSpy,
+    close: t.context.close,
     listOpenIssues: sinon.stub().resolves([]),
     listAllIssues: sinon.stub().resolves([]),
     createIssue: sinon.spy(),
@@ -32,7 +33,11 @@ test('should delete issue if it exists but now the mutation does not survive any
     createDashboardIssue: sinon.spy(),
     getDashboardIssue: sinon.spy(),
   };
+  t.context.close.resetHistory();
+  t.context.client = client;
+});
 
+test('should delete issue if it exists but now the mutation does not survive anymore', async (t) => {
   const newMutations = await updateIssuesForMutations(
     {
       '9b0226a283dd6e97c241e65bdf76a866': {
@@ -41,11 +46,40 @@ test('should delete issue if it exists but now the mutation does not survive any
         issueCreated: `https://github.com/gvdp/what-to-do/issues/644\n`,
       },
     },
-    client,
+    t.context.client,
   );
 
-  // expect(mockClose).toHaveBeenCalledWith('644');
+  t.true(
+    t.context.close.calledOnceWith('644'),
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
+    `actual calls: \n ${t.context.close.getCalls().join('\n')}`,
+  );
+
   t.deepEqual(newMutations, {
     '9b0226a283dd6e97c241e65bdf76a866': MUTATION,
+  });
+});
+
+test('should close issues', async (t) => {
+  const mutations = {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      issueCreated: 'issueKey',
+      mutationSurvived: false,
+    },
+  };
+
+  const newMutations = await closeIssues(mutations, t.context.client);
+
+  t.true(
+    t.context.close.calledOnceWith('issueKey'),
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
+    `actual calls: \n ${t.context.close.getCalls().join('\n')}`,
+  );
+  t.deepEqual(newMutations, {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      mutationSurvived: false,
+    },
   });
 });
