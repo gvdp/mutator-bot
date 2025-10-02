@@ -10,7 +10,7 @@ export const executeScript = async (
 ): Promise<string | false> => {
   try {
     const commandArray = parseCommandString(script);
-    log.info('executing ');
+    log.info(`executing script ${commandArray.join(' ')}`);
     const { stdout } = await timedExeca`${commandArray}`;
     if (printLogs) {
       log.debug(`stdout: ${stdout}`);

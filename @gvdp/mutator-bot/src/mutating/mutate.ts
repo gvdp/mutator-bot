@@ -241,14 +241,14 @@ const getMutationHash = (mutation: Mutation) =>
   );
 
 export const verifyTestSucceedsWithoutMutation = async () => {
-  log.info('verifying test suite execution');
+  log.info('Verifying test suite succeeds without mutations');
   const testSucceeded = await executeScript(TEST_COMMAND);
   if (!testSucceeded) {
     throw new Error('Test suite fails before starting mutations.');
   }
 };
 
-export const runMutationForFile = async (mutation: Mutation) => {
+export const runMutation = async (mutation: Mutation) => {
   log.info(`running mutation ${mutation.id}`);
   const { fileName } = mutation;
 

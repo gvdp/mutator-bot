@@ -4,7 +4,7 @@ import { env } from '../../environment.js';
 import {
   getMutationsForFiles,
   getUnmatchedNodesForFiles,
-  runMutationForFile as runMutation,
+  runMutation as runMutation,
 } from './mutate.js';
 import { logger } from '../util/logger.js';
 
@@ -103,7 +103,10 @@ export const runMutations = async (mutations: MutationState) => {
   const mutationsToTest = Object.values(mutations.mutations)
     .filter(({ mutationTested }) => !mutationTested?.tested)
     .slice(0, config.mutationsToTestInOneRun);
+
+  log.info({ mutationsToTest, config, mutations }, 'running mutations');
   config.mutationsTestedInLastRun = 0;
+
   for (const mutation of mutationsToTest) {
     const mutationResult = await runMutation(mutation);
     mutations.mutations[`${mutationResult.id}`] = mutationResult;
