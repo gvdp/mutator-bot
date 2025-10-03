@@ -319,7 +319,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "73c42105e663dbcd43854b12339da05d",
-        "date": "2025-10-02T20:36:21.695Z",
+        "date": "2025-10-03T03:14:55.591Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated ? 'SURVIVED' : 'ISSUE CREATED'",
@@ -345,7 +345,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e6ce105fb87e96eda9cce51b0630819c",
-        "date": "2025-10-02T20:36:21.695Z",
+        "date": "2025-10-03T03:14:55.591Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN' && issue.title.includes(DASHBOARD_TITLE)",
@@ -371,7 +371,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e6ce105fb87e96eda9cce51b0630819c",
-        "date": "2025-10-02T20:36:21.695Z",
+        "date": "2025-10-03T03:14:55.591Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN'",
@@ -483,7 +483,7 @@
     "maxConcurrentOpenIssues": 3,
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
-    "mutationsTestedInLastRun": 3,
-    "lastRun": "2025-10-02T20:37:00.810Z"
+    "mutationsTestedInLastRun": 0,
+    "lastRun": "2025-10-03T03:15:36.815Z"
   }
 }
