@@ -15,6 +15,7 @@ declare interface Mutation {
   index?: number;
   startPosition?: Parser.Point;
   endPosition?: Parser.Point;
+  maxIssuesPerWeekReached?: boolean;
   line: number;
   codeLocationLink: string;
 }

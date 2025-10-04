@@ -40,6 +40,12 @@ test('creates a text for dashboard content', (t) => {
 
 ### Survived Mutations: 0
 
+#### Issue created
+
+
+
+#### Rate limited (max issues per week reached)
+
 
 
 ### Not tested Mutations: 0

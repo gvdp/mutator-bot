@@ -86,7 +86,7 @@ export class GithubIssueClient implements BaseClient {
     );
 
     const issueStrings = issueList.split('\n');
-    log.info({ issueStrings }, 'issueStrings');
+    log.debug({ issueStrings }, 'issueStrings');
     return issueStrings
       .slice(0, issueStrings.length - 1)
       .map(this.mapStringToIssue);

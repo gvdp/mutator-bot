@@ -1,3 +1,4 @@
+// todo: this config should come frome the state, not an import
 import { config } from '../../config.js';
 import { differenceInDays } from 'date-fns';
 import { getIssueBody, getIssueTitle } from './issue-body.js';
@@ -132,15 +133,15 @@ const createIssuesForSurvivingMutations = async (
 
   let createdIssues = 0;
   for (const mutation of survivingMutations) {
-    log.info(`mutation ${mutation.id} survived`);
-    log.info('checking if issue needs to be created');
-    // console.table({
-    //   'existingOpenIssues.length': existingOpenIssues.length,
-    //   'createdIssues,': createdIssues,
-    //   'issuesCreatedThisWeek.length': issuesCreatedThisWeek.length,
-    //   'config.maxConcurrentOpenIssues': config.maxConcurrentOpenIssues,
-    //   'config.maxIssuesPerWeek': config.maxIssuesPerWeek,
-    // });
+    log.info(
+      `mutation ${mutation.id} survived, checking if issue needs to be created`,
+    );
+
+    if (!mutation.id) {
+      log.error(`no id found for mutation ${mutation.id}`);
+      continue;
+    }
+
     if (
       existingOpenIssues.length + createdIssues >=
       config.maxConcurrentOpenIssues
@@ -153,16 +154,12 @@ const createIssuesForSurvivingMutations = async (
       log.info(
         `Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`,
       );
+      mutations[mutation.id] = { ...mutation, maxIssuesPerWeekReached: true };
       break;
     }
 
     if (mutation.issueCreated) {
       log.info(`issue ${mutation.issueCreated} already exists`);
-      continue;
-    }
-
-    if (!mutation.id) {
-      log.error(`no id found for mutation ${mutation.id}`);
       continue;
     }
 
