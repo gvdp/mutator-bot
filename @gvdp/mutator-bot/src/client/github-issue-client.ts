@@ -12,6 +12,31 @@ export class GithubIssueClient implements BaseClient {
     this.scriptUtil = scriptUtil;
   }
 
+  async getDashboardCompletedTasks() {
+    const dbIssue = await this.getDashboardIssue();
+    if (!dbIssue) {
+      return [];
+    }
+    const issueBody = await this.scriptUtil.executeScript(
+      `gh issue view ${dbIssue.id} --json body`,
+    );
+    const lines = issueBody.split('\n');
+
+    log.debug({ lines }, 'issue body lines');
+
+    const completedTaskLines = lines.filter((line) => line.match(/- \[x\] .*/));
+    if (!completedTaskLines) {
+      return [];
+    }
+
+    log.info({ completedTaskLines }, 'completed tasks lines');
+
+    return completedTaskLines.map((line) => ({
+      line,
+      mutationId: line.match(/<!-- mutation-id: (.*) -->/)?.[1] || '',
+    }));
+  }
+
   async createOrUpdateDashboardIssue(dashboardContent: string) {
     log.debug({ dashboardContent }, 'generated content');
 

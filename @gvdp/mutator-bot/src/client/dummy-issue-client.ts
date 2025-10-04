@@ -2,6 +2,12 @@ import { sub } from 'date-fns';
 import { logger } from '../util/logger.js';
 const log = logger('dumym-issue-client');
 export class DummyIssueClient implements BaseClient {
+  getDashboardCompletedTasks(): Promise<
+    { line: string; mutationId: string }[]
+  > {
+    return Promise.resolve([]);
+  }
+
   createOrUpdateDashboardIssue(): Promise<void> {
     return Promise.resolve();
   }

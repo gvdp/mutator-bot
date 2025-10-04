@@ -31,6 +31,7 @@ test.beforeEach((t) => {
     createIssue: sinon.spy(),
     updateIssue: sinon.spy(),
     createOrUpdateDashboardIssue: sinon.spy(),
+    getDashboardCompletedTasks: sinon.spy(),
   };
   t.context.close.resetHistory();
   t.context.client = client;

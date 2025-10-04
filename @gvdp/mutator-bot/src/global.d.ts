@@ -50,6 +50,7 @@ declare interface Issue {
   id: string;
 }
 declare interface BaseClient {
+  getDashboardCompletedTasks(): Promise<{ line: string; mutationId: string }[]>;
   createOrUpdateDashboardIssue(dashboardContent: string): Promise<void>;
   listOpenIssues: () => Promise<Issue[]>;
   listAllIssues: () => Promise<Issue[]>;

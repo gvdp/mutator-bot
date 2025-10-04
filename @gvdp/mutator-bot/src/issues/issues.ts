@@ -118,6 +118,7 @@ const createIssuesForSurvivingMutations = async (
 
   const existingOpenIssues = await client.listOpenIssues();
   const existingAllIssues = await client.listAllIssues();
+  const mutationsMarkedAsCreate = await client.getDashboardCompletedTasks();
 
   const issuesCreatedThisWeek = existingAllIssues.filter(
     ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,
@@ -151,11 +152,17 @@ const createIssuesForSurvivingMutations = async (
     }
 
     if (issuesCreatedThisWeek.length >= config.maxIssuesPerWeek) {
-      log.info(
-        `Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`,
-      );
-      mutations[mutation.id] = { ...mutation, maxIssuesPerWeekReached: true };
-      break;
+      if (mutationsMarkedAsCreate?.find((m) => m.mutationId === mutation.id)) {
+        log.info(
+          `limit reached but ${mutation.id} was marked as allow force, allowing creation`,
+        );
+      } else {
+        log.info(
+          `Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`,
+        );
+        mutations[mutation.id] = { ...mutation, maxIssuesPerWeekReached: true };
+        continue;
+      }
     }
 
     if (mutation.issueCreated) {

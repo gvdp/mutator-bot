@@ -56,7 +56,7 @@ ${killed[fileName]
 
   const rateLimitedText = rateLimited
     .map((mutation) => {
-      return `- [ ] **${mutation.type}** ${mutation.fileName} : ${mutation.text}`;
+      return `- [ ] **${mutation.type}** ${mutation.fileName} : ${mutation.text} <!-- mutation-id: ${mutation.id} -->`;
     })
     .join('\n');
 
