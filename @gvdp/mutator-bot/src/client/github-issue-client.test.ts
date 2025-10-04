@@ -11,7 +11,7 @@ test.afterEach(() => {
 test('should list github issues', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
     executeScript: Promise.resolve(
-      'abcdef\tOPEN\tMutation survived\tsomething\t2022-01-01T00:00:00.000Z\n',
+      'abcdef\tOPEN\tMutation survived\tsomething\t2022-01-01T00:00:00.000Z',
     ),
   });
 
@@ -33,7 +33,7 @@ test('should update dashboard issue if it already exists', async (t: ExecutionCo
       .stub<[string], Promise<string>>()
       .withArgs('gh issue list --state open')
       .resolves(
-        'abcdef\tOPEN\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z\n',
+        'abcdef\tOPEN\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z',
       ),
   });
 
@@ -58,7 +58,7 @@ test('should create dashboard issue if the existing one is closed', async (t: Ex
       .stub<[string], Promise<string>>()
       .withArgs('gh issue list --state open')
       .resolves(
-        'abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z\n',
+        'abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z',
       ),
   });
   sinon.stub(fs, 'writeFileSync').callsFake(() => {});
