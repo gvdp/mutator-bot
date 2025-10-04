@@ -30,8 +30,7 @@ test.beforeEach((t) => {
     listAllIssues: sinon.stub().resolves([]),
     createIssue: sinon.spy(),
     updateIssue: sinon.spy(),
-    createDashboardIssue: sinon.spy(),
-    getDashboardIssue: sinon.spy(),
+    createOrUpdateDashboardIssue: sinon.spy(),
   };
   t.context.close.resetHistory();
   t.context.client = client;

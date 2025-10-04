@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* eslint-disable @typescript-eslint/no-floating-promises */
 
-import { updateDashboardIssue } from './src/dashboard/dashboard.js';
+import { getDashboardContent } from './src/dashboard/dashboard.js';
 import { closeIssues, updateIssuesForMutations } from './src/issues/issues.js';
 import { verifyTestSucceedsWithoutMutation } from './src/mutating/mutate.js';
 import {
@@ -82,9 +82,8 @@ argv
     async () => {
       log.info('updating dashboard issue');
       const mutations = getMutationState();
-      await updateDashboardIssue(mutations);
-      // mutations = await updateIssuesForMutations(mutations);
-      // saveMutationState(mutations);
+      const dashboardContent = getDashboardContent(mutations);
+      await client.createOrUpdateDashboardIssue(dashboardContent);
     },
   )
   .command(

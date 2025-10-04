@@ -2,6 +2,11 @@ import sinon from 'sinon';
 import { GithubIssueClient } from './github-issue-client.js';
 import test, { ExecutionContext } from 'ava';
 import { ScriptUtil } from '../util/execute.js';
+import fs from 'node:fs';
+
+test.afterEach(() => {
+  sinon.restore();
+});
 
 test('should list github issues', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
@@ -22,7 +27,7 @@ test('should list github issues', async (t: ExecutionContext) => {
   ]);
 });
 
-test('should get open dashboard issue', async (t: ExecutionContext) => {
+test('should update dashboard issue if it already exists', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
     executeScript: sinon
       .stub<[string], Promise<string>>()
@@ -34,12 +39,49 @@ test('should get open dashboard issue', async (t: ExecutionContext) => {
 
   const client = new GithubIssueClient(scriptUtilStub);
 
-  t.deepEqual(await client.getDashboardIssue(), {
-    id: 'abcdef',
-    state: 'OPEN',
-    title: 'Mutation testing dashboard',
-    openedDate: new Date('2022-01-01T00:00:00.000Z'),
+  await client.createOrUpdateDashboardIssue(`content`);
+
+  t.true(
+    scriptUtilStub.executeScript.calledWith(
+      'gh issue edit abcdef --body-file .tmp-issue-body',
+    ),
+    `not called as expected: ${scriptUtilStub.executeScript
+      .getCalls()
+      .map((call) => JSON.stringify(call))
+      .join('\n')}`,
+  );
+});
+
+test('should create dashboard issue if the existing one is closed', async (t: ExecutionContext) => {
+  const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
+    executeScript: sinon
+      .stub<[string], Promise<string>>()
+      .withArgs('gh issue list --state open')
+      .resolves(
+        'abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z\n',
+      ),
   });
+  sinon.stub(fs, 'writeFileSync').callsFake(() => {});
+  sinon.stub(fs, 'rmSync').callsFake(() => {});
+
+  const client = new GithubIssueClient(scriptUtilStub);
+
+  await client.createOrUpdateDashboardIssue(`content`);
+
+  t.true(
+    scriptUtilStub.executeScript.calledWith('gh issue create', [
+      '--title',
+      'Mutation testing dashboard',
+      '--body-file',
+      '.tmp-issue-body',
+      '--assignee',
+      'gvdp',
+    ]),
+    `not called as expected: ${scriptUtilStub.executeScript
+      .getCalls()
+      .map((call) => call.args)
+      .join('\n')}`,
+  );
 });
 
 test('passes on script error', async (t: ExecutionContext) => {
@@ -50,19 +92,4 @@ test('passes on script error', async (t: ExecutionContext) => {
   await t.throwsAsync(async () => {
     await client.listOpenIssues();
   });
-});
-
-test('should not get dashboard issue if the status is closed', async (t: ExecutionContext) => {
-  const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
-    executeScript: sinon
-      .stub<[string], Promise<string>>()
-      .withArgs('gh issue list --state open')
-      .resolves(
-        'abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z\n',
-      ),
-  });
-
-  const client = new GithubIssueClient(scriptUtilStub);
-
-  t.deepEqual(await client.getDashboardIssue(), undefined);
 });

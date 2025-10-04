@@ -1,5 +1,5 @@
-import { ScriptUtil } from '../util/execute.js';
 import fs from 'node:fs';
+import { ScriptUtil } from '../util/execute.js';
 import { logger } from '../util/logger.js';
 const log = logger('github-issue-client');
 
@@ -12,7 +12,25 @@ export class GithubIssueClient implements BaseClient {
     this.scriptUtil = scriptUtil;
   }
 
-  getDashboardIssue = async () => {
+  async createOrUpdateDashboardIssue(dashboardContent: string) {
+    log.debug({ dashboardContent }, 'generated content');
+
+    const dbIssue = await this.getDashboardIssue();
+
+    log.debug({ dbIssue }, 'fetched dashboard issue');
+
+    if (!dbIssue) {
+      log.info('no dashboard issue found, creating new one');
+      const newdbIssue = await this.createDashboardIssue(dashboardContent);
+      await this.updateIssue(dashboardContent, newdbIssue);
+      return;
+    }
+    log.info('dashboard issue found, updating existing');
+
+    await this.updateIssue(dashboardContent, dbIssue.id);
+  }
+
+  private getDashboardIssue = async () => {
     const issues = await this.getIssues();
 
     log.info({ issues, DASHBOARD_TITLE }, 'finding dashboard issue');
@@ -79,22 +97,8 @@ export class GithubIssueClient implements BaseClient {
     await this.scriptUtil.executeScript(`gh issue close ${issueKey}`);
   };
 
-  createDashboardIssue = async (content: string) => {
-    const tmpfile = '.tmp-issue-body';
-    fs.writeFileSync(tmpfile, content);
-
-    try {
-      return this.scriptUtil.executeScript(`gh issue create`, [
-        '--title',
-        DASHBOARD_TITLE,
-        '--body-file',
-        tmpfile,
-      ]);
-    } catch (e) {
-      throw new Error(
-        `creating dashboard issue failed: ${(e as Error).message}`,
-      );
-    }
+  private createDashboardIssue = async (content: string) => {
+    return this.createIssue(DASHBOARD_TITLE, content);
   };
 
   createIssue = async (title: string, body: string) => {

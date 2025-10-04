@@ -1,11 +1,8 @@
-import { getClient } from '../client/client.js';
-import { env } from '../../environment.js';
 import { logger } from '../util/logger.js';
 const log = logger('dashboard');
 
-export const updateDashboardIssue = async (state: MutationState) => {
+export const getDashboardContent = (state: MutationState) => {
   log.info('updating dashboard issue');
-  const client = getClient(env);
 
   const issues = Object.values(state.mutations);
 
@@ -75,19 +72,5 @@ ${notTestedTexts}
 ${killedTexts}
   `;
 
-  log.debug({ dbContent }, 'generated content');
-
-  const dbIssue = await client.getDashboardIssue();
-
-  log.debug({ dbIssue }, 'fetched dashboard issue');
-
-  if (!dbIssue) {
-    log.info('no dashboard issue found, creating new one');
-    const newdbIssue = await client.createDashboardIssue(dbContent);
-    await client.updateIssue(dbContent, newdbIssue);
-    return;
-  }
-  log.info('dashboard issue found, updating existing');
-
-  await client.updateIssue(dbContent, dbIssue.id);
+  return dbContent;
 };
