@@ -18,19 +18,20 @@ export class GithubIssueClient implements BaseClient {
     log.info({ issues, DASHBOARD_TITLE }, 'finding dashboard issue');
 
     const foundIssue = issues.find((issue) => {
+      const stateOpen = issue.state === 'OPEN';
+      const includesDashboard = issue.title.includes(DASHBOARD_TITLE);
       log.debug(
         {
           title: issue.title,
           state: issue.state,
-          matchesDashboard:
-            issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE),
-          stateOpen: issue.state === 'OPEN',
-          includesDashboard: issue.title.includes(DASHBOARD_TITLE),
+          stateOpen,
+          includesDashboard,
+          both: stateOpen && includesDashboard,
           DASHBOARD_TITLE,
         },
         'checking if issue is dashboard issue',
       );
-      return issue.state === 'OPEN' && issue.title.includes(DASHBOARD_TITLE);
+      return stateOpen && includesDashboard;
     });
     log.info({ foundIssue }, 'found');
     return foundIssue;
