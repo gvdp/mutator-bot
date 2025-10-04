@@ -42,6 +42,9 @@ export class GithubIssueClient implements BaseClient {
         {
           title: issue.title,
           state: issue.state,
+          stateLength: issue.state.length,
+          stateChars: [...issue.state].map((c) => c.charCodeAt(0)),
+          stateZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test(issue.state),
           stateOpen,
           includesDashboard,
           both: stateOpen && includesDashboard,
