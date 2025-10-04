@@ -380,7 +380,7 @@
     "maxConcurrentOpenIssues": 3,
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
-    "mutationsTestedInLastRun": 2,
-    "lastRun": "2025-10-04T14:36:49.091Z"
+    "mutationsTestedInLastRun": 0,
+    "lastRun": "2025-10-04T15:02:58.908Z"
   }
 }
