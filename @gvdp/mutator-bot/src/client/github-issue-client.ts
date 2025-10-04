@@ -56,6 +56,7 @@ export class GithubIssueClient implements BaseClient {
           stateLength: issue.state.length,
           stateChars: [...issue.state].map((c) => c.charCodeAt(0)),
           stateZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test(issue.state),
+          stateType: issue.state,
           open: 'OPEN',
           openLength: 'OPEN'.length,
           openChars: [...'OPEN'].map((c) => c.charCodeAt(0)),
