@@ -33,7 +33,18 @@ export class GithubIssueClient implements BaseClient {
   private getDashboardIssue = async () => {
     const issues = await this.getIssues();
 
-    log.info({ issues, DASHBOARD_TITLE }, 'finding dashboard issue');
+    log.info(
+      {
+        issues: issues.map((issue) => ({
+          ...issue,
+          stateLength: issue.state.length,
+          stateChars: [...issue.state].map((c) => c.charCodeAt(0)),
+          stateZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test(issue.state),
+        })),
+        DASHBOARD_TITLE,
+      },
+      'finding dashboard issue',
+    );
 
     const foundIssue = issues.find((issue) => {
       const stateOpen = issue.state === 'OPEN';
