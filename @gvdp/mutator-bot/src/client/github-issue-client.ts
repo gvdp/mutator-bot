@@ -71,9 +71,11 @@ export class GithubIssueClient implements BaseClient {
       'finding dashboard issue',
     );
 
+    const dashboardTitle = String(DASHBOARD_TITLE);
+
     const foundIssue = issues.find((issue) => {
       const stateOpen = issue.state === 'OPEN';
-      const includesDashboard = issue.title.includes(DASHBOARD_TITLE);
+      const includesDashboard = issue.title === dashboardTitle;
       log.debug(
         {
           title: issue.title,
@@ -81,7 +83,8 @@ export class GithubIssueClient implements BaseClient {
           stateLength: issue.state.length,
           stateChars: [...issue.state].map((c) => c.charCodeAt(0)),
           stateZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test(issue.state),
-          stateType: issue.state,
+          stateType: typeof issue.state,
+          nonStrictEquality: issue.state == 'OPEN',
           open: 'OPEN',
           openLength: 'OPEN'.length,
           openChars: [...'OPEN'].map((c) => c.charCodeAt(0)),
@@ -89,6 +92,10 @@ export class GithubIssueClient implements BaseClient {
           stateOpen,
           includesDashboard,
           both: stateOpen && includesDashboard,
+          dashboardTitleCopy: dashboardTitle,
+          areTheyTheSame: DASHBOARD_TITLE === dashboardTitle,
+          // Check if DASHBOARD_TITLE is being corrupted
+          dashboardTitleType: typeof DASHBOARD_TITLE,
           DASHBOARD_TITLE,
         },
         'checking if issue is dashboard issue',
@@ -111,10 +118,19 @@ export class GithubIssueClient implements BaseClient {
     );
 
     const issueStrings = issueList.split('\n');
-    log.debug({ issueStrings }, 'issueStrings');
-    return issueStrings
-      .slice(0, issueStrings.length - 1)
-      .map(this.mapStringToIssue);
+    log.debug(
+      {
+        issueStrings,
+        lgth: issueStrings.length,
+        sliced: issueStrings.slice(0, issueStrings.length - 1),
+      },
+      'issueStrings',
+    );
+    return (
+      issueStrings
+        // .slice(0, issueStrings.length - 1)
+        .map(this.mapStringToIssue)
+    );
   };
 
   mapStringToIssue = (issue: string): Issue => ({

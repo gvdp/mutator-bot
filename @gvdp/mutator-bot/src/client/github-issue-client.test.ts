@@ -84,6 +84,32 @@ test('should create dashboard issue if the existing one is closed', async (t: Ex
   );
 });
 
+// test.only('find dashboard issue', async (t: ExecutionContext) => {
+//   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
+//     executeScript: sinon
+//       .stub<[string], Promise<string>>()
+//       .withArgs('gh issue list --state open')
+//       .resolves(
+//         `abcdef\tOPEN\tMutation d dashboard\tsomething\t2022-01-01T00:00:00.000Z
+// abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z
+// abcdef\tOPEN\tMutation testing dashboard\telse\t2022-01-01T00:00:00.000Z`,
+//       ),
+//   });
+//   sinon.stub(fs, 'writeFileSync').callsFake(() => {});
+//   sinon.stub(fs, 'rmSync').callsFake(() => {});
+
+//   const client = new GithubIssueClient(scriptUtilStub);
+
+//   const issue = await client.getDashboardIssue();
+
+//   t.deepEqual(issue, {
+//     id: 'abcdef',
+//     openedDate: new Date('2022-01-01T00:00:00.000Z'),
+//     state: 'OPEN',
+//     title: 'Mutation testing dashboard',
+//   });
+// });
+
 test('passes on script error', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
     executeScript: Promise.reject(new Error('WRONG')),
