@@ -28,7 +28,7 @@ test.beforeEach((t) => {
     close: t.context.close,
     listOpenIssues: sinon.stub().resolves([]),
     listAllIssues: sinon.stub().resolves([]),
-    createIssue: sinon.spy(),
+    createIssue: sinon.stub().resolves(`issueKey`),
     updateIssue: sinon.spy(),
     createOrUpdateDashboardIssue: sinon.spy(),
     getDashboardCompletedTasks: sinon.spy(),
@@ -80,6 +80,35 @@ test('should close issues', async (t) => {
     '9b0226a283dd6e97c241e65bdf76a866': {
       ...MUTATION,
       mutationSurvived: false,
+    },
+  });
+});
+
+test('should create issues if mutation survived and no issue exists yet', async (t) => {
+  const mutations = {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      mutationSurvived: true,
+    },
+  };
+
+  const newMutations = await updateIssuesForMutations(
+    mutations,
+    t.context.client,
+  );
+
+  t.true(
+    (t.context.client.createIssue as SinonSpy).calledOnce,
+    // eslint-disable-next-line @typescript-eslint/no-base-to-string
+    `actual calls: \n ${(t.context.client.createIssue as SinonSpy)
+      .getCalls()
+      .join('\n')}`,
+  );
+  t.deepEqual(newMutations, {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      mutationSurvived: true,
+      issueCreated: 'issueKey',
     },
   });
 });
