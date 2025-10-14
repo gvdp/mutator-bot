@@ -294,7 +294,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "1834c38efbcc234584abe31eba5104c6",
-        "date": "2025-10-14T05:57:58.255Z",
+        "date": "2025-10-14T15:37:47.484Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "m.mutationId !== mutation.id",
@@ -396,13 +396,13 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "145b06f0b8ea8c2b47dd82a06a7618b6",
-        "date": "2025-10-04T22:15:18.020Z",
+        "date": "2025-10-14T15:37:47.484Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "DASHBOARD_TITLE !== dashboardTitle",
       "mutationSurvived": true,
       "maxIssuesPerWeekReached": true,
-      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/449"
+      "issueCreated": "449"
     },
     "ded3b2a7c2d5d76db08191285d419fb2": {
       "id": "ded3b2a7c2d5d76db08191285d419fb2",
@@ -435,6 +435,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 0,
-    "lastRun": "2025-10-14T05:58:26.394Z"
+    "lastRun": "2025-10-14T15:38:24.212Z"
   }
 }
