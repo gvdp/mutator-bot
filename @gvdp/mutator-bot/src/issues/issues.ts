@@ -112,7 +112,10 @@ export const createIssuesForSurvivingMutations = async (
     ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,
   );
 
-  log.info({ issuesCreatedThisWeek }, 'issuesCreatedThisWeek');
+  log.info(
+    { issuesCreatedThisWeek, maxIssuesPerWeek: config.maxIssuesPerWeek },
+    'issuesCreatedThisWeek',
+  );
 
   const survivingMutations = Object.values(mutations).filter(
     ({ mutationSurvived }) => mutationSurvived,
