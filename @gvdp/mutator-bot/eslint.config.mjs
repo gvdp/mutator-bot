@@ -23,10 +23,7 @@ export default [
     rules: {
       'no-console': 'error',
       'no-unused-vars': ['off', { destructuredArrayIgnorePattern: '^_' }],
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        { destructuredArrayIgnorePattern: '^_' },
-      ],
+      '@typescript-eslint/no-unused-vars': ['error', { destructuredArrayIgnorePattern: '^_' }],
       '@typescript-eslint/require-await': 'warn',
       '@typescript-eslint/no-floating-promises': 'warn',
       '@typescript-eslint/no-unsafe-argument': 'warn',

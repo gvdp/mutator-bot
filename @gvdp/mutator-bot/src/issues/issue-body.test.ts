@@ -17,16 +17,12 @@ const MUTATION: Mutation = {
   mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
   mutationSurvived: false,
   issueCreated: undefined,
-  codeLocationLink:
-    'https://github.com/username/repo/blob/sha/test/source.js#L10',
+  codeLocationLink: 'https://github.com/username/repo/blob/sha/test/source.js#L10',
 };
 
 test('should transform mutation into readable issue body', (t) => {
   t.is(
-    getIssueBody(MUTATION)
-      .replaceAll(/^ /g, '')
-      .replaceAll(/^$\n/gm, '')
-      .replaceAll(' ', ''),
+    getIssueBody(MUTATION).replaceAll(/^ /g, '').replaceAll(/^$\n/gm, '').replaceAll(' ', ''),
     `Mutation location: 'test/source.js:10'
       https://github.com/username/repo/blob/sha/test/source.js#L10
       Original statement: 

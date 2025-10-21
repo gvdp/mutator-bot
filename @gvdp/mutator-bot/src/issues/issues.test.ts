@@ -92,17 +92,12 @@ test('should create issues if mutation survived and no issue exists yet', async 
     },
   };
 
-  const newMutations = await createIssuesForSurvivingMutations(
-    mutations,
-    t.context.client,
-  );
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
 
   t.true(
     (t.context.client.createIssue as SinonSpy).calledOnce,
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
-    `actual calls: \n ${(t.context.client.createIssue as SinonSpy)
-      .getCalls()
-      .join('\n')}`,
+    `actual calls: \n ${(t.context.client.createIssue as SinonSpy).getCalls().join('\n')}`,
   );
   t.deepEqual(newMutations, {
     '9b0226a283dd6e97c241e65bdf76a866': {
@@ -136,10 +131,7 @@ test('should not create issues if mutation survived but config of max issues per
     },
   ]);
 
-  const newMutations = await createIssuesForSurvivingMutations(
-    mutations,
-    t.context.client,
-  );
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
 
   t.true((t.context.client.createIssue as SinonSpy).notCalled);
   t.deepEqual(newMutations, {
@@ -180,17 +172,12 @@ test('should create issue if mutation survived and issue is marked to override c
       taskId: 'someTaskId',
     },
   ]);
-  const newMutations = await createIssuesForSurvivingMutations(
-    mutations,
-    t.context.client,
-  );
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
 
   t.true(
     (t.context.client.createIssue as SinonSpy).calledOnce,
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
-    `actual calls: \n ${(t.context.client.createIssue as SinonSpy)
-      .getCalls()
-      .join('\n')}`,
+    `actual calls: \n ${(t.context.client.createIssue as SinonSpy).getCalls().join('\n')}`,
   );
   t.deepEqual(newMutations, {
     '9b0226a283dd6e97c241e65bdf76a866': {

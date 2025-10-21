@@ -7,25 +7,14 @@ export const getDashboardContent = (state: MutationState) => {
   const issues = Object.values(state.mutations);
 
   const killed = Object.groupBy(
-    issues.filter(
-      (mutation) =>
-        mutation.mutationTested?.tested && !mutation.mutationSurvived,
-    ),
+    issues.filter((mutation) => mutation.mutationTested?.tested && !mutation.mutationSurvived),
     (mutation) => mutation.fileName,
   );
 
-  const survived = issues.filter(
-    (mutation) => mutation.mutationTested?.tested && mutation.mutationSurvived,
-  );
-  const rateLimited = survived.filter(
-    (mutation) => !mutation.issueCreated && mutation.maxIssuesPerWeekReached,
-  );
-  const issueCreated = survived.filter(
-    (mutation) => mutation.issueCreated && !mutation.issueClosed,
-  );
-  const issueClosed = survived.filter(
-    (mutation) => mutation.issueCreated && mutation.issueClosed,
-  );
+  const survived = issues.filter((mutation) => mutation.mutationTested?.tested && mutation.mutationSurvived);
+  const rateLimited = survived.filter((mutation) => !mutation.issueCreated && mutation.maxIssuesPerWeekReached);
+  const issueCreated = survived.filter((mutation) => mutation.issueCreated && !mutation.issueClosed);
+  const issueClosed = survived.filter((mutation) => mutation.issueCreated && mutation.issueClosed);
 
   const notTested = issues.filter((mutation) => !mutation.mutationTested);
 

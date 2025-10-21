@@ -17,9 +17,7 @@ export class GithubIssueClient implements BaseClient {
     if (!dbIssue) {
       return [];
     }
-    const issueBody = await this.scriptUtil.executeScript(
-      `gh issue view ${dbIssue.id} --json body`,
-    );
+    const issueBody = await this.scriptUtil.executeScript(`gh issue view ${dbIssue.id} --json body`);
     const lines = issueBody.split('\n');
 
     log.debug({ lines }, 'issue body lines');
@@ -107,15 +105,11 @@ export class GithubIssueClient implements BaseClient {
   };
 
   listOpenIssues = async () => {
-    return (await this.getIssues()).filter((issue) =>
-      issue.title.includes('Mutation survived'),
-    );
+    return (await this.getIssues()).filter((issue) => issue.title.includes('Mutation survived'));
   };
 
   private getIssues = async () => {
-    const issueList = await this.scriptUtil.executeScript(
-      'gh issue list --state open',
-    );
+    const issueList = await this.scriptUtil.executeScript('gh issue list --state open');
 
     const issueStrings = issueList.split('\n');
     log.debug(
@@ -141,9 +135,7 @@ export class GithubIssueClient implements BaseClient {
   });
 
   listAllIssues = async () => {
-    const issueList = await this.scriptUtil.executeScript(
-      'gh issue list --state all',
-    );
+    const issueList = await this.scriptUtil.executeScript('gh issue list --state all');
 
     const issueStrings = issueList.split('\n');
     return issueStrings
@@ -166,10 +158,14 @@ export class GithubIssueClient implements BaseClient {
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, body);
 
-    const createdIssue = await this.scriptUtil.executeScript(
-      `gh issue create`,
-      ['--title', title, '--body-file', tmpfile, '--assignee', 'gvdp'],
-    );
+    const createdIssue = await this.scriptUtil.executeScript(`gh issue create`, [
+      '--title',
+      title,
+      '--body-file',
+      tmpfile,
+      '--assignee',
+      'gvdp',
+    ]);
     fs.rmSync(tmpfile);
 
     return createdIssue.replaceAll('\n', '');
@@ -180,9 +176,7 @@ export class GithubIssueClient implements BaseClient {
     const tmpfile = '.tmp-issue-body';
     fs.writeFileSync(tmpfile, body);
 
-    await this.scriptUtil.executeScript(
-      `gh issue edit ${issueKey} --body-file ${tmpfile}`,
-    );
+    await this.scriptUtil.executeScript(`gh issue edit ${issueKey} --body-file ${tmpfile}`);
 
     fs.rmSync(tmpfile);
   };

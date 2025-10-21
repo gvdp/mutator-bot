@@ -5,18 +5,13 @@ import { getIssueBody, getIssueTitle } from './issue-body.js';
 import { logger } from '../util/logger.js';
 const log = logger('issues');
 
-const closeObsoleteIssues = async (
-  mutations: MutationState['mutations'],
-  client: BaseClient,
-) => {
+const closeObsoleteIssues = async (mutations: MutationState['mutations'], client: BaseClient) => {
   const existingIssues = await client.listOpenIssues();
 
   log.info('closing obsolete issues');
 
   for (const issue of existingIssues) {
-    const mutationWithIssueKeyExists = Object.keys(mutations).some(
-      (mutationKey) => issue.title.includes(mutationKey),
-    );
+    const mutationWithIssueKeyExists = Object.keys(mutations).some((mutationKey) => issue.title.includes(mutationKey));
     log.info({ issue, mutationWithIssueKeyExists });
 
     const issueKey = issue.id;
@@ -31,18 +26,11 @@ const closeObsoleteIssues = async (
   return mutations;
 };
 
-const closeIssuesWithKilledMutations = async (
-  mutations: MutationState['mutations'],
-  client: BaseClient,
-) => {
+const closeIssuesWithKilledMutations = async (mutations: MutationState['mutations'], client: BaseClient) => {
   const nonSurvivingMutationsWithIssues = Object.values(mutations).filter(
-    ({ issueCreated, mutationSurvived }) =>
-      Boolean(issueCreated) && !mutationSurvived,
+    ({ issueCreated, mutationSurvived }) => Boolean(issueCreated) && !mutationSurvived,
   );
-  log.info(
-    { nonSurvivingMutationsWithIssues },
-    'closing issues with killed mutations',
-  );
+  log.info({ nonSurvivingMutationsWithIssues }, 'closing issues with killed mutations');
   for (const mutation of nonSurvivingMutationsWithIssues) {
     log.info('mutation was killed, closing related issue');
     // todo: why is this stripping of the line return here? We should just make sure there is none added to issueCreated, which I think will just be an id anyway.
@@ -60,18 +48,13 @@ const closeIssuesWithKilledMutations = async (
   return mutations;
 };
 
-export const updateExistingIssueBodies = async (
-  mutations: MutationState['mutations'],
-  client: BaseClient,
-) => {
+export const updateExistingIssueBodies = async (mutations: MutationState['mutations'], client: BaseClient) => {
   log.info('updating existing issues');
 
   const existingIssues = await client.listOpenIssues();
   for (const issue of existingIssues) {
     const issueKey = issue.id;
-    const mutationKey = Object.keys(mutations).find((mutationKey) =>
-      issue.title.includes(mutationKey),
-    );
+    const mutationKey = Object.keys(mutations).find((mutationKey) => issue.title.includes(mutationKey));
 
     if (!mutationKey) {
       log.error(`no mutation found for ${issueKey} in the current state`);
@@ -89,19 +72,13 @@ export const updateExistingIssueBodies = async (
   return mutations;
 };
 
-export const closeIssues = async function (
-  mutations: MutationState['mutations'],
-  client: BaseClient,
-) {
+export const closeIssues = async function (mutations: MutationState['mutations'], client: BaseClient) {
   mutations = await closeIssuesWithKilledMutations(mutations, client);
 
   return closeObsoleteIssues(mutations, client);
 };
 
-export const createIssuesForSurvivingMutations = async (
-  mutations: MutationState['mutations'],
-  client: BaseClient,
-) => {
+export const createIssuesForSurvivingMutations = async (mutations: MutationState['mutations'], client: BaseClient) => {
   log.info('processing mutation results, creating issues if needed');
 
   const existingOpenIssues = await client.listOpenIssues();
@@ -112,45 +89,31 @@ export const createIssuesForSurvivingMutations = async (
     ({ openedDate }) => differenceInDays(new Date(), openedDate) <= 7,
   );
 
-  log.info(
-    { issuesCreatedThisWeek, maxIssuesPerWeek: config.maxIssuesPerWeek },
-    'issuesCreatedThisWeek',
-  );
+  log.info({ issuesCreatedThisWeek, maxIssuesPerWeek: config.maxIssuesPerWeek }, 'issuesCreatedThisWeek');
 
-  const survivingMutations = Object.values(mutations).filter(
-    ({ mutationSurvived }) => mutationSurvived,
-  );
+  const survivingMutations = Object.values(mutations).filter(({ mutationSurvived }) => mutationSurvived);
 
   log.info({ survivingMutations }, 'survivingMutations');
 
   let createdIssues = 0;
   for (const mutation of survivingMutations) {
-    log.info(
-      `mutation ${mutation.id} survived, checking if issue needs to be created`,
-    );
+    log.info(`mutation ${mutation.id} survived, checking if issue needs to be created`);
 
     if (!mutation.id) {
       log.error(`no id found for mutation ${mutation.id}`);
       continue;
     }
 
-    if (
-      existingOpenIssues.length + createdIssues >=
-      config.maxConcurrentOpenIssues
-    ) {
+    if (existingOpenIssues.length + createdIssues >= config.maxConcurrentOpenIssues) {
       log.info('max number of issues created, exiting');
       break;
     }
 
     if (issuesCreatedThisWeek.length >= config.maxIssuesPerWeek) {
       if (mutationsMarkedAsCreate?.find((m) => m.mutationId === mutation.id)) {
-        log.info(
-          `limit reached but ${mutation.id} was marked as allow force, allowing creation`,
-        );
+        log.info(`limit reached but ${mutation.id} was marked as allow force, allowing creation`);
       } else {
-        log.info(
-          `Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`,
-        );
+        log.info(`Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`);
         mutations[mutation.id] = { ...mutation, maxIssuesPerWeekReached: true };
         continue;
       }
@@ -158,13 +121,8 @@ export const createIssuesForSurvivingMutations = async (
 
     if (mutation.issueCreated) {
       log.info({ existingAllIssues }, 'existingAllIssues');
-      if (
-        existingAllIssues.find((issue) => issue.id === mutation.issueCreated)
-          ?.state === 'CLOSED'
-      ) {
-        log.info(
-          `Issue ${mutation.issueCreated} was closed, marking it to be ignored`,
-        );
+      if (existingAllIssues.find((issue) => issue.id === mutation.issueCreated)?.state === 'CLOSED') {
+        log.info(`Issue ${mutation.issueCreated} was closed, marking it to be ignored`);
         mutations[mutation.id] = { ...mutation, issueClosed: true };
       } else {
         log.info(`issue ${mutation.issueCreated} already exists`);

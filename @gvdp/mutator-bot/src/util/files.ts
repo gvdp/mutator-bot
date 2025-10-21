@@ -9,5 +9,4 @@ export const getSourceFiles = async () => {
   return sourceFiles;
 };
 
-export const getCodeFromFile = (fileName: string) =>
-  fs.readFileSync(fileName, 'utf8');
+export const getCodeFromFile = (fileName: string) => fs.readFileSync(fileName, 'utf8');

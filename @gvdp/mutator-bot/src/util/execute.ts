@@ -4,10 +4,7 @@ const log = logger('util');
 
 const timedExeca = execa({ timeout: 50000 });
 
-export const executeScript = async (
-  script: string,
-  printLogs: boolean = true,
-): Promise<string | false> => {
+export const executeScript = async (script: string, printLogs: boolean = true): Promise<string | false> => {
   try {
     const commandArray = parseCommandString(script);
     log.info(`executing script ${commandArray.join(' ')}`);

@@ -80,10 +80,7 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const cursor = tree.rootNode.walk();
   cursor.reset(tree.rootNode);
 
-  const node = tree.rootNode.descendantForPosition(
-    mutation.startPosition,
-    mutation.endPosition,
-  );
+  const node = tree.rootNode.descendantForPosition(mutation.startPosition, mutation.endPosition);
   const mutationType = mutationTypes[mutation.type];
 
   const originalStatement = node.text;
@@ -106,10 +103,7 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   //sourceCode = sourceCode.slice(0, pos.startIndex) +
   //  newText +
   //  sourceCode.slice(pos.endIndex);
-  const mutatedSourceCode = sourceCode.replace(
-    originalStatement,
-    mutatedStatement,
-  );
+  const mutatedSourceCode = sourceCode.replace(originalStatement, mutatedStatement);
   return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
@@ -120,9 +114,7 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
   cursor.gotoFirstChild();
   let reachedRoot = false;
   do {
-    log.debug(
-      `visit current node "${cursor.nodeText}" => ${cursor.currentNode.type}`,
-    );
+    log.debug(`visit current node "${cursor.nodeText}" => ${cursor.currentNode.type}`);
     if (cursor.currentNode.type !== cursor.nodeText) {
       log.debug(`save node ${cursor.currentNode.type}`);
       nodes.push({
@@ -165,11 +157,7 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
   return nodes;
 };
 
-export const identifyMutations = (
-  sourceCode: string,
-  fileName: string,
-  getRepoUrl: () => string,
-) => {
+export const identifyMutations = (sourceCode: string, fileName: string, getRepoUrl: () => string) => {
   log.info(`identifying mutations in ${fileName}`);
 
   const parser = new Parser();
@@ -185,10 +173,7 @@ export const identifyMutations = (
     if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {
       const mutationType = Object.entries(mutationTypes).find(
         ([_key, { nodeType, replacement }]) =>
-          node.type === nodeType &&
-          (replacement
-            ? node.nodeText.includes(replacement.stringToReplace)
-            : true),
+          node.type === nodeType && (replacement ? node.nodeText.includes(replacement.stringToReplace) : true),
       );
 
       if (mutationType) {
@@ -208,10 +193,7 @@ export const identifyMutations = (
         const id = getMutationHash(mutationInfo);
 
         mutations.push({ id, ...mutationInfo });
-        log.info(
-          { id, fileName: mutationInfo.fileName, type: mutationInfo.type },
-          'identified mutation',
-        );
+        log.info({ id, fileName: mutationInfo.fileName, type: mutationInfo.type }, 'identified mutation');
       } else {
         unMatchedNodes.push({
           type: node.type,
@@ -232,13 +214,10 @@ export const identifyMutations = (
   return { mutations, unMatchedNodes };
 };
 
-const getHash = (str: string) =>
-  crypto.createHash('md5').update(str).digest('hex');
+const getHash = (str: string) => crypto.createHash('md5').update(str).digest('hex');
 
 const getMutationHash = (mutation: Mutation) =>
-  getHash(
-    `${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`,
-  );
+  getHash(`${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`);
 
 export const verifyTestSucceedsWithoutMutation = async () => {
   log.info('Verifying test suite succeeds without mutations');
@@ -253,10 +232,7 @@ export const runMutation = async (mutation: Mutation) => {
   const { fileName } = mutation;
 
   const sourceCode = fs.readFileSync(fileName, 'utf8');
-  const { mutatedStatement, mutatedSourceCode } = mutateSourceFile(
-    mutation,
-    sourceCode,
-  );
+  const { mutatedStatement, mutatedSourceCode } = mutateSourceFile(mutation, sourceCode);
 
   if (!mutatedSourceCode) {
     return mutation;
@@ -303,9 +279,7 @@ export const getMutationsForFiles = (
       fileName,
     }));
 
-    const newMutationMap = Object.fromEntries(
-      mutations.map((mutation) => [mutation.id, mutation]),
-    );
+    const newMutationMap = Object.fromEntries(mutations.map((mutation) => [mutation.id, mutation]));
     return {
       ...mutationMap,
       ...newMutationMap,
@@ -317,15 +291,10 @@ export const getUnmatchedNodesForFiles = (
   getCodeFromFile: (fileName: string) => string,
   getRepoUrl: () => string,
 ) =>
-  sourceFiles.reduce(
-    (unmatched: { type: string; text: string }[], fileName) => {
-      log.info(`identifying unmatched nodes for ${fileName}`);
-      const sourceCode = getCodeFromFile(fileName);
-      const identified = identifyMutations(sourceCode, fileName, getRepoUrl);
-      log.info(
-        `pushing to unmatched ${unmatched.length} ${identified.unMatchedNodes.length}`,
-      );
-      return [...unmatched, ...identified.unMatchedNodes];
-    },
-    [],
-  );
+  sourceFiles.reduce((unmatched: { type: string; text: string }[], fileName) => {
+    log.info(`identifying unmatched nodes for ${fileName}`);
+    const sourceCode = getCodeFromFile(fileName);
+    const identified = identifyMutations(sourceCode, fileName, getRepoUrl);
+    log.info(`pushing to unmatched ${unmatched.length} ${identified.unMatchedNodes.length}`);
+    return [...unmatched, ...identified.unMatchedNodes];
+  }, []);

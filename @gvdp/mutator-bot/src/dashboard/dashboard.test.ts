@@ -17,8 +17,7 @@ const MUTATION: Mutation = {
   mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
   mutationSurvived: false,
   issueCreated: undefined,
-  codeLocationLink:
-    'https://github.com/username/repo/blob/sha/test/source.js#L10',
+  codeLocationLink: 'https://github.com/username/repo/blob/sha/test/source.js#L10',
 };
 
 test('creates a text for dashboard content', (t) => {

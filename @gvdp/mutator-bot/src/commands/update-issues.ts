@@ -1,8 +1,4 @@
-import {
-  closeIssues,
-  createIssuesForSurvivingMutations,
-  updateExistingIssueBodies,
-} from '../issues/issues.js';
+import { closeIssues, createIssuesForSurvivingMutations, updateExistingIssueBodies } from '../issues/issues.js';
 import { logger } from '../util/logger.js';
 const log = logger('update-issues');
 import { getMutationState, saveMutationState } from '../state/state.js';
@@ -14,10 +10,7 @@ export default async (client: BaseClient) => {
   saveMutationState(state);
 };
 
-const updateIssuesForMutations = async (
-  mutations: MutationState['mutations'],
-  client: BaseClient,
-) => {
+const updateIssuesForMutations = async (mutations: MutationState['mutations'], client: BaseClient) => {
   mutations = await closeIssues(mutations, client);
 
   mutations = await updateExistingIssueBodies(mutations, client);

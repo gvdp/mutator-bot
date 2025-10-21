@@ -1,9 +1,5 @@
 import test from 'ava';
-import {
-  getAllNodesInTree,
-  identifyMutations,
-  mutateSourceFile,
-} from './mutate.js';
+import { getAllNodesInTree, identifyMutations, mutateSourceFile } from './mutate.js';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 
@@ -77,11 +73,7 @@ test('should walk the source code tree', (t) => {
 });
 
 test('identifies mutations', (t) => {
-  const mutations = identifyMutations(
-    longSourceCode,
-    'fileName.test.ts',
-    () => 'repo-url/',
-  );
+  const mutations = identifyMutations(longSourceCode, 'fileName.test.ts', () => 'repo-url/');
   t.deepEqual(mutations.mutations[0], {
     codeLocationLink: 'repo-url//@gvdp/mutator-bot/fileName.test.ts#L1-L6',
     fileName: 'fileName.test.ts',

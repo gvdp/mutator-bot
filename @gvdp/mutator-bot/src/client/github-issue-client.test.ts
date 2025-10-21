@@ -10,9 +10,7 @@ test.afterEach(() => {
 
 test('should list github issues', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
-    executeScript: Promise.resolve(
-      'abcdef\tOPEN\tMutation survived\tsomething\t2022-01-01T00:00:00.000Z',
-    ),
+    executeScript: Promise.resolve('abcdef\tOPEN\tMutation survived\tsomething\t2022-01-01T00:00:00.000Z'),
   });
 
   const client = new GithubIssueClient(scriptUtilStub);
@@ -32,9 +30,7 @@ test('should update dashboard issue if it already exists', async (t: ExecutionCo
     executeScript: sinon
       .stub<[string], Promise<string>>()
       .withArgs('gh issue list --state open')
-      .resolves(
-        'abcdef\tOPEN\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z',
-      ),
+      .resolves('abcdef\tOPEN\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z'),
   });
 
   const client = new GithubIssueClient(scriptUtilStub);
@@ -42,9 +38,7 @@ test('should update dashboard issue if it already exists', async (t: ExecutionCo
   await client.createOrUpdateDashboardIssue(`content`);
 
   t.true(
-    scriptUtilStub.executeScript.calledWith(
-      'gh issue edit abcdef --body-file .tmp-issue-body',
-    ),
+    scriptUtilStub.executeScript.calledWith('gh issue edit abcdef --body-file .tmp-issue-body'),
     `not called as expected: ${scriptUtilStub.executeScript
       .getCalls()
       .map((call) => JSON.stringify(call))
@@ -57,9 +51,7 @@ test('should create dashboard issue if the existing one is closed', async (t: Ex
     executeScript: sinon
       .stub<[string], Promise<string>>()
       .withArgs('gh issue list --state open')
-      .resolves(
-        'abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z',
-      ),
+      .resolves('abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z'),
   });
   sinon.stub(fs, 'writeFileSync').callsFake(() => {});
   sinon.stub(fs, 'rmSync').callsFake(() => {});

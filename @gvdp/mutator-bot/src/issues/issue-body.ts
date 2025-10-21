@@ -16,5 +16,4 @@ ${mutation.mutatedStatement}
 `.replaceAll(`"`, `'`);
 // todo: highlight the line of the mutated statement in the full source
 
-export const getIssueTitle = (mutation: Mutation) =>
-  `Mutation survived in ${mutation.fileName} (${mutation.id})`;
+export const getIssueTitle = (mutation: Mutation) => `Mutation survived in ${mutation.fileName} (${mutation.id})`;

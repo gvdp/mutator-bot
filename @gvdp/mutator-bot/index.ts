@@ -4,11 +4,7 @@
 import { getDashboardContent } from './src/dashboard/dashboard.js';
 import { closeIssues } from './src/issues/issues.js';
 import { verifyTestSucceedsWithoutMutation } from './src/mutating/mutate.js';
-import {
-  retestMutations,
-  runMutationFinding,
-  runMutations,
-} from './src/mutating/run.js';
+import { retestMutations, runMutationFinding, runMutations } from './src/mutating/run.js';
 import { getMutationState, saveMutationState } from './src/state/state.js';
 import yargs from 'yargs';
 import { getSourceFiles, getCodeFromFile } from './src/util/files.js';
@@ -32,12 +28,7 @@ argv
       let mutations = getMutationState();
       const sourceFiles = await getSourceFiles();
 
-      mutations = await runMutationFinding(
-        mutations.mutations,
-        sourceFiles,
-        getCodeFromFile,
-        getRepoUrl,
-      );
+      mutations = await runMutationFinding(mutations.mutations, sourceFiles, getCodeFromFile, getRepoUrl);
       saveMutationState(mutations);
     },
   )
@@ -103,12 +94,7 @@ argv
       let state: MutationState = getMutationState();
       const sourceFiles = await getSourceFiles();
 
-      state = await runMutationFinding(
-        state.mutations,
-        sourceFiles,
-        getCodeFromFile,
-        getRepoUrl,
-      );
+      state = await runMutationFinding(state.mutations, sourceFiles, getCodeFromFile, getRepoUrl);
 
       log.info('found mutations');
       if (!Object.values(state)) {
