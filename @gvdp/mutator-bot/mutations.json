@@ -275,32 +275,83 @@
       "mutatedStatement": "`${mutation.issueCreated}`.includes('\\n') ? mutation.issueCreated : mutation.issueCreated?.replaceAll('\\n', '').split('/').pop()",
       "mutationSurvived": false
     },
-    "190a93bd76099dbfeac5c71039b91342": {
-      "id": "190a93bd76099dbfeac5c71039b91342",
+    "2060cd10d6a074beaf426471cb1b66da": {
+      "id": "2060cd10d6a074beaf426471cb1b66da",
       "type": "binary_===",
       "text": "m.mutationId === mutation.id",
       "fileName": "src/issues/issues.ts",
-      "line": 154,
-      "index": 4725,
+      "line": 142,
+      "index": 4403,
       "startPosition": {
-        "row": 154,
+        "row": 142,
         "column": 47
       },
       "endPosition": {
-        "row": 154,
+        "row": 142,
         "column": 75
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L154-L159",
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L142-L147",
       "mutationTested": {
         "tested": true,
-        "sourceFileHash": "1834c38efbcc234584abe31eba5104c6",
-        "date": "2025-10-21T19:55:15.050Z",
+        "sourceFileHash": "ecfc193264faeef32477677a8140ea8f",
+        "date": "2025-10-21T20:23:33.515Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "m.mutationId !== mutation.id",
       "mutationSurvived": true,
-      "maxIssuesPerWeekReached": true,
-      "issueCreated": "442"
+      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/455"
+    },
+    "fa540b4f956e56c838c7bb60cb479e65": {
+      "id": "fa540b4f956e56c838c7bb60cb479e65",
+      "type": "binary_===",
+      "text": "existingAllIssues.find((issue) => issue.id === mutation.issueCreated)\n          ?.state === 'CLOSED'",
+      "fileName": "src/issues/issues.ts",
+      "line": 158,
+      "index": 4921,
+      "startPosition": {
+        "row": 158,
+        "column": 8
+      },
+      "endPosition": {
+        "row": 159,
+        "column": 30
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L158-L163",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "ecfc193264faeef32477677a8140ea8f",
+        "date": "2025-10-21T20:23:33.515Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "existingAllIssues.find((issue) => issue.id !== mutation.issueCreated)\n          ?.state === 'CLOSED'",
+      "mutationSurvived": true,
+      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/456"
+    },
+    "24171e4b37cd2df0fea18d35179cb921": {
+      "id": "24171e4b37cd2df0fea18d35179cb921",
+      "type": "binary_===",
+      "text": "issue.id === mutation.issueCreated",
+      "fileName": "src/issues/issues.ts",
+      "line": 158,
+      "index": 4955,
+      "startPosition": {
+        "row": 158,
+        "column": 42
+      },
+      "endPosition": {
+        "row": 158,
+        "column": 76
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L158-L163",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "ecfc193264faeef32477677a8140ea8f",
+        "date": "2025-10-21T20:23:33.515Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "issue.id !== mutation.issueCreated",
+      "mutationSurvived": true,
+      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/457"
     },
     "bab38722ac70a8374e14ab4a1646df11": {
       "id": "bab38722ac70a8374e14ab4a1646df11",
@@ -396,7 +447,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "145b06f0b8ea8c2b47dd82a06a7618b6",
-        "date": "2025-10-21T19:55:15.050Z",
+        "date": "2025-10-21T20:23:05.318Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "DASHBOARD_TITLE !== dashboardTitle",
@@ -435,7 +486,7 @@
     "maxConcurrentOpenIssues": 3,
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
-    "mutationsTestedInLastRun": 0,
-    "lastRun": "2025-10-21T19:55:48.481Z"
+    "mutationsTestedInLastRun": 3,
+    "lastRun": "2025-10-21T20:23:33.533Z"
   }
 }
