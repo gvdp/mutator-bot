@@ -80,7 +80,7 @@
   },
   "main": "dist/index.js",
   "engines": {
-    "node": "22.20.0"
+    "node": "22.21.0"
   },
   "targets": {
     "default": {
