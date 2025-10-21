@@ -446,7 +446,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "145b06f0b8ea8c2b47dd82a06a7618b6",
-        "date": "2025-10-21T20:29:31.561Z",
+        "date": "2025-10-21T20:32:26.166Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "DASHBOARD_TITLE !== dashboardTitle",
@@ -485,7 +485,7 @@
     "maxConcurrentOpenIssues": 3,
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
-    "mutationsTestedInLastRun": 3,
-    "lastRun": "2025-10-21T20:29:58.946Z"
+    "mutationsTestedInLastRun": 0,
+    "lastRun": "2025-10-21T20:32:53.575Z"
   }
 }
