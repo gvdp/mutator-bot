@@ -30,7 +30,7 @@
   "author": "",
   "license": "ISC",
   "lint-staged": {
-    "*": "prettier --write",
+    "*": "prettier --write --ignore-unknown",
     "src/**/*{.js,.ts}": "eslint --cache --fix"
   },
   "nodemonConfig": {

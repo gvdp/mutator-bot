@@ -22,7 +22,7 @@ const MUTATION: Mutation = {
 };
 
 test('creates a text for dashboard content', (t) => {
-  t.is(
+  t.snapshot(
     getDashboardContent({
       mutations: { test: MUTATION },
       config: {
@@ -31,40 +31,5 @@ test('creates a text for dashboard content', (t) => {
         mutationsToTestInOneRun: 0,
       },
     }),
-    `
-# Mutator Bot Dashboard
-
-## Mutation Testing Dashboard
-
-### Total Mutations: 1
-
-### Survived Mutations: 0
-
-#### Issue created
-
-
-
-#### Rate limited (max issues per week reached)
-
-
-
-### Not tested Mutations: 0
-
-Last test - undefined // tested: undefined/0
-
-
-
-### Killed Mutations: 1
-
-
-<details><summary>test/source.js (1)</summary>
-
-- **binary_expression** test/source.js (2023-10-01T00:00:00Z) : val === 3
-
-
-</details>
-
-        
-  `,
   );
 });
