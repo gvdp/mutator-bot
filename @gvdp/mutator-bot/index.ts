@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 
 import { getDashboardContent } from './src/dashboard/dashboard.js';
-import { closeIssues, updateIssuesForMutations } from './src/issues/issues.js';
+import { closeIssues } from './src/issues/issues.js';
 import { verifyTestSucceedsWithoutMutation } from './src/mutating/mutate.js';
 import {
   retestMutations,
@@ -16,6 +16,8 @@ import { getClient } from './src/client/client.js';
 import { env } from './environment.js';
 import { getRepoUrl } from './src/util/repo-info.js';
 import { logger } from './src/util/logger.js';
+import updateIssues from './src/commands/update-issues.js';
+
 const log = logger('index');
 const argv = yargs(process.argv.slice(2));
 
@@ -69,10 +71,7 @@ argv
     'update or create new issues according to the current mutation state',
     () => {},
     async () => {
-      log.info('updating issues');
-      const state = getMutationState();
-      state.mutations = await updateIssuesForMutations(state.mutations, client);
-      saveMutationState(state);
+      updateIssues(client);
     },
   )
   .command(
@@ -118,9 +117,8 @@ argv
       }
 
       state = await runMutations(state);
-      state.mutations = await updateIssuesForMutations(state.mutations, client);
 
-      saveMutationState(state);
+      updateIssues(client);
     },
   )
   .demandCommand(1, 'You need at least one command before moving on')

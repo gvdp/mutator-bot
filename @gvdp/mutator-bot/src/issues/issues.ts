@@ -60,7 +60,7 @@ const closeIssuesWithKilledMutations = async (
   return mutations;
 };
 
-const updateExistingIssueBodies = async (
+export const updateExistingIssueBodies = async (
   mutations: MutationState['mutations'],
   client: BaseClient,
 ) => {
@@ -97,20 +97,8 @@ export const closeIssues = async function (
 
   return closeObsoleteIssues(mutations, client);
 };
-export const updateIssuesForMutations = async (
-  mutations: MutationState['mutations'],
-  client: BaseClient,
-) => {
-  mutations = await closeIssues(mutations, client);
 
-  mutations = await updateExistingIssueBodies(mutations, client);
-
-  mutations = await createIssuesForSurvivingMutations(mutations, client);
-
-  return mutations;
-};
-
-const createIssuesForSurvivingMutations = async (
+export const createIssuesForSurvivingMutations = async (
   mutations: MutationState['mutations'],
   client: BaseClient,
 ) => {

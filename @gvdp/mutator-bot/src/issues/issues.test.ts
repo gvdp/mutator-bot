@@ -1,4 +1,4 @@
-import { closeIssues, updateIssuesForMutations } from './issues.js';
+import { closeIssues, createIssuesForSurvivingMutations } from './issues.js';
 import anyTest, { TestFn } from 'ava';
 import sinon, { SinonSpy } from 'sinon';
 
@@ -38,7 +38,7 @@ test.beforeEach((t) => {
 });
 
 test('should delete issue if it exists but now the mutation does not survive anymore', async (t) => {
-  const newMutations = await updateIssuesForMutations(
+  const newMutations = await closeIssues(
     {
       '9b0226a283dd6e97c241e65bdf76a866': {
         ...MUTATION,
@@ -92,7 +92,7 @@ test('should create issues if mutation survived and no issue exists yet', async 
     },
   };
 
-  const newMutations = await updateIssuesForMutations(
+  const newMutations = await createIssuesForSurvivingMutations(
     mutations,
     t.context.client,
   );
