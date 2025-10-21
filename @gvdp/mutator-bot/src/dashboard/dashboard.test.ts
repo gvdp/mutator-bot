@@ -24,7 +24,14 @@ const MUTATION: Mutation = {
 test('creates a text for dashboard content', (t) => {
   t.snapshot(
     getDashboardContent({
-      mutations: { test: MUTATION },
+      mutations: {
+        test: MUTATION,
+        rateLimited: {
+          ...MUTATION,
+          mutationSurvived: true,
+          maxIssuesPerWeekReached: true,
+        },
+      },
       config: {
         maxConcurrentOpenIssues: 0,
         maxIssuesPerWeek: 0,
