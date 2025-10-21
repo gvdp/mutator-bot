@@ -402,7 +402,8 @@
       "mutatedStatement": "DASHBOARD_TITLE !== dashboardTitle",
       "mutationSurvived": true,
       "maxIssuesPerWeekReached": true,
-      "issueCreated": "449"
+      "issueCreated": "449",
+      "issueClosed": true
     },
     "ded3b2a7c2d5d76db08191285d419fb2": {
       "id": "ded3b2a7c2d5d76db08191285d419fb2",

@@ -166,7 +166,18 @@ const createIssuesForSurvivingMutations = async (
     }
 
     if (mutation.issueCreated) {
-      log.info(`issue ${mutation.issueCreated} already exists`);
+      log.info({ existingAllIssues }, 'existingAllIssues');
+      if (
+        existingAllIssues.find((issue) => issue.id === mutation.issueCreated)
+          ?.state === 'CLOSED'
+      ) {
+        log.info(
+          `Issue ${mutation.issueCreated} was closed, marking it to be ignored`,
+        );
+        mutations[mutation.id] = { ...mutation, issueClosed: true };
+      } else {
+        log.info(`issue ${mutation.issueCreated} already exists`);
+      }
       continue;
     }
 

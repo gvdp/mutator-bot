@@ -18,9 +18,14 @@ export const getDashboardContent = (state: MutationState) => {
     (mutation) => mutation.mutationTested?.tested && mutation.mutationSurvived,
   );
   const rateLimited = survived.filter(
-    (mutation) => mutation.maxIssuesPerWeekReached,
+    (mutation) => !mutation.issueCreated && mutation.maxIssuesPerWeekReached,
   );
-  const issueCreated = survived.filter((mutation) => mutation.issueCreated);
+  const issueCreated = survived.filter(
+    (mutation) => mutation.issueCreated && !mutation.issueClosed,
+  );
+  const issueClosed = survived.filter(
+    (mutation) => mutation.issueCreated && mutation.issueClosed,
+  );
 
   const notTested = issues.filter((mutation) => !mutation.mutationTested);
 
@@ -54,6 +59,12 @@ ${killed[fileName]
     })
     .join('\n');
 
+  const issueClosedText = issueClosed
+    .map((mutation) => {
+      return `- [**${mutation.type}** ${mutation.fileName} : ${mutation.text} - ISSUE CLOSED](${mutation.issueCreated})`;
+    })
+    .join('\n');
+
   const rateLimitedText = rateLimited
     .map((mutation) => {
       return `- [ ] **${mutation.type}** ${mutation.fileName} : ${mutation.text} <!-- mutation-id: ${mutation.id} -->`;
@@ -72,6 +83,10 @@ ${killed[fileName]
 #### Issue created
 
 ${issueCreatedText}
+
+#### Issue closed
+
+${issueClosedText}
 
 #### Rate limited (max issues per week reached)
 

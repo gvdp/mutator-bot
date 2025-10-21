@@ -14,7 +14,7 @@
     "start": "MUTATION_FILE=test-mutations.json NODE_ENV=develop tsx --watch ./index.ts all",
     "find-mutations": "MUTATION_FILE=test-mutations.json FILE_GLOB=\"src/**/!(*.test)+(.js|.ts)\" tsx ./index.ts find-mutations",
     "run-mutations": "MUTATION_FILE=test-mutations.json FILE_GLOB=\"src/**/!(*.test)+(.js|.ts)\" tsx ./index.ts run-mutations",
-    "update-issues:watch": "tsx --watch ./index.ts update-issues",
+    "update-issues:watch": "CREATE_ISSUES=true FILE_GLOB=\"src/**/!(*.test)+(.js|.ts)\" tsx --watch ./index.ts update-issues",
     "update-dashboard:watch": "FILE_GLOB=test CREATE_ISSUES=true tsx --watch ./index.ts update-dashboard",
     "build": "rm -rf dist && tsc",
     "lint": "concurrently \"pnpm:lint:*(!fix)\"",

@@ -9,6 +9,7 @@ declare interface Mutation {
   };
   mutatedStatement?: string;
   issueCreated?: string;
+  issueClosed?: boolean;
   type: string;
   text: string;
   id?: string;
