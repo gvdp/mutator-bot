@@ -87,7 +87,7 @@ export const runMutations = async (mutations: MutationState, markedAsCompleted: 
   const extra = mutationsToTest.filter((mut) => !alwaysTest.includes(mut));
 
   log.info(
-    { mutationsToTest: mutationsToTest.map((mut) => mut.id), markedAsCompleted, alwaysTest, config, mutations },
+    { mutationsToTest: mutationsToTest.map((mut) => mut.id), markedAsCompleted, alwaysTest, config },
     'running mutations',
   );
 

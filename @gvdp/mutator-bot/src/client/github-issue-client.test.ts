@@ -76,31 +76,51 @@ test('should create dashboard issue if the existing one is closed', async (t: Ex
   );
 });
 
-// test.only('find dashboard issue', async (t: ExecutionContext) => {
-//   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
-//     executeScript: sinon
-//       .stub<[string], Promise<string>>()
-//       .withArgs('gh issue list --state open')
-//       .resolves(
-//         `abcdef\tOPEN\tMutation d dashboard\tsomething\t2022-01-01T00:00:00.000Z
-// abcdef\tCLOSED\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z
-// abcdef\tOPEN\tMutation testing dashboard\telse\t2022-01-01T00:00:00.000Z`,
-//       ),
-//   });
-//   sinon.stub(fs, 'writeFileSync').callsFake(() => {});
-//   sinon.stub(fs, 'rmSync').callsFake(() => {});
+test('fetches completed tasks from dashboard issue with correct ids', async (t: ExecutionContext) => {
+  const dashboardContent = ` 
+    #### Rate limited (max issues per week reached)
+    
+    - [x] **binary_expression** test/source.js (L10) : val === 3 <!-- mutation-id: 9b0226a283dd6e97c241e65bdf76a866 -->
+    
+    ### Not tested Mutations: 1
+    
+    Last test - undefined // tested: undefined/0
+    
+    - [ ] **binary_expression** test/source.js (L10) : val === 3 <!-- mutation-id: 9b0226a283dd6e97c241e65bdf76a866 -->
+    
+    ### Killed Mutations: 1
+    
+    
+    <details><summary>test/source.js (1)</summary>
+    
+    - **binary_expression** test/source.js (2023-10-01T00:00:00Z) : val === 3
+    
+    
+    </details>
+    
+            
+      `;
 
-//   const client = new GithubIssueClient(scriptUtilStub);
+  const executeScriptStub = sinon.stub<[string], Promise<string>>();
+  executeScriptStub
+    .withArgs('gh issue list --state open')
+    .resolves('abcdef\tOPEN\tMutation testing dashboard\tsomething\t2022-01-01T00:00:00.000Z');
+  executeScriptStub.withArgs('gh issue view abcdef --json body').resolves(dashboardContent);
 
-//   const issue = await client.getDashboardIssue();
+  const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {
+    executeScript: executeScriptStub,
+  });
+  const client = new GithubIssueClient(scriptUtilStub);
 
-//   t.deepEqual(issue, {
-//     id: 'abcdef',
-//     openedDate: new Date('2022-01-01T00:00:00.000Z'),
-//     state: 'OPEN',
-//     title: 'Mutation testing dashboard',
-//   });
-// });
+  const tasks = await client.getDashboardCompletedTasks();
+
+  t.deepEqual(tasks, [
+    {
+      line: '    - [x] **binary_expression** test/source.js (L10) : val === 3 <!-- mutation-id: 9b0226a283dd6e97c241e65bdf76a866 -->',
+      mutationId: '9b0226a283dd6e97c241e65bdf76a866',
+    },
+  ]);
+});
 
 test('passes on script error', async (t: ExecutionContext) => {
   const scriptUtilStub = sinon.createStubInstance(ScriptUtil, {

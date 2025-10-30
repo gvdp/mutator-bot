@@ -17,6 +17,8 @@ export class GithubIssueClient implements BaseClient {
     if (!dbIssue) {
       return [];
     }
+
+    console.log('dbIssue', dbIssue);
     const issueBody = await this.scriptUtil.executeScript(`gh issue view ${dbIssue.id} --json body`);
     const lines = issueBody.split('\n');
 
@@ -87,14 +89,14 @@ export class GithubIssueClient implements BaseClient {
           openLength: 'OPEN'.length,
           openChars: [...'OPEN'].map((c) => c.charCodeAt(0)),
           openZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test('OPEN'),
-          stateOpen,
-          includesDashboard,
           both: stateOpen && includesDashboard,
           dashboardTitleCopy: dashboardTitle,
           areTheyTheSame: DASHBOARD_TITLE === dashboardTitle,
           // Check if DASHBOARD_TITLE is being corrupted
           dashboardTitleType: typeof DASHBOARD_TITLE,
           DASHBOARD_TITLE,
+          stateOpen,
+          includesDashboard,
         },
         'checking if issue is dashboard issue',
       );
