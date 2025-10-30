@@ -32,6 +32,10 @@ test('creates a text for dashboard content', (t) => {
           mutationSurvived: true,
           maxIssuesPerWeekReached: true,
         },
+        notTested: {
+          ...MUTATION,
+          mutationTested: undefined,
+        },
       },
       config: {
         maxConcurrentOpenIssues: 0,
