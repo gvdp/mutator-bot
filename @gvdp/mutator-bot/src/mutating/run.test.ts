@@ -43,7 +43,8 @@ test.serial('should return and save mutation state for all files', async (t) => 
         codeLocationLink: 'repo-url/@gvdp/mutator-bot/other-file.js#L0-L5',
         fileName: 'other-file.js',
         id: '3cfa7ef50c367dad04dfd3cd5e7b97ed',
-        index: 10,
+        startIndex: 10,
+        endIndex: 17,
         line: 0,
         startPosition: {
           column: 10,
@@ -60,7 +61,8 @@ test.serial('should return and save mutation state for all files', async (t) => 
         codeLocationLink: 'repo-url/@gvdp/mutator-bot/source-file.js#L0-L5',
         fileName: 'source-file.js',
         id: '5b8d26595627c631b6860b6a2947a5d9',
-        index: 10,
+        startIndex: 10,
+        endIndex: 17,
         line: 0,
         endPosition: {
           column: 17,
@@ -89,7 +91,8 @@ test.serial('should return and save mutation state for all files', async (t) => 
           line: 1,
           fileName: 'source-file.js',
           id: 'someId',
-          index: 10,
+          startIndex: 10,
+          endIndex: 17,
           mutationTested: {
             tested: false,
             sourceFileHash: 'hash',
@@ -105,7 +108,8 @@ test.serial('should return and save mutation state for all files', async (t) => 
           line: 2,
           fileName: 'source-file.js',
           id: '5b8d26595627c631b6860b6a2947a5d9',
-          index: 10,
+          startIndex: 10,
+          endIndex: 17,
           mutationTested: {
             tested: false,
             sourceFileHash: 'hash',

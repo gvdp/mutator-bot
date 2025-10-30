@@ -1,11 +1,13 @@
 import { getDashboardContent } from './dashboard.js';
 import test from 'ava';
 
+// todo: make a mock factory to create this object from, so we dont need to define startIndex etc here
 const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
   type: 'binary_expression',
   text: 'val === 3',
-  index: 36,
+  startIndex: 10,
+  endIndex: 17,
   line: 10,
   fileName: 'test/source.js',
   mutationTested: {

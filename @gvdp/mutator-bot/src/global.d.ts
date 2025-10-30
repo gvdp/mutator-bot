@@ -13,7 +13,8 @@ declare interface Mutation {
   type: string;
   text: string;
   id?: string;
-  index?: number;
+  startIndex: number;
+  endIndex: number;
   startPosition?: Parser.Point;
   endPosition?: Parser.Point;
   maxIssuesPerWeekReached?: boolean;

@@ -8,7 +8,8 @@ const MUTATION: Mutation = {
   id: '9b0226a283dd6e97c241e65bdf76a866',
   type: 'binary_expression',
   text: 'val === 3',
-  index: 36,
+  startIndex: 10,
+  endIndex: 17,
   line: 1,
   fileName: 'test/source.js',
   mutationTested: {

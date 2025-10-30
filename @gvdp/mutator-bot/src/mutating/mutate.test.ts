@@ -78,7 +78,8 @@ test('identifies mutations', (t) => {
     codeLocationLink: 'repo-url//@gvdp/mutator-bot/fileName.test.ts#L1-L6',
     fileName: 'fileName.test.ts',
     id: '8c3c7ccbdd3436654f2aa3606ab1430f',
-    index: 36,
+    startIndex: 36,
+    endIndex: 45,
     startPosition: {
       column: 9,
       row: 1,
@@ -108,7 +109,8 @@ test('returns mutated source code', (t) => {
       codeLocationLink: 'repo-url//@gvdp/mutator-bot/fileName.test.ts#L1-L6',
       fileName: 'fileName.test.ts',
       id: '8c3c7ccbdd3436654f2aa3606ab1430f',
-      index: 36,
+      startIndex: 36,
+      endIndex: 45,
       startPosition: {
         column: 9,
         row: 1,
@@ -141,7 +143,8 @@ test('mutates ternary expression', (t) => {
       codeLocationLink: 'repo-url//@gvdp/mutator-bot/fileName.test.ts#L1-L6',
       fileName: 'fileName.test.ts',
       id: '8c3c7ccbdd3436654f2aa3606ab1430f',
-      // index: 36,
+      startIndex: 36,
+      endIndex: 47,
       endPosition: {
         column: 20,
         row: 1,

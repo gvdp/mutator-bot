@@ -72,7 +72,7 @@ const getParserForFile = (fileName: string) => {
 export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
   const parser = new Parser();
 
-  log.info(`mutating ${mutation.id}`);
+  log.info(`mutating id: ${mutation.id}`);
 
   parser.setLanguage(getParserForFile(mutation.fileName));
 
@@ -97,13 +97,16 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
     mutatedStatement = mutationType.replaceFn(mutatedStatement);
   }
 
-  log.info({ originalStatement, mutatedStatement });
-  // could this be done by tree-sitter itself instead of a js find-replace? Probably the same outcome
-  // todo: if we keep the start and end position, probably better to do a slice so we dont replace more instances
-  //sourceCode = sourceCode.slice(0, pos.startIndex) +
-  //  newText +
-  //  sourceCode.slice(pos.endIndex);
-  const mutatedSourceCode = sourceCode.replace(originalStatement, mutatedStatement);
+  log.debug(
+    {
+      originalStatement,
+      mutatedStatement,
+    },
+    'replacing statement',
+  );
+  const mutatedSourceCode =
+    sourceCode.slice(0, mutation.startIndex) + mutatedStatement + sourceCode.slice(mutation.endIndex);
+
   return { mutatedStatement, mutatedSourceCode, originalStatement };
 };
 
@@ -184,7 +187,8 @@ export const identifyMutations = (sourceCode: string, fileName: string, getRepoU
           text: node.nodeText,
           fileName,
           line,
-          index: node.startIndex,
+          startIndex: node.startIndex,
+          endIndex: node.endIndex,
           startPosition: node.startPosition,
           endPosition: node.endPosition,
           codeLocationLink: `${getRepoUrl()}/${packageName}/${fileName}#L${line}-L${line + 5}`,
@@ -217,7 +221,7 @@ export const identifyMutations = (sourceCode: string, fileName: string, getRepoU
 const getHash = (str: string) => crypto.createHash('md5').update(str).digest('hex');
 
 const getMutationHash = (mutation: Mutation) =>
-  getHash(`${mutation.index}-${mutation.fileName}-${mutation.type}-${mutation.text}`);
+  getHash(`${mutation.startIndex}-${mutation.fileName}-${mutation.type}-${mutation.text}`);
 
 export const verifyTestSucceedsWithoutMutation = async () => {
   log.info('Verifying test suite succeeds without mutations');

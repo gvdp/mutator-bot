@@ -6,7 +6,8 @@
       "text": "val === 3",
       "fileName": "source.ts",
       "line": 7,
-      "index": 111,
+      "startIndex": 111,
+      "endIndex": 120,
       "startPosition": {
         "row": 7,
         "column": 9
@@ -31,7 +32,8 @@
       "text": "val === 3",
       "fileName": "source.js",
       "line": 1,
-      "index": 36,
+      "startIndex": 36,
+      "endIndex": 45,
       "startPosition": {
         "row": 1,
         "column": 9
@@ -56,7 +58,8 @@
       "text": "val === 4",
       "fileName": "source.js",
       "line": 5,
-      "index": 86,
+      "startIndex": 86,
+      "endIndex": 95,
       "startPosition": {
         "row": 5,
         "column": 9
@@ -81,7 +84,8 @@
       "text": "val === 5",
       "fileName": "source.js",
       "line": 9,
-      "index": 136,
+      "startIndex": 136,
+      "endIndex": 145,
       "startPosition": {
         "row": 9,
         "column": 9
