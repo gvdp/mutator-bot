@@ -44,7 +44,7 @@ test('should delete issue if it exists but now the mutation does not survive any
       '9b0226a283dd6e97c241e65bdf76a866': {
         ...MUTATION,
         mutationSurvived: false,
-        issueCreated: `https://github.com/gvdp/what-to-do/issues/644\n`,
+        issueCreated: `644`,
       },
     },
     t.context.client,

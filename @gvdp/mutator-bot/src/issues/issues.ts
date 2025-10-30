@@ -33,15 +33,10 @@ const closeIssuesWithKilledMutations = async (mutations: MutationState['mutation
   log.info({ nonSurvivingMutationsWithIssues }, 'closing issues with killed mutations');
   for (const mutation of nonSurvivingMutationsWithIssues) {
     log.info('mutation was killed, closing related issue');
-    // todo: why is this stripping of the line return here? We should just make sure there is none added to issueCreated, which I think will just be an id anyway.
-    const issueKey = `${mutation.issueCreated}`.includes('\n')
-      ? mutation.issueCreated?.replaceAll('\n', '').split('/').pop()
-      : mutation.issueCreated;
-
-    if (!issueKey) {
+    if (!mutation.issueCreated) {
       throw new Error('Issue key not found');
     }
-    await client.close(issueKey);
+    await client.close(mutation.issueCreated);
     delete mutation.issueCreated;
   }
 
