@@ -14,13 +14,13 @@ export class GithubIssueClient implements BaseClient {
 
   async getDashboardCompletedTasks() {
     const dbIssue = await this.getDashboardIssue();
+    log.debug({ dbIssue }, 'fetched dashboard issue for completed tasks');
     if (!dbIssue) {
       return [];
     }
 
-    console.log('dbIssue', dbIssue);
     const issueBody = await this.scriptUtil.executeScript(`gh issue view ${dbIssue.id} --json body`);
-    const lines = issueBody.split('\n');
+    const lines = issueBody.split(/\r?\n|\r/);
 
     log.debug({ lines }, 'issue body lines');
 
