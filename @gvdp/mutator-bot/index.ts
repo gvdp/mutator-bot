@@ -39,8 +39,10 @@ argv
     async () => {
       await verifyTestSucceedsWithoutMutation();
 
+      const completedMutations = await client.getDashboardCompletedTasks();
+
       let mutations = getMutationState();
-      mutations = await runMutations(mutations);
+      mutations = await runMutations(mutations, completedMutations);
       saveMutationState(mutations);
     },
   )
@@ -102,7 +104,7 @@ argv
         return;
       }
 
-      state = await runMutations(state);
+      state = await runMutations(state, []);
 
       updateIssues(client);
     },

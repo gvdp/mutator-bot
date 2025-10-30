@@ -77,15 +77,20 @@ export const retestMutations = async (mutations: MutationState['mutations']) => 
   return mutations;
 };
 
-export const runMutations = async (mutations: MutationState) => {
-  const mutationsToTest = Object.values(mutations.mutations)
-    .filter(({ mutationTested }) => !mutationTested?.tested)
-    .slice(0, config.mutationsToTestInOneRun);
+export const runMutations = async (mutations: MutationState, markedAsCompleted: { mutationId: string }[]) => {
+  const mutationsToTest = Object.values(mutations.mutations).filter(({ mutationTested }) => !mutationTested?.tested);
+
+  const alwaysTest = mutationsToTest.filter((mutation) =>
+    markedAsCompleted.some((completed) => completed.mutationId === mutation.id),
+  );
+
+  const extra = mutationsToTest.filter((mut) => !alwaysTest.includes(mut));
 
   log.info({ mutationsToTest, config, mutations }, 'running mutations');
+
   config.mutationsTestedInLastRun = 0;
 
-  for (const mutation of mutationsToTest) {
+  for (const mutation of [...alwaysTest, ...extra.slice(0, config.mutationsToTestInOneRun - alwaysTest.length)]) {
     const mutationResult = await runMutation(mutation);
     mutations.mutations[`${mutationResult.id}`] = mutationResult;
     config.mutationsTestedInLastRun++;
