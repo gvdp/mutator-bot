@@ -111,15 +111,15 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
 };
 
 export const getAllNodesInTree = (tree: Parser.Tree) => {
-  log.info('start tree walk');
+  log.debug('start tree walk');
   const nodes = [];
   const cursor = tree.walk();
   cursor.gotoFirstChild();
   let reachedRoot = false;
   do {
-    log.debug(`visit current node "${cursor.nodeText}" => ${cursor.currentNode.type}`);
+    log.trace(`visit current node "${cursor.nodeText}" => ${cursor.currentNode.type}`);
     if (cursor.currentNode.type !== cursor.nodeText) {
-      log.debug(`save node ${cursor.currentNode.type}`);
+      log.trace(`save node ${cursor.currentNode.type}`);
       nodes.push({
         type: cursor.currentNode.type,
         nodeText: cursor.nodeText,
@@ -129,21 +129,21 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
         endIndex: cursor.currentNode.endIndex,
       });
     } else {
-      log.debug(`ignoring ${cursor.currentNode.type}`);
+      log.trace(`ignoring ${cursor.currentNode.type}`);
     }
     if (cursor.gotoFirstChild()) {
-      log.debug('going to child');
+      log.trace('going to child');
       continue;
     }
 
     if (cursor.gotoNextSibling()) {
-      log.debug('going to sibling');
+      log.trace('going to sibling');
       continue;
     }
 
     let retracing = true;
     do {
-      log.debug('retracing');
+      log.trace('retracing');
       if (!cursor.gotoParent()) {
         log.warn('no more parents to go up to, reached root');
         retracing = false;
@@ -154,7 +154,7 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
         retracing = false;
       }
     } while (retracing);
-    log.debug(`go to next loop ${reachedRoot}`);
+    log.trace(`go to next loop ${reachedRoot}`);
   } while (!reachedRoot);
 
   return nodes;
