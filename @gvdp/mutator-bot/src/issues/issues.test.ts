@@ -188,3 +188,32 @@ test('should create issue if mutation survived and issue is marked to override c
     },
   });
 });
+
+test('should mark mutation as closed when associated issue has been closed ', async (t) => {
+  const mutations = {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      issueCreated: 'issue1',
+      mutationSurvived: true,
+    },
+  };
+
+  t.context.client.listAllIssues = sinon.stub().resolves([
+    {
+      id: 'issue1',
+      openedDate: new Date(),
+      state: 'CLOSED',
+    },
+  ]);
+
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
+
+  t.deepEqual(newMutations, {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      issueClosed: true,
+      mutationSurvived: true,
+      issueCreated: 'issue1',
+    },
+  });
+});

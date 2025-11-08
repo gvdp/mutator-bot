@@ -56,7 +56,7 @@ export class GithubIssueClient implements BaseClient {
   }
 
   private getDashboardIssue = async () => {
-    const issues = await this.getIssues();
+    const issues = await this.getOpenIssues();
 
     log.info(
       {
@@ -106,11 +106,7 @@ export class GithubIssueClient implements BaseClient {
     return foundIssue;
   };
 
-  listOpenIssues = async () => {
-    return (await this.getIssues()).filter((issue) => issue.title.includes('Mutation survived'));
-  };
-
-  private getIssues = async () => {
+  private getOpenIssues = async () => {
     const issueList = await this.scriptUtil.executeScript('gh issue list --state open');
 
     const issueStrings = issueList.split('\n');
@@ -135,6 +131,10 @@ export class GithubIssueClient implements BaseClient {
     title: issue.split('\t')[2].replaceAll('\t', ''),
     openedDate: new Date(issue.split('\t')[4]),
   });
+
+  listOpenIssues = async () => {
+    return (await this.getOpenIssues()).filter((issue) => issue.title.includes('Mutation survived'));
+  };
 
   listAllIssues = async () => {
     const issueList = await this.scriptUtil.executeScript('gh issue list --state all');
