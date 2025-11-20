@@ -65,6 +65,7 @@ export class GithubIssueClient implements BaseClient {
           stateLength: issue.state.length,
           stateChars: [...issue.state].map((c) => c.charCodeAt(0)),
           stateZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test(issue.state),
+          isOpen: issue.state === 'OPEN',
         })),
         DASHBOARD_TITLE,
       },
@@ -97,6 +98,11 @@ export class GithubIssueClient implements BaseClient {
           DASHBOARD_TITLE,
           stateOpen,
           includesDashboard,
+          stateIsStringObject: (issue.state as unknown) instanceof String,
+          stateConstructor: issue.state.constructor.name,
+          strictEqualityDirect: issue.state === 'OPEN',
+          castStringEqual: String(issue.state) === 'OPEN',
+          interpolatedStringEqual: `${issue.state}` === 'OPEN',
         },
         'checking if issue is dashboard issue',
       );
@@ -127,7 +133,7 @@ export class GithubIssueClient implements BaseClient {
 
   mapStringToIssue = (issue: string): Issue => ({
     id: issue.split('\t')[0],
-    state: issue.split('\t')[1] as IssueState,
+    state: issue.split('\t')[1].trim() as IssueState,
     title: issue.split('\t')[2].replaceAll('\t', ''),
     openedDate: new Date(issue.split('\t')[4]),
   });
