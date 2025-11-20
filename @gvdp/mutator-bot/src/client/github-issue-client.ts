@@ -115,7 +115,10 @@ export class GithubIssueClient implements BaseClient {
   private getOpenIssues = async () => {
     const issueList = await this.scriptUtil.executeScript('gh issue list --state open');
 
-    const issueStrings = issueList.split('\n');
+    const issueStrings = issueList
+      .replace(/\r\n/g, '\n') // Normalize Windows line endings
+      .replace(/\r/g, '\n') // Normalize old Mac line endings (rare)
+      .split('\n');
     log.debug(
       {
         issueStrings,
@@ -134,7 +137,7 @@ export class GithubIssueClient implements BaseClient {
   mapStringToIssue = (issue: string): Issue => ({
     id: issue.split('\t')[0],
     state: issue.split('\t')[1].trim() as IssueState,
-    title: issue.split('\t')[2].replaceAll('\t', ''),
+    title: issue.split('\t')[2].replaceAll('\t', '').trim(),
     openedDate: new Date(issue.split('\t')[4]),
   });
 
