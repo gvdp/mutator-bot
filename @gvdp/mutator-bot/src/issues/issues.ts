@@ -114,17 +114,6 @@ export const createIssuesForSurvivingMutations = async (mutations: MutationState
       }
     }
 
-    if (mutation.issueCreated) {
-      log.info({ existingAllIssues }, 'existingAllIssues');
-      if (existingAllIssues.find((issue) => issue.id === mutation.issueCreated)?.state === 'CLOSED') {
-        log.info(`Issue ${mutation.issueCreated} was closed, marking it to be ignored`);
-        mutations[mutation.id] = { ...mutation, issueClosed: true };
-      } else {
-        log.info(`issue ${mutation.issueCreated} already exists`);
-      }
-      continue;
-    }
-
     const body = getIssueBody(mutation);
     const title = getIssueTitle(mutation);
 
@@ -137,6 +126,26 @@ export const createIssuesForSurvivingMutations = async (mutations: MutationState
       log.info(`created issue ${issueCreated}`);
     } else {
       throw new Error('Creating issue failed');
+    }
+  }
+
+  for (const mutation of survivingMutations) {
+    log.info(`mutation ${mutation.id} survived, checking if issue is created before but closed`);
+
+    if (!mutation.id) {
+      log.error(`no id found for mutation ${mutation.id}`);
+      continue;
+    }
+
+    if (mutation.issueCreated) {
+      log.info({ existingAllIssues }, 'existingAllIssues');
+      if (existingAllIssues.find((issue) => issue.id === mutation.issueCreated)?.state === 'CLOSED') {
+        log.info(`Issue ${mutation.issueCreated} was closed, marking it to be ignored`);
+        mutations[mutation.id] = { ...mutation, issueClosed: true };
+      } else {
+        log.info(`issue ${mutation.issueCreated} already exists`);
+      }
+      continue;
     }
   }
 
