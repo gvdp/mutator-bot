@@ -5,7 +5,7 @@ import { getMutationsForFiles, getUnmatchedNodesForFiles, runMutation as runMuta
 import { logger } from '../util/logger.js';
 
 const log = logger('run');
-const DATE = process.env.TEST_DATE || new Date().toISOString();
+const DATE = () => process.env.TEST_DATE || new Date(Date.now()).toISOString();
 
 export const runMutationFinding = async (
   existingMutationState: MutationState['mutations'],
@@ -77,11 +77,12 @@ export const retestMutations = async (mutations: MutationState['mutations']) => 
   return mutations;
 };
 
-export const runMutations = async (mutations: MutationState, markedAsCompleted: { mutationId: string }[]) => {
+// should be private or in a separate file but for testing purposes we export it
+export const determineMutationsToRun = (mutations: MutationState, markedAsCompleted: { mutationId: string }[]) => {
   const mutationsToTest = Object.values(mutations.mutations).filter(({ mutationTested }) => !mutationTested?.tested);
 
-  const alwaysTest = mutationsToTest.filter((mutation) =>
-    markedAsCompleted.some((completed) => completed.mutationId === mutation.id),
+  const alwaysTest = mutationsToTest.filter(
+    (mutation) => mutation.id && markedAsCompleted.map((mut) => mut.mutationId).includes(mutation.id),
   );
 
   const extra = mutationsToTest.filter((mut) => !alwaysTest.includes(mut));
@@ -91,15 +92,20 @@ export const runMutations = async (mutations: MutationState, markedAsCompleted: 
     'running mutations',
   );
 
+  return [...alwaysTest, ...extra.slice(0, config.mutationsToTestInOneRun - alwaysTest.length)];
+};
+
+export const runMutations = async (mutations: MutationState, markedAsCompleted: { mutationId: string }[]) => {
+  const mutationsToTest = determineMutationsToRun(mutations, markedAsCompleted);
   config.mutationsTestedInLastRun = 0;
 
-  for (const mutation of [...alwaysTest, ...extra.slice(0, config.mutationsToTestInOneRun - alwaysTest.length)]) {
+  for (const mutation of mutationsToTest) {
     const mutationResult = await runMutation(mutation);
     mutations.mutations[`${mutationResult.id}`] = mutationResult;
     config.mutationsTestedInLastRun++;
   }
 
-  config.lastRun = DATE;
+  config.lastRun = DATE();
 
   return { ...mutations, config };
 };
