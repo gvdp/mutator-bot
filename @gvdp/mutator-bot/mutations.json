@@ -74,13 +74,14 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "07f231e9601ce293ccfcc41f317c3cc5",
-        "date": "2025-12-05T03:30:11.331Z",
+        "date": "2025-12-11T21:41:28.736Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "completed.mutationId !== mutation.id",
       "mutationSurvived": true,
       "issueCreated": "460",
-      "issueClosed": true
+      "issueClosed": true,
+      "maxIssuesPerWeekReached": true
     },
     "fdb8e3cfc9f882a1e431f3d4d4c234c3": {
       "id": "fdb8e3cfc9f882a1e431f3d4d4c234c3",
@@ -416,13 +417,14 @@
       "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L67-L72",
       "mutationTested": {
         "tested": true,
-        "sourceFileHash": "561c43d81967c2d511e2ee8eccbdba9f",
-        "date": "2025-12-05T03:30:11.331Z",
+        "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
+        "date": "2025-12-11T21:41:28.736Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN'",
       "mutationSurvived": true,
-      "issueCreated": "465"
+      "issueCreated": "465",
+      "maxIssuesPerWeekReached": true
     },
     "8bc0680160a625b916a469d2aa069053": {
       "id": "8bc0680160a625b916a469d2aa069053",
@@ -495,13 +497,14 @@
       "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L94-L99",
       "mutationTested": {
         "tested": true,
-        "sourceFileHash": "561c43d81967c2d511e2ee8eccbdba9f",
-        "date": "2025-12-05T03:30:11.331Z",
+        "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
+        "date": "2025-12-11T21:41:28.736Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "DASHBOARD_TITLE !== dashboardTitle",
       "mutationSurvived": true,
-      "issueCreated": "466"
+      "issueCreated": "466",
+      "maxIssuesPerWeekReached": true
     },
     "0b247045a312b51cf32d1ad19143d534": {
       "id": "0b247045a312b51cf32d1ad19143d534",
@@ -527,7 +530,8 @@
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN'",
-      "mutationSurvived": true
+      "mutationSurvived": true,
+      "maxIssuesPerWeekReached": true
     },
     "762d99c802a67ebb922ead09e2c51d11": {
       "id": "762d99c802a67ebb922ead09e2c51d11",
@@ -553,7 +557,8 @@
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "String(issue.state) !== 'OPEN'",
-      "mutationSurvived": true
+      "mutationSurvived": true,
+      "maxIssuesPerWeekReached": true
     },
     "b2b7cbf7290521293bc86489be2a9fac": {
       "id": "b2b7cbf7290521293bc86489be2a9fac",
@@ -579,7 +584,8 @@
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "`${issue.state}` !== 'OPEN'",
-      "mutationSurvived": true
+      "mutationSurvived": true,
+      "maxIssuesPerWeekReached": true
     },
     "57cc4ad22a515296c24e790d1af1c638": {
       "id": "57cc4ad22a515296c24e790d1af1c638",
@@ -614,6 +620,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 0,
-    "lastRun": "2025-12-05T03:30:52.662Z"
+    "lastRun": "2025-12-11T21:42:10.267Z"
   }
 }
