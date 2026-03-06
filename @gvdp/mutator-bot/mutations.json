@@ -388,7 +388,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
-        "date": "2026-02-27T03:48:57.315Z",
+        "date": "2026-03-06T03:48:25.132Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN'",
@@ -469,7 +469,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
-        "date": "2026-02-27T03:48:57.315Z",
+        "date": "2026-03-06T03:48:25.132Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "DASHBOARD_TITLE !== dashboardTitle",
@@ -498,7 +498,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
-        "date": "2026-02-27T03:48:57.315Z",
+        "date": "2026-03-06T03:48:25.132Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN'",
@@ -594,6 +594,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 0,
-    "lastRun": "2026-02-27T03:49:47.836Z"
+    "lastRun": "2026-03-06T03:49:14.476Z"
   }
 }
