@@ -388,12 +388,12 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
-        "date": "2026-03-06T03:48:25.132Z",
+        "date": "2026-03-13T03:49:17.238Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN'",
       "mutationSurvived": true,
-      "issueCreated": "470",
+      "issueCreated": "476",
       "maxIssuesPerWeekReached": true,
       "issueClosed": true
     },
@@ -469,12 +469,12 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
-        "date": "2026-03-06T03:48:25.132Z",
+        "date": "2026-03-13T03:49:17.238Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "DASHBOARD_TITLE !== dashboardTitle",
       "mutationSurvived": true,
-      "issueCreated": "471",
+      "issueCreated": "477",
       "maxIssuesPerWeekReached": true,
       "issueClosed": true
     },
@@ -498,13 +498,13 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "b3960a53736a03e6b220f922f353ae22",
-        "date": "2026-03-06T03:48:25.132Z",
+        "date": "2026-03-13T03:49:17.238Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "issue.state !== 'OPEN'",
       "mutationSurvived": true,
       "maxIssuesPerWeekReached": true,
-      "issueCreated": "472",
+      "issueCreated": "478",
       "issueClosed": true
     },
     "762d99c802a67ebb922ead09e2c51d11": {
@@ -594,6 +594,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 0,
-    "lastRun": "2026-03-06T03:49:14.476Z"
+    "lastRun": "2026-03-13T03:50:06.110Z"
   }
 }
