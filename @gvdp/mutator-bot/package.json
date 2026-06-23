@@ -42,7 +42,7 @@
   "dependencies": {
     "date-fns": "4.1.0",
     "envalid": "8.1.0",
-    "glob": "11.0.3",
+    "glob": "11.1.0",
     "pino": "10.1.0",
     "pino-pretty": "13.1.2",
     "tree-sitter": "0.25.0",
