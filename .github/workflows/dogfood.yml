@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: volta-cli/action@v4
+      - uses: actions/checkout@v5.0.1
+      - uses: volta-cli/action@v4.2.1
         with:
           registry-url: 'https://npm.pkg.github.com'
           scope: '@gvdp'
-      - uses: actions/cache@v4
+      - uses: actions/cache@v4.3.0
         with:
           path: ./node_modules
           key: ${{ runner.os }}-node-${{ hashFiles('pnpm-lock.yaml') }}
