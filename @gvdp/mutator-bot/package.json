@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "date-fns": "4.4.0",
-    "envalid": "8.1.0",
+    "envalid": "8.2.0",
     "glob": "11.1.0",
     "pino": "10.1.0",
     "pino-pretty": "13.1.2",
