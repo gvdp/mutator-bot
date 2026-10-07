@@ -65,7 +65,7 @@ jobs:
         name: Check mutation json output
       - name: Archive test file
         if: ${{ failure() }}
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: 'test mutations'
           path: sample-app/test-mutations.json
