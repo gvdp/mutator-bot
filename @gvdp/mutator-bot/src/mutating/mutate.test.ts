@@ -161,3 +161,70 @@ test('mutates ternary expression', (t) => {
   );
   t.deepEqual(mutated.mutatedSourceCode, expectedMutatedsmallSourceCode);
 });
+
+test('identifies logical mutations on the operator of each nested expression', (t) => {
+  const sourceCode = `const isValid = (a, b, c, d) => a && b || c && d;
+`;
+  const { mutations } = identifyMutations(sourceCode, 'fileName.test.ts', () => 'repo-url/');
+
+  t.deepEqual(
+    mutations.map(({ type, text }) => ({ type, text })),
+    [
+      { type: 'logical_||', text: 'a && b || c && d' },
+      { type: 'logical_&&', text: 'a && b' },
+      { type: 'logical_&&', text: 'c && d' },
+    ],
+  );
+});
+
+test('identifies a logical mutation for an && expression containing comparisons', (t) => {
+  const sourceCode = `const isDashboard = (issue) => issue.state === 'OPEN' && issue.title === 'dashboard';
+`;
+  const { mutations } = identifyMutations(sourceCode, 'fileName.test.ts', () => 'repo-url/');
+
+  t.deepEqual(
+    mutations.map(({ type, text }) => ({ type, text })),
+    [
+      { type: 'logical_&&', text: "issue.state === 'OPEN' && issue.title === 'dashboard'" },
+      { type: 'binary_===', text: "issue.state === 'OPEN'" },
+      { type: 'binary_===', text: "issue.title === 'dashboard'" },
+    ],
+  );
+});
+
+const mutateLogical = (sourceCode: string, text: string, type: string) => {
+  const startIndex = sourceCode.indexOf(text);
+  const { mutations } = identifyMutations(sourceCode, 'fileName.test.ts', () => 'repo-url/');
+  const mutation = mutations.find((mut) => mut.type === type && mut.startIndex === startIndex && mut.text === text);
+  if (!mutation) {
+    throw new Error(`no ${type} mutation found for ${text}`);
+  }
+  return mutateSourceFile(mutation, sourceCode).mutatedSourceCode;
+};
+
+test('mutates only the own operator of a logical && expression', (t) => {
+  const sourceCode = `const isValid = (a, b, c) => a && b && c;
+`;
+
+  t.is(
+    mutateLogical(sourceCode, 'a && b && c', 'logical_&&'),
+    `const isValid = (a, b, c) => a && b || c;
+`,
+  );
+  t.is(
+    mutateLogical(sourceCode, 'a && b', 'logical_&&'),
+    `const isValid = (a, b, c) => a || b && c;
+`,
+  );
+});
+
+test('mutates logical || expression', (t) => {
+  const sourceCode = `const getValue = (a) => a || 'default';
+`;
+
+  t.is(
+    mutateLogical(sourceCode, "a || 'default'", 'logical_||'),
+    `const getValue = (a) => a && 'default';
+`,
+  );
+});
