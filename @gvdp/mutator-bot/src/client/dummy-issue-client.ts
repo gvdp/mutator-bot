@@ -23,51 +23,53 @@ export class DummyIssueClient implements BaseClient {
     });
   };
 
-  listOpenIssues = async () => {
-    return [
+  listOpenIssues = () => {
+    return Promise.resolve<Issue[]>([
       {
         title: 'Dummy issue 1',
-        state: 'OPEN' as IssueState,
+        state: 'OPEN',
         id: '1',
         openedDate: new Date(),
       },
-    ];
+    ]);
   };
 
-  listAllIssues = async () => {
-    return [
+  listAllIssues = () => {
+    return Promise.resolve<Issue[]>([
       {
         title: 'Dummy issue 1',
-        state: 'CLOSED' as IssueState,
+        state: 'CLOSED',
         id: '1',
         openedDate: sub(new Date(), { days: 10 }),
       },
       {
         title: 'Dummy issue 2',
-        state: 'CLOSED' as IssueState,
+        state: 'CLOSED',
         id: '2',
         openedDate: new Date(),
       },
       {
         title: 'Dummy issue 3',
-        state: 'CLOSED' as IssueState,
+        state: 'CLOSED',
         id: '3',
         openedDate: new Date(),
       },
-    ];
+    ]);
   };
 
-  close = async (issueKey: string) => {
+  close = (issueKey: string) => {
     log.info({ issueKey }, 'closing dummy issue');
+    return Promise.resolve();
   };
 
-  createIssue = async (title: string, body: string) => {
+  createIssue = (title: string, body: string) => {
     log.info({ title, body }, 'creating issue');
 
-    return title;
+    return Promise.resolve(title);
   };
 
-  updateIssue = async (body: string, issueKey: string) => {
+  updateIssue = (body: string, issueKey: string) => {
     log.info({ issueKey, body }, 'updating dummy issue');
+    return Promise.resolve();
   };
 }
