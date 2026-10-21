@@ -17,7 +17,7 @@ export class DummyIssueClient implements BaseClient {
   getDashboardIssue = () => {
     return Promise.resolve({
       title: 'Dummy issue 1',
-      state: 'OPEN' as IssueState,
+      state: 'OPEN',
       id: '1',
       openedDate: new Date(),
     });
