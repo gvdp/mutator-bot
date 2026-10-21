@@ -57,58 +57,10 @@ export class GithubIssueClient implements BaseClient {
 
   private getDashboardIssue = async () => {
     const issues = await this.getOpenIssues();
+    log.debug({ issues }, 'finding dashboard issue');
 
-    log.info(
-      {
-        issues: issues.map((issue) => ({
-          ...issue,
-          stateLength: issue.state.length,
-          stateChars: [...issue.state].map((c) => c.charCodeAt(0)),
-          stateZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test(issue.state),
-          isOpen: issue.state === 'OPEN',
-        })),
-        DASHBOARD_TITLE,
-      },
-      'finding dashboard issue',
-    );
-
-    const dashboardTitle = String(DASHBOARD_TITLE);
-
-    const foundIssue = issues.find((issue) => {
-      const stateOpen = issue.state === 'OPEN';
-      const includesDashboard = issue.title === dashboardTitle;
-      log.debug(
-        {
-          title: issue.title,
-          state: issue.state,
-          stateLength: issue.state.length,
-          stateChars: [...issue.state].map((c) => c.charCodeAt(0)),
-          stateZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test(issue.state),
-          stateType: typeof issue.state,
-          nonStrictEquality: issue.state == 'OPEN',
-          open: 'OPEN',
-          openLength: 'OPEN'.length,
-          openChars: [...'OPEN'].map((c) => c.charCodeAt(0)),
-          openZeroWidthChars: /[\u200B-\u200D\uFEFF]/.test('OPEN'),
-          both: stateOpen && includesDashboard,
-          dashboardTitleCopy: dashboardTitle,
-          areTheyTheSame: DASHBOARD_TITLE === dashboardTitle,
-          // Check if DASHBOARD_TITLE is being corrupted
-          dashboardTitleType: typeof DASHBOARD_TITLE,
-          DASHBOARD_TITLE,
-          stateOpen,
-          includesDashboard,
-          stateIsStringObject: (issue.state as unknown) instanceof String,
-          stateConstructor: issue.state.constructor.name,
-          strictEqualityDirect: issue.state === 'OPEN',
-          castStringEqual: String(issue.state) === 'OPEN',
-          interpolatedStringEqual: `${issue.state}` === 'OPEN',
-        },
-        'checking if issue is dashboard issue',
-      );
-      return stateOpen && includesDashboard;
-    });
-    log.info({ foundIssue }, 'found');
+    const foundIssue = issues.find((issue) => issue.state === 'OPEN' && issue.title === DASHBOARD_TITLE);
+    log.info({ foundIssue }, 'found dashboard issue');
     return foundIssue;
   };
 
