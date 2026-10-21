@@ -5,7 +5,7 @@ import ava from 'eslint-plugin-ava';
 
 export default [
   {
-    ignores: ['dist/*'],
+    ignores: ['dist/*', 'dist-test/*'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

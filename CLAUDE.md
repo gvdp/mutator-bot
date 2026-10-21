@@ -8,8 +8,9 @@ The commands, code style and logging rules are in AGENTS.md (imported above). Wh
 
 ## Commands (run in `@gvdp/mutator-bot/`)
 
-- `pnpm test`: AVA compiles with `tsc` first and runs the **compiled** tests from `dist/src/` (see `ava.config.mjs` `rewritePaths`). This means a type error breaks the test run.
-- `pnpm build`: required before the `sample-app` or the `mutator-bot` bin can use your changes, because they run `dist/index.js`.
+- `pnpm test`: AVA compiles with `tsc` first and runs the **compiled** tests from `dist-test/src/` (see `ava.config.mjs` `rewritePaths`). This means a type error breaks the test run.
+- `pnpm build`: compiles with `tsconfig.build.json` into `dist/`. Required before the `sample-app` or the `mutator-bot` bin can use your changes, because they run `dist/index.js`.
+- Keep test output (`tsconfig.json` → `dist-test/`) and build output (`tsconfig.build.json` → `dist/`) in separate folders. When the bot mutates its own source, every test run compiles the mutated code. If tests compiled into `dist/`, that mutated code would replace the bot's own runtime (see #524).
 - Run the CLI locally from source with `tsx`: `pnpm find-mutations`, `pnpm run-mutations`, `pnpm start` (the `all` command in watch mode). These scripts use `MUTATION_FILE=test-mutations.json` so the committed `mutations.json` stays untouched.
 - End-to-end regression check: run `pnpm build` in the package, then `pnpm run-test` in `sample-app/`. This runs find + run mutations on `sample-app/source.*` and json-diffs the output against `expected-mutations.json`. When an output change is intended, update the baseline with `pnpm update-results`. CI runs this check as `mutate-sample-app` in `.github/workflows/test.yml`.
 

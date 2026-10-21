@@ -2,7 +2,7 @@ export default {
   files: ['src/**/*.test\\.ts'],
   typescript: {
     rewritePaths: {
-      'src/': 'dist/src/',
+      'src/': 'dist-test/src/',
     },
     compile: 'tsc',
   },

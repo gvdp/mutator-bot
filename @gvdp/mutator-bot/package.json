@@ -16,7 +16,7 @@
     "run-mutations": "MUTATION_FILE=test-mutations.json FILE_GLOB=\"src/**/!(*.test)+(.js|.ts)\" tsx ./index.ts run-mutations",
     "update-issues:watch": "CREATE_ISSUES=true FILE_GLOB=\"src/**/!(*.test)+(.js|.ts)\" tsx --watch ./index.ts update-issues",
     "update-dashboard:watch": "FILE_GLOB=test CREATE_ISSUES=true tsx --watch ./index.ts update-dashboard",
-    "build": "rm -rf dist && tsc",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "lint": "concurrently \"pnpm:lint:*(!fix)\"",
     "lint:js": "eslint src",
     "lint:tsc": "tsc",
