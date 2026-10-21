@@ -42,6 +42,9 @@ jobs:
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
+      # rebuild: testing a mutation compiles the mutated src into the dist/ the bot itself runs from
+      - run: pnpm build
+        working-directory: '@gvdp/mutator-bot'
       - run: npx --no-install mutator-bot run-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
@@ -50,6 +53,9 @@ jobs:
           CREATE_ISSUES: true
           TEST_COMMAND: pnpm test
           GH_TOKEN: ${{ github.token }}
+      # rebuild: testing a mutation compiles the mutated src into the dist/ the bot itself runs from
+      - run: pnpm build
+        working-directory: '@gvdp/mutator-bot'
       - run: npx --no-install mutator-bot update-issues
         working-directory: '@gvdp/mutator-bot'
         env:
