@@ -28,6 +28,11 @@ declare interface MutationType {
     stringToReplace: string;
     replacement: string;
   };
+  // matches on the node's own operator, so nested expressions are not mutated through their parent
+  operator?: {
+    from: string;
+    to: string;
+  };
   replaceFn?: (statement: string) => string;
 }
 

@@ -17,7 +17,23 @@ const parsersForFileExtension: Record<string, Parser.Language> = {
   ts: typescript,
 };
 
+// the first matching type wins, so operator types must come before the text based binary types:
+// `a === b && c` would otherwise match binary_=== on its text instead of its own && operator
 const mutationTypes: Record<string, MutationType> = {
+  'logical_&&': {
+    nodeType: 'binary_expression',
+    operator: {
+      from: '&&',
+      to: '||',
+    },
+  },
+  'logical_||': {
+    nodeType: 'binary_expression',
+    operator: {
+      from: '||',
+      to: '&&',
+    },
+  },
   'binary_===': {
     nodeType: 'binary_expression',
     replacement: {
@@ -92,6 +108,18 @@ export const mutateSourceFile = (mutation: Mutation, sourceCode: string) => {
     );
   }
 
+  if (mutationType.operator) {
+    const operatorNode = node.childForFieldName('operator');
+    if (!operatorNode) {
+      throw new Error(`No operator found in statement ${originalStatement}`);
+    }
+
+    const operatorStart = operatorNode.startIndex - node.startIndex;
+    const operatorEnd = operatorNode.endIndex - node.startIndex;
+    mutatedStatement =
+      mutatedStatement.slice(0, operatorStart) + mutationType.operator.to + mutatedStatement.slice(operatorEnd);
+  }
+
   if (mutationType.replaceFn) {
     log.info({ mutatedStatement }, 'mutating replace');
     mutatedStatement = mutationType.replaceFn(mutatedStatement);
@@ -123,6 +151,7 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
       nodes.push({
         type: cursor.currentNode.type,
         nodeText: cursor.nodeText,
+        operator: cursor.currentNode.childForFieldName('operator')?.type,
         startPosition: cursor.currentNode.startPosition,
         endPosition: cursor.currentNode.endPosition,
         startIndex: cursor.currentNode.startIndex,
@@ -174,10 +203,15 @@ export const identifyMutations = (sourceCode: string, fileName: string, getRepoU
 
   allNodes.forEach((node) => {
     if (node.type !== node.nodeText && !ignored_types.includes(node.type)) {
-      const mutationType = Object.entries(mutationTypes).find(
-        ([_key, { nodeType, replacement }]) =>
-          node.type === nodeType && (replacement ? node.nodeText.includes(replacement.stringToReplace) : true),
-      );
+      const mutationType = Object.entries(mutationTypes).find(([_key, { nodeType, replacement, operator }]) => {
+        if (node.type !== nodeType) {
+          return false;
+        }
+        if (operator) {
+          return node.operator === operator.from;
+        }
+        return replacement ? node.nodeText.includes(replacement.stringToReplace) : true;
+      });
 
       if (mutationType) {
         log.debug({ node }, `node  ${node.startPosition.row}`);
