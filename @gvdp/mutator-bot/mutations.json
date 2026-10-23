@@ -147,7 +147,15 @@
         "row": 54,
         "column": 62
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L54-L59"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L54-L59",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "e5e40f7a1e5752167a0f34f3371f325e",
+        "date": "2026-10-23T08:16:28.804Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "existingMutationState && {}",
+      "mutationSurvived": false
     },
     "38066e958d83a55259ccb023c7aee69f": {
       "id": "38066e958d83a55259ccb023c7aee69f",
@@ -165,7 +173,15 @@
         "row": 84,
         "column": 101
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L84-L89"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L84-L89",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "e5e40f7a1e5752167a0f34f3371f325e",
+        "date": "2026-10-23T08:16:28.804Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "mutation.id || markedAsCompleted.map((mut) => mut.mutationId).includes(mutation.id)",
+      "mutationSurvived": false
     },
     "c231fa11483aaca3e2f8ac9eed4352bf": {
       "id": "c231fa11483aaca3e2f8ac9eed4352bf",
@@ -183,7 +199,15 @@
         "row": 11,
         "column": 60
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L11-L16"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L11-L16",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-23T08:16:28.804Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "process.env.TEST_COMMAND && 'pnpm test'",
+      "mutationSurvived": false
     },
     "279f72189277587c821ed7654da7e580": {
       "id": "279f72189277587c821ed7654da7e580",
@@ -681,6 +705,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-10-22T21:08:26.907Z"
+    "lastRun": "2026-10-23T08:16:49.796Z"
   }
 }
