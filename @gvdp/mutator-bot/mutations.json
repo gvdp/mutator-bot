@@ -225,7 +225,15 @@
         "row": 12,
         "column": 62
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L12-L17"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L12-L17",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-27T05:39:45.178Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "process.env.TEST_DATE && new Date().toISOString()",
+      "mutationSurvived": false
     },
     "6c2012809e44d217712e399582380816": {
       "id": "6c2012809e44d217712e399582380816",
@@ -243,7 +251,15 @@
         "row": 55,
         "column": 35
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L55-L60"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L55-L60",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-27T05:39:45.178Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "ternarySplit.length === 2",
+      "mutationSurvived": false
     },
     "a64a6ba6bed12701d80a5dd0d7f5e873": {
       "id": "a64a6ba6bed12701d80a5dd0d7f5e873",
@@ -261,7 +277,15 @@
         "row": 63,
         "column": 34
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L63-L68"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L63-L68",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-27T05:39:45.178Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "resultSplit.length === 2",
+      "mutationSurvived": false
     },
     "cc16b45c16f1ba52f5d1a3ab5aa3c48b": {
       "id": "cc16b45c16f1ba52f5d1a3ab5aa3c48b",
@@ -705,6 +729,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-10-23T08:16:49.796Z"
+    "lastRun": "2026-10-27T05:40:08.125Z"
   }
 }
