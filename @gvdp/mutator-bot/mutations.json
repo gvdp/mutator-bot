@@ -303,7 +303,15 @@
         "row": 148,
         "column": 51
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L148-L153"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L148-L153",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-28T00:44:58.197Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "cursor.currentNode.type === cursor.nodeText",
+      "mutationSurvived": false
     },
     "55cab993de6b71a1f77a1071f3f1f7e8": {
       "id": "55cab993de6b71a1f77a1071f3f1f7e8",
@@ -321,7 +329,16 @@
         "row": 204,
         "column": 73
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L204-L209"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L204-L209",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-28T00:44:58.197Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.type !== node.nodeText || !ignored_types.includes(node.type)",
+      "mutationSurvived": true,
+      "maxIssuesPerWeekReached": true
     },
     "b254d2bd12ce3961055cbfa79ee53928": {
       "id": "b254d2bd12ce3961055cbfa79ee53928",
@@ -339,7 +356,15 @@
         "row": 204,
         "column": 35
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L204-L209"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L204-L209",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-28T00:44:58.197Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.type === node.nodeText",
+      "mutationSurvived": false
     },
     "6f82119516899a0eb3fd4521a30397bc": {
       "id": "6f82119516899a0eb3fd4521a30397bc",
@@ -729,6 +754,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-10-27T05:40:08.125Z"
+    "lastRun": "2026-10-28T00:45:28.475Z"
   }
 }
