@@ -338,7 +338,8 @@
       },
       "mutatedStatement": "node.type !== node.nodeText || !ignored_types.includes(node.type)",
       "mutationSurvived": true,
-      "maxIssuesPerWeekReached": true
+      "maxIssuesPerWeekReached": true,
+      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/532"
     },
     "b254d2bd12ce3961055cbfa79ee53928": {
       "id": "b254d2bd12ce3961055cbfa79ee53928",
@@ -382,7 +383,15 @@
         "row": 206,
         "column": 34
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L206-L211"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L206-L211",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-30T09:39:19.780Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.type === nodeType",
+      "mutationSurvived": false
     },
     "c652e39b08606a20d4cdfef93268e266": {
       "id": "c652e39b08606a20d4cdfef93268e266",
@@ -400,7 +409,15 @@
         "row": 210,
         "column": 48
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L210-L215"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L210-L215",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-30T09:39:19.780Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "node.operator !== operator.from",
+      "mutationSurvived": false
     },
     "6ca0d8f0d7056dfc5e1c02a4670ec4c1": {
       "id": "6ca0d8f0d7056dfc5e1c02a4670ec4c1",
@@ -418,7 +435,15 @@
         "row": 212,
         "column": 87
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L212-L217"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/mutate.ts#L212-L217",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
+        "date": "2026-10-30T09:39:19.780Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "replacement ? true : node.nodeText.includes(replacement.stringToReplace)",
+      "mutationSurvived": false
     },
     "0943652d37f671b7808766f51162b059": {
       "id": "0943652d37f671b7808766f51162b059",
@@ -754,6 +779,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-10-28T00:45:28.475Z"
+    "lastRun": "2026-10-30T09:39:45.185Z"
   }
 }
