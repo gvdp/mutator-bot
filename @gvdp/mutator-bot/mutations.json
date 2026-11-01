@@ -333,7 +333,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
-        "date": "2026-10-30T22:04:14.834Z",
+        "date": "2026-11-01T17:55:39.019Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "node.type !== node.nodeText || !ignored_types.includes(node.type)",
@@ -465,12 +465,11 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "967016fb9bfda6f955ac9a63b018fb99",
-        "date": "2026-10-30T22:04:14.834Z",
+        "date": "2026-11-01T17:55:39.019Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "Boolean(issueCreated) || !mutationSurvived",
-      "mutationSurvived": true,
-      "issueCreated": "534"
+      "mutationSurvived": false
     },
     "9154f7e39f486212e522cb32fdd96f34": {
       "id": "9154f7e39f486212e522cb32fdd96f34",
@@ -653,7 +652,8 @@
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "!mutation.issueCreated || mutation.maxIssuesPerWeekReached",
-      "mutationSurvived": true
+      "mutationSurvived": true,
+      "maxIssuesPerWeekReached": true
     },
     "2da6422bdf5a1ec0547509383c944a99": {
       "id": "2da6422bdf5a1ec0547509383c944a99",
@@ -705,7 +705,8 @@
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated || mutation.issueClosed",
-      "mutationSurvived": true
+      "mutationSurvived": true,
+      "maxIssuesPerWeekReached": true
     },
     "61a9843eb4616f5681e033cee09f0095": {
       "id": "61a9843eb4616f5681e033cee09f0095",
@@ -723,7 +724,15 @@
         "row": 35,
         "column": 69
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L35-L40"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L35-L40",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "c70eae64a7f66100e6d370584087aa8b",
+        "date": "2026-11-01T17:56:10.181Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "line.match(/<!-- mutation-id: (.*) -->/)?.[1] && ''",
+      "mutationSurvived": false
     },
     "9fa823d4140ad92bf2720ead6595a27b": {
       "id": "9fa823d4140ad92bf2720ead6595a27b",
@@ -741,7 +750,15 @@
         "row": 61,
         "column": 103
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L61-L66"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/client/github-issue-client.ts#L61-L66",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "c70eae64a7f66100e6d370584087aa8b",
+        "date": "2026-11-01T17:56:10.181Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "issue.state === 'OPEN' || issue.title === DASHBOARD_TITLE",
+      "mutationSurvived": false
     },
     "501a13e72484ca0881ab6d06be5216af": {
       "id": "501a13e72484ca0881ab6d06be5216af",
@@ -827,7 +844,7 @@
     "maxConcurrentOpenIssues": 3,
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
-    "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-10-30T22:05:18.397Z"
+    "mutationsTestedInLastRun": 2,
+    "lastRun": "2026-11-01T17:56:28.690Z"
   }
 }
