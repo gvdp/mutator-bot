@@ -85,6 +85,35 @@ test('should close issues', async (t) => {
   });
 });
 
+test('should not close issue when mutation still survives', async (t) => {
+  const mutations = {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      issueCreated: 'issueKey',
+      mutationSurvived: true,
+    },
+  };
+
+  const newMutations = await closeIssues(mutations, t.context.client);
+
+  t.true(t.context.close.notCalled);
+  t.deepEqual(newMutations, mutations);
+});
+
+test('should not close anything for killed mutation without issue', async (t) => {
+  const mutations = {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      mutationSurvived: false,
+    },
+  };
+
+  const newMutations = await closeIssues(mutations, t.context.client);
+
+  t.true(t.context.close.notCalled);
+  t.deepEqual(newMutations, mutations);
+});
+
 test('should create issues if mutation survived and no issue exists yet', async (t) => {
   const mutations = {
     '9b0226a283dd6e97c241e65bdf76a866': {
