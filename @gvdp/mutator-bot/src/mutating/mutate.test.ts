@@ -192,6 +192,19 @@ test('identifies a logical mutation for an && expression containing comparisons'
   );
 });
 
+test('does not report ignored node types as unmatched', (t) => {
+  const sourceCode = `import * as fs from 'fs';
+import path from 'path';
+const name: string = path.join('a', 'b');
+`;
+  const { unMatchedNodes } = identifyMutations(sourceCode, 'fileName.test.ts', () => 'repo-url/');
+
+  t.deepEqual(
+    unMatchedNodes.filter(({ type }) => ['namespace_import', 'import_clause', 'type_annotation'].includes(type)),
+    [],
+  );
+});
+
 const mutateLogical = (sourceCode: string, text: string, type: string) => {
   const startIndex = sourceCode.indexOf(text);
   const { mutations } = identifyMutations(sourceCode, 'fileName.test.ts', () => 'repo-url/');
