@@ -333,7 +333,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "90d5b6e163a6e928ce71fc10201e7d56",
-        "date": "2026-11-01T17:55:39.019Z",
+        "date": "2026-11-03T05:31:18.195Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "node.type !== node.nodeText || !ignored_types.includes(node.type)",
@@ -844,7 +844,7 @@
     "maxConcurrentOpenIssues": 3,
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
-    "mutationsTestedInLastRun": 2,
-    "lastRun": "2026-11-01T17:56:28.690Z"
+    "mutationsTestedInLastRun": 0,
+    "lastRun": "2026-11-03T05:31:38.006Z"
   }
 }
