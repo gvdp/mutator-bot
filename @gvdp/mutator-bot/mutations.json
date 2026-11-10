@@ -652,7 +652,8 @@
       },
       "mutatedStatement": "!mutation.issueCreated || mutation.maxIssuesPerWeekReached",
       "mutationSurvived": true,
-      "maxIssuesPerWeekReached": true
+      "maxIssuesPerWeekReached": true,
+      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/543"
     },
     "2da6422bdf5a1ec0547509383c944a99": {
       "id": "2da6422bdf5a1ec0547509383c944a99",
@@ -705,7 +706,8 @@
       },
       "mutatedStatement": "mutation.issueCreated || mutation.issueClosed",
       "mutationSurvived": true,
-      "maxIssuesPerWeekReached": true
+      "maxIssuesPerWeekReached": true,
+      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/544"
     },
     "61a9843eb4616f5681e033cee09f0095": {
       "id": "61a9843eb4616f5681e033cee09f0095",
@@ -844,6 +846,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 0,
-    "lastRun": "2026-11-07T00:16:06.250Z"
+    "lastRun": "2026-11-10T02:23:52.054Z"
   }
 }
