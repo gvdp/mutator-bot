@@ -647,13 +647,13 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-10-30T22:04:47.229Z",
+        "date": "2026-11-10T06:34:54.897Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "!mutation.issueCreated || mutation.maxIssuesPerWeekReached",
       "mutationSurvived": true,
       "maxIssuesPerWeekReached": true,
-      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/543"
+      "issueCreated": "543"
     },
     "2da6422bdf5a1ec0547509383c944a99": {
       "id": "2da6422bdf5a1ec0547509383c944a99",
@@ -701,13 +701,13 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-10-30T22:04:47.229Z",
+        "date": "2026-11-10T06:34:54.897Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated || mutation.issueClosed",
       "mutationSurvived": true,
       "maxIssuesPerWeekReached": true,
-      "issueCreated": "https://github.com/gvdp/mutator-bot/issues/544"
+      "issueCreated": "544"
     },
     "61a9843eb4616f5681e033cee09f0095": {
       "id": "61a9843eb4616f5681e033cee09f0095",
@@ -846,6 +846,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 0,
-    "lastRun": "2026-11-10T02:23:52.054Z"
+    "lastRun": "2026-11-10T06:35:25.278Z"
   }
 }
