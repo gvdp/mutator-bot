@@ -55,8 +55,8 @@ importers:
         specifier: 8.1.2
         version: 8.1.2
       '@babel/node':
-        specifier: 8.0.6
-        version: 8.0.6(@babel/core@8.1.2)
+        specifier: 8.1.2
+        version: 8.1.2(@babel/core@8.1.2)
       '@babel/preset-env':
         specifier: 8.0.7
         version: 8.0.7(@babel/core@8.1.2)
@@ -140,8 +140,8 @@ importers:
         specifier: 8.1.2
         version: 8.1.2
       '@babel/node':
-        specifier: 8.0.6
-        version: 8.0.6(@babel/core@8.1.2)
+        specifier: 8.1.2
+        version: 8.1.2(@babel/core@8.1.2)
       '@babel/preset-env':
         specifier: 8.0.7
         version: 8.0.7(@babel/core@8.1.2)
@@ -281,8 +281,8 @@ packages:
     resolution: {integrity: sha512-BmtiG8H9OUWSTFOgl9jtPYmfDi6uc21Pf4GUxkgGoZnzMIzpDnhkl5gsGJW6wb1jmKCyU565F8IYe5mwOTctfw==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/node@8.0.6':
-    resolution: {integrity: sha512-YO56bbGl5D9h25+fzO+WlTo4ua9Cyg1aqmb4OhNEDDrWC02E8xtyYuoexVHLvfZOb2wZt3GE3UBDeIhgLiersg==}
+  '@babel/node@8.1.2':
+    resolution: {integrity: sha512-n6M6iW/90SfMNHm3MlqdDu2IfL7Mv/MVZvTmTn0v6878YgcuNKQtTNzCTwPCsl7YzrPU7wCvdkJoKAzX6dlGXA==}
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
     peerDependencies:
@@ -669,8 +669,8 @@ packages:
     peerDependencies:
       '@babel/core': ^8.0.0
 
-  '@babel/register@8.0.6':
-    resolution: {integrity: sha512-Ix77Wl3Xpv/YXCRUa7s/FC0pWqsA+fego+HjmC0ziJioGKrBdS2Jpz2GruJMkUKYiJ33m+W8NXfce+3PQRzmSQ==}
+  '@babel/register@8.1.2':
+    resolution: {integrity: sha512-ZzLJg0RjvqcKHsnaFRVa7FDENGRXINoHtC9vT0XG8FpuOW+Jb/L/sMLXKiIzjN8wD4gL6ui6hUWuDderLyJH6Q==}
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       '@babel/core': ^8.0.0
@@ -2865,10 +2865,10 @@ snapshots:
       '@babel/template': 8.1.2
       '@babel/types': 8.1.2
 
-  '@babel/node@8.0.6(@babel/core@8.1.2)':
+  '@babel/node@8.1.2(@babel/core@8.1.2)':
     dependencies:
       '@babel/core': 8.1.2
-      '@babel/register': 8.0.6(@babel/core@8.1.2)
+      '@babel/register': 8.1.2(@babel/core@8.1.2)
       commander: 14.0.3
       core-js: 3.49.0
       v8flags: 4.0.1
@@ -3304,7 +3304,7 @@ snapshots:
       '@babel/plugin-transform-modules-commonjs': 8.0.1(@babel/core@8.1.2)
       '@babel/plugin-transform-typescript': 8.0.6(@babel/core@8.1.2)
 
-  '@babel/register@8.0.6(@babel/core@8.1.2)':
+  '@babel/register@8.1.2(@babel/core@8.1.2)':
     dependencies:
       '@babel/core': 8.1.2
       '@cspotcode/source-map-support': 0.8.1
