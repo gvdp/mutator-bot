@@ -218,7 +218,7 @@ test('should create issue if mutation survived and issue is marked to override c
   });
 });
 
-test('should mark mutation as closed when associated issue has been closed ', async (t) => {
+test('should mark mutation as closed when associated issue has been closed', async (t) => {
   const mutations = {
     '9b0226a283dd6e97c241e65bdf76a866': {
       ...MUTATION,
