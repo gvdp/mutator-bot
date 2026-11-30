@@ -45,6 +45,6 @@ export default [
   {
     files: ['**/*.test.{js,ts}'],
     plugins: { ava },
-    rules: ava.configs['flat/recommended'].rules,
+    rules: ava.configs.recommended[0].rules,
   },
 ];
