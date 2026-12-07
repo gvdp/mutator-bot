@@ -647,7 +647,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-12-04T13:44:53.115Z",
+        "date": "2026-12-07T22:10:47.483Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "!mutation.issueCreated || mutation.maxIssuesPerWeekReached",
@@ -701,7 +701,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-12-04T13:44:53.115Z",
+        "date": "2026-12-07T22:10:47.483Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated || mutation.issueClosed",
@@ -846,6 +846,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 0,
-    "lastRun": "2026-12-04T13:45:31.649Z"
+    "lastRun": "2026-12-07T22:11:25.652Z"
   }
 }
