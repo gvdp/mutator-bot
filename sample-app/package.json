@@ -21,9 +21,9 @@
   },
   "devDependencies": {
     "@ava/typescript": "7.0.0",
-    "@babel/core": "8.1.4",
-    "@babel/node": "8.1.2",
-    "@babel/preset-env": "8.1.4",
+    "@babel/core": "8.1.5",
+    "@babel/node": "8.1.5",
+    "@babel/preset-env": "8.1.5",
     "@babel/preset-typescript": "8.0.7",
     "@dotenvx/dotenvx": "2.38.2",
     "ava": "8.5.0",
