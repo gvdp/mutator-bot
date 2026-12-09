@@ -1,5 +1,3 @@
-// todo: this config should come frome the state, not an import
-import { config } from '../../config.js';
 import { differenceInDays } from 'date-fns';
 import { getIssueBody, getIssueTitle } from './issue-body.js';
 import { logger } from '../util/logger.js';
@@ -73,7 +71,11 @@ export const closeIssues = async function (mutations: MutationState['mutations']
   return closeObsoleteIssues(mutations, client);
 };
 
-export const createIssuesForSurvivingMutations = async (mutations: MutationState['mutations'], client: BaseClient) => {
+export const createIssuesForSurvivingMutations = async (
+  mutations: MutationState['mutations'],
+  client: BaseClient,
+  config: Pick<MutationRunConfig, 'maxConcurrentOpenIssues' | 'maxIssuesPerWeek'>,
+) => {
   log.info('processing mutation results, creating issues if needed');
 
   const existingOpenIssues = await client.listOpenIssues();
