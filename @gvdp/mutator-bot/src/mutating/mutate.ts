@@ -4,6 +4,7 @@ import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import treeSitterTypescript from 'tree-sitter-typescript';
 import { executeScript } from '../util/execute.js';
+import { getCoLocatedTestCode } from '../util/files.js';
 import { logger } from '../util/logger.js';
 const log = logger('mutate');
 
@@ -252,7 +253,13 @@ export const identifyMutations = (sourceCode: string, fileName: string, getRepoU
   return { mutations, unMatchedNodes };
 };
 
-const getHash = (str: string) => crypto.createHash('md5').update(str).digest('hex');
+export const getHash = (str: string) => crypto.createHash('md5').update(str).digest('hex');
+
+// an empty string means the source file has no co-located test file, so adding one later is detected as a change
+export const getTestFileHash = (fileName: string, getTestCode: (fileName: string) => string | undefined) => {
+  const testCode = getTestCode(fileName);
+  return testCode === undefined ? '' : getHash(testCode);
+};
 
 const getMutationHash = (mutation: Mutation) =>
   getHash(`${mutation.startIndex}-${mutation.fileName}-${mutation.type}-${mutation.text}`);
@@ -285,6 +292,7 @@ export const runMutation = async (mutation: Mutation) => {
   mutation.mutationTested = {
     tested: true,
     sourceFileHash: getHash(sourceCode),
+    testFileHash: getTestFileHash(fileName, getCoLocatedTestCode),
     date: DATE,
     testCommand: TEST_COMMAND,
   };

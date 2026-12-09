@@ -10,3 +10,14 @@ export const getSourceFiles = async () => {
 };
 
 export const getCodeFromFile = (fileName: string) => fs.readFileSync(fileName, 'utf8');
+
+const TEST_FILE_EXTENSIONS = ['ts', 'js', 'mts', 'mjs', 'cts', 'cjs', 'tsx', 'jsx'];
+
+// the co-located test file of `src/foo.ts` is `src/foo.test.<ext>`, e.g. `src/foo.test.ts` or `src/foo.test.mjs`
+export const getCoLocatedTestCode = (fileName: string): string | undefined => {
+  const withoutExtension = fileName.replace(/\.[^./]+$/, '');
+  const testFile = TEST_FILE_EXTENSIONS.map((extension) => `${withoutExtension}.test.${extension}`).find((file) =>
+    fs.existsSync(file),
+  );
+  return testFile ? fs.readFileSync(testFile, 'utf8') : undefined;
+};

@@ -4,6 +4,8 @@ declare interface Mutation {
   mutationTested?: {
     tested: boolean;
     sourceFileHash: string;
+    // hash of the co-located `<name>.test.<ext>` file, '' when there is none, absent for mutations tested before it was recorded
+    testFileHash?: string;
     date: string;
     testCommand: string;
   };

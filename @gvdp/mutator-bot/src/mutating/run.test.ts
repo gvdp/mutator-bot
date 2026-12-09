@@ -1,3 +1,4 @@
+import * as crypto from 'node:crypto';
 import sinon from 'sinon';
 import { determineMutationsToRun, runMutationFinding, runMutations } from './run.js';
 import test from 'ava';
@@ -245,4 +246,98 @@ test.serial('should determine which mutations to run', (t) => {
     actual.map((mutation) => mutation.id),
     [MUTATION.id, 'bbb', 'ccccc'],
   );
+});
+
+const md5 = (str: string) => crypto.createHash('md5').update(str).digest('hex');
+
+// an edit after the mutated statement keeps the mutation id
+const EDITED_SOURCE = 'const a = 1 === 2\n// edit';
+
+// two source files that were both tested; `edits` changes the code on disk before find-mutations runs again
+const findMutationsAfterChanges = async (edits: Record<string, string> = {}) => {
+  const files: Record<string, string> = {
+    'source-file.js': 'const a = 1 === 2',
+    'source-file.test.js': 'test a',
+    'other-file.js': 'const b = 1 === 3',
+    'other-file.test.js': 'test b',
+  };
+  const getCode = (fileName: string) => files[fileName];
+  const getTestCode = (fileName: string) => files[fileName.replace('.js', '.test.js')];
+  const getRepoUrl = () => 'repo-url';
+  const sourceFiles = ['source-file.js', 'other-file.js'];
+
+  const { mutations: found } = await runMutationFinding({}, sourceFiles, getCode, getRepoUrl);
+  const tested = Object.fromEntries(
+    Object.entries(found).map(([id, mutation]) => [
+      id,
+      {
+        ...mutation,
+        mutationTested: {
+          tested: true,
+          sourceFileHash: md5(files[mutation.fileName]),
+          testFileHash: md5(getTestCode(mutation.fileName)),
+          date: '2022-01-01T00:00:00.000Z',
+          testCommand: 'pnpm test',
+        },
+        mutationSurvived: true,
+        issueCreated: `issue-${mutation.fileName}`,
+      },
+    ]),
+  );
+
+  Object.assign(files, edits);
+  const state = await runMutationFinding(tested, sourceFiles, getCode, getRepoUrl, getTestCode);
+  const byFile = (fileName: string) => Object.values(state.mutations).find((mut) => mut.fileName === fileName)!;
+  return { state, source: byFile('source-file.js'), other: byFile('other-file.js') };
+};
+
+test.serial('marks mutations untested again when their source file changed, so they are run again', async (t) => {
+  const { state, source, other } = await findMutationsAfterChanges({ 'source-file.js': EDITED_SOURCE });
+
+  t.false(source.mutationTested?.tested);
+  t.true(other.mutationTested?.tested);
+  t.deepEqual(
+    determineMutationsToRun(state, []).map((mutation) => mutation.id),
+    [source.id],
+  );
+});
+
+test.serial('marks mutations untested again when their co-located test file changed', async (t) => {
+  const { source, other } = await findMutationsAfterChanges({ 'other-file.test.js': 'test b better' });
+
+  t.true(source.mutationTested?.tested);
+  t.false(other.mutationTested?.tested);
+});
+
+test.serial('keeps mutations tested when their source and test file are unchanged', async (t) => {
+  const { state, source, other } = await findMutationsAfterChanges();
+
+  t.true(source.mutationTested?.tested);
+  t.true(other.mutationTested?.tested);
+  t.deepEqual(determineMutationsToRun(state, []), []);
+});
+
+test.serial('keeps survived and issue fields of a mutation marked untested again', async (t) => {
+  const { source } = await findMutationsAfterChanges({ 'source-file.js': EDITED_SOURCE });
+
+  t.false(source.mutationTested?.tested);
+  t.true(source.mutationSurvived);
+  t.is(source.issueCreated, 'issue-source-file.js');
+});
+
+test.serial('only compares the source file for mutations tested before test file hashes were stored', async (t) => {
+  const getCode = () => 'const a = 1 === 2';
+  const { mutations: found } = await runMutationFinding({}, ['source-file.js'], getCode, () => 'repo-url');
+  const [id] = Object.keys(found);
+  const legacy = {
+    [id]: {
+      ...found[id],
+      mutationTested: { tested: true, sourceFileHash: md5(getCode()), date: 'date', testCommand: 'pnpm test' },
+    },
+  };
+
+  const getTestCode = () => 'test';
+  const { mutations } = await runMutationFinding(legacy, ['source-file.js'], getCode, () => 'repo-url', getTestCode);
+
+  t.true(mutations[id].mutationTested?.tested);
 });
