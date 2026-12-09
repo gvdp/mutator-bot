@@ -24,7 +24,7 @@
     "@babel/core": "8.1.5",
     "@babel/node": "8.1.5",
     "@babel/preset-env": "8.1.5",
-    "@babel/preset-typescript": "8.0.7",
+    "@babel/preset-typescript": "8.1.5",
     "@dotenvx/dotenvx": "2.38.2",
     "ava": "8.5.0",
     "json-diff": "1.0.6",
