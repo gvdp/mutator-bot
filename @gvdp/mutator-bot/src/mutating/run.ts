@@ -1,7 +1,14 @@
 import * as fs from 'node:fs';
 import { config } from '../../config.js';
 import { env } from '../../environment.js';
-import { getMutationsForFiles, getUnmatchedNodesForFiles, runMutation as runMutation } from './mutate.js';
+import {
+  getHash,
+  getMutationsForFiles,
+  getTestFileHash,
+  getUnmatchedNodesForFiles,
+  runMutation as runMutation,
+} from './mutate.js';
+import { getCoLocatedTestCode } from '../util/files.js';
 import { logger } from '../util/logger.js';
 
 const log = logger('run');
@@ -12,6 +19,7 @@ export const runMutationFinding = async (
   sourceFiles: string[],
   getCodeFromFile: (fileName: string) => string,
   getRepoUrl: () => string,
+  getTestCodeForFile: (fileName: string) => string | undefined = getCoLocatedTestCode,
 ): Promise<MutationState> => {
   log.info(sourceFiles, 'starting mutation process %s');
   // const sourceFiles = await getSourceFiles();
@@ -61,8 +69,42 @@ export const runMutationFinding = async (
     delete mutations[oldMutation];
   }
 
+  markChangedMutationsUntested(mutations, getCodeFromFile, getTestCodeForFile);
+
   log.info('mutations found');
   return { mutations, config };
+};
+
+// a tested mutation whose source file or co-located test file changed since it was tested has a stale result,
+// so it is marked untested again and picked up by the next run. Its survived and issue fields are kept so an
+// open issue stays open until the mutation is retested.
+const markChangedMutationsUntested = (
+  mutations: MutationState['mutations'],
+  getCodeFromFile: (fileName: string) => string,
+  getTestCodeForFile: (fileName: string) => string | undefined,
+) => {
+  const sourceHashes = new Map<string, string>();
+  const testHashes = new Map<string, string>();
+
+  for (const [id, mutation] of Object.entries(mutations)) {
+    const { mutationTested, fileName } = mutation;
+    if (!mutationTested?.tested) continue;
+
+    if (!sourceHashes.has(fileName)) {
+      sourceHashes.set(fileName, getHash(getCodeFromFile(fileName)));
+      testHashes.set(fileName, getTestFileHash(fileName, getTestCodeForFile));
+    }
+
+    const sourceChanged = sourceHashes.get(fileName) !== mutationTested.sourceFileHash;
+    // mutations tested before test file hashes were recorded have no testFileHash, only their source is compared
+    const { testFileHash } = mutationTested;
+    const testChanged = testFileHash !== undefined && testHashes.get(fileName) !== testFileHash;
+
+    if (sourceChanged || testChanged) {
+      log.info({ id, sourceChanged, testChanged }, 'source or test file changed, marking mutation untested');
+      mutations[id] = { ...mutation, mutationTested: { ...mutationTested, tested: false } };
+    }
+  }
 };
 
 export const retestMutations = async (mutations: MutationState['mutations']) => {
