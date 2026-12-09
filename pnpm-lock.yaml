@@ -79,8 +79,8 @@ importers:
         specifier: 17.0.35
         version: 17.0.35
       ava:
-        specifier: 8.5.0
-        version: 8.5.0(@ava/typescript@7.0.0)
+        specifier: 8.6.0
+        version: 8.6.0(@ava/typescript@7.0.0)
       concurrently:
         specifier: 10.0.7
         version: 10.0.7
@@ -152,8 +152,8 @@ importers:
         specifier: 2.38.2
         version: 2.38.2
       ava:
-        specifier: 8.5.0
-        version: 8.5.0(@ava/typescript@7.0.0)
+        specifier: 8.6.0
+        version: 8.6.0(@ava/typescript@7.0.0)
       json-diff:
         specifier: 1.0.6
         version: 1.0.6
@@ -1228,8 +1228,8 @@ packages:
     resolution: {integrity: sha512-kNOjDqAh7px0XWNI+4QbzoiR/nTkHAWNud2uvnJquD1/x5a7EQZMJT0AczqK0Qn67oY/TTQ1LbUKajZpp3I9tQ==}
     engines: {node: '>=8.0.0'}
 
-  ava@8.5.0:
-    resolution: {integrity: sha512-b3QZLx0R6vziwOZFhXySwu8rt/6UKmhCkjV1m7GlibzG2I1jXbHTZdbtvXUHbIDyPphMuC6AuHGZ6l5++QNklg==}
+  ava@8.6.0:
+    resolution: {integrity: sha512-+dL6qq7ptAtq2Oci0DwgBwMFzyTvEJgl+aLhEFIGUAE5PXU3iTCib5LQ2JBBb3iESCTnxdCbYZfoFICWG++mDA==}
     engines: {node: ^22.20 || ^24.12 || >=26}
     hasBin: true
     peerDependencies:
@@ -3784,7 +3784,7 @@ snapshots:
 
   atomic-sleep@1.0.0: {}
 
-  ava@8.5.0(@ava/typescript@7.0.0):
+  ava@8.6.0(@ava/typescript@7.0.0):
     dependencies:
       '@vercel/nft': 1.11.0
       acorn: 8.19.0
