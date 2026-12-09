@@ -53,3 +53,49 @@ test('creates a text for dashboard content', (t) => {
     }),
   );
 });
+
+const CONFIG = {
+  maxConcurrentOpenIssues: 0,
+  maxIssuesPerWeek: 0,
+  mutationsToTestInOneRun: 0,
+};
+
+const rateLimitedSection = (content: string) =>
+  content.split('#### Rate limited (max issues per week reached)')[1]?.split('### Not tested Mutations')[0] ?? '';
+
+const issueCreatedSection = (content: string) =>
+  content.split('#### Issue created')[1]?.split('#### Issue closed')[0] ?? '';
+
+test('a survived mutation without issue that is not rate limited is not listed as rate limited', (t) => {
+  const content = getDashboardContent({
+    mutations: {
+      notLimited: { ...MUTATION, id: 'not-limited', mutationSurvived: true },
+      limitedFalse: { ...MUTATION, id: 'limited-false', mutationSurvived: true, maxIssuesPerWeekReached: false },
+      limited: { ...MUTATION, id: 'limited', mutationSurvived: true, maxIssuesPerWeekReached: true },
+    },
+    config: CONFIG,
+  });
+
+  const rateLimited = rateLimitedSection(content);
+  t.true(rateLimited.includes('<!-- mutation-id: limited -->'));
+  t.false(rateLimited.includes('not-limited'));
+  t.false(rateLimited.includes('limited-false'));
+});
+
+test('a rate limited survived mutation with an issue is only listed under issue created', (t) => {
+  const content = getDashboardContent({
+    mutations: {
+      withIssue: {
+        ...MUTATION,
+        id: 'with-issue',
+        mutationSurvived: true,
+        issueCreated: 'https://github.com/username/repo/issues/1',
+        maxIssuesPerWeekReached: true,
+      },
+    },
+    config: CONFIG,
+  });
+
+  t.true(issueCreatedSection(content).includes('(https://github.com/username/repo/issues/1)'));
+  t.false(rateLimitedSection(content).includes('with-issue'));
+});
