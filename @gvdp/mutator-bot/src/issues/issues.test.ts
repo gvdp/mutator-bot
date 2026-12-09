@@ -23,6 +23,8 @@ const MUTATION: Mutation = {
   codeLocationLink: 'test',
 };
 
+const CONFIG = { maxConcurrentOpenIssues: 3, maxIssuesPerWeek: 3 };
+
 test.beforeEach((t) => {
   t.context.close = sinon.spy();
   const client = {
@@ -122,7 +124,7 @@ test('should create issues if mutation survived and no issue exists yet', async 
     },
   };
 
-  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client, CONFIG);
 
   t.true(
     (t.context.client.createIssue as SinonSpy).calledOnce,
@@ -161,7 +163,7 @@ test('should not create issues if mutation survived but config of max issues per
     },
   ]);
 
-  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client, CONFIG);
 
   t.true((t.context.client.createIssue as SinonSpy).notCalled);
   t.deepEqual(newMutations, {
@@ -202,13 +204,44 @@ test('should create issue if mutation survived and issue is marked to override c
       taskId: 'someTaskId',
     },
   ]);
-  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client, CONFIG);
 
   t.true(
     (t.context.client.createIssue as SinonSpy).calledOnce,
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
     `actual calls: \n ${(t.context.client.createIssue as SinonSpy).getCalls().join('\n')}`,
   );
+  t.deepEqual(newMutations, {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      mutationSurvived: true,
+      issueCreated: 'issueKey',
+    },
+  });
+});
+
+test('should create issues beyond the default limits when the passed-in config allows more', async (t) => {
+  const mutations = {
+    '9b0226a283dd6e97c241e65bdf76a866': {
+      ...MUTATION,
+      mutationSurvived: true,
+    },
+  };
+  const issues = ['issue1', 'issue2', 'issue3'].map((id) => ({ id, openedDate: new Date(), state: 'OPEN' }));
+  t.context.client.listOpenIssues = sinon.stub().resolves(issues);
+  t.context.client.listAllIssues = sinon.stub().resolves(issues);
+
+  const withDefaults = await createIssuesForSurvivingMutations(structuredClone(mutations), t.context.client, CONFIG);
+
+  t.true((t.context.client.createIssue as SinonSpy).notCalled);
+  t.is(withDefaults['9b0226a283dd6e97c241e65bdf76a866'].issueCreated, undefined);
+
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client, {
+    maxConcurrentOpenIssues: 10,
+    maxIssuesPerWeek: 10,
+  });
+
+  t.true((t.context.client.createIssue as SinonSpy).calledOnce);
   t.deepEqual(newMutations, {
     '9b0226a283dd6e97c241e65bdf76a866': {
       ...MUTATION,
@@ -235,7 +268,7 @@ test('should mark mutation as closed when associated issue has been closed', asy
     },
   ]);
 
-  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client);
+  const newMutations = await createIssuesForSurvivingMutations(mutations, t.context.client, CONFIG);
 
   t.deepEqual(newMutations, {
     '9b0226a283dd6e97c241e65bdf76a866': {

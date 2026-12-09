@@ -2,7 +2,11 @@
   "name": "mutator-bot-root",
   "private": true,
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "lint": "pnpm --filter @gvdp/mutator-bot lint",
+    "lint:format:fix": "pnpm --filter @gvdp/mutator-bot lint:format:fix",
+    "test": "pnpm --filter @gvdp/mutator-bot test",
+    "build": "pnpm --filter @gvdp/mutator-bot build"
   },
   "dependencies": {
   },
