@@ -1,5 +1,31 @@
 {
   "mutations": {
+    "1d920eb1a4d9b7ed083deeedbc1f46af": {
+      "id": "1d920eb1a4d9b7ed083deeedbc1f46af",
+      "type": "logical_||",
+      "text": "process.env.PINO_LOG_LEVEL || 'debug'",
+      "fileName": "src/util/logger.ts",
+      "line": 4,
+      "startIndex": 110,
+      "endIndex": 147,
+      "startPosition": {
+        "row": 4,
+        "column": 11
+      },
+      "endPosition": {
+        "row": 4,
+        "column": 48
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/util/logger.ts#L4-L9",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "a2b9550bc84274806416d3b8a9c90481",
+        "date": "2026-10-22T21:07:56.521Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "process.env.PINO_LOG_LEVEL && 'debug'",
+      "mutationSurvived": false
+    },
     "2bd88107cd24063a45263b4ebbee8493": {
       "id": "2bd88107cd24063a45263b4ebbee8493",
       "type": "ternary",
@@ -512,34 +538,193 @@
         "row": 143,
         "column": 78
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L143-L148"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issues.ts#L143-L148",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "2fdbf2c8be5711429cac4b331f6e4a39",
+        "date": "2026-12-09T23:00:04.954Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "issue.id !== mutation.issueCreated",
+      "mutationSurvived": false
     },
-    "bab38722ac70a8374e14ab4a1646df11": {
-      "id": "bab38722ac70a8374e14ab4a1646df11",
+    "9980979699f8a191d39a0983e5df508d": {
+      "id": "9980979699f8a191d39a0983e5df508d",
+      "type": "ternary",
+      "text": "a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 12,
+      "startIndex": 628,
+      "endIndex": 706,
+      "startPosition": {
+        "row": 12,
+        "column": 18
+      },
+      "endPosition": {
+        "row": 12,
+        "column": 96
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L12-L17",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "47ead0b0d1e85b859cfa83c8f3f48d6d",
+        "date": "2026-12-09T23:00:04.954Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "a[i] === b[j] ? Math.max(lcs[i + 1][j], lcs[i][j + 1]) : lcs[i + 1][j + 1] + 1",
+      "mutationSurvived": false
+    },
+    "2505674bb4255d838382fb668574dae8": {
+      "id": "2505674bb4255d838382fb668574dae8",
+      "type": "binary_===",
+      "text": "a[i] === b[j]",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 12,
+      "startIndex": 628,
+      "endIndex": 641,
+      "startPosition": {
+        "row": 12,
+        "column": 18
+      },
+      "endPosition": {
+        "row": 12,
+        "column": 31
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L12-L17",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "47ead0b0d1e85b859cfa83c8f3f48d6d",
+        "date": "2026-12-09T23:00:04.954Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "a[i] !== b[j]",
+      "mutationSurvived": false
+    },
+    "8574b4ee919d3c54c96fd95f7605619e": {
+      "id": "8574b4ee919d3c54c96fd95f7605619e",
+      "type": "logical_||",
+      "text": "i < a.length || j < b.length",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 19,
+      "startIndex": 784,
+      "endIndex": 812,
+      "startPosition": {
+        "row": 19,
+        "column": 9
+      },
+      "endPosition": {
+        "row": 19,
+        "column": 37
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L19-L24"
+    },
+    "37d5545b6836834a0fd7ec118d304ce7": {
+      "id": "37d5545b6836834a0fd7ec118d304ce7",
+      "type": "logical_&&",
+      "text": "i < a.length && j < b.length && a[i] === b[j]",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 20,
+      "startIndex": 824,
+      "endIndex": 869,
+      "startPosition": {
+        "row": 20,
+        "column": 8
+      },
+      "endPosition": {
+        "row": 20,
+        "column": 53
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L20-L25"
+    },
+    "6d4a2a26ad096734e4b4bb6f1804f956": {
+      "id": "6d4a2a26ad096734e4b4bb6f1804f956",
+      "type": "logical_&&",
+      "text": "i < a.length && j < b.length",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 20,
+      "startIndex": 824,
+      "endIndex": 852,
+      "startPosition": {
+        "row": 20,
+        "column": 8
+      },
+      "endPosition": {
+        "row": 20,
+        "column": 36
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L20-L25"
+    },
+    "42a9ac83f6baf24fc54ffac6b88a375c": {
+      "id": "42a9ac83f6baf24fc54ffac6b88a375c",
+      "type": "binary_===",
+      "text": "a[i] === b[j]",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 20,
+      "startIndex": 856,
+      "endIndex": 869,
+      "startPosition": {
+        "row": 20,
+        "column": 40
+      },
+      "endPosition": {
+        "row": 20,
+        "column": 53
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L20-L25"
+    },
+    "10b6cd28805b52010397f78bd2e41192": {
+      "id": "10b6cd28805b52010397f78bd2e41192",
+      "type": "logical_||",
+      "text": "j >= b.length || (i < a.length && lcs[i + 1][j] >= lcs[i][j + 1])",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 24,
+      "startIndex": 940,
+      "endIndex": 1005,
+      "startPosition": {
+        "row": 24,
+        "column": 15
+      },
+      "endPosition": {
+        "row": 24,
+        "column": 80
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L24-L29"
+    },
+    "379987bfc85e3c7d55a51f3e37776083": {
+      "id": "379987bfc85e3c7d55a51f3e37776083",
+      "type": "logical_&&",
+      "text": "i < a.length && lcs[i + 1][j] >= lcs[i][j + 1]",
+      "fileName": "src/issues/issue-body.ts",
+      "line": 24,
+      "startIndex": 958,
+      "endIndex": 1004,
+      "startPosition": {
+        "row": 24,
+        "column": 33
+      },
+      "endPosition": {
+        "row": 24,
+        "column": 79
+      },
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L24-L29"
+    },
+    "91f61dabaf4f527be31cbac643ca7512": {
+      "id": "91f61dabaf4f527be31cbac643ca7512",
       "type": "ternary",
       "text": "mutation.codeLocationLink ? mutation.codeLocationLink : ''",
       "fileName": "src/issues/issue-body.ts",
-      "line": 3,
-      "index": 117,
+      "line": 39,
+      "startIndex": 1263,
+      "endIndex": 1321,
       "startPosition": {
-        "row": 3,
+        "row": 39,
         "column": 2
       },
       "endPosition": {
-        "row": 3,
+        "row": 39,
         "column": 60
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L3-L8",
-      "mutationTested": {
-        "tested": true,
-        "sourceFileHash": "837c37bca1faf9a9771a27e97112d477",
-        "date": "2025-10-01T20:30:03.071Z",
-        "testCommand": "pnpm test"
-      },
-      "mutatedStatement": "mutation.codeLocationLink ? '' : mutation.codeLocationLink",
-      "mutationSurvived": false,
-      "startIndex": 117,
-      "endIndex": 175
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L39-L44"
     },
     "cfe6ad4b9e92b6a0bda5fc2456b12c37": {
       "id": "cfe6ad4b9e92b6a0bda5fc2456b12c37",
@@ -613,7 +798,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-12-09T22:23:18.450Z",
+        "date": "2026-12-09T22:59:41.266Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "!mutation.issueCreated || mutation.maxIssuesPerWeekReached",
@@ -667,7 +852,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-12-09T22:23:18.450Z",
+        "date": "2026-12-09T22:59:41.266Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated || mutation.issueClosed",
@@ -805,32 +990,6 @@
       },
       "mutatedStatement": "env.CREATE_ISSUES ? new DummyIssueClient() : new GithubIssueClient(new ScriptUtil())",
       "mutationSurvived": false
-    },
-    "1d920eb1a4d9b7ed083deeedbc1f46af": {
-      "id": "1d920eb1a4d9b7ed083deeedbc1f46af",
-      "type": "logical_||",
-      "text": "process.env.PINO_LOG_LEVEL || 'debug'",
-      "fileName": "src/util/logger.ts",
-      "line": 4,
-      "startIndex": 110,
-      "endIndex": 147,
-      "startPosition": {
-        "row": 4,
-        "column": 11
-      },
-      "endPosition": {
-        "row": 4,
-        "column": 48
-      },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/util/logger.ts#L4-L9",
-      "mutationTested": {
-        "tested": true,
-        "sourceFileHash": "a2b9550bc84274806416d3b8a9c90481",
-        "date": "2026-10-22T21:07:56.521Z",
-        "testCommand": "pnpm test"
-      },
-      "mutatedStatement": "process.env.PINO_LOG_LEVEL && 'debug'",
-      "mutationSurvived": false
     }
   },
   "config": {
@@ -838,6 +997,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-12-09T22:24:05.132Z"
+    "lastRun": "2026-12-09T23:00:29.475Z"
   }
 }
