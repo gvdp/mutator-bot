@@ -92,10 +92,13 @@ test('a rate limited survived mutation with an issue is only listed under issue 
         issueCreated: 'https://github.com/username/repo/issues/1',
         maxIssuesPerWeekReached: true,
       },
+      limited: { ...MUTATION, id: 'limited', mutationSurvived: true, maxIssuesPerWeekReached: true },
     },
     config: CONFIG,
   });
 
+  const rateLimited = rateLimitedSection(content);
   t.true(issueCreatedSection(content).includes('(https://github.com/username/repo/issues/1)'));
-  t.false(rateLimitedSection(content).includes('with-issue'));
+  t.true(rateLimited.includes('<!-- mutation-id: limited -->'));
+  t.false(rateLimited.includes('with-issue'));
 });
