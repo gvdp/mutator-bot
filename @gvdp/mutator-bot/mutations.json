@@ -616,7 +616,15 @@
         "row": 19,
         "column": 37
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L19-L24"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L19-L24",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "47ead0b0d1e85b859cfa83c8f3f48d6d",
+        "date": "2026-12-10T04:46:19.715Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "i < a.length && j < b.length",
+      "mutationSurvived": false
     },
     "37d5545b6836834a0fd7ec118d304ce7": {
       "id": "37d5545b6836834a0fd7ec118d304ce7",
@@ -634,7 +642,15 @@
         "row": 20,
         "column": 53
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L20-L25"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L20-L25",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "47ead0b0d1e85b859cfa83c8f3f48d6d",
+        "date": "2026-12-10T04:46:19.715Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "i < a.length && j < b.length || a[i] === b[j]",
+      "mutationSurvived": false
     },
     "6d4a2a26ad096734e4b4bb6f1804f956": {
       "id": "6d4a2a26ad096734e4b4bb6f1804f956",
@@ -652,7 +668,15 @@
         "row": 20,
         "column": 36
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L20-L25"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/issues/issue-body.ts#L20-L25",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "47ead0b0d1e85b859cfa83c8f3f48d6d",
+        "date": "2026-12-10T04:46:19.715Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "i < a.length || j < b.length",
+      "mutationSurvived": false
     },
     "42a9ac83f6baf24fc54ffac6b88a375c": {
       "id": "42a9ac83f6baf24fc54ffac6b88a375c",
@@ -798,7 +822,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-12-09T22:59:41.266Z",
+        "date": "2026-12-10T04:45:54.148Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "!mutation.issueCreated || mutation.maxIssuesPerWeekReached",
@@ -852,7 +876,7 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "e48d292946d95844c1695eb220439dbe",
-        "date": "2026-12-09T22:59:41.266Z",
+        "date": "2026-12-10T04:45:54.148Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated || mutation.issueClosed",
@@ -997,6 +1021,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-12-09T23:00:29.475Z"
+    "lastRun": "2026-12-10T04:46:42.901Z"
   }
 }
