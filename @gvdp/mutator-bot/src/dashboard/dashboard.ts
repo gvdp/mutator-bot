@@ -16,7 +16,8 @@ export const getDashboardContent = (state: MutationState) => {
   const issueCreated = survived.filter((mutation) => mutation.issueCreated && !mutation.issueClosed);
   const issueClosed = survived.filter((mutation) => mutation.issueCreated && mutation.issueClosed);
 
-  const notTested = issues.filter((mutation) => !mutation.mutationTested);
+  // matches determineMutationsToRun: a mutation reset by find-mutations keeps mutationTested with tested: false
+  const notTested = issues.filter((mutation) => !mutation.mutationTested?.tested);
 
   const killedTexts = Object.keys(killed)
     .map((fileName) => {
