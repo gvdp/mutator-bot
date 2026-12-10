@@ -36,6 +36,14 @@ test('creates a text for dashboard content', (t) => {
           ...MUTATION,
           mutationTested: undefined,
         },
+        markedUntestedAgain: {
+          ...MUTATION,
+          id: 'b1c2d3e4f5a60718293a4b5c6d7e8f90',
+          text: 'val > 3',
+          mutationTested: { ...MUTATION.mutationTested!, tested: false },
+          mutationSurvived: true,
+          issueCreated: 'https://github.com/username/repo/issues/1',
+        },
       },
       config: {
         maxConcurrentOpenIssues: 0,
