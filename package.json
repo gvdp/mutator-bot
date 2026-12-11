@@ -8,9 +8,8 @@
     "test": "pnpm --filter @gvdp/mutator-bot test",
     "build": "pnpm --filter @gvdp/mutator-bot build"
   },
-  "dependencies": {
-  },
-  "devDependencies": {  
+  "dependencies": {},
+  "devDependencies": {
     "husky": "9.1.7",
     "@gvdp/mutator-bot": "workspace:*",
     "lint-staged": "17.6.3"
@@ -23,9 +22,5 @@
       "includeNodeModules": true
     }
   },
-  "packageManager": "pnpm@9.12.0",
-  "volta": {
-    "node": "24.24.0",
-    "pnpm": "9.12.0"
-  }
+  "packageManager": "pnpm@9.12.0"
 }

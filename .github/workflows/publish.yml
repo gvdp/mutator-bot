@@ -4,9 +4,6 @@ on:
     tags:
       - '**'
 
-env:
-  VOLTA_FEATURE_PNPM: 1
-
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -15,10 +12,11 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: volta-cli/action@v5.0.0
-        with:
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@gvdp'
+      - uses: jdx/mise-action@v5.6.0
+      - name: Configure GitHub Packages registry
+        run: |
+          echo '@gvdp:registry=https://npm.pkg.github.com' >> ~/.npmrc
+          echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> ~/.npmrc
       - run: pnpm install
       - run: pnpm build
         working-directory: '@gvdp/mutator-bot'
