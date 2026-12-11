@@ -150,7 +150,16 @@
         "row": 44,
         "column": 92
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L44-L49"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L44-L49",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "4913b56436dc147e2bdfaf6555516527",
+        "testFileHash": "81408c4134531f8eb162e80ebebd755c",
+        "date": "2026-12-11T18:40:30.890Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "existingMutationState && {}",
+      "mutationSurvived": false
     },
     "fdd704b28865b8e801cab8bfa838496f": {
       "id": "fdd704b28865b8e801cab8bfa838496f",
@@ -168,7 +177,16 @@
         "row": 62,
         "column": 62
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L62-L67"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L62-L67",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "4913b56436dc147e2bdfaf6555516527",
+        "testFileHash": "81408c4134531f8eb162e80ebebd755c",
+        "date": "2026-12-11T18:40:30.890Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "existingMutationState && {}",
+      "mutationSurvived": false
     },
     "ecebe13fd6eaf466fcc9d2ee727d0143": {
       "id": "ecebe13fd6eaf466fcc9d2ee727d0143",
@@ -186,7 +204,16 @@
         "row": 97,
         "column": 86
       },
-      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L97-L102"
+      "codeLocationLink": "https://github.com/gvdp/mutator-bot/tree/main/@gvdp/mutator-bot/src/mutating/run.ts#L97-L102",
+      "mutationTested": {
+        "tested": true,
+        "sourceFileHash": "4913b56436dc147e2bdfaf6555516527",
+        "testFileHash": "81408c4134531f8eb162e80ebebd755c",
+        "date": "2026-12-11T18:40:30.890Z",
+        "testCommand": "pnpm test"
+      },
+      "mutatedStatement": "sourceHashes.get(fileName) === mutationTested.sourceFileHash",
+      "mutationSurvived": false
     },
     "0893d134da2734d98e1502b58537262d": {
       "id": "0893d134da2734d98e1502b58537262d",
@@ -896,14 +923,13 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "4c9438a7ef78a4d73c4828a108bd9348",
-        "testFileHash": "44707a120384632404f1a9a2bc051bf2",
-        "date": "2026-12-10T22:29:16.675Z",
+        "testFileHash": "ae367b8a8ab1446d65adecc89467efe6",
+        "date": "2026-12-11T18:40:05.008Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "!mutation.issueCreated || mutation.maxIssuesPerWeekReached",
-      "mutationSurvived": true,
-      "maxIssuesPerWeekReached": true,
-      "issueCreated": "543"
+      "mutationSurvived": false,
+      "maxIssuesPerWeekReached": true
     },
     "2da6422bdf5a1ec0547509383c944a99": {
       "id": "2da6422bdf5a1ec0547509383c944a99",
@@ -951,8 +977,8 @@
       "mutationTested": {
         "tested": true,
         "sourceFileHash": "4c9438a7ef78a4d73c4828a108bd9348",
-        "testFileHash": "44707a120384632404f1a9a2bc051bf2",
-        "date": "2026-12-10T22:29:16.675Z",
+        "testFileHash": "ae367b8a8ab1446d65adecc89467efe6",
+        "date": "2026-12-11T18:40:05.008Z",
         "testCommand": "pnpm test"
       },
       "mutatedStatement": "mutation.issueCreated || mutation.issueClosed",
@@ -1097,6 +1123,6 @@
     "maxIssuesPerWeek": 3,
     "mutationsToTestInOneRun": 3,
     "mutationsTestedInLastRun": 3,
-    "lastRun": "2026-12-10T22:29:58.189Z"
+    "lastRun": "2026-12-11T18:40:54.360Z"
   }
 }
