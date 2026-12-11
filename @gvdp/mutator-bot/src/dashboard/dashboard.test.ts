@@ -1,26 +1,8 @@
 import { getDashboardContent } from './dashboard.js';
 import test from 'ava';
+import { createMutation } from '../test-utils/mutation-factory.js';
 
-// todo: make a mock factory to create this object from, so we dont need to define startIndex etc here
-const MUTATION: Mutation = {
-  id: '9b0226a283dd6e97c241e65bdf76a866',
-  type: 'binary_expression',
-  text: 'val === 3',
-  startIndex: 10,
-  endIndex: 17,
-  line: 10,
-  fileName: 'test/source.js',
-  mutationTested: {
-    tested: true,
-    sourceFileHash: 'sha',
-    date: '2023-10-01T00:00:00Z',
-    testCommand: 'npm test',
-  },
-  mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
-  mutationSurvived: false,
-  issueCreated: undefined,
-  codeLocationLink: 'https://github.com/username/repo/blob/sha/test/source.js#L10',
-};
+const MUTATION = createMutation({ mutationSurvived: false });
 
 test('creates a text for dashboard content', (t) => {
   t.snapshot(
