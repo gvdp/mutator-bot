@@ -65,7 +65,7 @@
     "concurrently": "10.1.0",
     "eslint": "9.39.5",
     "eslint-plugin-ava": "17.0.1",
-    "execa": "9.6.1",
+    "execa": "10.2.1",
     "globals": "17.15.0",
     "json-diff": "1.0.6",
     "lint-staged": "17.6.3",
