@@ -39,4 +39,4 @@ CI then commits the updated `mutations.json` and `unmatchedNodes.json` as `chore
 
 ## Release
 
-`pnpm release` runs `standard-version`, which bumps the version, writes the CHANGELOG and pushes tags. Pushing a tag triggers `publish.yml`, which publishes to GitHub Packages (`npm.pkg.github.com`). Commits follow conventional-commit style.
+Releases use [release-plan](https://github.com/release-plan/release-plan); see `RELEASE.md`. On every push to `main`, `plan-release.yml` opens or updates a "Prepare Release" PR with the version bump and CHANGELOG entry. Merging it makes `publish.yml` publish to GitHub Packages (`npm.pkg.github.com`), push the tag and create a GitHub Release. The version bump comes from PR labels (`breaking`, `enhancement`, `bug`, `documentation`, `internal`), not from commit messages, so every PR needs one of those labels. Commits still follow conventional-commit style.
