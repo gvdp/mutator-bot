@@ -71,14 +71,7 @@ export class GithubIssueClient implements BaseClient {
       .replace(/\r\n/g, '\n') // Normalize Windows line endings
       .replace(/\r/g, '\n') // Normalize old Mac line endings (rare)
       .split('\n');
-    log.debug(
-      {
-        issueStrings,
-        lgth: issueStrings.length,
-        sliced: issueStrings.slice(0, issueStrings.length - 1),
-      },
-      'issueStrings',
-    );
+    log.debug({ issueStrings }, 'issueStrings');
     return (
       issueStrings
         // .slice(0, issueStrings.length - 1)

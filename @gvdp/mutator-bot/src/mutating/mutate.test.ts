@@ -1,7 +1,10 @@
 import test from 'ava';
+import { globSync } from 'glob';
+import fs from 'node:fs';
 import { getAllNodesInTree, identifyMutations, mutateSourceFile } from './mutate.js';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
+import treeSitterTypescript from 'tree-sitter-typescript';
 
 const longSourceCode = `const isThree = (val) => {
   return val === 3;
@@ -240,4 +243,82 @@ test('mutates logical || expression', (t) => {
     `const getValue = (a) => a && 'default';
 `,
   );
+});
+
+// the bot mutates its own source (see dogfood.yml), so logging code must not hold logic that only produces untestable mutations
+const parseOwnSourceFiles = () => {
+  const parser = new Parser();
+  parser.setLanguage(treeSitterTypescript.typescript);
+  return globSync('src/**/!(*.test|*.d).ts').map((fileName) => {
+    const sourceCode = fs.readFileSync(fileName, 'utf8');
+    return { fileName, sourceCode, tree: parser.parse(sourceCode) };
+  });
+};
+
+const isLogCall = (node: Parser.SyntaxNode) =>
+  node.type === 'call_expression' && /^log\.\w+$/.test(node.childForFieldName('function')?.text ?? '');
+
+const isLogStatement = (node: Parser.SyntaxNode) =>
+  node.type === 'expression_statement' && isLogCall(node.namedChildren[0]);
+
+const branchStatements = (branch: Parser.SyntaxNode): Parser.SyntaxNode[] => {
+  if (branch.type === 'else_clause') {
+    return branchStatements(branch.namedChildren[0]);
+  }
+  if (branch.type === 'statement_block') {
+    return branch.namedChildren.filter((child) => child.type !== 'comment');
+  }
+  return [branch];
+};
+
+const isLogOnlyBranch = (branch: Parser.SyntaxNode) => {
+  const statements = branchStatements(branch);
+  return statements.length > 0 && statements.every(isLogStatement);
+};
+
+test('has no if/else branch in the bot source that only logs', (t) => {
+  const logOnlyBranches = parseOwnSourceFiles().flatMap(({ fileName, tree }) =>
+    tree.rootNode
+      .descendantsOfType('if_statement')
+      .flatMap((ifNode) => [ifNode.childForFieldName('consequence'), ifNode.childForFieldName('alternative')])
+      .filter((branch): branch is Parser.SyntaxNode => !!branch)
+      .filter(isLogOnlyBranch)
+      .map((branch) => `${fileName}:${branch.startPosition.row + 1}`),
+  );
+
+  t.deepEqual(logOnlyBranches, []);
+});
+
+test('identifies no mutations inside log call arguments in the bot source', (t) => {
+  const mutationsInLogCalls = parseOwnSourceFiles().flatMap(({ fileName, sourceCode, tree }) => {
+    const logCalls = tree.rootNode.descendantsOfType('call_expression').filter(isLogCall);
+    return identifyMutations(sourceCode, fileName, () => '')
+      .mutations.filter((mutation) =>
+        logCalls.some((call) => mutation.startIndex >= call.startIndex && mutation.endIndex <= call.endIndex),
+      )
+      .map((mutation) => `${fileName}:${mutation.line + 1} ${mutation.text}`);
+  });
+
+  t.deepEqual(mutationsInLogCalls, []);
+});
+
+test('the log checks detect a log-only branch and a mutation inside a log call', (t) => {
+  const parser = new Parser();
+  parser.setLanguage(treeSitterTypescript.typescript);
+  const sourceCode = `if (a) {
+  log.info('a');
+} else {
+  doSomething();
+}
+log.info({ value: a === b }, 'compared');
+`;
+  const tree = parser.parse(sourceCode);
+  const [ifNode] = tree.rootNode.descendantsOfType('if_statement');
+
+  t.true(isLogOnlyBranch(ifNode.childForFieldName('consequence') as Parser.SyntaxNode));
+  t.false(isLogOnlyBranch(ifNode.childForFieldName('alternative') as Parser.SyntaxNode));
+
+  const logCall = tree.rootNode.descendantsOfType('call_expression').filter(isLogCall)[1];
+  const [mutation] = identifyMutations(sourceCode, 'example.ts', () => '').mutations;
+  t.true(mutation.startIndex >= logCall.startIndex && mutation.endIndex <= logCall.endIndex);
 });

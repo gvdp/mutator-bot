@@ -158,8 +158,6 @@ export const getAllNodesInTree = (tree: Parser.Tree) => {
         startIndex: cursor.currentNode.startIndex,
         endIndex: cursor.currentNode.endIndex,
       });
-    } else {
-      log.trace(`ignoring ${cursor.currentNode.type}`);
     }
     if (cursor.gotoFirstChild()) {
       log.trace('going to child');
@@ -244,11 +242,8 @@ export const identifyMutations = (sourceCode: string, fileName: string, getRepoU
     }
   });
 
-  if (mutations.length > 0) {
-    log.info(`found ${mutations.length} mutations`);
-  } else {
-    log.info(`no mutations in ${fileName}`);
-  }
+  const count = mutations.length;
+  log.info({ fileName, count }, 'identified mutations');
 
   return { mutations, unMatchedNodes };
 };
@@ -286,7 +281,7 @@ export const runMutation = async (mutation: Mutation) => {
   fs.writeFileSync(fileName, mutatedSourceCode); // Todo: return this so its a pure function and doesnt write to disk
 
   log.info(`running tests for mutation ${mutation.id}`);
-  const testSucceeded = await executeScript(TEST_COMMAND, false);
+  const testSucceeded = await executeScript(TEST_COMMAND);
   log.info(`testSucceeded ${testSucceeded}`);
 
   mutation.mutationTested = {
@@ -341,6 +336,6 @@ export const getUnmatchedNodesForFiles = (
     log.info(`identifying unmatched nodes for ${fileName}`);
     const sourceCode = getCodeFromFile(fileName);
     const identified = identifyMutations(sourceCode, fileName, getRepoUrl);
-    log.info(`pushing to unmatched ${unmatched.length} ${identified.unMatchedNodes.length}`);
+    log.info({ fileName }, 'pushing to unmatched');
     return [...unmatched, ...identified.unMatchedNodes];
   }, []);
