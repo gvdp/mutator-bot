@@ -129,10 +129,7 @@ export const determineMutationsToRun = (mutations: MutationState, markedAsComple
 
   const extra = mutationsToTest.filter((mut) => !alwaysTest.includes(mut));
 
-  log.info(
-    { mutationsToTest: mutationsToTest.map((mut) => mut.id), markedAsCompleted, alwaysTest, config },
-    'running mutations',
-  );
+  log.info({ markedAsCompleted, alwaysTest, config }, 'running mutations');
 
   return [...alwaysTest, ...extra.slice(0, config.mutationsToTestInOneRun - alwaysTest.length)];
 };

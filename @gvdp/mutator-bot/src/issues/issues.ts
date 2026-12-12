@@ -106,14 +106,11 @@ export const createIssuesForSurvivingMutations = async (
       break;
     }
 
-    if (issuesCreatedThisWeek.length >= config.maxIssuesPerWeek) {
-      if (mutationsMarkedAsComplete?.find((m) => m.mutationId === mutation.id)) {
-        log.info(`limit reached but ${mutation.id} was marked as allow force, allowing creation`);
-      } else {
-        log.info(`Already created ${issuesCreatedThisWeek.length} number of issues created, exiting`);
-        mutations[mutation.id] = { ...mutation, maxIssuesPerWeekReached: true };
-        continue;
-      }
+    const markedAsComplete = mutationsMarkedAsComplete?.find((m) => m.mutationId === mutation.id);
+    if (issuesCreatedThisWeek.length >= config.maxIssuesPerWeek && !markedAsComplete) {
+      log.info({ maxIssuesPerWeek: config.maxIssuesPerWeek }, 'max issues per week reached, skipping');
+      mutations[mutation.id] = { ...mutation, maxIssuesPerWeekReached: true };
+      continue;
     }
 
     const body = getIssueBody(mutation);
@@ -140,12 +137,10 @@ export const createIssuesForSurvivingMutations = async (
     }
 
     if (mutation.issueCreated) {
-      log.info({ existingAllIssues }, 'existingAllIssues');
+      log.info({ issueCreated: mutation.issueCreated, existingAllIssues }, 'issue already exists, checking if closed');
       if (existingAllIssues.find((issue) => issue.id === mutation.issueCreated)?.state === 'CLOSED') {
         log.info(`Issue ${mutation.issueCreated} was closed, marking it to be ignored`);
         mutations[mutation.id] = { ...mutation, issueClosed: true };
-      } else {
-        log.info(`issue ${mutation.issueCreated} already exists`);
       }
       continue;
     }
