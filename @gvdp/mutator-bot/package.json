@@ -18,7 +18,7 @@
     "update-dashboard:watch": "FILE_GLOB=test CREATE_ISSUES=true tsx --watch ./index.ts update-dashboard",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "lint": "concurrently \"pnpm:lint:*(!fix)\"",
-    "lint:js": "eslint src",
+    "lint:js": "eslint src index.ts",
     "lint:tsc": "tsc",
     "lint:format": "prettier --check .",
     "lint:format:fix": "prettier --write .",
