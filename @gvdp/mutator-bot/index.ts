@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-floating-promises */
 
 import { getDashboardContent } from './src/dashboard/dashboard.js';
 import { closeIssues } from './src/issues/issues.js';
@@ -19,7 +18,8 @@ const argv = yargs(process.argv.slice(2));
 
 const client = getClient(env);
 
-argv
+// yargs awaits the async command handlers and reports their rejections itself
+void argv
   .command(
     'find-mutations',
     'find mutations and save in state',
@@ -64,7 +64,7 @@ argv
     'update or create new issues according to the current mutation state',
     () => {},
     async () => {
-      updateIssues(client);
+      await updateIssues(client);
     },
   )
   .command(
@@ -106,7 +106,7 @@ argv
 
       state = await runMutations(state, []);
 
-      updateIssues(client);
+      await updateIssues(client);
     },
   )
   .demandCommand(1, 'You need at least one command before moving on')
