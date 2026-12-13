@@ -23,8 +23,7 @@
     "lint:format": "prettier --check .",
     "lint:format:fix": "prettier --write .",
     "test": "ava",
-    "test:watch": "ava --watch",
-    "release": "npx standard-version --commit-all && git add . && git push --follow-tags"
+    "test:watch": "ava --watch"
   },
   "keywords": [],
   "author": "",
@@ -79,6 +78,9 @@
     "typescript-eslint": "8.74.0"
   },
   "main": "dist/index.js",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "engines": {
     "node": "24.24.0"
   },
