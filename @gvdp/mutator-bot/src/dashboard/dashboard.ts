@@ -1,6 +1,10 @@
 import { logger } from '../util/logger.js';
 const log = logger('dashboard');
 
+// GithubIssueClient.getDashboardCompletedTasks reads ticked items back via `- [x] ` and `<!-- mutation-id: … -->`
+const toChecklistItem = (mutation: Mutation) =>
+  `- [ ] **${mutation.type}** ${mutation.fileName} (L${mutation.line}) : ${mutation.text} <!-- mutation-id: ${mutation.id} -->`;
+
 export const getDashboardContent = (state: MutationState) => {
   log.info('updating dashboard issue');
 
@@ -37,11 +41,7 @@ ${killed[fileName]
     })
     .join('\n');
 
-  const notTestedTexts = notTested
-    .map((mutation) => {
-      return `- [ ] **${mutation.type}** ${mutation.fileName} (L${mutation.line}) : ${mutation.text} <!-- mutation-id: ${mutation.id} -->`;
-    })
-    .join('\n');
+  const notTestedTexts = notTested.map(toChecklistItem).join('\n');
 
   const issueCreatedText = issueCreated
     .map((mutation) => {
@@ -55,11 +55,7 @@ ${killed[fileName]
     })
     .join('\n');
 
-  const rateLimitedText = rateLimited
-    .map((mutation) => {
-      return `- [ ] **${mutation.type}** ${mutation.fileName} (L${mutation.line}) : ${mutation.text} <!-- mutation-id: ${mutation.id} -->`;
-    })
-    .join('\n');
+  const rateLimitedText = rateLimited.map(toChecklistItem).join('\n');
 
   const dbContent = `
 # Mutator Bot Dashboard
