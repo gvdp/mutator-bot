@@ -8,11 +8,11 @@ import {
   getUnmatchedNodesForFiles,
   runMutation as runMutation,
 } from './mutate.js';
+import { now } from '../util/date.js';
 import { getCoLocatedTestCode } from '../util/files.js';
 import { logger } from '../util/logger.js';
 
 const log = logger('run');
-const DATE = () => process.env.TEST_DATE || new Date(Date.now()).toISOString();
 
 export const runMutationFinding = async (
   existingMutationState: MutationState['mutations'],
@@ -144,7 +144,7 @@ export const runMutations = async (mutations: MutationState, markedAsCompleted: 
     config.mutationsTestedInLastRun++;
   }
 
-  config.lastRun = DATE();
+  config.lastRun = now();
 
   return { ...mutations, config };
 };

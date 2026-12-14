@@ -3,6 +3,7 @@ import * as fs from 'node:fs';
 import Parser from 'tree-sitter';
 import JavaScript from 'tree-sitter-javascript';
 import treeSitterTypescript from 'tree-sitter-typescript';
+import { now } from '../util/date.js';
 import { executeScript } from '../util/execute.js';
 import { getCoLocatedTestCode } from '../util/files.js';
 import { logger } from '../util/logger.js';
@@ -11,7 +12,6 @@ const log = logger('mutate');
 const typescript = treeSitterTypescript.typescript; // TypeScript grammar
 
 const TEST_COMMAND = process.env.TEST_COMMAND || 'pnpm test';
-const DATE = process.env.TEST_DATE || new Date().toISOString();
 
 const parsersForFileExtension: Record<string, Parser.Language> = {
   js: JavaScript,
@@ -288,7 +288,7 @@ export const runMutation = async (mutation: Mutation) => {
     tested: true,
     sourceFileHash: getHash(sourceCode),
     testFileHash: getTestFileHash(fileName, getCoLocatedTestCode),
-    date: DATE,
+    date: now(),
     testCommand: TEST_COMMAND,
   };
 
