@@ -53,7 +53,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: 'main'
-      - uses: jdx/mise-action@v5.6.0
+      - uses: jdx/mise-action@v5.6.2
       - name: 'Generate Explanation and Prep Changelogs'
         id: explanation
         run: |
