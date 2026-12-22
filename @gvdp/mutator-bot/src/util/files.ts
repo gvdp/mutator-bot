@@ -6,7 +6,8 @@ export const getSourceFiles = async () => {
   const sourceFiles = await glob(env.FILE_GLOB, {
     ignore: 'node_modules/**',
   });
-  return sourceFiles;
+  // glob returns files in no guaranteed order, and the order decides which mutations are tested first
+  return sourceFiles.sort();
 };
 
 export const getCodeFromFile = (fileName: string) => fs.readFileSync(fileName, 'utf8');
