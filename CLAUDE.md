@@ -24,7 +24,7 @@ The tool is a mutation-testing bot that runs as a yargs CLI (`index.ts`). The CI
 4. `update-issues`: closes, updates and creates GitHub issues for surviving mutations. Creation is rate-limited by `maxConcurrentOpenIssues` and `maxIssuesPerWeek`; a mutation ticked in the dashboard bypasses the weekly limit.
 5. `update-dashboard`: writes a single "dashboard" issue that holds markdown checklists. Each item embeds `<!-- mutation-id: … -->`, which is how ticked checkboxes are read back.
 
-CI then commits the updated `mutations.json` and `unmatchedNodes.json` as `chore: update mutation state [skip ci]`.
+CI restores `mutations.json` and `unmatchedNodes.json` from the unprotected `mutation-state` branch before step 1. After step 5 it commits the updated files back to that branch, not to `main`, as `chore: update mutation state [skip ci]`. The copies on `main` are only the starting point while that branch does not exist.
 
 ## Architecture
 

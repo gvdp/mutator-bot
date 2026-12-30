@@ -7,10 +7,19 @@ on:
     - cron: '0 3 * * 5'
   workflow_dispatch:
 
+# runs share one saved state, so they go one after the other. A running one is never cancelled: it may already have
+# created or closed issues that its state has to record
+concurrency:
+  group: dogfood
+  cancel-in-progress: false
+
 jobs:
   dogfood-running-all:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # unprotected branch that only holds the two state files, because main only accepts changes through a pull request
+      STATE_BRANCH: mutation-state
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.2
@@ -23,6 +32,21 @@ jobs:
       - run: pnpm build
         working-directory: '@gvdp/mutator-bot'
       - run: pnpm install
+      - name: Restore mutation state
+        run: |
+          status=0
+          git ls-remote --exit-code origin "refs/heads/$STATE_BRANCH" || status=$?
+          # ls-remote exits with 2 when the branch does not exist, any other error must fail the job
+          if [ "$status" -eq 2 ]; then
+            echo "No $STATE_BRANCH branch yet, starting from the state on main"
+            exit 0
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+          git fetch --depth=1 origin "+refs/heads/$STATE_BRANCH:refs/remotes/origin/$STATE_BRANCH"
+          git restore --source="refs/remotes/origin/$STATE_BRANCH" -- \
+            @gvdp/mutator-bot/mutations.json \
+            @gvdp/mutator-bot/unmatchedNodes.json
       - run: npx --no-install mutator-bot find-mutations
         working-directory: '@gvdp/mutator-bot'
         env:
@@ -62,14 +86,20 @@ jobs:
           FILE_GLOB: 'src/**/!(*.test)+(.js|.ts)'
           CREATE_ISSUES: true
           GH_TOKEN: ${{ github.token }}
-      - run: |
+      - name: Save mutation state
+        run: |
           git config user.email "you@example.com"
           git config user.name "Your Name"
           npx prettier --write @gvdp/mutator-bot/mutations.json
-          git add @gvdp/mutator-bot/mutations.json
-          git add @gvdp/mutator-bot/unmatchedNodes.json
-      # - run: git checkout dist
-      - run: git status
-      # todo: check if the allow empty is necessary, or if we just can skip the commit altogether
-      - run: 'git diff-index --quiet HEAD || git commit --allow-empty -m "chore: update mutation state [skip ci]"'
-      - run: git push
+          # build the commit in a separate, empty index so it holds only the state files and main stays checked out
+          export GIT_INDEX_FILE="$RUNNER_TEMP/mutation-state-index"
+          git add @gvdp/mutator-bot/mutations.json @gvdp/mutator-bot/unmatchedNodes.json
+          tree=$(git write-tree)
+          # empty on the first run, when the branch does not exist yet
+          parent=$(git rev-parse --verify --quiet "refs/remotes/origin/$STATE_BRANCH" || true)
+          if [ -n "$parent" ] && [ "$tree" = "$(git rev-parse "$parent^{tree}")" ]; then
+            echo "Mutation state is unchanged, nothing to save"
+            exit 0
+          fi
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "chore: update mutation state [skip ci]")
+          git push origin "$commit:refs/heads/$STATE_BRANCH"
