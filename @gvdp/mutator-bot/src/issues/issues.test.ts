@@ -1,27 +1,11 @@
 import { closeIssues, createIssuesForSurvivingMutations } from './issues.js';
 import anyTest, { TestFn } from 'ava';
 import sinon, { SinonStubbedInstance } from 'sinon';
+import { mutationFactory } from '../test-utils/mutation-factory.js';
 
 const test = anyTest as TestFn<{ client: SinonStubbedInstance<BaseClient> }>;
 
-const MUTATION: Mutation = {
-  id: '9b0226a283dd6e97c241e65bdf76a866',
-  type: 'binary_expression',
-  text: 'val === 3',
-  startIndex: 10,
-  endIndex: 17,
-  line: 1,
-  fileName: 'test/source.js',
-  mutationTested: {
-    tested: true,
-    sourceFileHash: 'sha',
-    date: '2023-10-01T00:00:00Z',
-    testCommand: 'npm test',
-  },
-  mutatedStatement: 'const isThree = (val) => {\n  return val !== 3;\n};',
-  mutationSurvived: false,
-  codeLocationLink: 'test',
-};
+const MUTATION = mutationFactory({ line: 1, mutationSurvived: false, codeLocationLink: 'test' });
 
 const CONFIG = { maxConcurrentOpenIssues: 3, maxIssuesPerWeek: 3 };
 

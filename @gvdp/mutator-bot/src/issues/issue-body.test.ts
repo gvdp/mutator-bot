@@ -1,25 +1,8 @@
 import { getIssueBody } from './issue-body.js';
 import test from 'ava';
+import { mutationFactory } from '../test-utils/mutation-factory.js';
 
-const MUTATION: Mutation = {
-  id: '9b0226a283dd6e97c241e65bdf76a866',
-  type: 'binary_expression',
-  text: 'val === 3',
-  startIndex: 10,
-  endIndex: 17,
-  line: 10,
-  fileName: 'test/source.js',
-  mutationTested: {
-    tested: true,
-    sourceFileHash: 'sha',
-    date: '2023-10-01T00:00:00Z',
-    testCommand: 'npm test',
-  },
-  mutatedStatement: 'val !== 3',
-  mutationSurvived: false,
-  issueCreated: undefined,
-  codeLocationLink: 'https://github.com/username/repo/blob/sha/test/source.js#L10',
-};
+const MUTATION = mutationFactory({ mutatedStatement: 'val !== 3', mutationSurvived: false });
 
 test('shows the mutated code as a diff block, keeping location, link and original statement', (t) => {
   t.is(

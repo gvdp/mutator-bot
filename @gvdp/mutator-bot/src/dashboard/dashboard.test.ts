@@ -1,8 +1,8 @@
 import { getDashboardContent } from './dashboard.js';
 import test from 'ava';
-import { createMutation } from '../test-utils/mutation-factory.js';
+import { mutationFactory } from '../test-utils/mutation-factory.js';
 
-const MUTATION = createMutation({ mutationSurvived: false });
+const MUTATION = mutationFactory({ mutationSurvived: false });
 
 test('creates a text for dashboard content', (t) => {
   t.snapshot(

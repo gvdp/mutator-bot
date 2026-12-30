@@ -1,5 +1,5 @@
 // Test-only helper: builds a complete Mutation so tests only spell out the fields they care about.
-export const createMutation = (overrides: Partial<Mutation> = {}): Mutation => ({
+export const mutationFactory = (overrides: Partial<Mutation> = {}): Mutation => ({
   id: '9b0226a283dd6e97c241e65bdf76a866',
   type: 'binary_expression',
   text: 'val === 3',
